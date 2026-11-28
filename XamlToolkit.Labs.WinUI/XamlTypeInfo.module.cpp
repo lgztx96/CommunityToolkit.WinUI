@@ -23,8 +23,6 @@
 #include "DataTable/DataColumn.h"
 #include "DataTable/DataRow.h"
 #include "DataTable/DataTable.h"
-#include "MarkdownTextBlock/MarkdownTextBlock.h"
-#include "MarkdownTextBlock/TextElements/MdTableUIElement.h"
 #include "Marquee/Marquee.h"
 #include "OpacityMaskView/OpacityMaskView.h"
 #include "Ribbon/DoubleVector.h"
