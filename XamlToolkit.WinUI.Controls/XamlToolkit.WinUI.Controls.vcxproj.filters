@@ -350,6 +350,9 @@
     </ClInclude>
     <ClInclude Include="wil_cppwinrt_module.h" />
     <ClInclude Include="winrt_module_imports.h" />
+    <ClInclude Include="Segmented\SegmentedAutomationPeer.h">
+      <Filter>Segmented</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Midl Include="SettingsControls\Helpers\CornerRadiusConverter.idl">

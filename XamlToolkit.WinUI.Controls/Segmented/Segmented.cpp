@@ -45,6 +45,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
+	winrt::Microsoft::UI::Xaml::Automation::Peers::AutomationPeer Segmented::OnCreateAutomationPeer() { return winrt::make<SegmentedAutomationPeer>(*this); }
+
 	void Segmented::PrepareContainerForItemOverride(winrt::DependencyObject const& element, winrt::IInspectable const& item) const
 	{
 		base_type::PrepareContainerForItemOverride(element, item);

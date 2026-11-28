@@ -2,6 +2,7 @@
 
 #include "Segmented.g.h"
 #include "SegmentedItem.h"
+#include "SegmentedAutomationPeer.h"
 
 #ifdef __INTELLISENSE__
 #include <winrt/Windows.Foundation.h>
@@ -37,6 +38,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::Microsoft::UI::Xaml::Controls::Orientation Orientation() const;
 
 		void Orientation(winrt::Microsoft::UI::Xaml::Controls::Orientation const& value) const;
+
+		winrt::Microsoft::UI::Xaml::Automation::Peers::AutomationPeer OnCreateAutomationPeer();
 
 		void PrepareContainerForItemOverride(winrt::DependencyObject const& element, winrt::IInspectable const& item) const;
 
