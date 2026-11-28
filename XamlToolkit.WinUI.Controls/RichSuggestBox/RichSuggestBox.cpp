@@ -227,7 +227,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		if (_richEditBox) _scrollViewer = DependencyObjectEx::FindDescendant<ScrollViewer>(_richEditBox);
 	}
 
-	void RichSuggestBox::OnUnloaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e)
+	void RichSuggestBox::OnUnloaded([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
 		if (const auto currentQuery = _currentQuery)
 		{
