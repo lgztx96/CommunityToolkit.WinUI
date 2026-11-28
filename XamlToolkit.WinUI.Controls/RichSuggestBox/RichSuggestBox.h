@@ -425,6 +425,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnLoaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 
+		void OnUnloaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
+
 		void OnLostFocusEvent(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 
 		winrt::fire_and_forget SuggestionsList_ItemClick(winrt::IInspectable const& sender, winrt::ItemClickEventArgs const& e);
