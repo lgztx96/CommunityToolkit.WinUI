@@ -262,6 +262,7 @@
       <DependentUpon>Styles\NavigationViewItemAttach.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
+    <ClInclude Include="TokenView\TokenViewAutomationPeer.h" />
     <ClInclude Include="wil_cppwinrt_module.h" />
     <ClInclude Include="winrt_module_imports.h" />
     <ClInclude Include="Ribbon\DoubleVector.h">

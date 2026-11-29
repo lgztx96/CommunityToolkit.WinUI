@@ -2,6 +2,7 @@
 
 #include "TokenView.g.h"
 #include "TokenItem.h"
+#include "TokenViewAutomationPeer.h"
 
 #ifdef __INTELLISENSE__
 #include <winrt/Windows.Foundation.h>
@@ -48,6 +49,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		wil::untyped_event<winrt::XamlToolkit::Labs::WinUI::TokenItemRemovingEventArgs> TokenItemRemoving;
 
 		winrt::DependencyObject GetContainerForItemOverride() { return winrt::make<TokenItem>(); }
+
+		winrt::Microsoft::UI::Xaml::Automation::Peers::AutomationPeer OnCreateAutomationPeer();
 
 		bool IsItemItsOwnContainerOverride(winrt::IInspectable const& item);
 

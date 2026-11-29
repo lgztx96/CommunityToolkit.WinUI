@@ -205,9 +205,6 @@
     <ClInclude Include="Diagnostics\ToolkitProfilerTracing.h">
       <Filter>Diagnostics</Filter>
     </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdTableUIElement.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
     <ClInclude Include="ControlHelpers.h" />
     <ClInclude Include="Adorners\ResizeElement\Thumb\TargetControlResizedEventArgs.h">
       <Filter>Adorners\ResizeElement\Thumb</Filter>
@@ -234,6 +231,9 @@
     </ClInclude>
     <ClInclude Include="TransitionHelper\ReverseTransitionAction.h">
       <Filter>TransitionHelper</Filter>
+    </ClInclude>
+    <ClInclude Include="TokenView\TokenViewAutomationPeer.h">
+      <Filter>TokenView</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -363,5 +363,9 @@
     <Page Include="Styles\StoreNavigationViewStyle.xaml">
       <Filter>Styles</Filter>
     </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="$(MSBuildThisFileDirectory)..\..\natvis\wil.natvis" />
+    <Natvis Include="$(MSBuildThisFileDirectory)..\..\natvis\wil.natstepfilter" />
   </ItemGroup>
 </Project>

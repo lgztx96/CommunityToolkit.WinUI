@@ -56,6 +56,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
+	winrt::Microsoft::UI::Xaml::Automation::Peers::AutomationPeer TokenView::OnCreateAutomationPeer() 
+	{ 
+		return winrt::make<TokenViewAutomationPeer>(*this);
+	}
+
 	bool TokenView::IsItemItsOwnContainerOverride(winrt::IInspectable const& item)
 	{
 		return static_cast<bool>(item.try_as<TokenItem>());
