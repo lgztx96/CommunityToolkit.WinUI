@@ -18,9 +18,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 		}
 
-		winrt::hstring GetClassNameCore() const noexcept 
+		winrt::hstring GetClassNameCore() const noexcept
 		{
-			return winrt::hstring{ winrt::name_of<winrt::XamlToolkit::WinUI::Controls::Segmented>() };
+			return L"Segmented";
 		}
 
 		winrt::Microsoft::UI::Xaml::Automation::Peers::ItemAutomationPeer OnCreateItemAutomationPeer(
