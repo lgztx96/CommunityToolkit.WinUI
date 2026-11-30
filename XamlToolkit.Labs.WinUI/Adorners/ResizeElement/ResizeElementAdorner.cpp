@@ -4,6 +4,7 @@
 #if __has_include("ResizeElementAdorner.g.cpp")
 #include "ResizeElementAdorner.g.cpp"
 #endif
+#include "../../Diagnostics/ToolkitProfilerTracing.h"
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
@@ -11,11 +12,17 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
     {
         DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
         DataContext(*this);
+        XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+    }
+
+    ResizeElementAdorner::~ResizeElementAdorner()
+    {
+        XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
     }
 
     void ResizeElementAdorner::OnApplyTemplate()
     {
-        OnDetaching();
+        overridable().OnDetaching();
 
         TopThumbPart = GetTemplateChild(TopThumbPartName).try_as<winrt::XamlToolkit::Labs::WinUI::ResizeThumb>();
         BottomThumbPart = GetTemplateChild(BottomThumbPartName).try_as<winrt::XamlToolkit::Labs::WinUI::ResizeThumb>();
@@ -31,7 +38,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         {
             // Guard this incase we're getting removed from the visual tree...
             // Not sure if this is a bug in the Adorner lifecycle or not or specific to how we've set this up here.
-            OnAttached();
+            overridable().OnAttached();
         }
     }
 
@@ -40,11 +47,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         auto element = AdornedElement();
         if (element == nullptr)
         {
-            if (auto baseElement = base_type::AdornedElement())
-            {
-                throw winrt::hresult_no_interface(
-                    winrt::format(L"AdornedElement {} is not of type FrameworkElement", winrt::get_class_name(baseElement)).c_str());
-            }
+            auto baseElement = base_type::AdornedElement();
+            throw winrt::hresult_no_interface(
+                std::format(
+                    L"AdornedElement {} is not of type {}",
+                    baseElement ? winrt::get_class_name(baseElement) : L"null",
+                    winrt::name_of<winrt::FrameworkElement>()).c_str());
         }
 
         std::array<winrt::XamlToolkit::Labs::WinUI::ResizeThumb, 8> parts =
@@ -63,7 +71,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         {
             if (const auto& part = parts[i])
             {
-                part.TargetControl(AdornedElement());
+                part.TargetControl(element);
                 _thumbTokens[i] = part.TargetControlResized({ this, &ResizeElementAdorner::OnTargetControlResized });
             }
         }
@@ -74,8 +82,6 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
     void ResizeElementAdorner::OnDetaching()
     {
-        base_type::OnDetaching();
-
         std::array<winrt::XamlToolkit::Labs::WinUI::ResizeThumb, 8> parts =
         {
             TopThumbPart,

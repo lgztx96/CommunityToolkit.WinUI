@@ -9,6 +9,7 @@
 #if __has_include("StaggeredPanel.g.cpp")
 #include "StaggeredPanel.g.cpp"
 #endif
+#include "../Diagnostics/ToolkitProfilerTracing.h"
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
@@ -43,6 +44,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	StaggeredPanel::StaggeredPanel()
 	{
 		RegisterPropertyChangedCallback(winrt::FrameworkElement::HorizontalAlignmentProperty(), { this, &StaggeredPanel::OnHorizontalAlignmentChanged });
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	StaggeredPanel::~StaggeredPanel()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	winrt::Size StaggeredPanel::MeasureOverride(winrt::Size availableSize)
@@ -52,7 +59,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		double availableHeight = availableSize.Height - padding.Top - padding.Bottom;
 
 		_columnWidth = std::min<double>(DesiredColumnWidth(), availableWidth);
-		int numColumns = std::max<int>(1, static_cast<int>(std::floor(availableWidth / _columnWidth)));
+		double columns = std::floor(availableWidth / _columnWidth);
+		int numColumns = std::max<int>(1, std::isfinite(columns) ? static_cast<int>(columns) : 1);
 
 		// adjust for column spacing on all columns expect the first
 		double totalWidth = _columnWidth + ((numColumns - 1) * (_columnWidth + ColumnSpacing()));
@@ -77,8 +85,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			return winrt::Size(0, 0);
 		}
 
-		auto columnHeights = std::make_unique_for_overwrite<double[]>(numColumns);
-		auto itemsPerColumn = std::make_unique_for_overwrite<double[]>(numColumns);
+		auto columnHeights = std::make_unique<double[]>(numColumns);
+		auto itemsPerColumn = std::make_unique<double[]>(numColumns);
 		auto columnHeightsSpan = std::span{ columnHeights.get(), static_cast<size_t>(numColumns) };
 		for (int i = 0; i < static_cast<int>(children.Size()); i++)
 		{
@@ -100,7 +108,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		double horizontalOffset = Padding().Left;
 		double verticalOffset = Padding().Top;
-		int numColumns = std::max<int>(1, static_cast<int>(std::floor(finalSize.Width / _columnWidth)));
+		double columns = std::floor(finalSize.Width / _columnWidth);
+		int numColumns = std::max<int>(1, std::isfinite(columns) ? static_cast<int>(columns) : 1);
 
 		// adjust for horizontal spacing on all columns expect the first
 		double totalWidth = _columnWidth + ((numColumns - 1) * (_columnWidth + ColumnSpacing()));
@@ -121,8 +130,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			horizontalOffset += (finalSize.Width - totalWidth) / 2;
 		}
 
-		auto columnHeights = std::make_unique_for_overwrite<double[]>(numColumns);
-		auto itemsPerColumn = std::make_unique_for_overwrite<double[]>(numColumns);
+		auto columnHeights = std::make_unique<double[]>(numColumns);
+		auto itemsPerColumn = std::make_unique<double[]>(numColumns);
 
 		auto columnSpacing = ColumnSpacing();
 		auto rowSpacing = RowSpacing();

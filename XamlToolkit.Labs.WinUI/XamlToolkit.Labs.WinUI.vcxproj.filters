@@ -12,23 +12,11 @@
     <Filter Include="Themes">
       <UniqueIdentifier>{784c3e52-fb0d-493f-baec-8ac506eeec14}</UniqueIdentifier>
     </Filter>
-    <Filter Include="MarkdownTextBlock">
-      <UniqueIdentifier>{866a6f12-2e10-415e-8dad-fbe6363cd721}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="MarkdownTextBlock\Renderers">
-      <UniqueIdentifier>{e6d812fb-8e4a-41de-9674-3864595a2bb9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="MarkdownTextBlock\TextElements">
-      <UniqueIdentifier>{1f66107a-7adc-43c0-ab87-179e66ac4292}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="MarkdownTextBlock\TextElements\Html">
-      <UniqueIdentifier>{54426880-db2b-4038-8b89-8f63dc932ea5}</UniqueIdentifier>
+    <Filter Include="Diagnostics">
+      <UniqueIdentifier>{5b2d7c41-9e13-4a6f-8c07-2d4f6a91b3e8}</UniqueIdentifier>
     </Filter>
     <Filter Include="OpacityMaskView">
       <UniqueIdentifier>{484709ad-47e5-446c-8af8-5e8602717e67}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="MarkdownTextBlock\md4c">
-      <UniqueIdentifier>{34738bd7-967d-4fa8-9a91-cc059fd3f8f7}</UniqueIdentifier>
     </Filter>
     <Filter Include="Marquee">
       <UniqueIdentifier>{0ea4d0a5-e3c3-4842-8d9b-93852d19e29f}</UniqueIdentifier>
@@ -78,30 +66,6 @@
     <Filter Include="WrapPanel2">
       <UniqueIdentifier>{ceabdae7-8da1-478e-a4e2-6333679f0be3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="MarkdownTextBlock\Highlight">
-      <UniqueIdentifier>{c7dcbed7-4535-4a59-bdff-6eea799c307a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="MarkdownTextBlock\Highlight\cpp">
-      <UniqueIdentifier>{39abd8a8-ac92-444b-b95c-58bc6379e799}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="MarkdownTextBlock\Highlight\csharp">
-      <UniqueIdentifier>{14e4391b-0fe9-4831-ad6f-9e8495314961}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="MarkdownTextBlock\Highlight\xml">
-      <UniqueIdentifier>{c9d2f476-2162-4e43-b4c9-e5b3656c522c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="MarkdownTextBlock\Highlight\bash">
-      <UniqueIdentifier>{fc03315d-e191-44f6-be6b-4aba95711a0b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="MarkdownTextBlock\Highlight\json">
-      <UniqueIdentifier>{8c2194e5-1915-48a9-b782-f652919967b0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="MarkdownTextBlock\Highlight\rust">
-      <UniqueIdentifier>{3a7a3615-08d1-4ecd-9a19-212ff1c098a1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="MarkdownTextBlock\Highlight\midl3">
-      <UniqueIdentifier>{B1C2D3E4-7A3B-4B56-9C11-2D6E9A7F4C10}</UniqueIdentifier>
-    </Filter>
     <Filter Include="GradientSlider">
       <UniqueIdentifier>{fc44c88e-0a41-479a-baef-c846857523d5}</UniqueIdentifier>
     </Filter>
@@ -118,68 +82,8 @@
   <ItemGroup>
     <ClCompile Include="pch.cpp" />
     <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
-    <ClCompile Include="MarkdownTextBlock\Highlight\cpp\cpp_parser.c">
-      <Filter>MarkdownTextBlock\Highlight\cpp</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\cpp\cpp_scanner.c">
-      <Filter>MarkdownTextBlock\Highlight\cpp</Filter>
-    </ClCompile>
     <ClCompile Include="OpacityMaskView\OpacityMaskView.cpp">
       <Filter>OpacityMaskView</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\LinkClickedEventArgs.cpp">
-      <Filter>MarkdownTextBlock</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\csharp\csharp_parser.c">
-      <Filter>MarkdownTextBlock\Highlight\csharp</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\csharp\csharp_scanner.c">
-      <Filter>MarkdownTextBlock\Highlight\csharp</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\xml\xml_parser.c">
-      <Filter>MarkdownTextBlock\Highlight\xml</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\xml\xml_scanner.c">
-      <Filter>MarkdownTextBlock\Highlight\xml</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\bash\bash_parser.c">
-      <Filter>MarkdownTextBlock\Highlight\bash</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\bash\bash_scanner.c">
-      <Filter>MarkdownTextBlock\Highlight\bash</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\json\json_parser.c">
-      <Filter>MarkdownTextBlock\Highlight\json</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\TextElements\MdTableUIElement.cpp">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Renderer\WinUIRenderer.cpp">
-      <Filter>MarkdownTextBlock\Renderers</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Extension.cpp">
-      <Filter>MarkdownTextBlock</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\ISyntaxHighlighter.cpp">
-      <Filter>MarkdownTextBlock\Highlight</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\cpp\cpp_scm.cpp">
-      <Filter>MarkdownTextBlock\Highlight\cpp</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\bash\bash_scm.cpp">
-      <Filter>MarkdownTextBlock\Highlight\bash</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\json\json_scm.cpp">
-      <Filter>MarkdownTextBlock\Highlight\json</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\csharp\csharp_scm.cpp">
-      <Filter>MarkdownTextBlock\Highlight\csharp</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\xml\xml_scm.cpp">
-      <Filter>MarkdownTextBlock\Highlight\xml</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\md4c\md4c.c">
-      <Filter>MarkdownTextBlock\md4c</Filter>
     </ClCompile>
     <ClCompile Include="Marquee\Marquee.cpp">
       <Filter>Marquee</Filter>
@@ -210,15 +114,6 @@
     </ClCompile>
     <ClCompile Include="Ribbon\RibbonCollapsibleGroup.cpp">
       <Filter>Ribbon</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\rust\rust_parser.c">
-      <Filter>MarkdownTextBlock\Highlight\rust</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\rust\rust_scanner.c">
-      <Filter>MarkdownTextBlock\Highlight\rust</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\rust\rust_scm.cpp">
-      <Filter>MarkdownTextBlock\Highlight\rust</Filter>
     </ClCompile>
     <ClCompile Include="Adorners\Adorner.cpp">
       <Filter>Adorners</Filter>
@@ -255,12 +150,6 @@
     </ClCompile>
     <ClCompile Include="ColorAnalyzer\ColorPaletteSampler\ColorPaletteSampler.KMeans.cpp">
       <Filter>ColorAnalyzer\ColorPaletteSampler</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\midl3\midl3_parser.c">
-      <Filter>MarkdownTextBlock\Highlight\midl3</Filter>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\midl3\midl3_scm.cpp">
-      <Filter>MarkdownTextBlock\Highlight\midl3</Filter>
     </ClCompile>
     <ClCompile Include="XamlTypeInfo.module.cpp" />
     <ClCompile Include="XamlTypeInfo.Impl.module.cpp" />
@@ -313,107 +202,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\IAddChild.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\DefaultSVGRenderer.h">
-      <Filter>MarkdownTextBlock</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\LinkClickedEventArgs.h">
-      <Filter>MarkdownTextBlock</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\Highlight\ISyntaxHighlighter.h">
-      <Filter>MarkdownTextBlock\Highlight</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdTableUIElement.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdAutolinkInline.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdBlockContainer.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdCodeBlock.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdEmphasisInline.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdFlowDocument.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdHeading.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdHyperlink.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdHyperlinkButton.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdHyperlinkNode.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdImage.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\Html\MdInline.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdInlineCode.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdInlineText.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdLineBreak.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdList.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdListItem.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdParagraph.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdQuote.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdTable.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdTableCell.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdTableRow.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdTaskListCheckBox.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdThematicBreak.h">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\Html\MdBlock.h">
-      <Filter>MarkdownTextBlock\TextElements\Html</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\Html\MdDetails.h">
-      <Filter>MarkdownTextBlock\TextElements\Html</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\Renderer\WinUIRenderer.h">
-      <Filter>MarkdownTextBlock\Renderers</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\TextElements\HtmlElementType.h">
-      <Filter>MarkdownTextBlock\TextElements\Html</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\Extension.h">
-      <Filter>MarkdownTextBlock</Filter>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\md4c\md4c.h">
-      <Filter>MarkdownTextBlock\md4c</Filter>
+    <ClInclude Include="Diagnostics\ToolkitProfilerTracing.h">
+      <Filter>Diagnostics</Filter>
     </ClInclude>
     <ClInclude Include="ControlHelpers.h" />
     <ClInclude Include="Adorners\ResizeElement\Thumb\TargetControlResizedEventArgs.h">
@@ -442,23 +232,11 @@
     <ClInclude Include="TransitionHelper\ReverseTransitionAction.h">
       <Filter>TransitionHelper</Filter>
     </ClInclude>
+    <ClInclude Include="TokenView\TokenViewAutomationPeer.h">
+      <Filter>TokenView</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Midl Include="MarkdownTextBlock\MarkdownTextBlock.idl">
-      <Filter>MarkdownTextBlock</Filter>
-    </Midl>
-    <Midl Include="MarkdownTextBlock\MarkdownConfig.idl">
-      <Filter>MarkdownTextBlock</Filter>
-    </Midl>
-    <Midl Include="MarkdownTextBlock\LinkClickedEventArgs.idl">
-      <Filter>MarkdownTextBlock</Filter>
-    </Midl>
-    <Midl Include="MarkdownTextBlock\TextElements\MdTableUIElement.idl">
-      <Filter>MarkdownTextBlock\TextElements</Filter>
-    </Midl>
-    <Midl Include="MarkdownTextBlock\MarkdownThemes.idl">
-      <Filter>MarkdownTextBlock</Filter>
-    </Midl>
     <Midl Include="TokenView\TokenItemRemovingEventArgs.idl">
       <Filter>TokenView</Filter>
     </Midl>
@@ -535,32 +313,8 @@
   <ItemGroup>
     <None Include="XamlToolkit.Labs.WinUI.def" />
     <None Include="packages.config" />
-    <None Include="MarkdownTextBlock\Highlight\cpp\highlights.scm">
-      <Filter>MarkdownTextBlock\Highlight\cpp</Filter>
-    </None>
-    <None Include="MarkdownTextBlock\Highlight\csharp\highlights.scm">
-      <Filter>MarkdownTextBlock\Highlight\csharp</Filter>
-    </None>
-    <None Include="MarkdownTextBlock\Highlight\json\highlights.scm">
-      <Filter>MarkdownTextBlock\Highlight\json</Filter>
-    </None>
-    <None Include="MarkdownTextBlock\Highlight\bash\highlights.scm">
-      <Filter>MarkdownTextBlock\Highlight\bash</Filter>
-    </None>
-    <None Include="MarkdownTextBlock\Highlight\xml\highlights.scm">
-      <Filter>MarkdownTextBlock\Highlight\xml</Filter>
-    </None>
-    <None Include="MarkdownTextBlock\md4c\LICENSE.md">
-      <Filter>MarkdownTextBlock\md4c</Filter>
-    </None>
-    <None Include="MarkdownTextBlock\Highlight\rust\highlights.scm">
-      <Filter>MarkdownTextBlock\Highlight\rust</Filter>
-    </None>
     <None Include="Adorners\Helpers\FrameworkElementExtensions.WaitUntilLoaded.h">
       <Filter>Adorners\Helpers</Filter>
-    </None>
-    <None Include="MarkdownTextBlock\Highlight\midl3\highlights.scm">
-      <Filter>MarkdownTextBlock\Highlight\midl3</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
@@ -569,9 +323,6 @@
     </Page>
     <Page Include="OpacityMaskView\OpacityMaskView.xaml">
       <Filter>OpacityMaskView</Filter>
-    </Page>
-    <Page Include="MarkdownTextBlock\MarkdownTextBlock.xaml">
-      <Filter>MarkdownTextBlock</Filter>
     </Page>
     <Page Include="Marquee\Marquee.xaml">
       <Filter>Marquee</Filter>

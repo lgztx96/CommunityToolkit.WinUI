@@ -2,7 +2,7 @@
 <package>
 	<metadata>
 		<id>XamlToolkit.WinUI.Native</id>
-		<version>0.8.0-alpha</version>
+		<version>0.9.0-alpha</version>
 		<title>XamlToolkit.WinUI.Native</title>
 		<authors>lgztx96</authors>
 		<owners>lgztx96</owners>
@@ -23,7 +23,7 @@
 		<file src="README.md" target="Readme.md" />
 
 		<file target="build\native\XamlToolkit.WinUI.Native.targets"                          src="XamlToolkit.WinUI.Native.targets" />
-		<file target="build\net8.0-windows10.0.26100.0\XamlToolkit.WinUI.Native.targets"      src="XamlToolkit.WinUI.Managed.targets" />
+		<file target="build\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Native.targets"      src="XamlToolkit.WinUI.Managed.targets" />
 
 		<file target="lib\native\XamlToolkit.WinUI.winmd"                              src="..\x64\Release\XamlToolkit.WinUI\XamlToolkit.WinUI.winmd" />
 
@@ -31,6 +31,6 @@
 		<file target="runtimes\win-x64\native\XamlToolkit.WinUI.dll"                   src="..\x64\Release\XamlToolkit.WinUI\XamlToolkit.WinUI.dll" />
 		<file target="runtimes\win-arm64\native\XamlToolkit.WinUI.dll"                 src="..\arm64\Release\XamlToolkit.WinUI\XamlToolkit.WinUI.dll" />
 
-		<file target="lib\net8.0-windows10.0.26100.0\XamlToolkit.WinUI.Interop.dll" src="..\dotnet\XamlToolkit.WinUI\bin\Release\net8.0-windows10.0.26100.0\XamlToolkit.WinUI.Interop.dll" />
+		<file target="lib\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Interop.dll" src="..\dotnet\XamlToolkit.WinUI\bin\Release\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Interop.dll" />
 	</files>
 </package>

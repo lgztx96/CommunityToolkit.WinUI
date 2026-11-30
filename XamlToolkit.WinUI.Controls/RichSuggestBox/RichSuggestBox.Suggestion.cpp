@@ -62,7 +62,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				}
 			}
 
-			if (!eventArgs->Cancel())
+			if (!eventArgs->Cancel() && !cancellationToken.is_canceled())
 			{
 				_suggestionChoice = 0;
 				ShowSuggestionsPopup(_suggestionsList ? _suggestionsList.Items() && _suggestionsList.Items().Size() > 0 : false);
