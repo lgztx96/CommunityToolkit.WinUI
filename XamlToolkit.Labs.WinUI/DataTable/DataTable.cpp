@@ -25,17 +25,6 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-    bool DataTable::IsAnyColumnAuto()
-    {
-        auto children = Children();
-        return std::any_of(children.begin(), children.end(), [](auto&& e)
-        {
-            if (auto column = e.template try_as<winrt::XamlToolkit::Labs::WinUI::DataColumn>()) 
-            {
-                auto columnImpl = winrt::get_self<implementation::DataColumn>(column);
-                return columnImpl->CurrentWidth().GridUnitType == winrt::GridUnitType::Auto;
-            }
-
 	void DataTable::DataTable_Loaded([[maybe_unused]] winrt::Windows::Foundation::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
 		// A tab/content presenter can unload and reload the same table without
