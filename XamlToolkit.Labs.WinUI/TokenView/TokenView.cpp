@@ -4,6 +4,7 @@
 #if __has_include("TokenView.g.cpp")
 #include "TokenView.g.cpp"
 #endif
+#include "../Diagnostics/ToolkitProfilerTracing.h"
 #include "../ControlHelpers.h"
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
@@ -47,6 +48,17 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		// Container Generation Hooks
 		//RegisterPropertyChangedCallback(winrt::ItemsControl::ItemsSourceProperty(), { get_weak(), &TokenView::ItemsSource_PropertyChanged });
 		RegisterPropertyChangedCallback(winrt::Selector::SelectedIndexProperty(), { get_weak(), &TokenView::SelectedIndex_PropertyChanged });
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	TokenView::~TokenView()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
+	winrt::Microsoft::UI::Xaml::Automation::Peers::AutomationPeer TokenView::OnCreateAutomationPeer() 
+	{ 
+		return winrt::make<TokenViewAutomationPeer>(*this);
 	}
 
 	bool TokenView::IsItemItsOwnContainerOverride(winrt::IInspectable const& item)
@@ -90,19 +102,35 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		if (auto tokenItem = element.try_as<winrt::XamlToolkit::Labs::WinUI::TokenItem>())
 		{
-			//auto tokenLoadedToken = std::make_shared<winrt::event_token>();
-			//*tokenLoadedToken = tokenItem.Loaded([=](auto& s, auto& e) { tokenItem.Loaded(*tokenLoadedToken); Token_Loaded(s, e); });
+			auto itemSelf = winrt::get_self<TokenItem>(tokenItem);
 
-			tokenItem.Removing({ get_weak(), &TokenView::Token_Removing });
+			itemSelf->Removing(itemSelf->_removingToken);
+			itemSelf->_removingToken = itemSelf->Removing({ get_weak(), &TokenView::Token_Removing });
 
-			if (!tokenItem.IsRemoveable() && tokenItem.ReadLocalValue(TokenItem::IsRemoveableProperty()) == winrt::DependencyProperty::UnsetValue())
+			if (itemSelf->_isRemoveableSetByView ||
+				(!itemSelf->IsRemoveable() && itemSelf->ReadLocalValue(TokenItem::IsRemoveableProperty()) == winrt::DependencyProperty::UnsetValue()))
 			{
-				winrt::Binding isRemovableBinding;
-				isRemovableBinding.Source(*this);
-				isRemovableBinding.Path(winrt::PropertyPath(L"CanRemoveTokens"));
-				isRemovableBinding.Mode(winrt::BindingMode::OneWay);
+				itemSelf->_isRemoveableSetByView = true;
+				itemSelf->IsRemoveable(CanRemoveTokens());
+			}
+		}
+	}
 
-				tokenItem.SetBinding(TokenItem::IsRemoveableProperty(), isRemovableBinding);
+	void TokenView::ClearContainerForItemOverride(winrt::DependencyObject const& element, winrt::IInspectable const& item)
+	{
+		base_type::ClearContainerForItemOverride(element, item);
+
+		if (auto tokenItem = element.try_as<winrt::XamlToolkit::Labs::WinUI::TokenItem>())
+		{
+			auto itemSelf = winrt::get_self<TokenItem>(tokenItem);
+
+			itemSelf->Removing(itemSelf->_removingToken);
+			itemSelf->_removingToken = {};
+
+			if (itemSelf->_isRemoveableSetByView)
+			{
+				itemSelf->_isRemoveableSetByView = false;
+				itemSelf->ClearValue(TokenItem::IsRemoveableProperty());
 			}
 		}
 	}

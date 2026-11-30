@@ -97,6 +97,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	public:
 		RichSuggestBox();
 
+		~RichSuggestBox();
+
 		void ClearUndoRedoSuggestionHistory();
 
 		void Clear();
@@ -422,6 +424,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		void OnCornerRadiusChanged(winrt::DependencyObject const& sender, winrt::DependencyProperty const& dp);
 
 		void OnLoaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
+
+		void OnUnloaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 
 		void OnLostFocusEvent(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 

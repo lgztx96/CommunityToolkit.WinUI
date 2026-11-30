@@ -2,7 +2,7 @@
 <package>
 	<metadata>
 		<id>XamlToolkit.WinUI.Behaviors.Native</id>
-		<version>0.8.0-alpha</version>
+		<version>0.9.0-alpha</version>
 		<title>XamlToolkit.WinUI.Behaviors.Native</title>
 		<authors>lgztx96</authors>
 		<owners>lgztx96</owners>
@@ -16,8 +16,8 @@
 		<readme>Readme.md</readme>
 		<dependencies>
 			<dependency id="Microsoft.WindowsAppSDK.WinUI" version="1.8.260224000" />
-			<dependency id="XamlToolkit.WinUI.Animations.Native" version="0.8.0-alpha" />
-			<dependency id="XamlToolkit.WinUI.Interactivity.Native" version="0.8.0-alpha" />
+			<dependency id="XamlToolkit.WinUI.Animations.Native" version="0.9.0-alpha" />
+			<dependency id="XamlToolkit.WinUI.Interactivity.Native" version="0.9.0-alpha" />
 		</dependencies>
 	</metadata>
 
@@ -25,7 +25,7 @@
 		<file src="README.md" target="Readme.md" />
 
 		<file target="build\native\XamlToolkit.WinUI.Behaviors.Native.targets"                          src="XamlToolkit.WinUI.Behaviors.Native.targets" />
-		<file target="build\net8.0-windows10.0.26100.0\XamlToolkit.WinUI.Behaviors.Native.targets"      src="XamlToolkit.WinUI.Behaviors.Managed.targets" />
+		<file target="build\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Behaviors.Native.targets"      src="XamlToolkit.WinUI.Behaviors.Managed.targets" />
 
 		<file target="lib\native\XamlToolkit.WinUI.Behaviors.winmd"                              src="..\x64\Release\XamlToolkit.WinUI.Behaviors\XamlToolkit.WinUI.Behaviors.winmd" />
 
@@ -33,6 +33,6 @@
 		<file target="runtimes\win-x64\native\XamlToolkit.WinUI.Behaviors.dll"                   src="..\x64\Release\XamlToolkit.WinUI.Behaviors\XamlToolkit.WinUI.Behaviors.dll" />
 		<file target="runtimes\win-arm64\native\XamlToolkit.WinUI.Behaviors.dll"                 src="..\arm64\Release\XamlToolkit.WinUI.Behaviors\XamlToolkit.WinUI.Behaviors.dll" />
 
-		<file target="lib\net8.0-windows10.0.26100.0\XamlToolkit.WinUI.Behaviors.Interop.dll" src="..\dotnet\XamlToolkit.WinUI.Behaviors\bin\Release\net8.0-windows10.0.26100.0\XamlToolkit.WinUI.Behaviors.Interop.dll" />
+		<file target="lib\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Behaviors.Interop.dll" src="..\dotnet\XamlToolkit.WinUI.Behaviors\bin\Release\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Behaviors.Interop.dll" />
 	</files>
 </package>
