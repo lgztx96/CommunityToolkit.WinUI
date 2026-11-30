@@ -20,7 +20,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
     struct Adorner : AdornerT<Adorner>
     {
+        friend struct AdornerLayer;
+
         Adorner();
+
+        ~Adorner();
 
         winrt::UIElement AdornedElement() const noexcept;
 
@@ -38,16 +42,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
         void OnLayoutUpdated(winrt::IInspectable const& sender, winrt::IInspectable const& e);
 
-		static winrt::fire_and_forget final_release(std::unique_ptr<Adorner> self) noexcept
-		{
-			co_await wil::resume_foreground(self->DispatcherQueue());
-            if (const auto element = self->_adornedElement.try_as<winrt::FrameworkElement>())
-			{
-				element.Loaded(self->_adornedElementLoadedToken);
-				element.Unloaded(self->_adornedElementUnloadedToken);
-				element.SizeChanged(self->_adornedElementSizeChangedToken);
-			}
-		}
+        static winrt::fire_and_forget final_release(std::unique_ptr<Adorner> self);
 
     private:
         void OnAdornedElementChanged(winrt::UIElement const& oldvalue, winrt::UIElement const& newvalue);

@@ -2,6 +2,7 @@
 
 #include "Segmented.g.h"
 #include "SegmentedItem.h"
+#include "SegmentedAutomationPeer.h"
 
 #ifdef __INTELLISENSE__
 #include <winrt/Windows.Foundation.h>
@@ -30,13 +31,17 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		Segmented();
 
+		~Segmented();
+
 		static const wil::single_threaded_property<winrt::DependencyProperty> OrientationProperty;
 
 		winrt::Microsoft::UI::Xaml::Controls::Orientation Orientation() const;
 
 		void Orientation(winrt::Microsoft::UI::Xaml::Controls::Orientation const& value) const;
 
-		void PrepareContainerForItemOverride(winrt::DependencyObject const& element, winrt::IInspectable const& item);
+		winrt::Microsoft::UI::Xaml::Automation::Peers::AutomationPeer OnCreateAutomationPeer();
+
+		void PrepareContainerForItemOverride(winrt::DependencyObject const& element, winrt::IInspectable const& item) const;
 
 		winrt::DependencyObject GetContainerForItemOverride();
 
@@ -44,7 +49,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnApplyTemplate();
 
-		void Segmented_PreviewKeyDown(winrt::IInspectable const& sender, winrt::KeyRoutedEventArgs const& e);
+		static void Segmented_PreviewKeyDown(winrt::IInspectable const& sender, winrt::KeyRoutedEventArgs const& e);
 
 		void OnItemsChanged(winrt::IInspectable const& e);
 
@@ -52,15 +57,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		winrt::XamlToolkit::WinUI::Controls::SegmentedItem GetCurrentContainerItem();
 
-		void OnSelectedIndexChanged(winrt::DependencyObject const& sender, winrt::DependencyProperty const& dp);
+		static void OnSelectedIndexChanged(winrt::DependencyObject const& sender, winrt::DependencyProperty const& dp);
 
 		static void OnOrientationChanged(winrt::DependencyObject const& sender, winrt::DependencyPropertyChangedEventArgs const& dp);
 
 	private:
 		int _internalSelectedIndex = -1;
 		bool _hasLoaded = false;
-
-		winrt::event_token _previewKeyDownToken;
 	};
 }
 

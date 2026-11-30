@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "winrt_module_imports.h"
+#include <shcore.h>
 #include "UrlColorSource.h"
 #if __has_include("UrlColorSource.g.cpp")
 #include "UrlColorSource.g.cpp"
@@ -35,11 +36,24 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
         winrt::IRandomAccessStream stream{ nullptr };
 
-        if (uri.SchemeName() == L"file") {
-            auto file = co_await winrt::StorageFile::GetFileFromPathAsync(uri.AbsoluteUri());
-            stream = co_await file.OpenAsync(winrt::FileAccessMode::Read);
+        if (uri.SchemeName() == L"file") 
+        {
+            const auto path = winrt::Uri::UnescapeComponent(uri.Path());
+            if (path.size() < 2 || path.data()[0] != L'/')
+            {
+                co_return nullptr;
+            }
+
+            const std::wstring localPath{ path.data() + 1, path.size() - 1 };
+
+            winrt::check_hresult(::CreateRandomAccessStreamOnFile(
+                localPath.c_str(),
+                STGM_READ,
+                winrt::guid_of<winrt::IRandomAccessStream>(),
+                winrt::put_abi(stream)));
         }
-        else {
+        else 
+        {
             stream = co_await winrt::RandomAccessStreamReference::CreateFromUri(uri).OpenReadAsync();
         }
 
@@ -48,10 +62,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         auto bytes = pixelData.DetachPixelData();
 
         winrt::InMemoryRandomAccessStream randomAccessStream;
-        winrt::DataWriter writer;
+        winrt::DataWriter writer{ randomAccessStream };
         writer.WriteBytes(bytes);
-
-        co_await randomAccessStream.WriteAsync(writer.DetachBuffer());
+        co_await writer.StoreAsync();
         randomAccessStream.Seek(0);
         co_return randomAccessStream;
     }

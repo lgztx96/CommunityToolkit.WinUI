@@ -4,6 +4,7 @@
 #if __has_include("DataColumn.g.cpp")
 #include "DataColumn.g.cpp"
 #endif
+#include "../Diagnostics/ToolkitProfilerTracing.h"
 #include "../../XamlToolkit.WinUI/common.h"
 #include "DataTable.h"
 
@@ -62,6 +63,14 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
     DataColumn::DataColumn()
     {
         DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
+        Loaded({ this, &DataColumn::DataColumn_Loaded });
+        Unloaded({ this, &DataColumn::DataColumn_Unloaded });
+        XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+    }
+
+    DataColumn::~DataColumn()
+    {
+    	XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
     }
 
     winrt::GridLength DataColumn::CurrentWidth() const
@@ -99,25 +108,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
     void DataColumn::OnApplyTemplate()
     {
-        if (_columnSizer)
-        {
-            _columnSizer.TargetControl(nullptr);
-            _columnSizer.ManipulationStarted(_columnSizerManipulationStartedToken);
-            _columnSizer.ManipulationDelta(_columnSizerManipulationDeltaToken);
-            _columnSizer.ManipulationCompleted(_columnSizerManipulationCompletedToken);
-        }
+        DetachColumnSizer();
 
         _columnSizer = GetTemplateChild(PartColumnSizer).try_as<winrt::XamlToolkit::WinUI::Controls::ContentSizer>();
 
-        if (_columnSizer)
-        {
-            // Keep ContentSizer's native manipulation recognizer, but explicitly
-            // disable its automatic FrameworkElement.Width assignment.
-            _columnSizer.TargetControl(nullptr);
-            _columnSizerManipulationStartedToken = _columnSizer.ManipulationStarted({ this, &DataColumn::ColumnSizer_ManipulationStarted });
-            _columnSizerManipulationDeltaToken = _columnSizer.ManipulationDelta({ this, &DataColumn::ColumnSizer_ManipulationDelta });
-            _columnSizerManipulationCompletedToken = _columnSizer.ManipulationCompleted({ this, &DataColumn::ColumnSizer_ManipulationCompleted });
-        }
+        AttachColumnSizer();
 
         // Get DataTable parent weak reference for when we manipulate columns.
         if (auto parent = winrt::XamlToolkit::WinUI::DependencyObjectEx::FindAscendant<winrt::XamlToolkit::Labs::WinUI::DataTable>(*this))
@@ -128,7 +123,51 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         base_type::OnApplyTemplate();
     }
 
-    void DataColumn::ColumnSizer_ManipulationStarted([[maybe_unused]] winrt::Windows::Foundation::IInspectable const& sender, [[maybe_unused]] ManipulationStartedRoutedEventArgs const& e)
+    void DataColumn::DataColumn_Loaded([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
+    {
+        AttachColumnSizer();
+    }
+
+    void DataColumn::DataColumn_Unloaded([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
+    {
+        DetachColumnSizer();
+        _parent = {};
+    }
+
+    void DataColumn::AttachColumnSizer()
+    {
+        if (!_columnSizer || _columnSizerManipulationStartedToken.value != 0)
+        {
+            return;
+        }
+
+        // DataColumn owns DesiredWidth. Use the sizer only to report drag
+        // input and keep the template part from holding the column alive.
+        _columnSizer.TargetControl(nullptr);
+        _columnSizerManipulationStartedToken = _columnSizer.ManipulationStarted({ this, &DataColumn::ColumnSizer_ManipulationStarted });
+        _columnSizerManipulationDeltaToken = _columnSizer.ManipulationDelta({ this, &DataColumn::ColumnSizer_ManipulationDelta });
+        _columnSizerManipulationCompletedToken = _columnSizer.ManipulationCompleted({ this, &DataColumn::ColumnSizer_ManipulationCompleted });
+    }
+
+    void DataColumn::DetachColumnSizer()
+    {
+        if (!_columnSizer)
+        {
+            return;
+        }
+
+        _columnSizer.TargetControl(nullptr);
+        _columnSizer.ManipulationStarted(_columnSizerManipulationStartedToken);
+        _columnSizer.ManipulationDelta(_columnSizerManipulationDeltaToken);
+        _columnSizer.ManipulationCompleted(_columnSizerManipulationCompletedToken);
+
+        _columnSizerManipulationStartedToken = {};
+        _columnSizerManipulationDeltaToken = {};
+        _columnSizerManipulationCompletedToken = {};
+        _isManipulationResizing = false;
+    }
+
+    void DataColumn::ColumnSizer_ManipulationStarted([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::ManipulationStartedRoutedEventArgs const& e)
     {
         auto parent = _parent.get();
         if (parent == nullptr)

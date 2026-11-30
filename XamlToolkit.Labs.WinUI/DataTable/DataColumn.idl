@@ -1,4 +1,4 @@
-namespace XamlToolkit.Labs.WinUI
+﻿namespace XamlToolkit.Labs.WinUI
 {
     [webhosthidden]
     runtimeclass DataColumn : Microsoft.UI.Xaml.Controls.ContentControl
@@ -17,7 +17,6 @@ namespace XamlToolkit.Labs.WinUI
 
         Microsoft.UI.Xaml.Style ColumnSizerStyle;
 
-        [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ColumnSizerStyleProperty{ get; };
 
         Double ActualColumnWidth{ get; };

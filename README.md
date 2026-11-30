@@ -23,14 +23,20 @@ You can install the C++ WinUI Community Toolkit packages via NuGet (it also supp
 | XamlToolkit.Labs.WinUI.Native | [![NuGet](https://img.shields.io/nuget/v/XamlToolkit.Labs.WinUI.Native.svg)](https://www.nuget.org/packages/XamlToolkit.Labs.WinUI.Native/) |
 | XamlToolkit.WinUI.Rive.Native | [![NuGet](https://img.shields.io/nuget/v/XamlToolkit.WinUI.Rive.Native.svg)](https://www.nuget.org/packages/XamlToolkit.WinUI.Rive.Native/) |
 | XamlToolkit.WinUI.Terminal | [![NuGet](https://img.shields.io/nuget/v/XamlToolkit.WinUI.Terminal.svg)](https://www.nuget.org/packages/XamlToolkit.WinUI.Terminal/) |
+| XamlToolkit.WinUI.Markdown | [![NuGet](https://img.shields.io/nuget/v/XamlToolkit.WinUI.Markdown.svg)](https://www.nuget.org/packages/XamlToolkit.WinUI.Markdown/) |
 
 **Note:** When using the C# version, make sure to set the `<TargetFramework>` to:
 
 ```xml
-<TargetFramework>net8.0-windows10.0.26100.0</TargetFramework>
+<TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
 ```
 
 ## Controls
+
+### MarkdownView
+![MarkdownView](docs/images/MarkdownView.png)
+
+MarkdownView support is available via [`XamlToolkit.WinUI.Markdown`](https://github.com/lgztx96/XamlToolkit.WinUI.Markdown), an optional sub-project maintained in its own repository. See the repository for details.
 
 ### RivePlayer
 ![RivePlayer](docs/images/Rive.webp)

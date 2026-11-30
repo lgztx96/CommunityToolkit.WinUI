@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "winrt_module_imports.h"
 #ifdef __INTELLISENSE__
 #include <algorithm>
@@ -9,6 +9,7 @@
 #if __has_include("DataRow.g.cpp")
 #include "DataRow.g.cpp"
 #endif
+#include "../Diagnostics/ToolkitProfilerTracing.h"
 #include "../../XamlToolkit.WinUI/common.h"
 #include "DataTable.h"
 
@@ -17,6 +18,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	DataRow::DataRow()
 	{
 		Unloaded({ this, &DataRow::DataRow_Unloaded });
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	DataRow::~DataRow()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	void DataRow::DataRow_Unloaded([[maybe_unused]] winrt::Windows::Foundation::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
@@ -314,8 +321,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				i++;
 			}
 
-			// The row keeps the slot assigned by its item container; horizontal
-			// overflow is represented by the desired width returned from Measure.
+			// The row must keep the full slot assigned by the item container. Returning
+			// only the sum of column widths lets TreeViewItem realign the entire row
+			// whenever resized columns no longer fill the viewport.
 			return finalSize;
 		}
 

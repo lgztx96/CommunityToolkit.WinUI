@@ -22,6 +22,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
         DataColumn();
 
+        ~DataColumn();
+
         bool CanResize() const;
         void CanResize(bool value);
 
@@ -49,9 +51,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
         void OnApplyTemplate();
 
-        void ColumnSizer_ManipulationStarted(winrt::Windows::Foundation::IInspectable const& sender, winrt::ManipulationStartedRoutedEventArgs const& e);
+        void DataColumn_Loaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 
-        void ColumnSizer_ManipulationDelta(winrt::Windows::Foundation::IInspectable const& sender, winrt::ManipulationDeltaRoutedEventArgs const& e);
+        void DataColumn_Unloaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
+
+        void ColumnSizer_ManipulationStarted(winrt::IInspectable const& sender, winrt::ManipulationStartedRoutedEventArgs const& e);
+
+        void ColumnSizer_ManipulationDelta(winrt::IInspectable const& sender, winrt::ManipulationDeltaRoutedEventArgs const& e);
 
         void ColumnSizer_ManipulationCompleted(winrt::IInspectable const& sender, winrt::ManipulationCompletedRoutedEventArgs const& e);
 
@@ -60,6 +66,10 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
         void ApplyDesiredWidth(GridLength const& value);
 
+        void AttachColumnSizer();
+
+        void DetachColumnSizer();
+
         double _actualColumnWidth{ 0 };
         bool _isInternalResizeUpdate{ false };
 
@@ -67,9 +77,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
         winrt::weak_ref<winrt::XamlToolkit::Labs::WinUI::DataTable> _parent;
 
-        winrt::event_token _columnSizerManipulationStartedToken;
-        winrt::event_token _columnSizerManipulationDeltaToken;
-        winrt::event_token _columnSizerManipulationCompletedToken;
+        winrt::event_token _columnSizerManipulationStartedToken{};
+        winrt::event_token _columnSizerManipulationDeltaToken{};
+        winrt::event_token _columnSizerManipulationCompletedToken{};
 
         bool _isManipulationResizing{ false };
         double _resizeStartWidth{ 0 };

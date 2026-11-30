@@ -23,6 +23,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	{
 		DataTable();
 
+		~DataTable();
+
 		// TODO: We should cache this result and update if column properties change
 		bool IsAnyColumnAuto();
 

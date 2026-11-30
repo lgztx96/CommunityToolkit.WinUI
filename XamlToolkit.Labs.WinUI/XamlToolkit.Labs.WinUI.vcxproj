@@ -155,6 +155,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Diagnostics\ToolkitProfilerTracing.h" />
     <ClInclude Include="Adorners\Adorner.h">
       <DependentUpon>Adorners\Adorner.cpp</DependentUpon>
       <SubType>Code</SubType>
@@ -248,47 +249,6 @@
       <DependentUpon>GradientSlider\GradientSliderThumb.cpp</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\Extension.h" />
-    <ClInclude Include="MarkdownTextBlock\DefaultSVGRenderer.h" />
-    <ClInclude Include="MarkdownTextBlock\Highlight\ISyntaxHighlighter.h" />
-    <ClInclude Include="MarkdownTextBlock\LinkClickedEventArgs.h" />
-    <ClInclude Include="MarkdownTextBlock\MarkdownTextBlock.h">
-      <DependentUpon>MarkdownTextBlock\MarkdownTextBlock.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClInclude>
-    <ClInclude Include="MarkdownTextBlock\md4c\md4c.h" />
-    <ClInclude Include="MarkdownTextBlock\Renderer\WinUIRenderer.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\HtmlElementType.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\Html\MdBlock.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\Html\MdDetails.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\Html\MdInline.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\IAddChild.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdAutolinkInline.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdBlockContainer.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdCodeBlock.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdEmphasisInline.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdFlowDocument.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdHeading.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdHyperlink.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdHyperlinkButton.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdHyperlinkNode.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdImage.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdInlineCode.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdInlineText.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdLineBreak.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdList.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdListItem.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdParagraph.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdQuote.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdTable.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdTableCell.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdTableRow.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdTaskListCheckBox.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdThematicBreak.h" />
-    <ClInclude Include="MarkdownTextBlock\TextElements\MdTableUIElement.h">
-      <DependentUpon>MarkdownTextBlock\TextElements\MdTableUIElement.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClInclude>
     <ClInclude Include="Marquee\Marquee.h">
       <DependentUpon>Marquee\Marquee.cpp</DependentUpon>
       <SubType>Code</SubType>
@@ -302,6 +262,7 @@
       <DependentUpon>Styles\NavigationViewItemAttach.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
+    <ClInclude Include="TokenView\TokenViewAutomationPeer.h" />
     <ClInclude Include="wil_cppwinrt_module.h" />
     <ClInclude Include="winrt_module_imports.h" />
     <ClInclude Include="Ribbon\DoubleVector.h">
@@ -454,61 +415,6 @@
       <SubType>Code</SubType>
     </ClCompile>
     <ClCompile Include="GradientSlider\GradientSliderThumb.Events.cpp" />
-    <ClCompile Include="MarkdownTextBlock\Extension.cpp" />
-    <ClCompile Include="MarkdownTextBlock\Highlight\bash\bash_parser.c">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\bash\bash_scanner.c">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\bash\bash_scm.cpp" />
-    <ClCompile Include="MarkdownTextBlock\Highlight\cpp\cpp_parser.c">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\cpp\cpp_scanner.c">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\cpp\cpp_scm.cpp" />
-    <ClCompile Include="MarkdownTextBlock\Highlight\csharp\csharp_parser.c">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\csharp\csharp_scanner.c">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\csharp\csharp_scm.cpp" />
-    <ClCompile Include="MarkdownTextBlock\Highlight\ISyntaxHighlighter.cpp" />
-    <ClCompile Include="MarkdownTextBlock\Highlight\json\json_parser.c">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\json\json_scm.cpp" />
-    <ClCompile Include="MarkdownTextBlock\Highlight\midl3\midl3_parser.c">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\midl3\midl3_scm.cpp" />
-    <ClCompile Include="MarkdownTextBlock\Highlight\rust\rust_parser.c">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\rust\rust_scanner.c">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\rust\rust_scm.cpp" />
-    <ClCompile Include="MarkdownTextBlock\Highlight\xml\xml_scm.cpp" />
-    <ClCompile Include="MarkdownTextBlock\Highlight\xml\xml_parser.c">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Highlight\xml\xml_scanner.c">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\LinkClickedEventArgs.cpp" />
-    <ClCompile Include="MarkdownTextBlock\MarkdownTextBlock.cpp">
-      <DependentUpon>MarkdownTextBlock\MarkdownTextBlock.idl</DependentUpon>
-      <SubType>Code</SubType>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\md4c\md4c.c">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="MarkdownTextBlock\Renderer\WinUIRenderer.cpp" />
-    <ClCompile Include="MarkdownTextBlock\TextElements\MdTableUIElement.cpp" />
     <ClCompile Include="Marquee\Marquee.cpp">
       <SubType>Code</SubType>
     </ClCompile>
@@ -597,15 +503,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Adorners\Helpers\FrameworkElementExtensions.WaitUntilLoaded.h" />
-    <None Include="MarkdownTextBlock\Highlight\midl3\highlights.scm" />
-    <None Include="MarkdownTextBlock\Highlight\rust\highlights.scm" />
     <None Include="XamlToolkit.Labs.WinUI.def" />
-    <None Include="MarkdownTextBlock\Highlight\bash\highlights.scm" />
-    <None Include="MarkdownTextBlock\Highlight\cpp\highlights.scm" />
-    <None Include="MarkdownTextBlock\Highlight\csharp\highlights.scm" />
-    <None Include="MarkdownTextBlock\Highlight\json\highlights.scm" />
-    <None Include="MarkdownTextBlock\Highlight\xml\highlights.scm" />
-    <None Include="MarkdownTextBlock\md4c\LICENSE.md" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
@@ -682,11 +580,6 @@
       <DependentUpon>GradientSlider\GradientSliderThumb.cpp</DependentUpon>
       <SubType>Code</SubType>
     </Midl>
-    <Midl Include="MarkdownTextBlock\LinkClickedEventArgs.idl" />
-    <Midl Include="MarkdownTextBlock\MarkdownTextBlock.idl">
-      <SubType>Designer</SubType>
-    </Midl>
-    <Midl Include="MarkdownTextBlock\TextElements\MdTableUIElement.idl" />
     <Midl Include="Marquee\Marquee.idl">
       <DependentUpon>Marquee\Marquee.cpp</DependentUpon>
       <SubType>Code</SubType>
@@ -755,7 +648,6 @@
     <Page Include="DataTable\DataColumn.xaml" />
     <Page Include="GradientSlider\GradientSliderStyle.xaml" />
     <Page Include="GradientSlider\GradientSliderThumbStyle.xaml" />
-    <Page Include="MarkdownTextBlock\MarkdownTextBlock.xaml" />
     <Page Include="Marquee\Marquee.xaml" />
     <Page Include="OpacityMaskView\OpacityMaskView.xaml" />
     <Page Include="Ribbon\RibbonStyle.xaml" />

@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "winrt_module_imports.h"
 #ifdef __INTELLISENSE__
 #include <algorithm>
@@ -10,13 +10,31 @@
 #if __has_include("DataTable.g.cpp")
 #include "DataTable.g.cpp"
 #endif
+#include "../Diagnostics/ToolkitProfilerTracing.h"
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	DataTable::DataTable()
 	{
 		Loaded({ this, &DataTable::DataTable_Loaded });
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
 	}
+
+	DataTable::~DataTable()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
+    bool DataTable::IsAnyColumnAuto()
+    {
+        auto children = Children();
+        return std::any_of(children.begin(), children.end(), [](auto&& e)
+        {
+            if (auto column = e.template try_as<winrt::XamlToolkit::Labs::WinUI::DataColumn>()) 
+            {
+                auto columnImpl = winrt::get_self<implementation::DataColumn>(column);
+                return columnImpl->CurrentWidth().GridUnitType == winrt::GridUnitType::Auto;
+            }
 
 	void DataTable::DataTable_Loaded([[maybe_unused]] winrt::Windows::Foundation::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
@@ -220,7 +238,6 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		for (auto& row : Rows())
 		{
-			row.InvalidateMeasure();
 			row.InvalidateArrange();
 		}
 	}
@@ -292,8 +309,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		// Horizontal scrolling requires the panel to report the resolved table width,
 		// not merely the viewport width. Keep the table at least as wide as the
-		// viewport to avoid whole-row shifts when the columns occupy less space, but
-		// allow the desired width to exceed the viewport when columns overflow it.
+		// viewport, but allow the desired width to exceed it when columns overflow.
 		double desiredWidth = 0;
 		for (const auto& column : elements)
 		{

@@ -8,6 +8,7 @@
 #if __has_include("RichSuggestBox.g.cpp")
 #include "RichSuggestBox.g.cpp"
 #endif
+#include "../Diagnostics/ToolkitProfilerTracing.h"
 #include "../../XamlToolkit.WinUI/common.h"
 
 namespace winrt
@@ -28,9 +29,16 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		RegisterPropertyChangedCallback(PopupCornerRadiusProperty(), { this, &RichSuggestBox::OnCornerRadiusChanged });
 		LostFocus({ this, &RichSuggestBox::OnLostFocusEvent });
 		Loaded({ this, &RichSuggestBox::OnLoaded });
+		Unloaded({ this, &RichSuggestBox::OnUnloaded });
 
 		_pointerPressedHandler = winrt::box_value(winrt::PointerEventHandler({ this, &RichSuggestBox::RichEditBox_OnPointerPressed }));
 		_pointerMovedHandler = winrt::box_value(winrt::PointerEventHandler({ this, &RichSuggestBox::RichEditBox_OnPointerMoved }));
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	RichSuggestBox::~RichSuggestBox()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	void RichSuggestBox::ClearUndoRedoSuggestionHistory()
@@ -217,6 +225,19 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void RichSuggestBox::OnLoaded([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
 		if (_richEditBox) _scrollViewer = DependencyObjectEx::FindDescendant<ScrollViewer>(_richEditBox);
+	}
+
+	void RichSuggestBox::OnUnloaded([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
+	{
+		if (const auto currentQuery = _currentQuery)
+		{
+			if (const auto& tokenSource = currentQuery->CancellationTokenSource)
+			{
+				tokenSource->cancel();
+			}
+		}
+
+		ShowSuggestionsPopup(false);
 	}
 
 	void RichSuggestBox::OnLostFocusEvent([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
