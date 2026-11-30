@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "DataColumn.g.h"
 
@@ -9,16 +9,16 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Input;
+    using namespace Windows::Foundation;
+    using namespace Microsoft::UI::Xaml;
+    using namespace Microsoft::UI::Xaml::Input;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
     struct DataColumn : DataColumnT<DataColumn>
     {
-		static constexpr auto PartColumnSizer = L"PART_ColumnSizer";
+        static constexpr auto PartColumnSizer = L"PART_ColumnSizer";
 
         DataColumn();
 
@@ -34,41 +34,62 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
         static const wil::single_threaded_property<winrt::DependencyProperty> DesiredWidthProperty;
 
+        winrt::Microsoft::UI::Xaml::Style ColumnSizerStyle() const;
+        void ColumnSizerStyle(winrt::Microsoft::UI::Xaml::Style const& value);
+
+        static const wil::single_threaded_property<DependencyProperty> ColumnSizerStyleProperty;
+
         wil::single_threaded_rw_property<double> MaxChildDesiredWidth;
 
         winrt::GridLength CurrentWidth() const;
 
+        double ActualColumnWidth() const;
+
+        void SetCurrentWidth(double value);
+
+        void SetActualColumnWidth(double value);
+
         void OnApplyTemplate();
+
+        winrt::Size MeasureOverride(winrt::Size const& availableSize);
 
         void DataColumn_Loaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 
         void DataColumn_Unloaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 
+        void ColumnSizer_ManipulationStarted(winrt::IInspectable const& sender, winrt::ManipulationStartedRoutedEventArgs const& e);
+
         void ColumnSizer_ManipulationDelta(winrt::IInspectable const& sender, winrt::ManipulationDeltaRoutedEventArgs const& e);
 
         void ColumnSizer_ManipulationCompleted(winrt::IInspectable const& sender, winrt::ManipulationCompletedRoutedEventArgs const& e);
 
-        void ColumnResizedByUserSizer();
-
     private:
         static void DesiredWidth_PropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-        // Attaches (and, on unload, detaches) the column sizer: its TargetControl points back at this
-        // column, so the pair has to be broken while the column can still be released.
+        void ApplyDesiredWidth();
+
+        winrt::XamlToolkit::Labs::WinUI::DataTable ParentTable();
+
         void AttachColumnSizer();
 
         void DetachColumnSizer();
 
-        static inline winrt::GridLength StarLength = winrt::GridLength(1, winrt::GridUnitType::Star);
+        void ColumnSizer_ManipulationStarting(winrt::IInspectable const&, winrt::ManipulationStartingRoutedEventArgs const& e);
 
-        winrt::GridLength _currentWidth;
+        double _actualColumnWidth{ 0 };
 
+        winrt::Microsoft::UI::Xaml::Controls::ContentPresenter _headerContent{ nullptr };
         winrt::XamlToolkit::WinUI::Controls::ContentSizer _columnSizer{ nullptr };
 
         winrt::weak_ref<winrt::XamlToolkit::Labs::WinUI::DataTable> _parent;
 
-		winrt::event_token _columnSizerManipulationDeltaToken;
-        winrt::event_token _columnSizerManipulationCompletedToken;
+        winrt::event_token _columnSizerManipulationStartingToken{};
+        winrt::event_token _columnSizerManipulationStartedToken{};
+        winrt::event_token _columnSizerManipulationDeltaToken{};
+        winrt::event_token _columnSizerManipulationCompletedToken{};
+
+        bool _isManipulationResizing{ false };
+        double _resizeStartWidth{ 0 };
     };
 }
 
