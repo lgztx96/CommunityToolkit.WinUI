@@ -55,6 +55,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
     public:
         GradientSlider();
 
+        ~GradientSlider();
+
         void OnApplyTemplate();
 
         winrt::GradientStopCollection GradientStops() const;
@@ -112,6 +114,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         void ThumbDragCompleted(winrt::event_token const& token);
 
         wil::untyped_event<winrt::IInspectable> ValueChanged;
+
+        void Refresh();
 
     private:
         winrt::event_token _containerCanvasSizeChangedToken;

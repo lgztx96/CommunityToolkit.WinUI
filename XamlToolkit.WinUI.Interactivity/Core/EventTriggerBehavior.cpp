@@ -7,9 +7,20 @@
 #if __has_include("EventTriggerBehavior.g.cpp")
 #include "EventTriggerBehavior.g.cpp"
 #endif
+#include "../Diagnostics/ToolkitProfilerTracing.h"
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {
+    EventTriggerBehavior::EventTriggerBehavior()
+    {
+        XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+    }
+
+    EventTriggerBehavior::~EventTriggerBehavior()
+    {
+        XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+    }
+
     const wil::single_threaded_property<winrt::DependencyProperty> EventTriggerBehavior::EventNameProperty =
         winrt::DependencyProperty::Register(
             L"EventName",
@@ -148,7 +159,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
     void EventTriggerBehavior::OnEventNameChanged(winrt::DependencyObject const& dependencyObject, winrt::DependencyPropertyChangedEventArgs const& args)
     {
         const auto behavior = winrt::get_self<EventTriggerBehavior>(dependencyObject.as<class_type>());
-        if (behavior->AssociatedObject() == nullptr || behavior->_resolvedSource == nullptr)
+        if (!behavior->AssociatedObject() || !behavior->_resolvedSource)
         {
             return;
         }

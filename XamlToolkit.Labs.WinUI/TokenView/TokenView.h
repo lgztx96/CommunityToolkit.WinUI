@@ -2,6 +2,7 @@
 
 #include "TokenView.g.h"
 #include "TokenItem.h"
+#include "TokenViewAutomationPeer.h"
 
 #ifdef __INTELLISENSE__
 #include <winrt/Windows.Foundation.h>
@@ -43,15 +44,21 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		
 		TokenView();
 
+		~TokenView();
+
 		wil::untyped_event<winrt::XamlToolkit::Labs::WinUI::TokenItemRemovingEventArgs> TokenItemRemoving;
 
 		winrt::DependencyObject GetContainerForItemOverride() { return winrt::make<TokenItem>(); }
+
+		winrt::Microsoft::UI::Xaml::Automation::Peers::AutomationPeer OnCreateAutomationPeer();
 
 		bool IsItemItsOwnContainerOverride(winrt::IInspectable const& item);
 
 		void OnApplyTemplate();
 
 		void PrepareContainerForItemOverride(winrt::DependencyObject const& element, winrt::IInspectable const& item);
+
+		void ClearContainerForItemOverride(winrt::DependencyObject const& element, winrt::IInspectable const& item);
 
 		virtual void OnIsWrappedPropertyChanged(bool oldValue, bool newValue);
 
@@ -90,7 +97,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		void SelectedIndex_PropertyChanged(winrt::DependencyObject const& sender, winrt::DependencyProperty const& dp);
 
-		void OnCanRemoveTokensChanged() {}
+		void OnCanRemoveTokensChanged();
 
 #pragma region Events
 		void TokenView_SizeChanged(winrt::IInspectable const& sender, winrt::SizeChangedEventArgs const& e);

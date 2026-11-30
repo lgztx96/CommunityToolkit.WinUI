@@ -58,7 +58,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors
         void Detach()
         {
             OnDetaching();
-            _associatedObject = {};
+            _associatedObject = nullptr;
         }
 
         /// <summary>
@@ -78,9 +78,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors
         virtual void OnDetaching() = 0;
 
     private:
-
-        // The element owns its behavior collection; the reverse edge must not own the element.
-        winrt::weak_ref<winrt::DependencyObject> _associatedObject;
+        winrt::weak_ref<winrt::DependencyObject> _associatedObject{ nullptr };
     };
 
 }

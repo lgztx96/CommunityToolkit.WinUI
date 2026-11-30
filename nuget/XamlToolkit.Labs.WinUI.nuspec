@@ -2,7 +2,7 @@
 <package>
 	<metadata>
 		<id>XamlToolkit.Labs.WinUI.Native</id>
-		<version>0.8.0-alpha</version>
+		<version>0.9.0-alpha</version>
 		<title>XamlToolkit.Labs.WinUI.Native</title>
 		<authors>lgztx96</authors>
 		<owners>lgztx96</owners>
@@ -16,12 +16,12 @@
 		<readme>Readme.md</readme>
 		<dependencies>
 			<dependency id="Microsoft.WindowsAppSDK.WinUI" version="1.8.260224000" />
-			<dependency id="XamlToolkit.WinUI.Native" version="0.8.0-alpha" />
-			<dependency id="XamlToolkit.WinUI.Converters.Native" version="0.8.0-alpha" />
-			<dependency id="XamlToolkit.WinUI.Controls.Native" version="0.8.0-alpha" />
-			<dependency id="XamlToolkit.WinUI.Helpers.Native" version="0.8.0-alpha" />
-			<dependency id="XamlToolkit.WinUI.Animations.Native" version="0.8.0-alpha" />
-			<dependency id="XamlToolkit.WinUI.Interactivity.Native" version="0.8.0-alpha" />
+			<dependency id="XamlToolkit.WinUI.Native" version="0.9.0-alpha" />
+			<dependency id="XamlToolkit.WinUI.Converters.Native" version="0.9.0-alpha" />
+			<dependency id="XamlToolkit.WinUI.Controls.Native" version="0.9.0-alpha" />
+			<dependency id="XamlToolkit.WinUI.Helpers.Native" version="0.9.0-alpha" />
+			<dependency id="XamlToolkit.WinUI.Animations.Native" version="0.9.0-alpha" />
+			<dependency id="XamlToolkit.WinUI.Interactivity.Native" version="0.9.0-alpha" />
 		</dependencies>
 	</metadata>
 
@@ -29,7 +29,7 @@
 		<file src="README.md" target="Readme.md" />
 
 		<file target="build\native\XamlToolkit.Labs.WinUI.Native.targets"                          src="XamlToolkit.Labs.WinUI.Native.targets" />
-		<file target="build\net8.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.Native.targets"      src="XamlToolkit.Labs.WinUI.Managed.targets" />
+		<file target="build\net10.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.Native.targets"      src="XamlToolkit.Labs.WinUI.Managed.targets" />
 
 		<file target="lib\native\XamlToolkit.Labs.WinUI.winmd"                              src="..\x64\Release\XamlToolkit.Labs.WinUI\XamlToolkit.Labs.WinUI.winmd" />
 		<file target="lib\native\XamlToolkit.Labs.WinUI.pri"                              src="..\x64\Release\XamlToolkit.Labs.WinUI\XamlToolkit.Labs.WinUI.pri" />
@@ -38,7 +38,7 @@
 		<file target="runtimes\win-x64\native\XamlToolkit.Labs.WinUI.dll"                   src="..\x64\Release\XamlToolkit.Labs.WinUI\XamlToolkit.Labs.WinUI.dll" />
 		<file target="runtimes\win-arm64\native\XamlToolkit.Labs.WinUI.dll"                 src="..\arm64\Release\XamlToolkit.Labs.WinUI\XamlToolkit.Labs.WinUI.dll" />
 
-		<file target="lib\net8.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.Interop.dll" src="..\dotnet\XamlToolkit.Labs.WinUI\bin\Release\net8.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.Interop.dll" />
-		<file target="lib\net8.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.Interop.pri" src="..\dotnet\XamlToolkit.Labs.WinUI\bin\Release\net8.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.pri" />
+		<file target="lib\net10.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.Interop.dll" src="..\dotnet\XamlToolkit.Labs.WinUI\bin\Release\net10.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.Interop.dll" />
+		<file target="lib\net10.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.Interop.pri" src="..\dotnet\XamlToolkit.Labs.WinUI\bin\Release\net10.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.pri" />
 	</files>
 </package>

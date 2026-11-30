@@ -65,7 +65,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		void Detach()
 		{
 			overridable().OnDetaching();
-			_associatedObject = {};
+			_associatedObject = nullptr;
 		}
 
 		/// <summary>
@@ -85,8 +85,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		virtual void OnDetaching() {}
 
 	private:
-		// The element owns its behavior collection; the reverse edge must not own the element.
-		winrt::weak_ref<winrt::DependencyObject> _associatedObject;
+		winrt::weak_ref<winrt::DependencyObject> _associatedObject{ nullptr };
     };
 }
 

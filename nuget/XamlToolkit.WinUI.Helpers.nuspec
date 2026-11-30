@@ -2,7 +2,7 @@
 <package>
 	<metadata>
 		<id>XamlToolkit.WinUI.Helpers.Native</id>
-		<version>0.8.0-alpha</version>
+		<version>0.9.0-alpha</version>
 		<title>XamlToolkit.WinUI.Helpers.Native</title>
 		<authors>lgztx96</authors>
 		<owners>lgztx96</owners>
@@ -16,7 +16,7 @@
 		<readme>Readme.md</readme>
 		<dependencies>
 			<dependency id="Microsoft.WindowsAppSDK.WinUI" version="1.8.260224000" />
-			<dependency id="XamlToolkit.WinUI.Native" version="0.8.0-alpha" />
+			<dependency id="XamlToolkit.WinUI.Native" version="0.9.0-alpha" />
 		</dependencies>
 	</metadata>
 
@@ -24,7 +24,7 @@
 		<file src="README.md" target="Readme.md" />
 
 		<file target="build\native\XamlToolkit.WinUI.Helpers.Native.targets"                          src="XamlToolkit.WinUI.Helpers.Native.targets" />
-		<file target="build\net8.0-windows10.0.26100.0\XamlToolkit.WinUI.Helpers.Native.targets"      src="XamlToolkit.WinUI.Helpers.Managed.targets" />
+		<file target="build\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Helpers.Native.targets"      src="XamlToolkit.WinUI.Helpers.Managed.targets" />
 
 		<file target="lib\native\XamlToolkit.WinUI.Helpers.winmd"                              src="..\x64\Release\XamlToolkit.WinUI.Helpers\XamlToolkit.WinUI.Helpers.winmd" />
 
@@ -32,6 +32,6 @@
 		<file target="runtimes\win-x64\native\XamlToolkit.WinUI.Helpers.dll"                   src="..\x64\Release\XamlToolkit.WinUI.Helpers\XamlToolkit.WinUI.Helpers.dll" />
 		<file target="runtimes\win-arm64\native\XamlToolkit.WinUI.Helpers.dll"                 src="..\arm64\Release\XamlToolkit.WinUI.Helpers\XamlToolkit.WinUI.Helpers.dll" />
 
-		<file target="lib\net8.0-windows10.0.26100.0\XamlToolkit.WinUI.Helpers.Interop.dll" src="..\dotnet\XamlToolkit.WinUI.Helpers\bin\Release\net8.0-windows10.0.26100.0\XamlToolkit.WinUI.Helpers.Interop.dll" />
+		<file target="lib\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Helpers.Interop.dll" src="..\dotnet\XamlToolkit.WinUI.Helpers\bin\Release\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Helpers.Interop.dll" />
 	</files>
 </package>

@@ -4,7 +4,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:XamlToolkit.Labs.WinUI">
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="ms-appx:///XamlToolkit.Labs.WinUI/MarkdownTextBlock/MarkdownTextBlock.xaml" />
         <ResourceDictionary Source="ms-appx:///XamlToolkit.Labs.WinUI/OpacityMaskView/OpacityMaskView.xaml" />
         <ResourceDictionary Source="ms-appx:///XamlToolkit.Labs.WinUI/Marquee/Marquee.xaml" />
         <ResourceDictionary Source="ms-appx:///XamlToolkit.Labs.WinUI/Shimmer/Shimmer.xaml" />
