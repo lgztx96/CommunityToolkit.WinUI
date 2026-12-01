@@ -1,0 +1,1638 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <assembly>
+        <name>XamlToolkit.WinUI.Media.Interop</name>
+    </assembly>
+    <members>
+        <member name="T:XamlToolkit.WinUI.Media.Animations.BlurEffectAnimation">
+            <summary>
+            An effect animation that targets <see cref="BlurEffect.Amount"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Animations.BlurEffectAnimation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="BlurEffectAnimation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.BlurEffectAnimation.Target">
+            <summary>
+            Gets or sets the linked <see cref="BlurEffect"/> instance to animate.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.BlurEffectAnimation.TargetProperty">
+            <summary>Identifies the Target dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.BlurEffectAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.BlurEffectAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.BlurEffectAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.BlurEffectAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.BlurEffectAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            Setting this will overwrite the <see cref="To"/> and <see cref="From"/> values.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.BlurEffectAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.Animations.ColorEffectAnimation">
+            <summary>
+            An effect animation that targets <see cref="TintEffect.Color"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Animations.ColorEffectAnimation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ColorEffectAnimation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ColorEffectAnimation.Target">
+            <summary>
+            Gets or sets the linked <see cref="TintEffect"/> instance to animate.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ColorEffectAnimation.TargetProperty">
+            <summary>Identifies the Target dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ColorEffectAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ColorEffectAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ColorEffectAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ColorEffectAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ColorEffectAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            Setting this will overwrite the <see cref="To"/> and <see cref="From"/> values.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ColorEffectAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.Animations.CrossFadeEffectAnimation">
+            <summary>
+            An effect animation that targets <see cref="CrossFadeEffect.Factor"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Animations.CrossFadeEffectAnimation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="CrossFadeEffectAnimation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.CrossFadeEffectAnimation.Target">
+            <summary>
+            Gets or sets the linked <see cref="CrossFadeEffect"/> instance to animate.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.CrossFadeEffectAnimation.TargetProperty">
+            <summary>Identifies the Target dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.CrossFadeEffectAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.CrossFadeEffectAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.CrossFadeEffectAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.CrossFadeEffectAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.CrossFadeEffectAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            Setting this will overwrite the <see cref="To"/> and <see cref="From"/> values.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.CrossFadeEffectAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.Animations.ExposureEffectAnimation">
+            <summary>
+            An effect animation that targets <see cref="ExposureEffect.Amount"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Animations.ExposureEffectAnimation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ExposureEffectAnimation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ExposureEffectAnimation.Target">
+            <summary>
+            Gets or sets the linked <see cref="ExposureEffect"/> instance to animate.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ExposureEffectAnimation.TargetProperty">
+            <summary>Identifies the Target dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ExposureEffectAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ExposureEffectAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ExposureEffectAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ExposureEffectAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ExposureEffectAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            Setting this will overwrite the <see cref="To"/> and <see cref="From"/> values.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.ExposureEffectAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.Animations.HueRotationEffectAnimation">
+            <summary>
+            An effect animation that targets <see cref="HueRotationEffect.Angle"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Animations.HueRotationEffectAnimation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="HueRotationEffectAnimation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.HueRotationEffectAnimation.Target">
+            <summary>
+            Gets or sets the linked <see cref="HueRotationEffect"/> instance to animate.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.HueRotationEffectAnimation.TargetProperty">
+            <summary>Identifies the Target dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.HueRotationEffectAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.HueRotationEffectAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.HueRotationEffectAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.HueRotationEffectAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.HueRotationEffectAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            Setting this will overwrite the <see cref="To"/> and <see cref="From"/> values.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.HueRotationEffectAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.Animations.OpacityEffectAnimation">
+            <summary>
+            An effect animation that targets <see cref="OpacityEffect.Value"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Animations.OpacityEffectAnimation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="OpacityEffectAnimation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.OpacityEffectAnimation.Target">
+            <summary>
+            Gets or sets the linked <see cref="OpacityEffect"/> instance to animate.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.OpacityEffectAnimation.TargetProperty">
+            <summary>Identifies the Target dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.OpacityEffectAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.OpacityEffectAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.OpacityEffectAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.OpacityEffectAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.OpacityEffectAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            Setting this will overwrite the <see cref="To"/> and <see cref="From"/> values.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.OpacityEffectAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.Animations.SaturationEffectAnimation">
+            <summary>
+            An effect animation that targets <see cref="SaturationEffect.Value"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Animations.SaturationEffectAnimation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="SaturationEffectAnimation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SaturationEffectAnimation.Target">
+            <summary>
+            Gets or sets the linked <see cref="SaturationEffect"/> instance to animate.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SaturationEffectAnimation.TargetProperty">
+            <summary>Identifies the Target dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SaturationEffectAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SaturationEffectAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SaturationEffectAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SaturationEffectAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SaturationEffectAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            Setting this will overwrite the <see cref="To"/> and <see cref="From"/> values.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SaturationEffectAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.Animations.SepiaEffectAnimation">
+            <summary>
+            An effect animation that targets <see cref="SepiaEffect.Intensity"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Animations.SepiaEffectAnimation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="SepiaEffectAnimation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SepiaEffectAnimation.Target">
+            <summary>
+            Gets or sets the linked <see cref="SepiaEffect"/> instance to animate.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SepiaEffectAnimation.TargetProperty">
+            <summary>Identifies the Target dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SepiaEffectAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SepiaEffectAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SepiaEffectAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SepiaEffectAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SepiaEffectAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            Setting this will overwrite the <see cref="To"/> and <see cref="From"/> values.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.Animations.SepiaEffectAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.AcrylicBrush">
+            <summary>
+            A <see cref="XamlCompositionBrush"/> that implements an acrylic effect with customizable parameters
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.AcrylicBrush.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="AcrylicBrush"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.AcrylicBrush.BlurAmount">
+            <summary>
+            Gets or sets the blur amount for the effect (must be a positive value)
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.AcrylicBrush.BlurAmountProperty">
+            <summary>
+            Identifies the <see cref="BlurAmount"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.AcrylicBrush.TintColor">
+            <summary>
+            Gets or sets the tint for the effect
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.AcrylicBrush.TintColorProperty">
+            <summary>
+            Identifies the <see cref="TintColor"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.AcrylicBrush.TintOpacity">
+            <summary>
+            Gets or sets the tint opacity factor for the effect (default is 0.5, must be in the [0, 1] range)
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.AcrylicBrush.TintOpacityProperty">
+            <summary>
+            Identifies the <see cref="TintOpacity"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.AcrylicBrush.TextureUri">
+            <summary>
+            Gets or sets the <see cref="Uri"/> for the texture to use
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.AcrylicBrush.TextureUriProperty">
+            <summary>
+            Identifies the <see cref="TextureUri"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.BackdropBlurBrush">
+            <summary>
+            The <see cref="BackdropBlurBrush"/> is a <see cref="Brush"/> that blurs whatever is behind it in the application.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.BackdropBlurBrush.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="BackdropBlurBrush"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropBlurBrush.Amount">
+            <summary>
+            Gets or sets the amount of gaussian blur to apply to the background.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropBlurBrush.AmountProperty">
+            <summary>
+            Identifies the <see cref="Amount"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush">
+            <summary>
+            A brush which alters the colors of whatever is behind it in the application by applying a per-channel gamma transfer function.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="BackdropGammaTransferBrush"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.AlphaAmplitude">
+            <summary>
+            Gets or sets the amount of scale to apply to the alpha chennel.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.AlphaAmplitudeProperty">
+            <summary>
+            Identifies the <see cref="AlphaAmplitude"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.AlphaDisable">
+            <summary>
+            Gets or sets a value indicating whether to disable alpha transfer.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.AlphaDisableProperty">
+            <summary>
+            Identifies the <see cref="AlphaDisable"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.AlphaExponent">
+            <summary>
+            Gets or sets the amount of scale to apply to the alpha chennel.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.AlphaExponentProperty">
+            <summary>
+            Identifies the <see cref="AlphaExponent"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.AlphaOffset">
+            <summary>
+            Gets or sets the amount of scale to apply to the alpha chennel.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.AlphaOffsetProperty">
+            <summary>
+            Identifies the <see cref="AlphaOffset"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.RedAmplitude">
+            <summary>
+            Gets or sets the amount of scale to apply to the Red chennel.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.RedAmplitudeProperty">
+            <summary>
+            Identifies the <see cref="RedAmplitude"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.RedDisable">
+            <summary>
+            Gets or sets a value indicating whether to disable Red transfer.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.RedDisableProperty">
+            <summary>
+            Identifies the <see cref="RedDisable"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.RedExponent">
+            <summary>
+            Gets or sets the amount of scale to apply to the Red chennel.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.RedExponentProperty">
+            <summary>
+            Identifies the <see cref="RedExponent"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.RedOffset">
+            <summary>
+            Gets or sets the amount of scale to apply to the Red chennel.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.RedOffsetProperty">
+            <summary>
+            Identifies the <see cref="RedOffset"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.GreenAmplitude">
+            <summary>
+            Gets or sets the amount of scale to apply to the Green chennel.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.GreenAmplitudeProperty">
+            <summary>
+            Identifies the <see cref="GreenAmplitude"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.GreenDisable">
+            <summary>
+            Gets or sets a value indicating whether to disable Green transfer.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.GreenDisableProperty">
+            <summary>
+            Identifies the <see cref="GreenDisable"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.GreenExponent">
+            <summary>
+            Gets or sets the amount of scale to apply to the Green chennel.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.GreenExponentProperty">
+            <summary>
+            Identifies the <see cref="GreenExponent"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.GreenOffset">
+            <summary>
+            Gets or sets the amount of scale to apply to the Green chennel.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.GreenOffsetProperty">
+            <summary>
+            Identifies the <see cref="GreenOffset"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.BlueAmplitude">
+            <summary>
+            Gets or sets the amount of scale to apply to the Blue chennel.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.BlueAmplitudeProperty">
+            <summary>
+            Identifies the <see cref="BlueAmplitude"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.BlueDisable">
+            <summary>
+            Gets or sets a value indicating whether to disable Blue transfer.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.BlueDisableProperty">
+            <summary>
+            Identifies the <see cref="BlueDisable"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.BlueExponent">
+            <summary>
+            Gets or sets the amount of scale to apply to the Blue chennel.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.BlueExponentProperty">
+            <summary>
+            Identifies the <see cref="BlueExponent"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.BlueOffset">
+            <summary>
+            Gets or sets the amount of scale to apply to the Blue chennel.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropGammaTransferBrush.BlueOffsetProperty">
+            <summary>
+            Identifies the <see cref="BlueOffset"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.BackdropInvertBrush">
+            <summary>
+            The <see cref="BackdropInvertBrush"/> is a <see cref="Brush"/> which inverts whatever is behind it in the application.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.BackdropInvertBrush.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="BackdropInvertBrush"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.BackdropSaturationBrush">
+            <summary>
+            Brush which applies a SaturationEffect to the Backdrop.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.BackdropSaturationBrush.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="BackdropSaturationBrush"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropSaturationBrush.Saturation">
+            <summary>
+            Gets or sets the saturation amount.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropSaturationBrush.SaturationProperty">
+            <summary>
+            Identifies the <see cref="Saturation"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.BackdropSepiaBrush">
+            <summary>
+            Brush which applies a SepiaEffect to the Backdrop.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.BackdropSepiaBrush.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="BackdropSepiaBrush"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropSepiaBrush.Intensity">
+            <summary>
+            Gets or sets the intensity of the sepia effect.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BackdropSepiaBrush.IntensityProperty">
+            <summary>
+            Identifies the <see cref="Intensity"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.CanvasBrushBase">
+            <summary>
+            Helper Brush class to interop with Win2D Canvas calls.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.CanvasBrushBase.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="CanvasBrushBase"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.CanvasBrushBase.SurfaceWidth">
+            <summary>
+            Gets or sets the internal surface render width.  Modify during construction.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.CanvasBrushBase.SurfaceHeight">
+            <summary>
+            Gets or sets the internal surface render height.  Modify during construction.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.CanvasBrushBase.OnDraw(Microsoft.Graphics.Canvas.CanvasDevice,Microsoft.Graphics.Canvas.CanvasDrawingSession,System.Numerics.Vector2)">
+            <summary>
+            Implemented by parent class and called when canvas is being constructed for brush.
+            </summary>
+            <param name="device">Canvas device.</param>
+            <param name="session">Canvas drawing session.</param>
+            <param name="size">Size of surface to draw on.</param>
+            <returns>True if drawing was completed and the brush is ready, otherwise return False to not create brush yet.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.XamlCompositionEffectBrushBase">
+            <summary>
+            A custom <see cref="XamlCompositionBrushBase"/> that's ready to be used with a custom <see cref="PipelineBuilder"/> pipeline.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.XamlCompositionEffectBrushBase.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="XamlCompositionEffectBrushBase"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.XamlCompositionEffectBrushBase.IsEnabled">
+            <summary>
+            Gets or sets a value indicating whether the current brush is using the provided pipeline, or the fallback color.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.XamlCompositionEffectBrushBase.OnPipelineRequested">
+            <summary>
+            A method that builds and returns the <see cref="PipelineBuilder"/> pipeline to use in the current instance.<para/>
+            This method can also be used to store any needed <see cref="EffectSetter{T}"/> or <see cref="EffectAnimation{T}"/>
+            instances in local fields, for later use (they will need to be called upon <see cref="XamlCompositionBrushBase.CompositionBrush"/>).
+            </summary>
+            <returns>A <see cref="PipelineBuilder"/> instance to create the brush to display.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.XamlCompositionEffectBrushBase.OnCompositionBrushUpdated">
+            <summary>
+            Invoked whenever the <see cref="XamlCompositionBrushBase.CompositionBrush"/> property is updated.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.ImageBlendBrush">
+            <summary>
+            Brush which blends a <see cref="BitmapImage"/> to the Backdrop in a given mode.
+            See http://microsoft.github.io/Win2D/html/T_Microsoft_Graphics_Canvas_Effects_BlendEffect.htm.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.ImageBlendBrush.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ImageBlendBrush"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.ImageBlendBrush.Source">
+            <summary>
+            Gets or sets the <see cref="ImageSource"/> source of the image to composite.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.ImageBlendBrush.SourceProperty">
+            <summary>
+            Identifies the <see cref="Source"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.ImageBlendBrush.Stretch">
+            <summary>
+            Gets or sets how to stretch the image within the brush.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.ImageBlendBrush.StretchProperty">
+            <summary>
+            Identifies the <see cref="Stretch"/> dependency property.
+            Requires 16299 or higher for modes other than None.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.ImageBlendBrush.Mode">
+            <summary>
+            Gets or sets how to blend the image with the backdrop.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.ImageBlendBrush.ModeProperty">
+            <summary>
+            Identifies the <see cref="Mode"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.PipelineBrush">
+            <summary>
+            A <see cref="Brush"/> that renders a customizable Composition/Win2D effects pipeline
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.PipelineBrush.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="PipelineBrush"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.PipelineBrush.Source">
+            <summary>
+            Gets or sets the source for the current pipeline.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.PipelineBrush.Effects">
+            <summary>
+            Gets or sets the collection of effects to use in the current pipeline.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.PipelineBrush.EffectsProperty">
+            <summary>
+            Identifies the <seealso cref="Effects"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.TilesBrush">
+            <summary>
+            A <see cref="XamlCompositionBrush"/> that displays a tiled image
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.TilesBrush.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="TilesBrush"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.TilesBrush.TextureUri">
+            <summary>
+            Gets or sets the <see cref="Uri"/> to the texture to use
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.TilesBrush.TextureUriProperty">
+            <summary>
+            Identifies the <see cref="TextureUri"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.TilesBrush.DpiMode">
+            <summary>
+            Gets or sets the DPI mode used to render the texture
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.TilesBrush.DpiModeProperty">
+            <summary>
+            Identifies the <see cref="DpiMode"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.XamlCompositionBrush">
+            <summary>
+            A simple class that can be used to quickly create XAML brushes from arbitrary <see cref="PipelineBuilder"/> pipelines
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.XamlCompositionBrush.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="XamlCompositionBrush"/> class.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.XamlCompositionBrush.#ctor(XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder)">
+            <summary>
+            Initializes a new instance of the <see cref="XamlCompositionBrush"/> class with the specified pipeline.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.XamlCompositionBrush.Pipeline">
+            <summary>
+            Gets the <see cref="PipelineBuilder"/> pipeline for the current instance
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.XamlCompositionBrush.Clone">
+            <summary>
+            Clones the current instance by rebuilding the source <see cref="Microsoft.UI.Xaml.Media.Brush"/>. Use this method to reuse the same effects pipeline on a different <see cref="DispatcherQueue"/>
+            </summary>
+            <remarks>
+            If your code is already on the same thread, you can just assign this brush to an arbitrary number of controls and it will still work correctly.
+            This method is only meant to be used to create a new instance of this brush using the same pipeline, on threads that can't access the current instance, for example in secondary app windows.
+            </remarks>
+            <returns>A <see cref="XamlCompositionBrush"/> instance using the current effects pipeline</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.ImageSourceBaseExtension">
+            <summary>
+            An image based effect that loads an image at the specified location
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.ImageSourceBaseExtension.#ctor">
+            <summary>
+            Initializes a new instance of the ImageSourceBaseExtension class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.ImageSourceBaseExtension.Uri">
+            <summary>
+            Gets or sets the Uri for the image to load
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.ImageSourceBaseExtension.DpiMode">
+            <summary>
+            Gets or sets the DPI mode used to render the image (the default is DisplayDpiWith96AsLowerBound)
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.ImageSourceBaseExtension.CacheMode">
+            <summary>
+            Gets or sets the cache mode to use when loading the image (the default is Default)
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.PipelineEffect">
+            <summary>
+            A base pipeline effect.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.PipelineEffect.#ctor">
+            <summary>
+            Initializes a new instance of the PipelineEffect class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.PipelineEffect.IsAnimatable">
+            <summary>
+            Gets or sets a value indicating whether the effect can be animated.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.BlendEffect">
+            <summary>
+            A blend effect that merges the current builder with an input one
+            </summary>
+            <remarks>This effect maps to the Win2D BlendEffect effect</remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.BlendEffect.#ctor">
+            <summary>
+            Initializes a new instance of the BlendEffect class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BlendEffect.Source">
+            <summary>
+            Gets or sets the input to merge with the current instance (defaults to a <see cref="BackdropSourceExtension"/> with <see cref="Microsoft.UI.Xaml.Media.AcrylicBackgroundSource.Backdrop"/> source).
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BlendEffect.Effects">
+            <summary>
+            Gets or sets the effects to apply to the input to merge with the current instance
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BlendEffect.Mode">
+            <summary>
+            Gets or sets the blending mode to use (the default mode is Multiply)
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BlendEffect.Placement">
+            <summary>
+            Gets or sets the placement of the input builder with respect to the current one (the default is Foreground)
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.BlurEffect">
+            <summary>
+            A gaussian blur effect
+            </summary>
+            <remarks>This effect maps to the Win2D GaussianBlurEffect effect</remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.BlurEffect.#ctor">
+            <summary>
+            Initializes a new instance of the BlurEffect class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.BlurEffect.Amount">
+            <summary>
+            Gets or sets the blur amount for the effect (must be a positive value)
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.CrossFadeEffect">
+            <summary>
+            A blend effect that merges the current builder with an input one
+            </summary>
+            <remarks>This effect maps to the Win2D CrossFadeEffect effect</remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.CrossFadeEffect.#ctor">
+            <summary>
+            Initializes a new instance of the CrossFadeEffect class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.CrossFadeEffect.Source">
+            <summary>
+            Gets or sets the input to merge with the current instance (defaults to a <see cref="BackdropSourceExtension"/> with <see cref="Microsoft.UI.Xaml.Media.AcrylicBackgroundSource.Backdrop"/> source).
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.CrossFadeEffect.Effects">
+            <summary>
+            Gets or sets the effects to apply to the input to merge with the current instance
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.CrossFadeEffect.Factor">
+            <summary>
+            Gets or sets the The cross fade factor to blend the input effects (default to 0.5, should be in the [0, 1] range)
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.ExposureEffect">
+            <summary>
+            An exposure effect
+            </summary>
+            <remarks>This effect maps to the Win2D ExposureEffect effect</remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.ExposureEffect.#ctor">
+            <summary>
+            Initializes a new instance of the ExposureEffect class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.ExposureEffect.Amount">
+            <summary>
+            Gets or sets the amount of exposure to apply to the background (defaults to 0, should be in the [-2, 2] range).
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.BackdropSourceExtension">
+            <summary>
+            A backdrop effect that can sample from a specified source
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.BackdropSourceExtension.#ctor">
+            <summary>
+            Initializes a new instance of the BackdropSourceExtension class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.ImageSourceExtension">
+            <summary>
+            An image effect, which displays an image loaded as a Win2D surface
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.ImageSourceExtension.#ctor">
+            <summary>
+            Initializes a new instance of the ImageSourceExtension class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.SolidColorSourceExtension">
+            <summary>
+            An effect that renders a standard 8bit SDR color on the available surface
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.SolidColorSourceExtension.#ctor">
+            <summary>
+            Initializes a new instance of the SolidColorSourceExtension class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.SolidColorSourceExtension.Color">
+            <summary>
+            Gets or sets the color to display
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.TileSourceExtension">
+            <summary>
+            An effect that loads an image and replicates it to cover all the available surface area
+            </summary>
+            <remarks>This effect maps to the Win2D BorderEffect effect</remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.TileSourceExtension.#ctor">
+            <summary>
+            Initializes a new instance of the TileSourceExtension class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.GrayscaleEffect">
+            <summary>
+            A grayscale effect
+            </summary>
+            <remarks>This effect maps to the Win2D GrayscaleEffect effect</remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.GrayscaleEffect.#ctor">
+            <summary>
+            Initializes a new instance of the GrayscaleEffect class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.HueRotationEffect">
+            <summary>
+            A hue rotation effect
+            </summary>
+            <remarks>This effect maps to the Win2D HueRotationEffect effect</remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.HueRotationEffect.#ctor">
+            <summary>
+            Initializes a new instance of the HueRotationEffect class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.HueRotationEffect.Angle">
+            <summary>
+            Gets or sets the angle to rotate the hue, in radians
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.InvertEffect">
+            <summary>
+            An color inversion effect
+            </summary>
+            <remarks>This effect maps to the Win2D InvertEffect effect</remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.InvertEffect.#ctor">
+            <summary>
+            Initializes a new instance of the InvertEffect class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.LuminanceToAlphaEffect">
+            <summary>
+            A luminance to alpha effect
+            </summary>
+            <remarks>This effect maps to the Win2D LuminanceToAlphaEffect effect</remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.LuminanceToAlphaEffect.#ctor">
+            <summary>
+            Initializes a new instance of the LuminanceToAlphaEffect class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.OpacityEffect">
+            <summary>
+            An opacity effect
+            </summary>
+            <remarks>This effect maps to the Win2D OpacityEffect effect</remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.OpacityEffect.#ctor">
+            <summary>
+            Initializes a new instance of the OpacityEffect class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.OpacityEffect.Value">
+            <summary>
+            Gets or sets the opacity value to apply to the background (defaults to 1, should be in the [0, 1] range).
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.SaturationEffect">
+            <summary>
+            A saturation effect
+            </summary>
+            <remarks>This effect maps to the Win2D SaturationEffect effect</remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.SaturationEffect.#ctor">
+            <summary>
+            Initializes a new instance of the SaturationEffect class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.SaturationEffect.Value">
+            <summary>
+            Gets or sets the saturation amount to apply to the background (defaults to 1, should be in the [0, 1] range).
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.SepiaEffect">
+            <summary>
+            A sepia effect
+            </summary>
+            <remarks>This effect maps to the Win2D SepiaEffect effect</remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.SepiaEffect.#ctor">
+            <summary>
+            Initializes a new instance of the SepiaEffect class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.SepiaEffect.Intensity">
+            <summary>
+            Gets or sets the intensity of the effect (defaults to 0.5, should be in the [0, 1] range).
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.ShadeEffect">
+            <summary>
+            An effect that overlays a color layer over the current builder, with a specified intensity
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.ShadeEffect.#ctor">
+            <summary>
+            Initializes a new instance of the ShadeEffect class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.ShadeEffect.Color">
+            <summary>
+            Gets or sets the color to use
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.ShadeEffect.Intensity">
+            <summary>
+            Gets or sets the intensity of the color layer (default to 0.5, should be in the [0, 1] range)
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.TemperatureAndTintEffect">
+            <summary>
+            A temperature and tint effect
+            </summary>
+            <remarks>This effect maps to the Win2D TemperatureAndTintEffect effect</remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.TemperatureAndTintEffect.#ctor">
+            <summary>
+            Initializes a new instance of the TemperatureAndTintEffect class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.TemperatureAndTintEffect.Temperature">
+            <summary>
+            Gets or sets the value of the temperature for the current effect (defaults to 0, should be in the [-1, 1] range)
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.TemperatureAndTintEffect.Tint">
+            <summary>
+            Gets or sets the value of the tint for the current effect (defaults to 0, should be in the [-1, 1] range)
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.TintEffect">
+            <summary>
+            A tint effect
+            </summary>
+            <remarks>This effect maps to the Win2D TintEffect effect</remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.TintEffect.#ctor">
+            <summary>
+            Initializes a new instance of the TintEffect class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.TintEffect.Color">
+            <summary>
+            Gets or sets the int color to use
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.UIElementExtensions">
+            <summary>
+            Attached properties to support attaching custom pipelines to UI elements.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.UIElementExtensions.VisualFactoryProperty">
+            <summary>
+            Identifies the VisualFactory XAML attached property.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.UIElementExtensions.GetVisualFactory(Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Gets the value of <see cref="VisualFactoryProperty"/>.
+            </summary>
+            <param name="element">The <see cref="UIElement"/> to get the value for.</param>
+            <returns>The retrieved <see cref="AttachedVisualFactoryBase"/> item.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.UIElementExtensions.SetVisualFactory(Microsoft.UI.Xaml.UIElement,XamlToolkit.WinUI.Media.AttachedVisualFactoryBase)">
+            <summary>
+            Sets the value of <see cref="VisualFactoryProperty"/>.
+            </summary>
+            <param name="element">The <see cref="UIElement"/> to set the value for.</param>
+            <param name="value">The <see cref="AttachedVisualFactoryBase"/> value to set.</param>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.AttachedVisualFactoryBase">
+            <summary>
+            A type responsible for creating <see cref="Visual"/> instances to attach to target elements.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.AttachedVisualFactoryBase.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="AttachedVisualFactoryBase"/> class.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.AttachedVisualFactoryBase.GetAttachedVisualAsync(Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Creates a <see cref="Visual"/> to attach to the target element.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.PipelineVisualFactory">
+            <summary>
+            A builder type for <see cref="SpriteVisual"/> instance to apply to UI elements.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.PipelineVisualFactory.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="PipelineVisualFactory"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.PipelineVisualFactory.Source">
+            <summary>
+            Gets or sets the source for the current pipeline (defaults to a <see cref="BackdropSourceExtension"/> with <see cref="AcrylicBackgroundSource.Backdrop"/> source).
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.PipelineVisualFactory.Effects">
+            <summary>
+            Gets or sets the collection of effects to use in the current pipeline.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.PipelineVisualFactory.EffectsProperty">
+            <summary>
+            Identifies the <seealso cref="Effects"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.PipelineVisualFactoryBase">
+            <summary>
+            A base class that extends <see cref="AttachedVisualFactoryBase"/> by leveraging the <see cref="PipelineBuilder"/> APIs.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.PipelineVisualFactoryBase.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="PipelineVisualFactoryBase"/> class.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.PipelineVisualFactoryBase.OnPipelineRequested">
+            <summary>
+            A method that builds and returns the <see cref="PipelineBuilder"/> pipeline to use in the current instance.
+            </summary>
+            <returns>A <see cref="PipelineBuilder"/> instance to create the <see cref="Visual"/> to display.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.AttachedCardShadow">
+            <summary>
+            A performant rectangular <see cref="DropShadow"/> which can be attached to any <see cref="FrameworkElement"/>. It uses Win2D to create a clipped area of the outline of the element such that transparent elements don't see the shadow below them, and the shadow can be attached without having to project to another surface. It is animatable, can be shared via a resource, and used in a <see cref="Style"/>.
+            </summary>
+            <remarks>
+            This shadow will not work on <see cref="FrameworkElement"/> which is directly clipping to its bounds (e.g. a <see cref="Microsoft.UI.Xaml.Controls.Border"/> using a <see cref="Microsoft.UI.Xaml.Controls.Control.CornerRadius"/>). An extra <see cref="Microsoft.UI.Xaml.Controls.Border"/> can instead be applied around the clipped border with the Shadow to create the desired effect. Most existing controls due to how they're templated will not encounter this behavior or require this workaround.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.AttachedCardShadow.#ctor">
+            <summary>Initializes a new instance of the AttachedCardShadow class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.AttachedCardShadow.CornerRadiusProperty">
+            <summary>
+            The <see cref="DependencyProperty"/> for <see cref="CornerRadius"/>
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.AttachedCardShadow.InnerContentClipModeProperty">
+            <summary>
+            The <see cref="DependencyProperty"/> for <see cref="InnerContentClipMode"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.AttachedCardShadow.CornerRadius">
+            <summary>
+            Gets or sets the roundness of the shadow's corners.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.AttachedCardShadow.InnerContentClipMode">
+            <summary>
+            Gets or sets the mode use to clip inner content from the shadow.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.IPipelineEffect">
+            <summary>
+            The base interface for all the builder effects to be used in a CompositionBrush.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Media.IPipelineEffect.Brush">
+            <summary>
+            Gets the current CompositionBrush instance, if one is in use.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.IPipelineEffect.AppendToBuilder(XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder)">
+            <summary>
+            Appends the current effect to the input <see cref="PipelineBuilder"/> instance.
+            </summary>
+            <param name="builder">The source <see cref="PipelineBuilder"/> instance to add the effect to.</param>
+            <returns>A new <see cref="PipelineBuilder"/> with the new effects added to it.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.IPipelineEffect.NotifyCompositionBrushInUse(Microsoft.UI.Composition.CompositionBrush)">
+            <summary>
+            Notifies that a given CompositionBrush is now in use.
+            </summary>
+            <param name="brush">The CompositionBrush in use.</param>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.AlphaMode">
+            <summary>
+            Specifies the way in which an alpha channel affects color channels.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.AlphaMode.Premultiplied">
+            <summary>
+            Provides better transparent effects without a white bloom.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.AlphaMode.Straight">
+            <summary>
+            WPF default handling of alpha channel during transparent blending.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.CacheMode">
+            <summary>
+            Indicates the cache mode to use when loading a Win2D image
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.CacheMode.Default">
+            <summary>
+            The default behavior, the cache is enabled
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.CacheMode.Overwrite">
+            <summary>
+            Reload the target image and overwrite the cached entry, if it exists
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.CacheMode.Disabled">
+            <summary>
+            The cache is disabled and new images are always reloaded
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.DpiMode">
+            <summary>
+            Indicates the DPI mode to use to load an image
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.DpiMode.UseSourceDpi">
+            <summary>
+            Uses the original DPI settings of the loaded image
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.DpiMode.Default96Dpi">
+            <summary>
+            Uses the default value of 96 DPI
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.DpiMode.DisplayDpi">
+            <summary>
+            Overrides the image DPI settings with the current screen DPI value
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.DpiMode.DisplayDpiWith96AsLowerBound">
+            <summary>
+            Overrides the image DPI settings with the current screen DPI value and ensures the resulting value is at least 96
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.ImageBlendMode">
+            <summary>
+            Blend mode to use when compositing effects.
+            See http://microsoft.github.io/Win2D/html/T_Microsoft_Graphics_Canvas_Effects_BlendEffectMode.htm for details.
+            Dissolve is not supported.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.ImageBlendMode.Hue">
+            <summary>
+            Hue blend mode.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.ImageBlendMode.Saturation">
+            <summary>
+            Saturation blend mode.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.ImageBlendMode.Color">
+            <summary>
+            Color blend mode.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.ImageBlendMode.Luminosity">
+            <summary>
+            Luminosity blend mode.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.Placement">
+            <summary>
+            An enum used to modify the default placement of the input IGraphicsEffectSource instance in a blend operation
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.Placement.Foreground">
+            <summary>
+            The instance used to call the blend method is placed on top of the other
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.Placement.Background">
+            <summary>
+            The instance used to call the blend method is placed behind the other
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.InnerContentClipMode">
+            <summary>
+            The method that each instance of <see cref="AttachedCardShadow"/> uses when clipping its inner content.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.InnerContentClipMode.None">
+            <summary>
+            Do not clip inner content.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.InnerContentClipMode.CompositionMaskBrush">
+            <summary>
+            Use <see cref="Windows.UI.Composition.CompositionMaskBrush"/> to clip inner content.
+            </summary>
+            <remarks>
+            This mode has better performance than <see cref="CompositionGeometricClip"/>.
+            </remarks>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Media.InnerContentClipMode.CompositionGeometricClip">
+            <summary>
+            Use <see cref="Windows.UI.Composition.CompositionGeometricClip"/> to clip inner content.
+            </summary>
+            <remarks>
+            Content clipped in this mode will have smoother corners than when using <see cref="CompositionMaskBrush"/>.
+            </remarks>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder">
+            <summary>
+            A class that allows to build custom effects pipelines and create CompositionBrush instances from them
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.#ctor">
+            <summary>
+            Initializes a new instance of the PipelineBuilder class.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.FromBackdrop">
+            <summary>
+            Starts a new PipelineBuilder pipeline from the CompositionBrush returned by Compositor.CreateBackdropBrush
+            </summary>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.FromColor(Windows.UI.Color)">
+            <summary>
+            Starts a new PipelineBuilder pipeline from a solid CompositionBrush with the specified color
+            </summary>
+            <param name="color">The desired color for the initial CompositionBrush</param>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.FromImage(System.Uri,XamlToolkit.WinUI.Media.DpiMode,XamlToolkit.WinUI.Media.CacheMode)">
+            <summary>
+            Starts a new PipelineBuilder pipeline from a Win2D image
+            </summary>
+            <param name="uri">The path for the image to load</param>
+            <param name="dpiMode">Indicates the desired DPI mode to use when loading the image</param>
+            <param name="cacheMode">The cache mode to use to load the image</param>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.FromTiles(System.Uri,XamlToolkit.WinUI.Media.DpiMode,XamlToolkit.WinUI.Media.CacheMode)">
+            <summary>
+            Starts a new PipelineBuilder pipeline from a Win2D image tiled to cover the available space
+            </summary>
+            <param name="uri">The path for the image to load</param>
+            <param name="dpiMode">Indicates the desired DPI mode to use when loading the image</param>
+            <param name="cacheMode">The cache mode to use to load the image</param>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Blur(System.Single)">
+            <summary>
+            Adds a new GaussianBlurEffect to the current pipeline
+            </summary>
+            <param name="blur">The blur amount to apply</param>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Blur(System.Single,System.String@)">
+            <summary>
+            Adds a new <see cref="GaussianBlurEffect"/> to the current pipeline
+            </summary>
+            <param name="blur">The blur amount to apply</param>
+            <param name="mode">The <see cref="EffectBorderMode"/> parameter for the effect, defaults to <see cref="EffectBorderMode.Hard"/></param>
+            <param name="optimization">The <see cref="EffectOptimization"/> parameter to use, defaults to <see cref="EffectOptimization.Balanced"/></param>
+            <returns>A new <see cref="PipelineBuilder"/> instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Saturation(System.Single)">
+            <summary>
+            Adds a new SaturationEffect to the current pipeline
+            </summary>
+            <param name="saturation">The saturation amount for the new effect (should be in the [0, 1] range)</param>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Saturation(System.Single,System.String@)">
+            <summary>
+            Adds a new <see cref="CanvasSaturationEffect"/> to the current pipeline
+            </summary>
+            <param name="saturation">The saturation amount for the new effect (should be in the [0, 1] range)</param>
+            <returns>A new <see cref="PipelineBuilder"/> instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Sepia(System.Single)">
+            <summary>
+            Adds a new SepiaEffect to the current pipeline
+            </summary>
+            <param name="intensity">The sepia effect intensity for the new effect</param>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Sepia(System.Single,System.String@)">
+            <summary>
+            Adds a new <see cref="CanvasSepiaEffect"/> to the current pipeline
+            </summary>
+            <param name="intensity">The sepia effect intensity for the new effect</param>
+            <returns>A new <see cref="PipelineBuilder"/> instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Opacity(System.Single)">
+            <summary>
+            Adds a new OpacityEffect to the current pipeline
+            </summary>
+            <param name="opacity">The opacity value to apply to the pipeline</param>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Opacity(System.Single,System.String@)">
+            <summary>
+            Adds a new <see cref="CanvasOpacityEffect"/> to the current pipeline
+            </summary>
+            <param name="opacity">The opacity value to apply to the pipeline</param>
+            <returns>A new <see cref="PipelineBuilder"/> instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Exposure(System.Single)">
+            <summary>
+            Applies an exposure effect on the current pipeline
+            </summary>
+            <param name="amount">The amount of exposure to apply over the current effect (should be in the [-2, 2] range)</param>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Exposure(System.Single,System.String@)">
+            <summary>
+            Applies an exposure effect on the current pipeline
+            </summary>
+            <param name="amount">The amount of exposure to apply over the current effect (should be in the [-2, 2] range)</param>
+            <returns>A new <see cref="PipelineBuilder"/> instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.HueRotation(System.Single)">
+            <summary>
+            Applies a hue rotation effect on the current pipeline
+            </summary>
+            <param name="angle">The angle to rotate the hue, in radians</param>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.HueRotation(System.Single,System.String@)">
+            <summary>
+            Applies a hue rotation effect on the current pipeline
+            </summary>
+            <param name="angle">The angle to rotate the hue, in radians</param>
+            <returns>A new <see cref="PipelineBuilder"/> instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Tint(Windows.UI.Color)">
+            <summary>
+            Applies a tint effect on the current pipeline
+            </summary>
+            <param name="color">The color to use</param>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Tint(Windows.UI.Color,System.String@)">
+            <summary>
+            Applies a tint effect on the current pipeline
+            </summary>
+            <param name="color">The color to use</param>
+            <returns>A new <see cref="PipelineBuilder"/> instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.TemperatureAndTint(System.Single,System.Single)">
+            <summary>
+            Applies a temperature and tint effect on the current pipeline
+            </summary>
+            <param name="temperature">The temperature value to use (should be in the [-1, 1] range)</param>
+            <param name="tint">The tint value to use (should be in the [-1, 1] range)</param>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Shade(Windows.UI.Color,System.Single)">
+            <summary>
+            Applies a shade effect on the current pipeline
+            </summary>
+            <param name="color">The color to use</param>
+            <param name="mix">The amount of mix to apply over the current effect (must be in the [0, 1] range)</param>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.LuminanceToAlpha">
+            <summary>
+            Applies a luminance to alpha effect on the current pipeline
+            </summary>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Invert">
+            <summary>
+            Applies an invert effect on the current pipeline
+            </summary>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Grayscale">
+            <summary>
+            Applies a grayscale on the current pipeline
+            </summary>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.Blend(XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder,Microsoft.Graphics.Canvas.Effects.BlendEffectMode,XamlToolkit.WinUI.Media.Placement)">
+            <summary>
+            Blends two pipelines using a BlendEffect instance with the specified mode
+            </summary>
+            <param name="pipeline">The second PipelineBuilder instance to blend</param>
+            <param name="mode">The desired BlendEffectMode to use to blend the input pipelines</param>
+            <param name="placement">The placement to use with the two input pipelines (the default is Foreground)</param>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.CrossFade(XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder,System.Single)">
+            <summary>
+            Cross fades two pipelines using a CrossFadeEffect instance
+            </summary>
+            <param name="pipeline">The second PipelineBuilder instance to cross fade</param>
+            <param name="factor">The cross fade factor to blend the input effects (default is 0.5, must be in the [0, 1] range)</param>
+            <returns>A new PipelineBuilder instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.CrossFade(XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder,System.Single,System.String@)">
+            <summary>
+            Cross fades two pipelines using an <see cref="CanvasCrossFadeEffect"/> instance
+            </summary>
+            <param name="pipeline">The second <see cref="PipelineBuilder"/> instance to cross fade</param>
+            <param name="factor">The cross fade factor to blend the input effects (should be in the [0, 1] range)</param>
+            <param name="target">The target property to animate the resulting effect.</param>
+            <returns>A new <see cref="PipelineBuilder"/> instance to use to keep adding new effects</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.BuildAsync">
+            <summary>
+            Builds a CompositionBrush instance from the current effects pipeline
+            </summary>
+            <returns>A task that returns the final CompositionBrush instance to use</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.AttachAsync(Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Builds the current pipeline and creates a <see cref="SpriteVisual"/> that is applied to the input <see cref="UIElement"/>
+            </summary>
+            <param name="target">The target <see cref="UIElement"/> to apply the brush to</param>
+            <param name="reference">An optional <see cref="UIElement"/> to use to bind the size of the created brush</param>
+            <returns>A <see cref="Task{T}"/> that returns the final <see cref="SpriteVisual"/> instance to use</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder.AsBrush">
+            <summary>
+            Creates a new <see cref="XamlCompositionBrush"/> from the current effects pipeline
+            </summary>
+            <returns>A <see cref="XamlCompositionBrush"/> instance ready to be displayed</returns>
+        </member>
+    </members>
+</doc>

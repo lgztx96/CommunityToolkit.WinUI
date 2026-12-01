@@ -1,0 +1,1813 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <assembly>
+        <name>XamlToolkit.Labs.WinUI.Interop</name>
+    </assembly>
+    <members>
+        <member name="T:XamlToolkit.Labs.WinUI.Adorner">
+            <summary>
+            A class which represents a <see cref="FrameworkElement"/> that decorates a <see cref="UIElement"/>.
+            </summary>
+            <remarks>
+            An adorner is a custom element which is bound to a specific <see cref="UIElement"/> and can
+            provide additional visual cues to the user. Adorners are rendered in an
+            <see cref="AdornerLayer"/>, a special layer that is on top of the adorned element or a collection
+            of adorned elements. Rendering of an adorner is independent of the UIElement it is bound to. An
+            adorner is typically positioned relative to the element it is bound to based on the upper-left 
+            coordinate origin of the adorned element.
+
+            Note: The parent of an <see cref="Adorner"/> is always an <see cref="AdornerLayer"/> and not the element being adorned.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.Adorner.#ctor">
+            <summary>
+            Constructs a new instance of <see cref="Adorner"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Adorner.AdornedElement">
+            <summary>
+            Gets the element being adorned by this <see cref="Adorner"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.Adorner.OnAttached">
+            <summary>
+            Called after the <see cref="Adorner"/> is attached to the <see cref="AdornedElement"/>.
+            </summary>
+            <remarks>
+            Override this method in a subclass to initiate functionality of the <see cref="Adorner"/>.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.Adorner.OnDetaching">
+            <summary>
+            Called when the <see cref="Adorner"/> is being detached from the <see cref="AdornedElement"/>.
+            </summary>
+            <remarks>
+            Override this method to unhook functionality from the <see cref="AdornedElement"/>.
+            </remarks>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.AdornerDecorator">
+            <summary>
+            Helper class to hold content with an <see cref="AdornerLayer"/>. Use this to wrap another <see cref="UIElement"/> and direct where the <see cref="AdornerLayer"/> should sit. This class is helpful to constrain the <see cref="AdornerLayer"/> or in cases where an appropriate location for the layer can't be automatically determined.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.AdornerDecorator.#ctor">
+            <summary>
+            Constructs a new instance of <see cref="AdornerDecorator"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.AdornerDecorator.Child">
+            <summary>
+            Gets or sets the single child element of the <see cref="AdornerDecorator"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.AdornerDecorator.ChildProperty">
+            <summary>Identifies the Child dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.AdornerLayer">
+            <summary>
+            An adornment layer which can hold content to show on top of other components.
+            If none is specified, one will be injected into your app content for you.
+            If a suitable location can't be automatically found, you can also use an
+            <see cref="AdornerDecorator"/> to specify where the <see cref="AdornerLayer"/> should be placed.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.AdornerLayer.#ctor">
+            <summary>
+            Constructs a new instance of <see cref="AdornerLayer"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.AdornerLayer.XamlProperty">
+            <summary>
+            Identifies the Xaml Attached Property.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.AdornerLayer.GetXaml(Microsoft.UI.Xaml.FrameworkElement)">
+            <summary>
+            Gets the <see cref="XamlProperty"/> of a <see cref="FrameworkElement"/>. Use this to retrieve any attached <see cref="UIElement"/> adorner from another <see cref="FrameworkElement"/>.
+            </summary>
+            <param name="obj">The <see cref="FrameworkElement"/> to retrieve the adorner from.</param>
+            <returns>The <see cref="UIElement"/> attached as an adorner.</returns>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.AdornerLayer.SetXaml(Microsoft.UI.Xaml.FrameworkElement,Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Sets the <see cref="XamlProperty"/> of a <see cref="FrameworkElement"/>. Use this to attach any <see cref="UIElement"/> as an adorner to another <see cref="FrameworkElement"/>. Requires that an <see cref="AdornerLayer"/> is available in the visual tree above the adorned element.
+            </summary>
+            <param name="obj">The <see cref="FrameworkElement"/> to adorn.</param>
+            <param name="value">The <see cref="UIElement"/> to attach as an adorner.</param>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.AdornerLayer.GetAdornerLayerAsync(Microsoft.UI.Xaml.FrameworkElement)">
+            <summary>
+            Retrieves the closest (or creates an) <see cref="AdornerLayer"/> for the given element. If awaited, the retrieved adorner layer is guaranteed to be loaded. This is to assist adorners with being able to be positioned in relation to the loaded element.
+            There may be multiple <see cref="AdornerLayer"/>s within an application, as each <see cref="ScrollViewer"/> should have one to enable relational scrolling along content that may be outside of the viewport.
+            </summary>
+            <param name="adornedElement">Element to adorn.</param>
+            <returns>Loaded <see cref="AdornerLayer"/> responsible for that element.</returns>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.ResizeElementAdorner">
+            <summary>
+            An <see cref="Adorner"/> that will allow a user to resize the adorned element.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ResizeElementAdorner.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ResizeElementAdorner"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ResizeElementAdorner.AdornedElement">
+            <summary>Gets the value of the AdornedElement property.</summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.ResizeThumb">
+            <summary>
+            A simple Thumb control which can be manipulated in multiple directions to assist with resize scenarios.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ResizeThumb.#ctor">
+            <summary>Initializes a new instance of the ResizeThumb class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ResizeThumb.Direction">
+            <summary>
+            Gets or sets how the <see cref="ResizeThumb"/> should behave and manipulate it target element. Will automatically set the required <see cref="Cursor"/> and <see cref="UIElement.ManipulationMode"/> values.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ResizeThumb.DirectionProperty">
+            <summary>
+            Identifies the <see cref="ResizeDirection"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ResizeThumb.PositionMode">
+            <summary>
+            Gets or sets how the <see cref="ResizeThumb"/> should resize its target element.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ResizeThumb.PositionModeProperty">
+            <summary>
+            Identifies the <see cref="PositionMode"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ResizeThumb.Cursor">
+            <summary>
+            Gets or sets the cursor which should be displayed when the mouse is over this thumb. If unset, will automatically be set based on 
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ResizeThumb.CursorProperty">
+            <summary>
+            Identifies the <see cref="Cursor"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ResizeThumb.TargetControl">
+            <summary>
+            Gets or sets the control that the <see cref="ResizeThumb"/> is resizing. Be default, this will be the visual ancestor of the <see cref="ResizeThumb"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ResizeThumb.TargetControlProperty">
+            <summary>
+            Identifies the <see cref="TargetControl"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ResizeThumb.DragIncrement">
+            <summary>
+            Gets or sets the incremental amount of change for dragging with the mouse or touch of a sizer control. Effectively a snapping increment for changes. The default is 1.
+            </summary>
+            <example>
+            For instance, if the DragIncrement is set to 16. Then when a component is resized with the sizer, it will only increase or decrease in size in that increment. I.e. -16, 0, 16, 32, 48, etc...
+            </example>
+            <remarks>
+            TODO: (Need to figure out how keyboard input works and if handled here or by adorner, or both) This value is independent of the KeyboardIncrement property. If you need to provide consistent snapping when moving regardless of input device, set these properties to the same value.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ResizeThumb.DragIncrementProperty">
+            <summary>
+            Identifies the <see cref="DragIncrement"/> dependency property.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.ResizeThumb.TargetControlResized">
+            <summary>Occurs when the TargetControlResized event is raised.</summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.CanvasLayout.#ctor">
+            <summary>Initializes a new instance of the CanvasLayout class.</summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.CanvasView">
+            <summary>
+            <see cref="CanvasView"/> is an <see cref="ItemsControl"/> which uses a <see cref="Canvas"/> for the layout of its items.
+            It which provides built-in support for presenting a collection of items bound to specific coordinates 
+            and <see cref="UIElement.ManipulationMode"/> support of those items.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.CanvasView.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="CanvasView"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.ColorPaletteSampler">
+            <summary>
+            A resource that can be used to extract color palettes out of any <see cref="UIElement"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ColorPaletteSampler.#ctor">
+            <summary>
+            Initialize an instance of the <see cref="ColorPaletteSampler"/> class.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ColorPaletteSampler.UpdatePaletteAsync">
+            <summary>
+            Updates the <see cref="Palette"/> and <see cref="PaletteSelectors"/> by sampling the <see cref="Source"/> element.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.ColorPaletteSampler.PaletteUpdated">
+            <summary>
+            An event fired when the <see cref="Palette"/> and <see cref="PaletteSelectors"/> are updated.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ColorPaletteSampler.Source">
+            <summary>
+            Gets or sets the <see cref="ColorSource"/> for the color palette.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ColorPaletteSampler.SourceProperty">
+            <summary>
+            Gets the <see cref="DependencyProperty"/> for the <see cref="Source"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ColorPaletteSampler.PaletteSelectors">
+            <summary>
+            The list of <see cref="ColorPaletteSelector"/> to update when the <see cref="Source"/> is set or changed.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ColorPaletteSampler.Palette">
+            <summary>
+            Gets the set of <see cref="PaletteColor"/> extracted on last update.
+            </summary>
+            <remarks>
+            The palette is the set of colors extracted from the <see cref="Source"/> element, and
+            the fraction of the image that each <see cref="PaletteColor"/> covers.
+            </remarks>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.ColorSource">
+            <summary>
+            A base class for a color data source in the <see cref="ColorPaletteSampler"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ColorSource.#ctor">
+            <summary>Initializes a new instance of the ColorSource class.</summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.ColorSource.SourceUpdated">
+            <summary>
+            An event invoked when the source pixels changed.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ColorSource.GetPixelDataAsync(System.Int32)">
+            <summary>
+            Retreives the pixels from the source as a stream
+            </summary>
+            <param name="requestedSamples">The number of samples requested by the <see cref="ColorPaletteSampler"/>.</param>
+            <returns>A stream of pixels in rgba format.</returns>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.StreamColorSource">
+            <summary>
+            A <see cref="ColorSource"/> that uses a <see cref="Stream"/> directly as a source.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.StreamColorSource.#ctor">
+            <summary>Initializes a new instance of the StreamColorSource class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.StreamColorSource.Source">
+            <summary>
+            Gets or sets the <see cref="UIElement"/> source sampled for a color palette.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.StreamColorSource.SourceProperty">
+            <summary>
+            Gets the <see cref="DependencyProperty"/> for the <see cref="Source"/> property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.UIColorSource">
+            <summary>
+            A <see cref="ColorSource"/> that gets pixel data from a <see cref="UIElement"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.UIColorSource.#ctor">
+            <summary>Initializes a new instance of the UIColorSource class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.UIColorSource.Source">
+            <summary>
+            Gets or sets the <see cref="UIElement"/> source sampled for a color palette.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.UIColorSource.SourceProperty">
+            <summary>
+            Gets the <see cref="DependencyProperty"/> for the <see cref="Source"/> property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.UrlColorSource">
+            <summary>
+            A <see cref="ColorSource"/> that that loads pixel data from a url.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.UrlColorSource.#ctor">
+            <summary>Initializes a new instance of the UrlColorSource class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.UrlColorSource.Source">
+            <summary>
+            Gets or sets the url source sampled for a color palette.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.UrlColorSource.SourceProperty">
+            <summary>
+            Gets the <see cref="DependencyProperty"/> for the <see cref="Source"/> property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.ContrastHelper">
+            <summary>
+            A class that provides attached properties for contrast analysis and adjustment.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ContrastHelper.GetOpponent(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Gets the opponent color to compare against.
+            </summary>
+            <returns>The opponent color.</returns>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ContrastHelper.SetOpponent(Microsoft.UI.Xaml.DependencyObject,Windows.UI.Color)">
+            <summary>
+            Sets the opponent color to compare against.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ContrastHelper.OpponentProperty">
+            <summary>
+            An attached property that defines the color to compare against.
+            </summary>
+            <remarks>
+            This property can be attached to any <see cref="TextBlock"/> or <see cref="Control"/>
+            to update their <see cref="TextBlock.Foreground"/> or <see cref="Control.Foreground"/>.
+            If the original Foreground is not a <see cref="SolidColorBrush"/>, it will always apply contrast.
+            It can also be attached to any <see cref="SolidColorBrush"/> to update the <see cref="SolidColorBrush.Color"/>.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ContrastHelper.GetMinRatio(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Gets the minimum acceptable contrast ratio against the opponent color.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ContrastHelper.SetMinRatio(Microsoft.UI.Xaml.DependencyObject,System.Double)">
+            <summary>
+            Sets the minimum acceptable contrast ratio against the opponent color.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ContrastHelper.MinRatioProperty">
+            <summary>
+            An attached property that defines the minimum acceptable contrast ratio against the opponent color.
+            </summary>
+            <remarks>
+            Range: 1 to 21 (inclusive). Default is 21 (maximum contrast).
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ContrastHelper.GetContrastRatio(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Gets the calculated contrast ratio compared to the actual foreground color.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ContrastHelper.SetContrastRatio(Microsoft.UI.Xaml.DependencyObject,System.Double)">
+            <summary>
+            Sets the calculated contrast ratio compared to the actual foreground color.
+            </summary>
+            <remarks>
+            This must be provided for binding, but should be treated as if it were private.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ContrastHelper.ContrastRatioProperty">
+            <summary>
+            An attached property for binding to the calculated contrast ratio
+            compared to the actual foreground color.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ContrastHelper.GetOriginalColor(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Gets the original color before adjustment for contrast.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ContrastHelper.SetOriginalColor(Microsoft.UI.Xaml.DependencyObject,Windows.UI.Color)">
+            <summary>
+            Sets the original color before adjustment for contrast.
+            </summary>
+            <remarks>
+            This must be provided for binding, but should be treated as if it were private.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ContrastHelper.OriginalColorProperty">
+            <summary>
+            An attached property that records the original color before adjusting for contrast.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ContrastHelper.GetOriginalContrastRatio(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Gets the calculated contrast ratio compared to the original foreground color.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ContrastHelper.SetOriginalContrastRatio(Microsoft.UI.Xaml.DependencyObject,System.Double)">
+            <summary>
+            Sets the calculated contrast ratio compared to the original foreground color.
+            </summary>
+            <remarks>
+            This must be provided for binding, but should be treated as if it were private.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ContrastHelper.OriginalContrastRatioProperty">
+            <summary>
+            An attached property for binding to the calculated contrast ratio
+            compared to the original color.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.AccentColorPaletteSelector">
+            <summary>
+            A <see cref="ColorPaletteSelector"/> based on the three most "colorful" colors.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.AccentColorPaletteSelector.#ctor">
+            <summary>Initializes a new instance of the AccentColorPaletteSelector class.</summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.BaseColorPaletteSelector">
+            <summary>
+            A <see cref="ColorPaletteSelector"/> based on the least "colorful" color.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.BaseColorPaletteSelector.#ctor">
+            <summary>Initializes a new instance of the BaseColorPaletteSelector class.</summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.ColorPaletteSelector">
+            <summary>
+            A base class for selecting colors from a palette extracted by the <see cref="ColorPaletteSampler"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ColorPaletteSelector.#ctor">
+            <summary>Initializes a new instance of the ColorPaletteSelector class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ColorPaletteSelector.SelectedColors">
+            <summary>
+            Gets the list of colors selected from the palette.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ColorPaletteSelector.SelectedColorsProperty">
+            <summary>
+            An attached property that defines the <see cref="IList{Color}"/> of colors selected from the palette.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ColorPaletteSelector.MinColorCount">
+            <summary>
+            Gets or sets the minimum number of colors permitted to select from the palette.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ColorPaletteSelector.MinColorCountProperty">
+            <summary>
+            An attached property that defines the minimum number of colors permitted to select from the palette.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ColorPaletteSelector.SelectColors(System.Collections.Generic.IEnumerable{XamlToolkit.Labs.WinUI.PaletteColor})">
+            <summary>
+            Selects a set of colors from a palette to create a sub-group.
+            </summary>
+            <param name="palette">The color info extracted by the <see cref="ColorPaletteSampler"/>.</param>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.ColorWeightPaletteSelector">
+            <summary>
+            A <see cref="ColorPaletteSelector"/> based on the three most prominent colors.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ColorWeightPaletteSelector.#ctor">
+            <summary>Initializes a new instance of the ColorWeightPaletteSelector class.</summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.DataColumn">
+            <summary>
+            Represents a <see cref="DataTable"/> column.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.DataColumn.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="DataColumn"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.DataColumn.CanResize">
+            <summary>
+            Gets or sets whether the column can be resized by the user.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.DataColumn.CanResizeProperty">
+            <summary>
+            Identifies the <see cref="CanResize"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.DataColumn.DesiredWidth">
+            <summary>
+            Gets or sets the desired width of the column upon initialization. Defaults to a <see cref="GridLength"/> of 1 <see cref="GridUnitType.Star"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.DataColumn.DesiredWidthProperty">
+            <summary>
+            Identifies the <see cref="DesiredWidth"/> property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.DataRow">
+            <summary>
+            Represents a <see cref="DataTable"/> row.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.DataRow.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="DataRow"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.DataTable">
+            <summary>
+            A <see cref="DataTable"/> is a <see cref="Panel"/> which lays out <see cref="DataColumn"/>s based on
+            their configured properties (akin to <see cref="ColumnDefinition"/>); similar to a <see cref="Grid"/> with a single row.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.DataTable.#ctor">
+            <summary>Initializes a new instance of the DataTable class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.DataTable.ColumnSpacing">
+            <summary>
+            Gets or sets the amount of space to place between columns within the table.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.DataTable.ColumnSpacingProperty">
+            <summary>
+            Gets the <see cref="ColumnSpacing"/> <see cref="DependencyProperty"/>.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.GradientSlider">
+            <summary>
+            A slider for gradient color input.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.GradientSlider.#ctor">
+            <summary>
+            Creates a new instance of the <see cref="GradientSlider"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.GradientSlider.GradientStops">
+            <summary>
+            Gets or sets the <see cref="GradientStopCollection"/> being modified by the <see cref="GradientSlider"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.GradientSlider.GradientStopsProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="GradientStops"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.GradientSlider.IsAddStopsEnabled">
+            <summary>
+            Gets or sets whether or not the user can add new stops.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.GradientSlider.IsAddStopsEnabledProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="GradientStops"/> property.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.GradientSlider.ThumbDragStarted">
+            <summary>
+            Event raised when a thumb starts being dragged.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.GradientSlider.ThumbDragCompleted">
+            <summary>
+            Event raised when a thumb ends being dragged.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.GradientSlider.ValueChanged">
+            <summary>
+            Event raised when the gradient's value changes.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.GradientSlider.Refresh">
+            <summary>
+            Explicitly reloads the thumbs for the current <see cref="GradientStopCollection"/>.
+            </summary>
+            <remarks>
+            This method must be used if a <see cref="GradientStop"/> is added or removed from the collection externally.
+            It need not be used when a <see cref="GradientStop.Color"/> or <see cref="GradientStop.Offset"/> is modified, as those changes are automatically observed.
+            See <see href="https://github.com/CommunityToolkit/Labs-Windows/issues/796"/> for more details.
+            </remarks>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.GradientSliderThumb">
+            <summary>
+            A thumb for adjusting a <see cref="Microsoft.UI.Xaml.Media.GradientStop"/> in a <see cref="GradientSlider"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.GradientSliderThumb.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="GradientSliderThumb"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.GradientSliderThumb.GradientStop">
+            <summary>
+            Gets or sets the <see cref="GradientStop"/> the thumb controls.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.GradientSliderThumb.GradientStopProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="GradientStop"/> property.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.GradientSliderThumb.DragStarted">
+            <summary>
+            Fires when the <see cref="GradientSliderThumb"/> captures the pointer.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.GradientSliderThumb.DragDelta">
+            <summary>
+            Fires as the <see cref="GradientSliderThumb"/> is moved while capturing the pointer.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.GradientSliderThumb.DragCompleted">
+            <summary>
+            Fires when the <see cref="GradientSliderThumb"/> releases the captured pointer.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.Marquee">
+            <summary>
+            A Control that displays Text in a Marquee style.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.Marquee.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="Marquee"/> class.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.Marquee.StartMarquee">
+            <summary>
+            Begins the Marquee animation if not running or resumes if paused.
+            </summary>
+            <exception cref="InvalidOperationException">Thrown when template parts are not supplied.</exception>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.Marquee.RestartMarquee">
+            <summary>
+            Restarts the Marquee from the start of the animation regardless of current state.
+            </summary>
+            <remarks>
+            <see cref="MarqueeStarted"/> will not be raised if the marquee was already active.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.Marquee.ResumeMarquee">
+            <summary>
+            Resumes the Marquee animation if paused.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.Marquee.PauseMarquee">
+            <summary>
+            Pauses the Marquee animation.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.Marquee.StopMarquee">
+            <summary>
+            Stops the Marquee animation.
+            </summary>
+            <exception cref="InvalidOperationException">Thrown when template parts are not supplied.</exception>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.Marquee.MarqueeStarted">
+            <summary>
+            Event raised when the Marquee begins scrolling.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.Marquee.MarqueeStopped">
+            <summary>
+            Event raised when the Marquee is stopped manually or completed.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.Marquee.MarqueeResumed">
+            <summary>
+            Event raised when the Marquee is resumed from a pause.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.Marquee.MarqueePaused">
+            <summary>
+            Event raised when the Marquee is paused.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.Marquee.MarqueeCompleted">
+            <summary>
+            Event raised when the Marquee completes scrolling.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Marquee.AutoPlay">
+            <summary>
+            Gets or sets whether or not the Marquee plays immediately upon loading or updating a property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Marquee.AutoPlayProperty">
+            <summary>Identifies the AutoPlay dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Marquee.Speed">
+            <summary>
+            Gets or sets the speed the text moves in the Marquee.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Marquee.SpeedProperty">
+            <summary>Identifies the Speed dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Marquee.RepeatBehavior">
+            <summary>
+            Gets or sets a value indicating whether or not the marquee scroll repeats.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Marquee.RepeatBehaviorProperty">
+            <summary>Identifies the RepeatBehavior dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Marquee.Behavior">
+            <summary>
+            Gets or sets the marquee behavior.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Marquee.BehaviorProperty">
+            <summary>Identifies the Behavior dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Marquee.Direction">
+            <summary>
+            Gets or sets a value indicating whether or not the marquee text wraps.
+            </summary>
+            <remarks>
+            Wrapping text won't scroll if the text can already fit in the screen.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Marquee.DirectionProperty">
+            <summary>Identifies the Direction dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.OpacityMaskView">
+            <summary>
+            A control that applies an opacity mask to its content.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.OpacityMaskView.#ctor">
+            <summary>
+            Creates a new instance of the <see cref="OpacityMaskView"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.OpacityMaskView.OpacityMask">
+            <summary>
+            Gets or sets a <see cref="UIElement"/> as the opacity mask that is applied to alpha-channel masking for the rendered content of the content.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.OpacityMaskView.OpacityMaskProperty">
+            <summary>
+            Identifies the <see cref="OpacityMask"/> property.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.DoubleVector.#ctor">
+            <summary>Initializes a new instance of the DoubleVector class.</summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.DoubleVector.#ctor(System.Collections.Generic.IEnumerable{System.Double})">
+            <summary>Initializes a new instance of the DoubleVector class.</summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.DoubleVector.CreateFromString(System.String)">
+            <summary>
+            Create a <see cref="DoubleVector"/> from the <paramref name="value"/> string.
+            </summary>
+            <param name="value">The list of doubles separated by ','.</param>
+            <returns>A <see cref="DoubleVector"/> instance with the content of <paramref name="value"/>.</returns>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.Ribbon">
+            <summary>
+            An Office like Ribbon control which displays groups of commands. If there is not enough space to display all the groups,
+            some of them can be collapsed based on a priority order.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.Ribbon.#ctor">
+            <summary>Initializes a new instance of the Ribbon class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Ribbon.ScrollStep">
+            <summary>
+            Gets or sets the amount to add or remove from the current scroll position.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Ribbon.ScrollStepProperty">
+            <summary>
+            The DP to store the <see cref="ScrollStep"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Ribbon.OptionsFlyout">
+            <summary>
+            Gets or sets the flyout to display when the user clicks on the ribbon options button.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Ribbon.OptionsFlyoutProperty">
+            <summary>
+            The DP to store the <see cref="OptionsFlyout"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Ribbon.OptionsAccessibleName">
+            <summary>
+            Gets or sets the accessible name for the options button.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Ribbon.OptionsAccessibleNameProperty">
+            <summary>
+            The DP to store the <see cref="OptionsAccessibleName"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Ribbon.OptionsAccessKey">
+            <summary>
+            Gets or sets the access key to set on the options flyout button.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Ribbon.OptionsAccessKeyProperty">
+            <summary>
+            The DP to store the <see cref="OptionsAccessKey"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Ribbon.Items">
+            <summary>Gets the value of the Items property.</summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.RibbonCollapsibleGroup">
+            <summary>
+            A group which can be collapsed if its content does not fit in the <see cref="Ribbon"/>'s available space.
+            If the content does not fit, the group will display a single button. Clicking on this button will open
+            a flyout containing the group's content.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.RibbonCollapsibleGroup.#ctor">
+            <summary>Initializes a new instance of the RibbonCollapsibleGroup class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonCollapsibleGroup.IconSource">
+            <summary>
+            The group icon. It will only be displayed when the group is in the collapsed state.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonCollapsibleGroup.IconSourceProperty">
+            <summary>
+            The DP to store the <see cref="IconSource"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonCollapsibleGroup.State">
+            <summary>
+            The state of the group.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonCollapsibleGroup.StateProperty">
+            <summary>
+            The DP to store the <see cref="State"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonCollapsibleGroup.AutoCloseFlyout">
+            <summary>
+            True to automatically close the overflow flyout if one interactive element is clicked.
+            Note that the logic to detect the click is very basic. It will request the flyout to close
+            for all the handled pointer released events. It assumes that if the pointer has been handled
+            something reacted to it. It works well for buttons or check boxes but does not work for text
+            or combo boxes.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonCollapsibleGroup.AutoCloseFlyoutProperty">
+            <summary>
+            The DP to store the <see cref="AutoCloseFlyout"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonCollapsibleGroup.Priority">
+            <summary>
+            The priority of the group.
+            The group with the lower priority will be the first one to be collapsed.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonCollapsibleGroup.PriorityProperty">
+            <summary>
+            The DP to store the <see cref="Priority"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonCollapsibleGroup.CollapsedAccessKey">
+            <summary>
+            The access key to access the collapsed button and open the flyout.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonCollapsibleGroup.CollapsedAccessKeyProperty">
+            <summary>
+            The DP to store the <see cref="CollapsedAccessKey"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonCollapsibleGroup.RequestedWidths">
+            <summary>
+            The list of requested widths for the group.
+            If null or empty, the group will automatically use the size of its content.
+            If set, the group will use the smallest provided width fitting in the ribbon.
+            This is useful if the group contains a variable size control which can adjust
+            its width (like a GridView with several items).
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonCollapsibleGroup.RequestedWidthsProperty">
+            <summary>
+            The DP to store the <see cref="RequestedWidths"/> property value.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.RibbonGroup">
+            <summary>
+            A basic group displayed in a <see cref="Ribbon"/> control.
+            It adds a <see cref="Label"/> to the wrapped <see cref="Content"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.RibbonGroup.#ctor">
+            <summary>Initializes a new instance of the RibbonGroup class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonGroup.ContentProperty">
+            <summary>
+            The DP to store the <see cref="Content"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonGroup.Content">
+            <summary>
+            The content of the group.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonGroup.LabelProperty">
+            <summary>
+            The DP to store the <see cref="Label"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.RibbonGroup.Label">
+            <summary>
+            The label of the group.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.RibbonPanel">
+            <summary>
+            A panel which will set the <see cref="RibbonCollapsibleGroup"/> items in a collapsed state if there is not enough space to render them.
+            It is used by the <see cref="Ribbon"/> control.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.RibbonPanel.#ctor">
+            <summary>Initializes a new instance of the RibbonPanel class.</summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.Shimmer">
+            <summary>
+            A generic shimmer control that can be used to construct a beautiful loading effect.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.Shimmer.#ctor">
+            <summary>Initializes a new instance of the Shimmer class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Shimmer.DurationProperty">
+            <summary>
+            Identifies the <see cref="Duration"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Shimmer.IsActiveProperty">
+            <summary>
+            Identifies the <see cref="IsActive"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Shimmer.Duration">
+            <summary>
+            Gets or sets the animation duration
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.Shimmer.IsActive">
+            <summary>
+            Gets or sets if the animation is playing
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.NavigationViewItemAttach.SelectedIconProperty">
+            <summary>Identifies the SelectedIcon dependency property.</summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.NavigationViewItemAttach.GetSelectedIcon(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>Gets the value of the SelectedIcon property.</summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.NavigationViewItemAttach.SetSelectedIcon(Microsoft.UI.Xaml.DependencyObject,System.Object)">
+            <summary>Sets the value of the SelectedIcon property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.NavigationViewItemAttach.ShowNotificationDotProperty">
+            <summary>Identifies the ShowNotificationDot dependency property.</summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.NavigationViewItemAttach.GetShowNotificationDot(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>Gets the value of the ShowNotificationDot property.</summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.NavigationViewItemAttach.SetShowNotificationDot(Microsoft.UI.Xaml.DependencyObject,System.Boolean)">
+            <summary>Sets the value of the ShowNotificationDot property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.NavigationViewItemAttach.UnselectedIconProperty">
+            <summary>Identifies the UnselectedIcon dependency property.</summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.NavigationViewItemAttach.GetUnselectedIcon(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>Gets the value of the UnselectedIcon property.</summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.NavigationViewItemAttach.SetUnselectedIcon(Microsoft.UI.Xaml.DependencyObject,System.Object)">
+            <summary>Sets the value of the UnselectedIcon property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.NavigationViewItemAttach.StaticIconVisibilityProperty">
+            <summary>Identifies the StaticIconVisibility dependency property.</summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.NavigationViewItemAttach.GetStaticIconVisibility(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>Gets the value of the StaticIconVisibility property.</summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.NavigationViewItemAttach.SetStaticIconVisibility(Microsoft.UI.Xaml.DependencyObject,Microsoft.UI.Xaml.Visibility)">
+            <summary>Sets the value of the StaticIconVisibility property.</summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TokenItem.#ctor">
+            <summary>Initializes a new instance of the TokenItem class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TokenItem.IsRemoveable">
+            <summary>
+            Gets or sets a value indicating whether the tab can be closed by the user with the close button.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TokenItem.IsRemoveableProperty">
+            <summary>
+            Identifies the <see cref="IsRemoveable"/> dependency property.
+            </summary>
+            <returns>The identifier for the <see cref="IsRemoveable"/> dependency property.</returns>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TokenItem.Icon">
+            <summary>
+            Gets or sets the icon.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TokenItem.IconProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="Icon"/> property.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.TokenItem.Removing">
+            <summary>
+            Fired when the Tab's close button is clicked.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.TokenItemRemovingEventArgs">
+            <summary>
+            Event arguments for <see cref="TokenizingTextBox.TokenItemRemoving"/> event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TokenItemRemovingEventArgs.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="TokenItemRemovingEventArgs"/> class.
+            </summary>
+            <param name="item">Item being removed.</param>
+            <param name="tokenItem"><see cref="TokenItem"/> container being closed.</param>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TokenItemRemovingEventArgs.#ctor(System.Object,XamlToolkit.Labs.WinUI.TokenItem)">
+            <summary>
+            Initializes a new instance of the <see cref="TokenItemRemovingEventArgs"/> class.
+            </summary>
+            <param name="item">Item being removed.</param>
+            <param name="tokenItem"><see cref="TokenItem"/> container being closed.</param>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TokenItemRemovingEventArgs.Item">
+            <summary>
+            Gets the Item being closed.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TokenItemRemovingEventArgs.TokenItem">
+            <summary>
+            Gets the Tab being closed.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.TokenView">
+            <summary>
+            This is an controĺ easily visualize tokens, to create filtering experiences.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TokenView.#ctor">
+            <summary>
+            Creates a new instance of the <see cref="TokenView"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TokenView.IsWrapped">
+            <summary>
+            Gets or sets if tokens are wrapped.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TokenView.IsWrappedProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="IsWrapped"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TokenView.CanRemoveTokens">
+            <summary>
+            Gets or sets if tokens can be removed.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TokenView.CanRemoveTokensProperty">
+            <summary>Identifies the CanRemoveTokens dependency property.</summary>
+        </member>
+        <member name="E:XamlToolkit.Labs.WinUI.TokenView.TokenItemRemoving">
+            <summary>Occurs when the TokenItemRemoving event is raised.</summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.ReverseTransitionAction">
+            <summary>
+            An <see cref="IAction"/> implementation that can trigger a target <see cref="TransitionHelper"/> instance.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.ReverseTransitionAction.#ctor">
+            <summary>Initializes a new instance of the ReverseTransitionAction class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ReverseTransitionAction.TransitionProperty">
+            <summary>
+            Identifies the <seealso cref="Transition"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ReverseTransitionAction.Transition">
+            <summary>
+            Gets or sets the linked <see cref="TransitionHelper"/> instance to reverse.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.StartTransitionAction">
+            <summary>
+            An <see cref="IAction"/> implementation that can trigger a target <see cref="TransitionHelper"/> instance.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.StartTransitionAction.#ctor">
+            <summary>Initializes a new instance of the StartTransitionAction class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.StartTransitionAction.TransitionProperty">
+            <summary>
+            Identifies the <seealso cref="Transition"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.StartTransitionAction.Transition">
+            <summary>
+            Gets or sets the linked <see cref="TransitionHelper"/> instance to invoke.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.StartTransitionAction.Source">
+            <summary>
+            Gets or sets the source control of the <seealso cref="Transition"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.StartTransitionAction.Target">
+            <summary>
+            Gets or sets the target control of the <seealso cref="Transition"/>.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.TransitionConfig">
+            <summary>
+            Configuration used for the transition between UI elements.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionConfig.#ctor">
+            <summary>Initializes a new instance of the TransitionConfig class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionConfig.Id">
+            <summary>
+            Gets or sets an id to indicate the target UI elements.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionConfig.ScaleMode">
+            <summary>
+            Gets or sets the scale strategy of the transition.
+            The default value is <see cref="ScaleMode.None"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionConfig.CustomScalingCalculator">
+            <summary>
+            Gets or sets the custom scale calculator.
+            Only works when <see cref="ScaleMode"/> is <see cref="ScaleMode.Custom"/>.
+            If this value is not set, the scale strategy will fall back to <see cref="ScaleMode.None"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionConfig.EnableClipAnimation">
+            <summary>
+            Gets or sets a value indicating whether clip animations are enabled for the target UI elements.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionConfig.NormalizedCenterPoint">
+            <summary>
+            Gets or sets the center point used to calculate the element's translation or scale when animating.
+            Value is normalized with respect to the size of the animated element.
+            For example, a value of (0.0, 0.5) means that this point is at the leftmost point of the element horizontally and the center of the element vertically.
+            The default value is (0, 0).
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionConfig.EasingType">
+            <summary>
+            Gets or sets the easing function type for the transition.
+            If this value is not set, it will fall back to the value in <see cref="TransitionHelper.DefaultEasingType"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionConfig.EasingMode">
+            <summary>
+            Gets or sets the easing function mode for the transition.
+            If this value is not set, it will fall back to the value in <see cref="TransitionHelper.DefaultEasingMode"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionConfig.OpacityTransitionProgressKey">
+            <summary>
+            Gets or sets the key point of opacity transition.
+            The time the keyframe of opacity from 0 to 1 or from 1 to 0 should occur at, expressed as a percentage of the animation duration. The allowed values are from (0, 0) to (1, 1).
+            <see cref="OpacityTransitionProgressKey"/>.X will be used in the animation of the normal direction.
+            <see cref="OpacityTransitionProgressKey"/>.Y will be used in the animation of the reverse direction.
+            If this value is not set, it will fall back to the value in <see cref="TransitionHelper.DefaultOpacityTransitionProgressKey"/>.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.TransitionHelper">
+            <summary>
+            A animation helper that morphs between two controls.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.#ctor">
+            <summary>Initializes a new instance of the TransitionHelper class.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.IdProperty">
+            <summary>
+            Id is used to mark the animation id of UI elements.
+            Two elements of the same id on different controls will be connected by animation.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.GetId(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Get the animation id of the UI element.
+            </summary>
+            <returns>The animation id of the UI element</returns>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.SetId(Microsoft.UI.Xaml.DependencyObject,System.String)">
+            <summary>
+            Set the animation id of the UI element.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.IsIndependentProperty">
+            <summary>
+            IsIndependent is used to mark controls that do not need to be connected by animation, it will disappear/show independently.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.GetIsIndependent(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Get the value indicating whether the UI element is animated independently.
+            </summary>
+            <returns>A bool value indicating whether the UI element needs to be connected by animation.</returns>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.SetIsIndependent(Microsoft.UI.Xaml.DependencyObject,System.Boolean)">
+            <summary>
+            Set the value indicating whether the UI element is animated independently.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.IndependentTranslationProperty">
+            <summary>
+            IsIndependent is used by the show or hide animation for independent or unpaired UI elements.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.GetIndependentTranslation(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Get the translation used by the show or hide animation for independent or unpaired UI elements.
+            </summary>
+            <returns>A bool value indicating whether the UI element needs to be connected by animation.</returns>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.SetIndependentTranslation(Microsoft.UI.Xaml.DependencyObject,System.Nullable{Windows.Foundation.Point})">
+            <summary>
+            Set the translation used by the show or hide animation for independent or unpaired UI elements.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.CoordinatedTargetProperty">
+            <summary>
+            CoordinatedTarget is used to mark the target animation id of coordinated animation.
+            These elements that use coordinated animation will travel alongside the target UI element.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.GetCoordinatedTarget(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Get the target animation id for coordinated animation of the UI element.
+            </summary>
+            <returns>The target animation id for coordinated animation of the UI element.</returns>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.SetCoordinatedTarget(Microsoft.UI.Xaml.DependencyObject,System.String)">
+            <summary>
+            Set the target animation id for coordinated animation of the UI element.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.Source">
+            <summary>
+            Gets or sets the source control.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.Target">
+            <summary>
+            Gets or sets the target control.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.Configs">
+            <summary>
+            Gets or sets transition configurations of UI elements that need to be connected by animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.IsTargetState">
+            <summary>
+            Gets a value indicating whether the source control has been morphed to the target control.
+            The default value is false.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.IsAnimating">
+            <summary>
+            Gets a value indicating whether the source and target controls are animating.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.IsHitTestVisibleWhenAnimating">
+            <summary>
+            Gets or sets a value indicating whether the contained area of the source or target control can return true values for hit testing when animating.
+            The default value is false.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.SourceToggleMethod">
+            <summary>
+            Gets or sets the method of changing the visibility of the source control.
+            The default value is <see cref="VisualStateToggleMethod.ByVisibility"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.TargetToggleMethod">
+            <summary>
+            Gets or sets the method of changing the visibility of the target control.
+            The default value is <see cref="VisualStateToggleMethod.ByVisibility"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.Duration">
+            <summary>
+            Gets or sets the duration of the connected animation between two UI elements.
+            The default value is 600ms.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.ReverseDuration">
+            <summary>
+            Gets or sets the reverse duration of the connected animation between two UI elements.
+            The default value is 600ms.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.InverseEasingFunctionWhenReversing">
+            <summary>
+            Gets or sets a value indicating whether to use the inverse easing function when animating in reverse direction.
+            The default value is true.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.IndependentElementShowDuration">
+            <summary>
+            Gets or sets the duration of the show animation for independent or unpaired UI elements.
+            The default value is 200ms.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.IndependentElementShowDelay">
+            <summary>
+            Gets or sets the delay of the show animation for independent or unpaired UI elements.
+            The default value is 300ms.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.IndependentElementShowInterval">
+            <summary>
+            Gets or sets the interval between the show animations for independent or unpaired UI elements.
+            The default value is 50ms.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.IndependentElementHideDuration">
+            <summary>
+            Gets or sets the duration of the hide animation for independent or unpaired UI elements.
+            The default value is 100ms.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.DefaultEasingType">
+            <summary>
+            Gets or sets the default easing function type for the transition.
+            The default value is <see cref="EasingType.Default"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.DefaultEasingMode">
+            <summary>
+            Gets or sets the default easing function mode for the transition.
+            The default value is <see cref="EasingMode.EaseInOut"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.DefaultIndependentTranslation">
+            <summary>
+            Gets or sets the default translation used by the show or hide animation for independent or unpaired UI elements.
+            The default value is (0, 20).
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.DefaultOpacityTransitionProgressKey">
+            <summary>
+            Gets or sets the default key point of opacity transition.
+            The time the keyframe of opacity from 0 to 1 or from 1 to 0 should occur at, expressed as a percentage of the animation duration. The allowed values are from (0, 0) to (1, 1).
+            <see cref="DefaultOpacityTransitionProgressKey"/>.X will be used in the animation of the normal direction.
+            <see cref="DefaultOpacityTransitionProgressKey"/>.Y will be used in the animation of the reverse direction.
+            The default value is (0.3, 0.3).
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.IndependentElementEasingType">
+            <summary>
+            Gets or sets the easing function type for animation of independent or unpaired UI elements.
+            The default value is <see cref="EasingType.Default"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.TransitionHelper.IndependentElementEasingMode">
+            <summary>
+            Gets or sets the easing function mode for animation of independent or unpaired UI elements.
+            The default value is <see cref="EasingMode.EaseInOut"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.StartAsync">
+            <summary>
+            Morphs from source control to target control.
+            </summary>
+            <returns>A <see cref="Task"/> that completes when all animations have completed.</returns>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.StartAsync(System.Boolean)">
+            <summary>
+            Morphs from source control to target control.
+            </summary>
+            <returns>A <see cref="Task"/> that completes when all animations have completed.</returns>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.ReverseAsync">
+            <summary>
+            Reverse animation, morphs from target control to source control.
+            </summary>
+            <returns>A <see cref="Task"/> that completes when all animations have completed.</returns>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.ReverseAsync(System.Boolean)">
+            <summary>
+            Reverse animation, morphs from target control to source control.
+            </summary>
+            <returns>A <see cref="Task"/> that completes when all animations have completed.</returns>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.Stop">
+            <summary>
+            Stop all animations.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.TransitionHelper.Reset(System.Boolean)">
+            <summary>
+            Reset to initial or target state.
+            </summary>
+            <param name="toInitialState">Indicates whether to reset to initial state. default value is True, if it is False, it will be reset to target state.</param>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.WrapPanel2">
+            <summary>
+            A panel that arranges its children in a grid-like fashion, stretching them to fill available space.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.WrapPanel2.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="WrapPanel2"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.WrapPanel2.Orientation">
+            <summary>
+            Gets or sets the direction in which child elements are arranged.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.WrapPanel2.ItemSpacing">
+            <summary>
+            Gets or sets the distance between items in the same row or column.
+            </summary>
+            <remarks>
+            When <see cref="ItemsJustification"/> is set to a spacing mode (e.g., SpaceBetween) and <see cref="ItemsStretch"/> is <see cref="WrapPanelItemsStretch.None"/>,
+            this value acts as the minimum spacing between items.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.WrapPanel2.LineSpacing">
+            <summary>
+            Gets or sets the distance between consecutive rows or columns.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.WrapPanel2.ItemsJustification">
+            <summary>
+            Gets or sets how items are aligned and distributed within a single line.
+            </summary>
+            <remarks>
+            If a non-stretching justification is used, items with a Star-Sized <see cref="WrapPanel2.LayoutLengthProperty"/> 
+            will collapse to their minimum size while maintaining their relative proportions.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.WrapPanel2.ItemsStretch">
+            <summary>
+            Gets or sets the stretching behavior for items on lines that do not contain Star-sized elements.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.WrapPanel2.OrientationProperty">
+            <summary>
+            Backing <see cref="DependencyProperty"/> for the <see cref="Orientation"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.WrapPanel2.ItemSpacingProperty">
+            <summary>
+            Backing <see cref="DependencyProperty"/> for the <see cref="ItemSpacing"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.WrapPanel2.LineSpacingProperty">
+            <summary>
+            Backing <see cref="DependencyProperty"/> for the <see cref="LineSpacing"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.WrapPanel2.ItemsJustificationProperty">
+            <summary>
+            Backing <see cref="DependencyProperty"/> for the <see cref="ItemsJustification"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.WrapPanel2.ItemsStretchProperty">
+            <summary>
+            Backing <see cref="DependencyProperty"/> for the <see cref="ItemsStretch"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.WrapPanel2.LayoutLengthProperty">
+            <summary>
+            An attached property for identifying the requested layout of a child within the panel.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.WrapPanel2.GetLayoutLength(Microsoft.UI.Xaml.FrameworkElement)">
+            <summary>
+            Gets the <see cref="LayoutLengthProperty"/> attached property for a given element.
+            </summary>
+            <param name="obj">The element from which to read the property value.</param>
+            <returns>The <see cref="GridLength"/> defining the item's sizing logic.</returns>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.WrapPanel2.SetLayoutLength(Microsoft.UI.Xaml.FrameworkElement,Microsoft.UI.Xaml.GridLength)">
+            <summary>
+            Sets the <see cref="LayoutLengthProperty"/> attached property for a given element.
+            </summary>
+            <param name="obj">The element on which to set the property value.</param>
+            <param name="value">The <see cref="GridLength"/> to apply.</param>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ITargetControlResizedEventArgs.NewLeft">
+            <summary>Gets the value of the NewLeft property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ITargetControlResizedEventArgs.NewTop">
+            <summary>Gets the value of the NewTop property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ITargetControlResizedEventArgs.NewWidth">
+            <summary>Gets the value of the NewWidth property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ITargetControlResizedEventArgs.NewHeight">
+            <summary>Gets the value of the NewHeight property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ICanvasLayoutItem.Left">
+            <summary>Gets or sets the value of the Left property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ICanvasLayoutItem.Top">
+            <summary>Gets or sets the value of the Top property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ICanvasLayoutItem.Width">
+            <summary>Gets or sets the value of the Width property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ICanvasLayoutItem.Height">
+            <summary>Gets or sets the value of the Height property.</summary>
+        </member>
+        <member name="P:XamlToolkit.Labs.WinUI.ICanvasLayoutItem.IsInView">
+            <summary>Gets or sets the value of the IsInView property.</summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.IScalingCalculator">
+            <summary>
+            Defines methods to support calculating scaling changes.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.Labs.WinUI.IScalingCalculator.GetScaling(Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Gets the scaling changes when the source element transitions to the target element.
+            </summary>
+            <param name="source">The source element.</param>
+            <param name="target">The target element.</param>
+            <returns>A <see cref="Vector2"/> whose X value represents the horizontal scaling change and whose Y represents the vertical scaling change.</returns>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.ResizeDirection">
+            <summary>
+            Specifies the direction in which a <see cref="ResizeThumb"/> will resize its target element.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ResizeDirection.None">
+            <summary>
+            No resize.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ResizeDirection.Top">
+            <summary>
+            Resize from the top. Manipulates the Y position and Height.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ResizeDirection.Bottom">
+            <summary>
+            Resize from the bottom. Manipulates the Height.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ResizeDirection.Left">
+            <summary>
+            Resize from the left. Manipulates the X position and Width.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ResizeDirection.Right">
+            <summary>
+            Resize from the right. Manipulates the Width.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ResizeDirection.TopLeft">
+            <summary>
+            Resize from the upper-left corner. Manipulates the X position, Y position, Width, and Height.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ResizeDirection.TopRight">
+            <summary>
+            Resize from the upper-right corner. Manipulates the Y position, Width, and Height.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ResizeDirection.BottomLeft">
+            <summary>
+            Resize from the lower-left corner. Manipulates the X position, Width, and Height.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ResizeDirection.BottomRight">
+            <summary>
+            Resize from the lower-right corner. Manipulates the Width and Height.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.ResizePositionMode">
+            <summary>
+            Specifies how the <see cref="ResizeThumb"/> will adjust the position of its target element.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ResizePositionMode.Canvas">
+            <summary>
+            Resize using Canvas.Left and Canvas.Top properties.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ResizePositionMode.MarginTopLeft">
+            <summary>
+            Resize using <see cref="FrameworkElement.Margin"/>'s Top and Left values.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.MarqueeBehavior">
+            <summary>
+            How the Marquee moves.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.MarqueeBehavior.Ticker">
+            <summary>
+            The text flows across the screen from start to finish.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.MarqueeBehavior.Looping">
+            <summary>
+            As the text flows across the screen a duplicate follows.
+            </summary>
+            <remarks>
+            Looping text won't move if all the text already fits on the screen.
+            </remarks>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.MarqueeBehavior.Bouncing">
+            <summary>
+            The text bounces back and forth across the screen.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.MarqueeDirection">
+            <summary>
+            The direction a Marquee moves.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.MarqueeDirection.Left">
+            <summary>
+            The text will flow from left to right.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.MarqueeDirection.Right">
+            <summary>
+            The text will flow from right to left.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.MarqueeDirection.Up">
+            <summary>
+            The text will flow from bottom to top.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.MarqueeDirection.Down">
+            <summary>
+            The text will flow from top to bottom.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.ScaleMode">
+            <summary>
+            Indicates the strategy when the scale property of a UI element is animated.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ScaleMode.None">
+            <summary>
+            Do not make any changes to the scale attribute of the UI element.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ScaleMode.Scale">
+            <summary>
+            Apply the scaling changes to the horizontal and vertical directions of the UI element.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ScaleMode.ScaleX">
+            <summary>
+            Apply the scaling changes to the horizontal and vertical directions of the UI element,
+            but the value is calculated based on the change in the horizontal direction.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ScaleMode.ScaleY">
+            <summary>
+            Apply scaling changes to the horizontal and vertical directions of the UI element,
+            but the value is calculated based on the change in the vertical direction.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.ScaleMode.Custom">
+            <summary>
+            Apply the scaling changes calculated by using custom scaling calculator.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.VisualStateToggleMethod">
+            <summary>
+            Indicates the method of changing the visibility of UI elements.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.VisualStateToggleMethod.ByVisibility">
+            <summary>
+            Change the visibility of UI elements by modifying the Visibility property.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.VisualStateToggleMethod.ByIsVisible">
+            <summary>
+            Change the visibility of UI elements by modifying the IsVisible property of it's Visual.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.WrapPanelItemsStretch">
+            <summary>
+            Describes the behavior for stretching childrenn in the wrap-panel.
+            </summary>
+            <remarks>
+            This only effects lines without a star-sized item.
+            </remarks>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.WrapPanelItemsStretch.None">
+            <summary>
+            No additional stretching is applied to non-star items. 
+            </summary>
+            <remarks>
+            Items with a Star-sized <see cref="WrapPanel2.LayoutLengthProperty"/> will still expand 
+            if the justification mode allows for stretching to fill the line.
+            </remarks>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.WrapPanelItemsStretch.First">
+            <summary>
+            The first item in the line is stretched to occupy all remaining space.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.WrapPanelItemsStretch.Last">
+            <summary>
+            The last item in the line is stretched to occupy all remaining space.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.WrapPanelItemsStretch.Equal">
+            <summary>
+            All items in the line are stretched to an equal size to fill the available space.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.WrapPanelItemsStretch.Proportional">
+            <summary>
+            All items in the line are stretched proportionally based on their desired size to fill the remaining space.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.WrapPanelItemsJustification">
+            <summary>
+            Describes how items are arranged between the margins of the main axis in the <see cref="WrapPanel2"/>.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.WrapPanelItemsJustification.Automatic">
+            <summary>
+            Items are arranged according to the control's alignment.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.WrapPanelItemsJustification.Start">
+            <summary>
+            Items are aligned toward the start of the line (Left for Horizontal, Top for Vertical).
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.WrapPanelItemsJustification.Center">
+            <summary>
+            Items are centered within the line. 
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.WrapPanelItemsJustification.End">
+            <summary>
+            Items are aligned toward the end of the line (Right for Horizontal, Bottom for Vertical).
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.WrapPanelItemsJustification.SpaceAround">
+            <summary>
+            Items are distributed with equal internal spacing and half-sized spacing at the margins.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.WrapPanelItemsJustification.SpaceBetween">
+            <summary>
+            Items are distributed with equal spacing between them; no spacing is applied at the margins.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.WrapPanelItemsJustification.SpaceEvenly">
+            <summary>
+            Items are distributed so that the spacing between any two items and the spacing to the margins is equal.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.Labs.WinUI.PaletteColor">
+            <summary>
+            A struct containing palettized color info.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.PaletteColor.Color">
+            <summary>
+            Gets the color of the <see cref="PaletteColor"/>.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.Labs.WinUI.PaletteColor.Weight">
+            <summary>
+            Gets the fraction of the image the color covers.
+            </summary>
+            <remarks>
+            Multiply by 100 to get the percentage of the image the color represents.
+            </remarks>
+        </member>
+    </members>
+</doc>

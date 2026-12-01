@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <assembly>
+        <name>XamlToolkit.WinUI.Converters.Interop</name>
+    </assembly>
+    <members>
+        <member name="T:XamlToolkit.WinUI.Converters.BoolNegationConverter">
+            <summary>
+            Value converter that applies NOT operator to a bool value.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.BoolNegationConverter.#ctor">
+            <summary>Initializes a new instance of the BoolNegationConverter class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.BoolToObjectConverter">
+            <summary>
+            This class converts a boolean value into an other object.
+            Can be used to convert true/false to visibility, a couple of colors, couple of images, etc.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.BoolToObjectConverter.#ctor">
+            <summary>Initializes a new instance of the BoolToObjectConverter class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.BoolToObjectConverter.TrueValue">
+            <summary>
+            Gets or sets the value to be returned when the boolean is true
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.BoolToObjectConverter.TrueValueProperty">
+            <summary>
+            Identifies the <see cref="TrueValue"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.BoolToObjectConverter.FalseValue">
+            <summary>
+            Gets or sets the value to be returned when the boolean is false
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.BoolToObjectConverter.FalseValueProperty">
+            <summary>
+            Identifies the <see cref="FalseValue"/> property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.BoolToVisibilityConverter">
+            <summary>
+            This class converts a boolean value into a Visibility enumeration.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.BoolToVisibilityConverter.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="BoolToVisibilityConverter"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.CollectionVisibilityConverter">
+            <summary>
+            This class converts a collection size to visibility.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.CollectionVisibilityConverter.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="CollectionVisibilityConverter"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.ColorToDisplayNameConverter">
+            <summary>
+            Gets the approximated display name for the color.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.ColorToDisplayNameConverter.#ctor">
+            <summary>Initializes a new instance of the ColorToDisplayNameConverter class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.DoubleToObjectConverter">
+            <summary>
+            This class converts a double value into an other object.
+            Can be used to convert doubles to visibility, a couple of colors, couple of images, etc.
+            If GreaterThan and LessThan are both set, the logic looks for a value between the two values.
+            Otherwise the logic looks for the value to be GreaterThan or LessThan the specified value.
+            The ConverterParameter can be used to invert the logic.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.DoubleToObjectConverter.#ctor">
+            <summary>Initializes a new instance of the DoubleToObjectConverter class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.DoubleToObjectConverter.TrueValue">
+            <summary>
+            Gets or sets the value to be returned when the expression is true.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.DoubleToObjectConverter.FalseValue">
+            <summary>
+            Gets or sets the value to be returned when the expression is false.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.DoubleToObjectConverter.NullValue">
+            <summary>
+            Gets or sets the value to be returned when the value passed is null.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.DoubleToObjectConverter.GreaterThan">
+            <summary>
+            Gets or sets the value to check if the value is GreaterThan this value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.DoubleToObjectConverter.LessThan">
+            <summary>
+            Gets or sets the value to check if the value is LessThan this value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.DoubleToObjectConverter.TrueValueProperty">
+            <summary>
+            Identifies the TrueValue property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.DoubleToObjectConverter.FalseValueProperty">
+            <summary>
+            Identifies the FalseValue property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.DoubleToObjectConverter.NullValueProperty">
+            <summary>
+            Identifies the NullValue property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.DoubleToObjectConverter.GreaterThanProperty">
+            <summary>
+            Identifies the GreaterThan property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.DoubleToObjectConverter.LessThanProperty">
+            <summary>
+            Identifies the LessThan property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.DoubleToVisibilityConverter">
+            <summary>
+            This class converts a double value into a Visibility enumeration.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.DoubleToVisibilityConverter.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="DoubleToVisibilityConverter"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.EmptyCollectionToObjectConverter">
+            <summary>
+            This class converts a collection size into an other object.
+            Can be used to convert to bind a visibility, a color or an image to the size of the collection.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.EmptyCollectionToObjectConverter.#ctor">
+            <summary>Initializes a new instance of the EmptyCollectionToObjectConverter class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.EmptyObjectToObjectConverter">
+            <summary>
+            This class converts an object value into a an object (if the value is null returns the false value).
+            Can be used to bind a visibility, a color or an image to the value of an object.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.EmptyObjectToObjectConverter.#ctor">
+            <summary>Initializes a new instance of the EmptyObjectToObjectConverter class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.EmptyObjectToObjectConverter.NotEmptyValue">
+            <summary>
+            Gets or sets the value to be returned when the object is neither null nor empty.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.EmptyObjectToObjectConverter.EmptyValue">
+            <summary>
+            Gets or sets the value to be returned when the object is either null or empty.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.EmptyObjectToObjectConverter.NotEmptyValueProperty">
+            <summary>
+            Identifies the NotEmptyValue property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.EmptyObjectToObjectConverter.EmptyValueProperty">
+            <summary>
+            Identifies the EmptyValue property.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.EmptyObjectToObjectConverter.CheckValueIsEmpty(System.Object)">
+            <summary>
+            Checks value for emptiness.
+            </summary>
+            <param name="value">Value to be checked.</param>
+            <returns>True if value is null, false otherwise.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.EmptyStringToObjectConverter">
+            <summary>
+            This class converts a string value into a an object (if the value is null or empty returns the false value).
+            Can be used to bind a visibility, a color or an image to the value of a string.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.EmptyStringToObjectConverter.#ctor">
+            <summary>Initializes a new instance of the EmptyStringToObjectConverter class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.FileSizeToFriendlyStringConverter">
+            <summary>
+            Converts a file size in bytes to a more human-readable friendly format.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.FileSizeToFriendlyStringConverter.#ctor">
+            <summary>Initializes a new instance of the FileSizeToFriendlyStringConverter class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.ResourceNameToResourceStringConverter">
+            <summary>
+            Value converter that look up for the source string in the App Resources strings and returns its value, if found.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.ResourceNameToResourceStringConverter.#ctor">
+            <summary>Initializes a new instance of the ResourceNameToResourceStringConverter class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.StringFormatConverter">
+            <summary>
+            This class provides a binding converter to display formatted strings.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.StringFormatConverter.#ctor">
+            <summary>Initializes a new instance of the StringFormatConverter class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.StringVisibilityConverter">
+            <summary>
+            This class converts a string value into a Visibility value (if the value is null or empty returns a collapsed value).
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.StringVisibilityConverter.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="StringVisibilityConverter"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.TypeToObjectConverter">
+            <summary>
+            This class returns an object or another, depending on whether the type of the provided value matches another provided Type.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.TypeToObjectConverter.#ctor">
+            <summary>Initializes a new instance of the TypeToObjectConverter class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.TypeToObjectConverter.TrueValue">
+            <summary>
+            Gets or sets the value to be returned when the type of the provided value matches Type.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.TypeToObjectConverter.FalseValue">
+            <summary>
+            Gets or sets the value to be returned when the type of the provided value does not match Type.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.TypeToObjectConverter.Type">
+            <summary>
+            Gets or sets the Type used to compare the type of the provided value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.TypeToObjectConverter.TrueValueProperty">
+            <summary>
+            Identifies the TrueValue property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.TypeToObjectConverter.FalseValueProperty">
+            <summary>
+            Identifies the FalseValue property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Converters.TypeToObjectConverter.TypeProperty">
+            <summary>
+            Identifies the Type property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Converters.VisibilityToBoolConverter">
+            <summary>
+            This class converts a Visibility enumeration to a boolean value.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Converters.VisibilityToBoolConverter.#ctor">
+            <summary>Initializes a new instance of the VisibilityToBoolConverter class.</summary>
+        </member>
+    </members>
+</doc>

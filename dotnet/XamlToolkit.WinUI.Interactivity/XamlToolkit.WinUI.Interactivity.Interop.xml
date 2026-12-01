@@ -1,0 +1,660 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <assembly>
+        <name>XamlToolkit.WinUI.Interactivity.Interop</name>
+    </assembly>
+    <members>
+        <member name="T:XamlToolkit.WinUI.Interactivity.ActionCollection">
+            <summary>
+            Represents a collection of IActions.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.ActionCollection.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ActionCollection"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.Behavior">
+            <summary>
+            A base class for behaviors, implementing the basic plumbing of IBehavior
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.Behavior.#ctor">
+            <summary>Initializes a new instance of the Behavior class.</summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.Behavior.OnAttached">
+            <summary>
+            Called after the behavior is attached to the <see cref="XamlToolkit.WinUI.Interactivity.Behavior.AssociatedObject"/>.
+            </summary>
+            <remarks>
+            Override this to hook up functionality to the <see cref="XamlToolkit.WinUI.Interactivity.Behavior.AssociatedObject"/>
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.Behavior.OnDetaching">
+            <summary>
+            Called when the behavior is being detached from its <see cref="XamlToolkit.WinUI.Interactivity.Behavior.AssociatedObject"/>.
+            </summary>
+            <remarks>
+            Override this to unhook functionality from the <see cref="XamlToolkit.WinUI.Interactivity.Behavior.AssociatedObject"/>
+            </remarks>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.BehaviorCollection">
+            <summary>
+            Represents a collection of IBehaviors with a shared <see cref="XamlToolkit.WinUI.Interactivity.BehaviorCollection.AssociatedObject"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.BehaviorCollection.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="BehaviorCollection"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.BehaviorCollection.AssociatedObject">
+            <summary>
+            Gets the <see cref="DependencyObject"/> to which the <see cref="BehaviorCollection"/> is attached.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.BehaviorCollection.Attach(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Attaches the collection of behaviors to the specified <see cref="DependencyObject"/>.
+            </summary>
+            <param name="associatedObject">The <see cref="DependencyObject"/> to which to attach.</param>
+            <exception cref="InvalidOperationException">
+            The <see cref="BehaviorCollection"/> is already attached to a different <see cref="DependencyObject"/>.
+            </exception>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.BehaviorCollection.Detach">
+            <summary>
+            Detaches the collection of behaviors from the <see cref="XamlToolkit.WinUI.Interactivity.BehaviorCollection.AssociatedObject"/>.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.ChangeCustomPropertyAction">
+            <summary>
+            An action that changes a specified property (via PropertyPath/ICustomProperty)
+            to a specified value when invoked.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.ChangeCustomPropertyAction.#ctor">
+            <summary>Initializes a new instance of the ChangeCustomPropertyAction class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ChangeCustomPropertyAction.PropertyNameProperty">
+            <summary>Identifies the PropertyName dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ChangeCustomPropertyAction.TargetObjectProperty">
+            <summary>Identifies the TargetObject dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ChangeCustomPropertyAction.ValueProperty">
+            <summary>Identifies the Value dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ChangeCustomPropertyAction.PropertyName">
+            <summary>
+            Gets or sets the name of the property to change.
+            This is a dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ChangeCustomPropertyAction.TargetObject">
+            <summary>
+            Gets or sets the object whose property will be changed.
+            If TargetObject is not set or cannot be resolved, the sender of Execute will be used.
+            This is a dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ChangeCustomPropertyAction.Value">
+            <summary>
+            Gets or sets the value to set.
+            This is a dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.ChangeDependencyPropertyAction">
+            <summary>
+            An action that changes a specified dependency property to a specified value when invoked.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.ChangeDependencyPropertyAction.#ctor">
+            <summary>Initializes a new instance of the ChangeDependencyPropertyAction class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ChangeDependencyPropertyAction.TargetObjectProperty">
+            <summary>Identifies the TargetObject dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ChangeDependencyPropertyAction.ValueProperty">
+            <summary>Identifies the Value dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ChangeDependencyPropertyAction.Property">
+            <summary>
+            Gets or sets the dependency property to change.
+            This is not a dependency property, due to framework restrictions.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ChangeDependencyPropertyAction.TargetObject">
+            <summary>
+            Gets or sets the object whose property will be changed.
+            If TargetObject is not set or cannot be resolved, the sender of Execute will be used.
+            This is a dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ChangeDependencyPropertyAction.Value">
+            <summary>
+            Gets or sets the value to set.
+            This is a dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior">
+            <summary>
+            A behavior that performs actions when the bound data meets a specified condition.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.#ctor">
+            <summary>Initializes a new instance of the DataTriggerBehavior class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.BindingProperty">
+            <summary>
+            Identifies the <seealso cref="Binding"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.ComparisonConditionProperty">
+            <summary>
+            Identifies the <seealso cref="ComparisonCondition"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.ValueProperty">
+            <summary>
+            Identifies the <seealso cref="Value"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.Binding">
+            <summary>
+            Gets or sets the bound object that the <see cref="DataTriggerBehavior"/> will listen to. This is a dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.ComparisonCondition">
+            <summary>
+            Gets or sets the type of comparison to be performed between <see cref="DataTriggerBehavior.Binding"/> and <see cref="DataTriggerBehavior.Value"/>. This is a dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.Value">
+            <summary>
+            Gets or sets the value to be compared with the value of <see cref="DataTriggerBehavior.Binding"/>. This is a dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.EventManager">
+            <summary>
+            Provides methods for registering and unregistering event handlers
+            by event name.
+            </summary>
+            <remarks>
+            Event names are assumed to be unique.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.EventManager.Register(System.String,System.Object,XamlToolkit.WinUI.Interactivity.EventAction)">
+            <summary>
+            Registers an action to be invoked when the specified event is raised.
+            </summary>
+            <param name="eventName">The name of the event to register.</param>
+            <param name="sender">The object that raises the event.</param>
+            <param name="action">The action to invoke when the event is raised.</param>
+            <returns>
+            A token that can be used to unregister the event handler.
+            </returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.EventManager.Unregister(System.String,System.Object,WinRT.EventRegistrationToken)">
+            <summary>
+            Unregisters a previously registered event handler.
+            </summary>
+            <param name="eventName">The name of the event to unregister.</param>
+            <param name="sender">The object that raises the event.</param>
+            <param name="token">The registration token returned by Register.</param>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior">
+            <summary>
+            A behavior that listens for a specified event on its source and executes its actions when that event is fired.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="EventTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.EventNameProperty">
+            <summary>
+            Identifies the <seealso cref="EventName"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.SourceObjectProperty">
+            <summary>
+            Identifies the <seealso cref="SourceObject"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.EventName">
+            <summary>
+            Gets or sets the name of the event to listen for. This is a dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.SourceObject">
+            <summary>
+            Gets or sets the source object from which this behavior listens for events.
+            If <seealso cref="SourceObject"/> is not set, the source will default to <seealso cref="XamlToolkit.WinUI.Interactivity.Behavior.AssociatedObject"/>. This is a dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.GoToStateAction">
+            <summary>
+            An action that will transition a <see cref="FrameworkElement"/> to a specified <seealso cref="VisualState"/> when executed.
+            </summary>
+            <remarks>
+            If the <seealso cref="TargetObject"/> property is set, this action will attempt to change the state of the targeted element. If it is not set, the action walks
+            the element tree in an attempt to locate an alternative target that defines states. <see cref="ControlTemplate"/> and <see cref="UserControl"/> are 
+            two common results.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.GoToStateAction.#ctor">
+            <summary>Initializes a new instance of the GoToStateAction class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.GoToStateAction.UseTransitionsProperty">
+            <summary>
+            Identifies the <seealso cref="UseTransitions"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.GoToStateAction.StateNameProperty">
+            <summary>
+            Identifies the <seealso cref="StateName"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.GoToStateAction.TargetObjectProperty">
+            <summary>
+            Identifies the <seealso cref="TargetObject"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.GoToStateAction.UseTransitions">
+            <summary>
+            Gets or sets whether or not to use a <see cref="VisualTransition"/> to transition between states. This is a dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.GoToStateAction.StateName">
+            <summary>
+            Gets or sets the name of the <see cref="VisualState"/>. This is a dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.GoToStateAction.TargetObject">
+            <summary>
+            Gets or sets the target object. This is a dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.IncrementalUpdateBehavior">
+            <summary>
+            A behavior that allows incremental updating of <seealso cref="ListView"/> and <seealso cref="GridView"/> contents to support faster updating.
+            By attaching this behavior to elements in the <seealso cref="ItemsControl.ItemTemplate"/> used by these views, some of the updates can be deferred until there is render time available, resulting in a smoother experience.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.IncrementalUpdateBehavior.#ctor">
+            <summary>Initializes a new instance of the IncrementalUpdateBehavior class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.IncrementalUpdateBehavior.PhaseProperty">
+            <summary>
+            Identifies the <seealso cref="Phase"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.IncrementalUpdateBehavior.Phase">
+            <summary>
+            Gets or sets the relative priority of this incremental update. Lower Phase values are addressed first.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.InvokeCommandAction">
+            <summary>
+            Executes a specified <see cref="global::System.Windows.Input.ICommand"/> when invoked. 
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.InvokeCommandAction.#ctor">
+            <summary>Initializes a new instance of the InvokeCommandAction class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.InvokeCommandAction.CommandProperty">
+            <summary>
+            Identifies the <seealso cref="Command"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.InvokeCommandAction.CommandParameterProperty">
+            <summary>
+            Identifies the <seealso cref="CommandParameter"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.InvokeCommandAction.InputConverterProperty">
+            <summary>
+            Identifies the <seealso cref="InputConverter"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.InvokeCommandAction.InputConverterParameterProperty">
+            <summary>
+            Identifies the <seealso cref="InputConverterParameter"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.InvokeCommandAction.InputConverterLanguageProperty">
+            <summary>
+            Identifies the <seealso cref="InputConverterLanguage"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.InvokeCommandAction.Command">
+            <summary>
+            Gets or sets the command this action should invoke. This is a dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.InvokeCommandAction.CommandParameter">
+            <summary>
+            Gets or sets the parameter that is passed to <see cref="global::System.Windows.Input.ICommand.Execute(object)"/>.
+            If this is not set, the parameter from the <seealso cref="Execute(object, object)"/> method will be used.
+            This is an optional dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.InvokeCommandAction.InputConverter">
+            <summary>
+            Gets or sets the converter that is run on the parameter from the <seealso cref="Execute(object, object)"/> method.
+            This is an optional dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.InvokeCommandAction.InputConverterParameter">
+            <summary>
+            Gets or sets the parameter that is passed to the <see cref="IValueConverter.Convert"/>
+            method of <see cref="InputConverter"/>.
+            This is an optional dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.InvokeCommandAction.InputConverterLanguage">
+            <summary>
+            Gets or sets the language that is passed to the <see cref="IValueConverter.Convert"/>
+            method of <see cref="InputConverter"/>.
+            This is an optional dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.NavigateToPageAction">
+            <summary>
+            An action that switches the current visual to the specified <see cref="Page"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.NavigateToPageAction.#ctor">
+            <summary>
+            Initializes a new instance of the NavigateToPageAction class. 
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.NavigateToPageAction.TargetPageProperty">
+            <summary>
+            Identifies the <seealso cref="TargetPage"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.NavigateToPageAction.ParameterProperty">
+            <summary>
+            Identifies the <seealso cref="Parameter"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.NavigateToPageAction.TargetPage">
+            <summary>
+            Gets or sets the fully qualified name of the <see cref="Page"/> to navigate to. This is a dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.NavigateToPageAction.Parameter">
+            <summary>
+            Gets or sets the parameter which will be passed to the <see cref="Frame.Navigate(global::System.Type,object)"/> method.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.Interaction">
+            <summary>
+            Defines a <see cref="BehaviorCollection"/> attached property and provides a method for executing an <seealso cref="ActionCollection"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.Interaction.BehaviorsProperty">
+            <summary>
+            Gets or sets the <see cref="BehaviorCollection"/> associated with a specified object.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.Interaction.GetBehaviors(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Gets the <see cref="BehaviorCollection"/> associated with a specified object.
+            </summary>
+            <param name="obj">The <see cref="DependencyObject"/> from which to retrieve the <see cref="BehaviorCollection"/>.</param>
+            <returns>A <see cref="BehaviorCollection"/> containing the behaviors associated with the specified object.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.Interaction.SetBehaviors(Microsoft.UI.Xaml.DependencyObject,XamlToolkit.WinUI.Interactivity.BehaviorCollection)">
+            <summary>
+            Sets the <see cref="BehaviorCollection"/> associated with a specified object.
+            </summary>
+            <param name="obj">The <see cref="DependencyObject"/> on which to set the <see cref="BehaviorCollection"/>.</param>
+            <param name="value">The <see cref="BehaviorCollection"/> associated with the object.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.Interaction.ExecuteActions(System.Object,XamlToolkit.WinUI.Interactivity.ActionCollection,System.Object)">
+            <summary>
+            Executes all actions in the <see cref="ActionCollection"/> and returns their results.
+            </summary>
+            <param name="sender">The <see cref="object"/> which will be passed on to the action.</param>
+            <param name="actions">The set of actions to execute.</param>
+            <param name="parameter">The value of this parameter is determined by the calling behavior.</param>
+            <returns>Returns the results of the actions.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.ControlStoryboardAction">
+            <summary>
+            An action that will change the state of the specified <seealso cref="Microsoft.UI.Xaml.Media.Animation.Storyboard"/> when executed.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.ControlStoryboardAction.#ctor">
+            <summary>Initializes a new instance of the ControlStoryboardAction class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ControlStoryboardAction.ControlStoryboardOptionProperty">
+            <summary>
+            Identifies the <seealso cref="ControlStoryboardOption"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ControlStoryboardAction.StoryboardProperty">
+            <summary>
+            Identifies the <seealso cref="Storyboard"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ControlStoryboardAction.ControlStoryboardOption">
+            <summary>
+            Gets or sets the action to execute on the <see cref="Microsoft.UI.Xaml.Media.Animation.Storyboard"/>. This is a dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ControlStoryboardAction.Storyboard">
+            <summary>
+            Gets or sets the targeted <see cref="Microsoft.UI.Xaml.Media.Animation.Storyboard"/>. This is a dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.PlaySoundAction">
+            <summary>
+            An action that will play a sound to completion.
+            </summary>
+            <remarks>
+            This action is intended for use with short sound effects that don't need to be stopped or controlled. If you are trying 
+            to create a music player or game, it may not meet your needs.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.PlaySoundAction.#ctor">
+            <summary>Initializes a new instance of the PlaySoundAction class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.PlaySoundAction.SourceProperty">
+            <summary>
+            Identifies the <seealso cref="Source"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.PlaySoundAction.VolumeProperty">
+            <summary>
+            Identifies the <seealso cref="Volume"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.PlaySoundAction.Source">
+            <summary>
+            Gets or sets the location of the sound file. This is used to set the source property of a <see cref="MediaPlayerElement"/>. This is a dependency property.
+            </summary>
+            <remarks>
+            The sound can be any file format supported by <see cref="MediaPlayerElement"/>. In the case of a video, it will play only the
+            audio portion.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.PlaySoundAction.Volume">
+            <summary>
+            Gets or set the volume of the sound. This is used to set the <see cref="MediaPlayer.Volume"/> property of the <see cref="MediaPlayerElement"/>. This is a dependency property.
+            </summary>
+            <remarks>
+            By default this is set to 0.5.
+            </remarks>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.Trigger">
+            <summary>
+            A base class for behaviors, implementing the basic plumbing of ITrigger
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.Trigger.#ctor">
+            <summary>Initializes a new instance of the Trigger class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.Trigger.ActionsProperty">
+            <summary>
+            Identifies the <seealso cref="Actions"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.VisualStateUtilities">
+            <summary>
+            Provides various standard operations for working with <seealso cref="VisualStateManager"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.VisualStateUtilities.GoToState(Microsoft.UI.Xaml.Controls.Control,System.String,System.Boolean)">
+            <summary>
+            Transitions the control between two states.
+            </summary>
+            <param name="control">The <see cref="Control"/> to transition between states.</param>
+            <param name="stateName">The state to transition to.</param>
+            <param name="useTransitions">True to use a <see cref="VisualTransition"/> to transition between states; otherwise, false.</param>
+            <returns>True if the <paramref name="control"/> is successfully transitioned to the new state; otherwise, false.</returns>
+            <exception cref="global::System.ArgumentNullException"><paramref name="control"/> or <paramref name="stateName"/> is null.</exception>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.VisualStateUtilities.GetVisualStateGroups(Microsoft.UI.Xaml.FrameworkElement)">
+            <summary>
+            Gets the value of the VisualStateManager.VisualStateGroups attached property.
+            </summary>
+            <param name="element">The <see cref="FrameworkElement"/> from which to get the VisualStateManager.VisualStateGroups.</param>
+            <returns>The list of VisualStateGroups in the given element.</returns>
+            <exception cref="global::System.ArgumentNullException"><paramref name="element"/> is null.</exception>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.VisualStateUtilities.FindNearestStatefulControl(Microsoft.UI.Xaml.FrameworkElement)">
+            <summary>
+            Find the nearest parent which contains visual states.
+            </summary>
+            <param name="element">The <see cref="FrameworkElement"/> from which to find the nearest stateful control.</param>
+            <returns>The nearest <see cref="Control"/> that contains visual states; else null.</returns>
+            <exception cref="global::System.ArgumentNullException"><paramref name="element"/> is null.</exception>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.IAction">
+            <summary>
+            Interface implemented by all custom actions.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.IAction.Execute(System.Object,System.Object)">
+            <summary>
+            Executes the action.
+            </summary>
+            <param name="sender">The object that is passed to the action by the behavior. Generally this is IBehavior.AssociatedObject or a target object.</param>
+            <param name="parameter">The value of this parameter is determined by the caller.</param>
+            <remarks> An example of parameter usage is EventTriggerBehavior, which passes the EventArgs as a parameter to its actions.</remarks>
+            <returns>Returns the result of the action.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.IBehavior">
+            <summary>
+            Interface implemented by all custom behaviors.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.IBehavior.AssociatedObject">
+            <summary>
+            Gets the DependencyObject to which the IBehavior is attached.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.IBehavior.Attach(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Attaches to the specified object.
+            </summary>
+            <param name="associatedObject">The DependencyObject to which the IBehavior will be attached.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.IBehavior.Detach">
+            <summary>
+            Detaches this instance from its associated object.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.ITrigger">
+            <summary>
+            Interface implemented by all custom triggers.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ITrigger.Actions">
+            <summary>
+            Gets the collection of actions associated with the behavior.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.EventAction">
+            <summary>
+            Represents an action to be invoked when an event is raised.
+            </summary>
+            <param name="eventArgs">The event arguments.</param>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.ComparisonConditionType">
+            <summary>
+            Represents one ternary condition.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Interactivity.ComparisonConditionType.Equal">
+            <summary>
+            Specifies an equal condition.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Interactivity.ComparisonConditionType.NotEqual">
+            <summary>
+            Specifies a not equal condition.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Interactivity.ComparisonConditionType.LessThan">
+            <summary>
+            Specifies a less than condition.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Interactivity.ComparisonConditionType.LessThanOrEqual">
+            <summary>
+            Specifies a less than or equal condition.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Interactivity.ComparisonConditionType.GreaterThan">
+            <summary>
+            Specifies a greater than condition.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Interactivity.ComparisonConditionType.GreaterThanOrEqual">
+            <summary>
+            Specifies a greater than or equal condition.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.ControlStoryboardOption">
+            <summary>
+            Represents operations that can be applied to <seealso cref="Storyboard"/>.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Interactivity.ControlStoryboardOption.Play">
+            <summary>
+            Specifies the play operation.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Interactivity.ControlStoryboardOption.Stop">
+            <summary>
+            Specifies the stop operation.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Interactivity.ControlStoryboardOption.TogglePlayPause">
+            <summary>
+            Specifies the TogglePlayPause operation.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Interactivity.ControlStoryboardOption.Pause">
+            <summary>
+            Specifies the pause operation.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Interactivity.ControlStoryboardOption.Resume">
+            <summary>
+            Specifies the resume operation.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Interactivity.ControlStoryboardOption.SkipToFill">
+            <summary>
+            Specifies the SkipToFill operation.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -39,6 +39,7 @@
 		<file target="runtimes\win-arm64\native\XamlToolkit.Labs.WinUI.dll"                 src="..\arm64\Release\XamlToolkit.Labs.WinUI\XamlToolkit.Labs.WinUI.dll" />
 
 		<file target="lib\net10.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.Interop.dll" src="..\dotnet\XamlToolkit.Labs.WinUI\bin\Release\net10.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.Interop.dll" />
+		<file target="lib\net10.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.Interop.xml" src="..\dotnet\XamlToolkit.Labs.WinUI\XamlToolkit.Labs.WinUI.Interop.xml" />
 		<file target="lib\net10.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.Interop.pri" src="..\dotnet\XamlToolkit.Labs.WinUI\bin\Release\net10.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.pri" />
 	</files>
 </package>
