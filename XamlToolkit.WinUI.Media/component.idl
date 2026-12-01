@@ -1,25 +1,65 @@
 
 namespace XamlToolkit.WinUI.Media
 {
+    /// <summary>
+    /// The method that each instance of <see cref="AttachedCardShadow"/> uses when clipping its inner content.
+    /// </summary>
     enum InnerContentClipMode
     {
+        /// <summary>
+        /// Do not clip inner content.
+        /// </summary>
         None,
+
+        /// <summary>
+        /// Use <see cref="Windows.UI.Composition.CompositionMaskBrush"/> to clip inner content.
+        /// </summary>
+        /// <remarks>
+        /// This mode has better performance than <see cref="CompositionGeometricClip"/>.
+        /// </remarks>
         CompositionMaskBrush,
+
+        /// <summary>
+        /// Use <see cref="Windows.UI.Composition.CompositionGeometricClip"/> to clip inner content.
+        /// </summary>
+        /// <remarks>
+        /// Content clipped in this mode will have smoother corners than when using <see cref="CompositionMaskBrush"/>.
+        /// </remarks>
         CompositionGeometricClip
     };
 
+    /// <summary>
+    /// A performant rectangular <see cref="DropShadow"/> which can be attached to any <see cref="FrameworkElement"/>. It uses Win2D to create a clipped area of the outline of the element such that transparent elements don't see the shadow below them, and the shadow can be attached without having to project to another surface. It is animatable, can be shared via a resource, and used in a <see cref="Style"/>.
+    /// </summary>
+    /// <remarks>
+    /// This shadow will not work on <see cref="FrameworkElement"/> which is directly clipping to its bounds (e.g. a <see cref="Microsoft.UI.Xaml.Controls.Border"/> using a <see cref="Microsoft.UI.Xaml.Controls.Control.CornerRadius"/>). An extra <see cref="Microsoft.UI.Xaml.Controls.Border"/> can instead be applied around the clipped border with the Shadow to create the desired effect. Most existing controls due to how they're templated will not encounter this behavior or require this workaround.
+    /// </remarks>
     [webhosthidden]
     runtimeclass AttachedCardShadow : XamlToolkit.WinUI.AttachedShadowBase
     {
+        /// <summary>Initializes a new instance of the AttachedCardShadow class.</summary>
         AttachedCardShadow();
 
+        /// <summary>
+        /// The <see cref="DependencyProperty"/> for <see cref="CornerRadius"/>
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty CornerRadiusProperty{ get; };
 
+        /// <summary>
+        /// The <see cref="DependencyProperty"/> for <see cref="InnerContentClipMode"/>.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty InnerContentClipModeProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the roundness of the shadow's corners.
+        /// </summary>
         Double CornerRadius;
+
+        /// <summary>
+        /// Gets or sets the mode use to clip inner content from the shadow.
+        /// </summary>
         InnerContentClipMode InnerContentClipMode;
     }
 }

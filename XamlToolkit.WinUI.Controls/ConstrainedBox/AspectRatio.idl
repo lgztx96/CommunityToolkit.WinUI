@@ -1,22 +1,51 @@
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// The <see cref="AspectRatio"/> structure is used by the <see cref="ConstrainedBox"/> control to
+    /// define a specific ratio to restrict its content.
+    /// </summary>
     [webhosthidden]
     [createfromstring("XamlToolkit.WinUI.Controls.AspectRatio.ConvertToAspectRatio")]
     runtimeclass AspectRatio : Windows.Foundation.IStringable
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AspectRatio"/> struct with the provided width and height.
+        /// </summary>
+        /// <param name="width">Width side of the ratio.</param>
+        /// <param name="height">Height side of the ratio.</param>
         AspectRatio(Double width, Double height);
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AspectRatio"/> struct with the provided width and height.
+        /// </summary>
+        /// <param name="width">Width side of the ratio.</param>
+        /// <param name="height">Height side of the ratio.</param>
         AspectRatio(Double ratio);
 
+        /// <summary>
+        /// Gets the width component of the aspect ratio or the aspect ratio itself (and height will be 1).
+        /// </summary>
         [noexcept]
         Double Width{ get; };
 
+        /// <summary>
+        /// Gets the height component of the aspect ratio.
+        /// </summary>
         [noexcept]
         Double Height{ get; };
 
+        /// <summary>
+        /// Gets the raw numerical aspect ratio value itself (Width / Height).
+        /// </summary>
         [noexcept]
         Double Value{ get; };
 
+        /// <summary>
+        /// Converter to take a string aspect ration like "16:9" and convert it to an <see cref="AspectRatio"/> struct.
+        /// Used automatically by XAML.
+        /// </summary>
+        /// <param name="rawString">The string to be converted in format "Width:Height" or a decimal value.</param>
+        /// <returns>The <see cref="AspectRatio"/> struct representing that ratio.</returns>
         static AspectRatio ConvertToAspectRatio(String rawString);
     }
 }

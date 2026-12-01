@@ -3,28 +3,44 @@ namespace XamlToolkit.Labs.WinUI
 	[webhosthidden]
     static runtimeclass NavigationViewItemAttach
     {
+		/// <summary>Identifies the SelectedIcon dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty SelectedIconProperty { get; };
 
+		/// <summary>Gets the value of the SelectedIcon property.</summary>
 		static Object GetSelectedIcon(Microsoft.UI.Xaml.DependencyObject obj);
+
+		/// <summary>Sets the value of the SelectedIcon property.</summary>
 		static void SetSelectedIcon(Microsoft.UI.Xaml.DependencyObject obj, Object value);
 
+		/// <summary>Identifies the ShowNotificationDot dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ShowNotificationDotProperty { get; };
 
+		/// <summary>Gets the value of the ShowNotificationDot property.</summary>
 		static Boolean GetShowNotificationDot(Microsoft.UI.Xaml.DependencyObject obj);
+
+		/// <summary>Sets the value of the ShowNotificationDot property.</summary>
 		static void SetShowNotificationDot(Microsoft.UI.Xaml.DependencyObject obj, Boolean value);
 
+		/// <summary>Identifies the UnselectedIcon dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty UnselectedIconProperty { get; };
 
+		/// <summary>Gets the value of the UnselectedIcon property.</summary>
 		static Object GetUnselectedIcon(Microsoft.UI.Xaml.DependencyObject obj);
+
+		/// <summary>Sets the value of the UnselectedIcon property.</summary>
 		static void SetUnselectedIcon(Microsoft.UI.Xaml.DependencyObject obj, Object value);
 
+		/// <summary>Identifies the StaticIconVisibility dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty StaticIconVisibilityProperty { get; };
 
+		/// <summary>Gets the value of the StaticIconVisibility property.</summary>
 		static Microsoft.UI.Xaml.Visibility GetStaticIconVisibility(Microsoft.UI.Xaml.DependencyObject obj);
+
+		/// <summary>Sets the value of the StaticIconVisibility property.</summary>
 		static void SetStaticIconVisibility(Microsoft.UI.Xaml.DependencyObject obj, Microsoft.UI.Xaml.Visibility value);
     }
 }

@@ -2,18 +2,37 @@ import "IAction.idl";
 
 namespace XamlToolkit.WinUI.Interactivity
 {
+    /// <summary>
+    /// An action that switches the current visual to the specified <see cref="Page"/>.
+    /// </summary>
     [webhosthidden]
     runtimeclass NavigateToPageAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
     {
+        /// <summary>
+        /// Initializes a new instance of the NavigateToPageAction class. 
+        /// </summary>
         NavigateToPageAction();
 
+        /// <summary>
+        /// Identifies the <seealso cref="TargetPage"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TargetPageProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <seealso cref="Parameter"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ParameterProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the fully qualified name of the <see cref="Page"/> to navigate to. This is a dependency property.
+        /// </summary>
         String TargetPage;
+
+        /// <summary>
+        /// Gets or sets the parameter which will be passed to the <see cref="Frame.Navigate(global::System.Type,object)"/> method.
+        /// </summary>
         Object Parameter;
     }
 }

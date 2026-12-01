@@ -8,6 +8,7 @@ namespace XamlToolkit.WinUI.Animations
     [webhosthidden]
     runtimeclass QuaternionKeyFrame : KeyFrame
     {
+        /// <summary>Initializes a new instance of the QuaternionKeyFrame class.</summary>
         QuaternionKeyFrame();
 
         /// <summary>
@@ -15,6 +16,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         String Value;
 
+		/// <summary>Identifies the Value dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
     }

@@ -1,22 +1,58 @@
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Provides the base implementation for all controls that contain single content and have a header.
+    /// </summary>
     [webhosthidden]
     unsealed runtimeclass HeaderedContentControl : Microsoft.UI.Xaml.Controls.ContentControl
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HeaderedContentControl"/> class.
+        /// </summary>
         HeaderedContentControl();
 
+        /// <summary>
+        /// Identifies the <see cref="Header"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the data used for the header of each control.
+        /// </summary>
         Object Header;
 
+        /// <summary>
+        /// Identifies the <see cref="HeaderTemplate"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the template used to display the content of the control's header.
+        /// </summary>
         Microsoft.UI.Xaml.DataTemplate HeaderTemplate;
 
+        /// <summary>
+        /// Identifies the <see cref="Orientation"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the <see cref="Orientation"/> used for the header.
+        /// </summary>
+        /// <remarks>
+        /// If set to <see cref="Orientation.Vertical"/> the header will be above the content.
+        /// If set to <see cref="Orientation.Horizontal"/> the header will be to the left of the content.
+        /// </remarks>
         Microsoft.UI.Xaml.Controls.Orientation Orientation;
 
+        /// <summary>
+        /// Called when the <see cref="Header"/> property changes.
+        /// </summary>
+        /// <param name="oldValue">The old value of the <see cref="Header"/> property.</param>
+        /// <param name="newValue">The new value of the <see cref="Header"/> property.</param>
         overridable void OnHeaderChanged(Object oldValue, Object newValue);
     }
 }

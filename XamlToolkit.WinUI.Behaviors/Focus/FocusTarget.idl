@@ -6,6 +6,7 @@ namespace XamlToolkit.WinUI.Behaviors
     [webhosthidden]
     runtimeclass FocusTarget : Microsoft.UI.Xaml.DependencyObject
     {
+        /// <summary>Initializes a new instance of the FocusTarget class.</summary>
         FocusTarget();
 
         /// <summary>
@@ -13,6 +14,9 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         Microsoft.UI.Xaml.Controls.Control Control;
 
+        /// <summary>
+        /// The DP to store the <see cref="Control"/> property value.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ControlProperty { get; };
 

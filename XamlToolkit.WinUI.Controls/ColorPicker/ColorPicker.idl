@@ -1,60 +1,148 @@
 ﻿
 namespace XamlToolkit.WinUI.Controls
 {
+	/// <summary>
+	/// Defines a specific channel within a color representation.
+	/// </summary>
 	enum ColorChannel
 	{
+		/// <summary>
+		/// Represents the alpha channel.
+		/// </summary>
 		Alpha,
+
+		/// <summary>
+		/// Represents the first color channel which is Red when RGB or Hue when HSV.
+		/// </summary>
 		Channel1,
+
+		/// <summary>
+		/// Represents the second color channel which is Green when RGB or Saturation when HSV.
+		/// </summary>
 		Channel2,
+
+		/// <summary>
+		/// Represents the third color channel which is Blue when RGB or Value when HSV.
+		/// </summary>
 		Channel3
 	};
 
+	/// <summary>
+	/// Defines how colors are represented.
+	/// </summary>
 	enum ColorRepresentation
 	{
+		/// <summary>
+		/// Color is represented by hue, saturation, value and alpha channels.
+		/// </summary>
 		Hsva,
+
+		/// <summary>
+		/// Color is represented by red, green, blue and alpha channels.
+		/// </summary>
 		Rgba
 	};
 
+	/// <summary>
+	/// Interface to define a color palette.
+	/// </summary>
 	[webhosthidden]
 	interface IColorPalette
 	{
+		/// <summary>
+		/// Gets the total number of colors in this palette.
+		/// A color is not necessarily a single value and may be composed of several shades.
+		/// </summary>
 		Int32 ColorCount { get; };
 
+		/// <summary>
+		/// Gets the total number of shades for each color in this palette.
+		/// Shades are usually a variation of the color lightening or darkening it.
+		/// </summary>
 		Int32 ShadeCount{ get; };
 
+		/// <summary>
+		/// Gets a color in the palette by index.
+		/// </summary>
+		/// <param name="colorIndex">The index of the color in the palette.
+		/// The index must be between zero and <see cref="ColorCount"/>.</param>
+		/// <param name="shadeIndex">The index of the color shade in the palette.
+		/// The index must be between zero and <see cref="ShadeCount"/>.</param>
+		/// <returns>The color at the specified index or an exception.</returns>
 		Windows.UI.Color GetColor(Int32 colorIndex, Int32 shadeIndex);
 	};
 
+	/// <summary>
+	/// Presents a color spectrum, a palette of colors, and color channel sliders for user selection of a color.
+	/// </summary>
 	[webhosthidden]
 	runtimeclass ColorPicker : Microsoft.UI.Xaml.Controls.ColorPicker
 	{
+		/// <summary>
+		/// Initializes a new instance of the <see cref="ColorPicker"/> class.
+		/// </summary>
 		ColorPicker();
 
+		/// <summary>Gets or sets the value of the CheckerBackgroundColor property.</summary>
 		[noexcept]
 		Windows.UI.Color CheckerBackgroundColor;
 
+		/// <summary>
+		/// Gets the list of custom palette colors.
+		/// </summary>
 		Windows.Foundation.Collections.IObservableVector<Windows.UI.Color> CustomPaletteColors{ get; };
 
+		/// <summary>
+		/// Gets or sets the number of colors in each row (section) of the custom color palette.
+		/// Within a standard palette, rows are shades and columns are unique colors.
+		/// </summary>
 		Int32 CustomPaletteColumnCount;
 
+		/// <summary>
+		/// Gets or sets the custom color palette.
+		/// This will automatically set <see cref="CustomPaletteColors"/> and <see cref="CustomPaletteColumnCount"/>
+		/// overwriting any existing values.
+		/// </summary>
 		IColorPalette CustomPalette;
 
+		/// <summary>
+		/// Gets or sets a value indicating whether the color palette is visible.
+		/// </summary>
 		Boolean IsColorPaletteVisible;
 
+		/// <summary>
+		/// Gets or sets a value indicating whether accent colors are shown along
+		/// with the preview color.
+		/// </summary>
 		Boolean ShowAccentColors;
 
+		/// <summary>
+		/// Identifies the <see cref="CustomPaletteColors"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty CustomPaletteColorsProperty{ get; };
 
+		/// <summary>
+		/// Identifies the <see cref="CustomPaletteColumnCount"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty CustomPaletteColumnCountProperty{ get; };
 
+		/// <summary>
+		/// Identifies the <see cref="CustomPalette"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty CustomPaletteProperty{ get; };
 
+		/// <summary>
+		/// Identifies the <see cref="IsColorPaletteVisible"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty IsColorPaletteVisibleProperty{ get; };
 
+		/// <summary>
+		/// Identifies the <see cref="ShowAccentColors"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ShowAccentColorsProperty{ get; };
 	}

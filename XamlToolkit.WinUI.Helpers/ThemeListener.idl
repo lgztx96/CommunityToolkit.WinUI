@@ -3,21 +3,46 @@ namespace XamlToolkit.WinUI.Helpers
     [webhosthidden]
     delegate void ThemeChangedHandler(ThemeListener sender);
 
+    /// <summary>
+    /// Class which listens for changes to Application Theme or High Contrast Modes
+    /// and Signals an Event when they occur.
+    /// </summary>
     [webhosthidden]
     runtimeclass ThemeListener 
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ThemeListener"/> class.
+        /// </summary>
+        /// <param name="dispatcherQueue">The DispatcherQueue that should be used to dispatch UI updates, or null if this is being called from the UI thread.</param>
         ThemeListener();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ThemeListener"/> class.
+        /// </summary>
+        /// <param name="dispatcherQueue">The DispatcherQueue that should be used to dispatch UI updates, or null if this is being called from the UI thread.</param>
         ThemeListener(Microsoft.UI.Dispatching.DispatcherQueue dispatcherQueue);
 
+        /// <summary>
+        /// Gets or sets the Current Theme.
+        /// </summary>
         [noexcept]
         Microsoft.UI.Xaml.ApplicationTheme CurrentTheme{ get; };
 
+        /// <summary>
+        /// Gets the Name of the Current Theme.
+        /// </summary>
         [noexcept]
         String CurrentThemeName{ get; };
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the current theme is high contrast.
+        /// </summary>
         [noexcept]
         Boolean IsHighContrast{ get; };
 
+        /// <summary>
+        /// An event that fires if the Theme changes.
+        /// </summary>
         event ThemeChangedHandler ThemeChanged;
     }
 }

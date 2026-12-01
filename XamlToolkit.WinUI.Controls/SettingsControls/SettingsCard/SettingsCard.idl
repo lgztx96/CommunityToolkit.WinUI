@@ -1,54 +1,123 @@
 ﻿namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// The alignment of Content.
+    /// </summary>
     enum ContentAlignment
     {
+        /// <summary>
+        /// The Content is aligned to the right. Default state.
+        /// </summary>
         Right,
+
+        /// <summary>
+        /// The Content is left-aligned while the Header, HeaderIcon and Description are collapsed. This is commonly used for Content types such as CheckBoxes, RadioButtons and custom layouts.
+        /// </summary>
         Left,
+
+        /// <summary>
+        /// The Content is vertically aligned.
+        /// </summary>
         Vertical
     };
 
+    /// <summary>
+    /// This is the base control to create consistent settings experiences, inline with the Windows 11 design language.
+    /// A SettingsCard can also be hosted within a SettingsExpander.
+    /// </summary>
     [webhosthidden]
     runtimeclass SettingsCard : Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
     {
+        /// <summary>
+        /// Creates a new instance of the <see cref="SettingsCard"/> class.
+        /// </summary>
         SettingsCard();
 
+        /// <summary>
+        /// Gets or sets the Header.
+        /// </summary>
         Object Header;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="Header"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the description.
+        /// </summary>
         Object Description;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="Description"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty DescriptionProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the icon on the left.
+        /// </summary>
         Microsoft.UI.Xaml.Controls.IconElement HeaderIcon;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="HeaderIcon"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty HeaderIconProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the icon that is shown when IsClickEnabled is set to true.
+        /// </summary>
         Microsoft.UI.Xaml.Controls.IconElement ActionIcon;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="ActionIcon"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ActionIconProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the tooltip of the ActionIcon.
+        /// </summary>
         String ActionIconToolTip;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="ActionIconToolTip"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ActionIconToolTipProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets if the card can be clicked.
+        /// </summary>
         Boolean IsClickEnabled;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="IsClickEnabled"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsClickEnabledProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets if the ActionIcon is shown.
+        /// </summary>
         Boolean IsActionIconVisible;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="IsActionIconVisible"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsActionIconVisibleProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the alignment of the Content
+        /// </summary>
         ContentAlignment ContentAlignment;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="ContentAlignment"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ContentAlignmentProperty{ get; };
     }

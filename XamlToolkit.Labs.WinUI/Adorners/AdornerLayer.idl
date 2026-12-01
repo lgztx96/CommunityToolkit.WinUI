@@ -1,20 +1,48 @@
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// An adornment layer which can hold content to show on top of other components.
+    /// If none is specified, one will be injected into your app content for you.
+    /// If a suitable location can't be automatically found, you can also use an
+    /// <see cref="AdornerDecorator"/> to specify where the <see cref="AdornerLayer"/> should be placed.
+    /// </summary>
     [webhosthidden]
     [default_interface]
     runtimeclass AdornerLayer : Microsoft.UI.Xaml.Controls.Canvas
     {
+        /// <summary>
+        /// Constructs a new instance of <see cref="AdornerLayer"/>.
+        /// </summary>
         AdornerLayer();
 
+        /// <summary>
+        /// Identifies the Xaml Attached Property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty XamlProperty{ get; };
 
+        /// <summary>
+        /// Gets the <see cref="XamlProperty"/> of a <see cref="FrameworkElement"/>. Use this to retrieve any attached <see cref="UIElement"/> adorner from another <see cref="FrameworkElement"/>.
+        /// </summary>
+        /// <param name="obj">The <see cref="FrameworkElement"/> to retrieve the adorner from.</param>
+        /// <returns>The <see cref="UIElement"/> attached as an adorner.</returns>
         static Microsoft.UI.Xaml.UIElement GetXaml(Microsoft.UI.Xaml.FrameworkElement obj);
 
+        /// <summary>
+        /// Sets the <see cref="XamlProperty"/> of a <see cref="FrameworkElement"/>. Use this to attach any <see cref="UIElement"/> as an adorner to another <see cref="FrameworkElement"/>. Requires that an <see cref="AdornerLayer"/> is available in the visual tree above the adorned element.
+        /// </summary>
+        /// <param name="obj">The <see cref="FrameworkElement"/> to adorn.</param>
+        /// <param name="value">The <see cref="UIElement"/> to attach as an adorner.</param>
         static void SetXaml(Microsoft.UI.Xaml.FrameworkElement obj, Microsoft.UI.Xaml.UIElement value);
 
         static void RemoveAdorner(AdornerLayer layer, Microsoft.UI.Xaml.UIElement adornerXaml);
 
+        /// <summary>
+        /// Retrieves the closest (or creates an) <see cref="AdornerLayer"/> for the given element. If awaited, the retrieved adorner layer is guaranteed to be loaded. This is to assist adorners with being able to be positioned in relation to the loaded element.
+        /// There may be multiple <see cref="AdornerLayer"/>s within an application, as each <see cref="ScrollViewer"/> should have one to enable relational scrolling along content that may be outside of the viewport.
+        /// </summary>
+        /// <param name="adornedElement">Element to adorn.</param>
+        /// <returns>Loaded <see cref="AdornerLayer"/> responsible for that element.</returns>
         static Windows.Foundation.IAsyncOperation<AdornerLayer> GetAdornerLayerAsync(Microsoft.UI.Xaml.FrameworkElement adornedElement);
     }
 }

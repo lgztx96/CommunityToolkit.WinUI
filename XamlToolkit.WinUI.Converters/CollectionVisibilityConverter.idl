@@ -12,6 +12,9 @@ namespace XamlToolkit.WinUI.Converters
     [default_interface]
     runtimeclass CollectionVisibilityConverter : XamlToolkit.WinUI.Converters.EmptyCollectionToObjectConverter
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CollectionVisibilityConverter"/> class.
+        /// </summary>
         CollectionVisibilityConverter();
     }
 }

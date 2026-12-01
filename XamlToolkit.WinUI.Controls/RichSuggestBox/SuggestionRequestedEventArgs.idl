@@ -1,19 +1,31 @@
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Provide data for <see cref="RichSuggestBox.SuggestionRequested"/> event.
+    /// </summary>
     [webhosthidden]
     runtimeclass SuggestionRequestedEventArgs 
     {
+        /// <summary>Initializes a new instance of the SuggestionRequestedEventArgs class.</summary>
         SuggestionRequestedEventArgs();
 
+        /// <summary>
+        /// Gets or sets the prefix character used for the query.
+        /// </summary>
         [noexcept]
         String Prefix;
 
+        /// <summary>
+        /// Gets or sets the query for suggestions.
+        /// </summary>
         [noexcept]
         String QueryText;
 
+		/// <summary>Gets or sets the value of the Cancel property.</summary>
 		[noexcept]
         Boolean Cancel;
 
+        /// <summary>Gets the value of the Deferral property.</summary>
         Windows.Foundation.Deferral GetDeferral();
     }
 }

@@ -1,38 +1,109 @@
 namespace XamlToolkit.WinUI.Controls
 {
+	/// <summary>
+	/// Specifies the Dock position of a child element that is inside a <see cref="DockPanel"/>.
+	/// </summary>
 	enum Dock
 	{
+		/// <summary>
+		/// Dock left
+		/// </summary>
 		Left,
+
+		/// <summary>
+		/// Dock Top
+		/// </summary>
 		Top,
+
+		/// <summary>
+		/// Dock Right
+		/// </summary>
 		Right,
+
+		/// <summary>
+		/// Dock Bottom
+		/// </summary>
 		Bottom
 	};
 
+	/// <summary>
+	/// Defines an area where you can arrange child elements either horizontally or vertically, relative to each other.
+	/// </summary>
 	[webhosthidden]
 	runtimeclass DockPanel : Microsoft.UI.Xaml.Controls.Panel
 	{
+		/// <summary>Initializes a new instance of the DockPanel class.</summary>
 		DockPanel();
 
+		/// <summary>
+		/// Gets or sets a value that indicates the position of a child element within a parent <see cref="DockPanel"/>.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty DockProperty{ get; };
 
+		/// <summary>
+		/// Gets DockProperty attached property
+		/// </summary>
+		/// <param name="obj">Target FrameworkElement</param>
+		/// <returns>Dock value</returns>
 		static Dock GetDock(Microsoft.UI.Xaml.FrameworkElement obj);
+
+		/// <summary>
+		/// Sets DockProperty attached property
+		/// </summary>
+		/// <param name="obj">Target FrameworkElement</param>
+		/// <param name="value">Dock Value</param>
 		static void SetDock(Microsoft.UI.Xaml.FrameworkElement obj, Dock value);
 
+		/// <summary>
+		/// Identifies the <see cref="LastChildFill"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty LastChildFillProperty{ get; };
+
+		/// <summary>
+		/// Gets or sets a value indicating whether the last child element within a DockPanel stretches to fill the remaining available space.
+		/// </summary>
 		Boolean LastChildFill;
 
+		/// <summary>
+		/// Identifies the Padding dependency property.
+		/// </summary>
+		/// <returns>The identifier for the <see cref="Padding"/> dependency property.</returns>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty PaddingProperty{ get; };
+
+		/// <summary>
+		/// Gets or sets the distance between the border and its child object.
+		/// </summary>
+		/// <returns>
+		/// The dimensions of the space between the border and its child as a Thickness value.
+		/// Thickness is a structure that stores dimension values using pixel measures.
+		/// </returns>
 		Microsoft.UI.Xaml.Thickness Padding;
 
+		/// <summary>
+		/// Identifies the HorizontalSpacing dependency property.
+		/// </summary>
+		/// <returns>The identifier for the <see cref="HorizontalSpacing"/> dependency property.</returns>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty HorizontalSpacingProperty{ get; };
+
+		/// <summary>
+		/// Gets or sets the horizontal distance between the child objects.
+		/// </summary>
 		Double HorizontalSpacing;
 
+		/// <summary>
+		/// Identifies the VerticalSpacing dependency property.
+		/// </summary>
+		/// <returns>The identifier for the <see cref="VerticalSpacing"/> dependency property.</returns>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty VerticalSpacingProperty{ get; };
+
+		/// <summary>
+		/// Gets or sets the vertical distance between the child objects.
+		/// </summary>
 		Double VerticalSpacing;
 	}
 }

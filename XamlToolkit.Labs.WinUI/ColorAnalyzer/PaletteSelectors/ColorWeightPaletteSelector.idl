@@ -2,10 +2,14 @@ import "ColorAnalyzer/PaletteSelectors/ColorPaletteSelector.idl";
 
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A <see cref="ColorPaletteSelector"/> based on the three most prominent colors.
+    /// </summary>
     [webhosthidden]
     [default_interface]
     runtimeclass ColorWeightPaletteSelector : ColorPaletteSelector
     {
+        /// <summary>Initializes a new instance of the ColorWeightPaletteSelector class.</summary>
         ColorWeightPaletteSelector();
     }
 }

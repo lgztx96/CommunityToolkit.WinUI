@@ -4,10 +4,17 @@ namespace XamlToolkit.Labs.WinUI
     [createfromstring("XamlToolkit.Labs.WinUI.DoubleVector.CreateFromString")]
     runtimeclass DoubleVector : [default] IVector<Double>
     {
+        /// <summary>Initializes a new instance of the DoubleVector class.</summary>
         DoubleVector();
 
+        /// <summary>Initializes a new instance of the DoubleVector class.</summary>
         DoubleVector(IIterable<Double> values);
 
+        /// <summary>
+        /// Create a <see cref="DoubleVector"/> from the <paramref name="value"/> string.
+        /// </summary>
+        /// <param name="value">The list of doubles separated by ','.</param>
+        /// <returns>A <see cref="DoubleVector"/> instance with the content of <paramref name="value"/>.</returns>
         static DoubleVector CreateFromString(String value);
     }
 }

@@ -2,10 +2,19 @@ import "TokenizingTextBox/TokenizingTextBox.idl";
 
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Defines a framework element automation peer for the <see cref="TokenizingTextBox"/> control.
+    /// </summary>
     [webhosthidden]
     [default_interface]
     runtimeclass TokenizingTextBoxAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.ListViewBaseAutomationPeer, Microsoft.UI.Xaml.Automation.Provider.IValueProvider
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TokenizingTextBoxAutomationPeer"/> class.
+        /// </summary>
+        /// <param name="owner">
+        /// The <see cref="TokenizingTextBox" /> that is associated with this <see cref="T:XamlToolkit.WinUI.UI.Automation.Peers.TokenizingTextBoxAutomationPeer" />.
+        /// </param>
         TokenizingTextBoxAutomationPeer(TokenizingTextBox owner);
     }
 }

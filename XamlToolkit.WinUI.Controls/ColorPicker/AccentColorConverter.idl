@@ -1,11 +1,26 @@
 ﻿namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Creates an accent color for a base color value.
+    /// </summary>
     [webhosthidden]
     [default_interface]
     runtimeclass AccentColorConverter : Microsoft.UI.Xaml.Data.IValueConverter
     {
+        /// <summary>Initializes a new instance of the AccentColorConverter class.</summary>
         AccentColorConverter();
 
+        /// <summary>
+        /// This does not account for perceptual differences and also does not match with
+        /// system accent color calculation.
+        /// </summary>
+        /// <remarks>
+        /// Use the HSV representation as it's more perceptual.
+        /// In most cases only the value is changed by a fixed percentage so the algorithm is reproducible.
+        /// </remarks>
+        /// <param name="hsvColor">The base color to calculate the accent from.</param>
+        /// <param name="accentStep">The number of accent color steps to move.</param>
+        /// <returns>The new accent color.</returns>
         [noexcept]
         static XamlToolkit.WinUI.HsvColor GetAccent(XamlToolkit.WinUI.HsvColor hsvColor, Int32 accentStep);
     }

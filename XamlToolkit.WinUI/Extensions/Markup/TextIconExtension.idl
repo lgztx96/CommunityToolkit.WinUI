@@ -1,28 +1,49 @@
 ﻿namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// An abstract <see cref="MarkupExtension"/> which to produce text-based icons.
+    /// </summary>
     [webhosthidden]
     unsealed runtimeclass TextIconExtension : Microsoft.UI.Xaml.Markup.MarkupExtension
     {
+        /// <summary>Initializes a new instance of the TextIconExtension class.</summary>
         TextIconExtension();
 
+        /// <summary>
+        /// Gets or sets the size of the icon to display.
+        /// </summary>
         [noexcept]
         Double FontSize;
 
+        /// <summary>
+        /// Gets the reusable "Segoe MDL2 Assets" <see cref="FontFamily"/> instance.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.Media.FontFamily SymbolThemeFontFamily();
 
+        /// <summary>Gets or sets the value of the FontWeight property.</summary>
         [noexcept]
         Windows.UI.Text.FontWeight FontWeight;
 
+        /// <summary>Gets or sets the value of the FontStyle property.</summary>
         [noexcept]
         Windows.UI.Text.FontStyle FontStyle;
 
+        /// <summary>
+        /// Gets or sets the thickness of the icon glyph.
+        /// </summary>
         [noexcept]
         Microsoft.UI.Xaml.Media.Brush Foreground;
         
+        /// <summary>
+        /// Gets or sets a value indicating whether automatic text enlargement, to reflect the system text size setting, is enabled.
+        /// </summary>
         [noexcept]
         Boolean IsTextScaleFactorEnabled;
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the icon is mirrored when the flow direction is right to left.
+        /// </summary>
         [noexcept]
         Boolean MirroredWhenRightToLeft;
     }

@@ -6,6 +6,7 @@ namespace XamlToolkit.WinUI.Behaviors
     [webhosthidden]
     runtimeclass Notification : Microsoft.UI.Xaml.DependencyObject
     {
+        /// <summary>Initializes a new instance of the Notification class.</summary>
         Notification();
 
         /// <summary>
@@ -13,6 +14,7 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         String Title;
 
+        /// <summary>Identifies the Title dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TitleProperty { get; };
 
@@ -21,6 +23,7 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         String Message;
 
+        /// <summary>Identifies the Message dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty MessageProperty { get; };
 
@@ -30,6 +33,7 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         Windows.Foundation.IReference<Windows.Foundation.TimeSpan> Duration;
 
+        /// <summary>Identifies the Duration dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty DurationProperty { get; };
 
@@ -38,6 +42,7 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         Windows.Foundation.IReference<Microsoft.UI.Xaml.Controls.InfoBarSeverity> Severity;
 
+        /// <summary>Identifies the Severity dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SeverityProperty { get; };
 
@@ -46,6 +51,7 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         Boolean IsIconVisible;
 
+        /// <summary>Identifies the IsIconVisible dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsIconVisibleProperty { get; };
 
@@ -54,6 +60,7 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         Microsoft.UI.Xaml.Controls.IconSource IconSource;
 
+        /// <summary>Identifies the IconSource dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IconSourceProperty { get; };
 
@@ -62,6 +69,7 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         Object Content;
 
+        /// <summary>Identifies the Content dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ContentProperty { get; };
 
@@ -70,6 +78,7 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         Microsoft.UI.Xaml.DataTemplate ContentTemplate;
 
+        /// <summary>Identifies the ContentTemplate dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ContentTemplateProperty { get; };
 
@@ -78,6 +87,7 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         Microsoft.UI.Xaml.Controls.Primitives.ButtonBase ActionButton;
 
+        /// <summary>Identifies the ActionButton dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ActionButtonProperty { get; };
     }

@@ -22,6 +22,9 @@ namespace XamlToolkit.WinUI.Media
         /// </summary>
         Double Saturation;
 
+        /// <summary>
+        /// Identifies the <see cref="Saturation"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SaturationProperty{ get; };
     };

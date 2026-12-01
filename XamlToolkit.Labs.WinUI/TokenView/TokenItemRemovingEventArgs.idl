@@ -2,16 +2,35 @@ import "TokenVIew/TokenItem.idl";
 
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// Event arguments for <see cref="TokenizingTextBox.TokenItemRemoving"/> event.
+    /// </summary>
     [webhosthidden]
     runtimeclass TokenItemRemovingEventArgs 
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TokenItemRemovingEventArgs"/> class.
+        /// </summary>
+        /// <param name="item">Item being removed.</param>
+        /// <param name="tokenItem"><see cref="TokenItem"/> container being closed.</param>
         TokenItemRemovingEventArgs();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TokenItemRemovingEventArgs"/> class.
+        /// </summary>
+        /// <param name="item">Item being removed.</param>
+        /// <param name="tokenItem"><see cref="TokenItem"/> container being closed.</param>
         TokenItemRemovingEventArgs(Object item, TokenItem tokenItem);
 
+        /// <summary>
+        /// Gets the Item being closed.
+        /// </summary>
         [noexcept]
         Object Item{ get; };
 
+        /// <summary>
+        /// Gets the Tab being closed.
+        /// </summary>
         [noexcept]
         TokenItem TokenItem{ get; };
     }

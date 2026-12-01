@@ -1,60 +1,176 @@
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// Describes the behavior for stretching childrenn in the wrap-panel.
+    /// </summary>
+    /// <remarks>
+    /// This only effects lines without a star-sized item.
+    /// </remarks>
     enum WrapPanelItemsStretch
     {
+        /// <summary>
+        /// No additional stretching is applied to non-star items. 
+        /// </summary>
+        /// <remarks>
+        /// Items with a Star-sized <see cref="WrapPanel2.LayoutLengthProperty"/> will still expand 
+        /// if the justification mode allows for stretching to fill the line.
+        /// </remarks>
         None,
+
+        /// <summary>
+        /// The first item in the line is stretched to occupy all remaining space.
+        /// </summary>
         First,
+
+        /// <summary>
+        /// The last item in the line is stretched to occupy all remaining space.
+        /// </summary>
         Last,
+
+        /// <summary>
+        /// All items in the line are stretched to an equal size to fill the available space.
+        /// </summary>
         Equal,
+
+        /// <summary>
+        /// All items in the line are stretched proportionally based on their desired size to fill the remaining space.
+        /// </summary>
         Proportional,
     };
 
+    /// <summary>
+    /// Describes how items are arranged between the margins of the main axis in the <see cref="WrapPanel2"/>.
+    /// </summary>
     enum WrapPanelItemsJustification
     {
+        /// <summary>
+        /// Items are arranged according to the control's alignment.
+        /// </summary>
         Automatic,
+
+        /// <summary>
+        /// Items are aligned toward the start of the line (Left for Horizontal, Top for Vertical).
+        /// </summary>
         Start,
+
+        /// <summary>
+        /// Items are centered within the line. 
+        /// </summary>
         Center,
+
+        /// <summary>
+        /// Items are aligned toward the end of the line (Right for Horizontal, Bottom for Vertical).
+        /// </summary>
         End,
+
+        /// <summary>
+        /// Items are distributed with equal internal spacing and half-sized spacing at the margins.
+        /// </summary>
         SpaceAround,
+
+        /// <summary>
+        /// Items are distributed with equal spacing between them; no spacing is applied at the margins.
+        /// </summary>
         SpaceBetween,
+
+        /// <summary>
+        /// Items are distributed so that the spacing between any two items and the spacing to the margins is equal.
+        /// </summary>
         SpaceEvenly,
     };
 
+    /// <summary>
+    /// A panel that arranges its children in a grid-like fashion, stretching them to fill available space.
+    /// </summary>
     [webhosthidden]
     runtimeclass WrapPanel2 : Microsoft.UI.Xaml.Controls.Panel
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="WrapPanel2"/> class.
+        /// </summary>
         WrapPanel2();
 
+        /// <summary>
+        /// Gets or sets the direction in which child elements are arranged.
+        /// </summary>
         Microsoft.UI.Xaml.Controls.Orientation Orientation;
 
+        /// <summary>
+        /// Gets or sets the distance between items in the same row or column.
+        /// </summary>
+        /// <remarks>
+        /// When <see cref="ItemsJustification"/> is set to a spacing mode (e.g., SpaceBetween) and <see cref="ItemsStretch"/> is <see cref="WrapPanelItemsStretch.None"/>,
+        /// this value acts as the minimum spacing between items.
+        /// </remarks>
         Double ItemSpacing;
 
+        /// <summary>
+        /// Gets or sets the distance between consecutive rows or columns.
+        /// </summary>
         Double LineSpacing;
 
+        /// <summary>
+        /// Gets or sets how items are aligned and distributed within a single line.
+        /// </summary>
+        /// <remarks>
+        /// If a non-stretching justification is used, items with a Star-Sized <see cref="WrapPanel2.LayoutLengthProperty"/> 
+        /// will collapse to their minimum size while maintaining their relative proportions.
+        /// </remarks>
         WrapPanelItemsJustification ItemsJustification;
 
+        /// <summary>
+        /// Gets or sets the stretching behavior for items on lines that do not contain Star-sized elements.
+        /// </summary>
         WrapPanelItemsStretch ItemsStretch;
 
+        /// <summary>
+        /// Backing <see cref="DependencyProperty"/> for the <see cref="Orientation"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
 
+        /// <summary>
+        /// Backing <see cref="DependencyProperty"/> for the <see cref="ItemSpacing"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ItemSpacingProperty{ get; };
 
+        /// <summary>
+        /// Backing <see cref="DependencyProperty"/> for the <see cref="LineSpacing"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty LineSpacingProperty{ get; };
 
+        /// <summary>
+        /// Backing <see cref="DependencyProperty"/> for the <see cref="ItemsJustification"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ItemsJustificationProperty{ get; };
 
+        /// <summary>
+        /// Backing <see cref="DependencyProperty"/> for the <see cref="ItemsStretch"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ItemsStretchProperty{ get; };
 
+        /// <summary>
+        /// An attached property for identifying the requested layout of a child within the panel.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty LayoutLengthProperty{ get; };
 
+        /// <summary>
+        /// Gets the <see cref="LayoutLengthProperty"/> attached property for a given element.
+        /// </summary>
+        /// <param name="obj">The element from which to read the property value.</param>
+        /// <returns>The <see cref="GridLength"/> defining the item's sizing logic.</returns>
         static Microsoft.UI.Xaml.GridLength GetLayoutLength(Microsoft.UI.Xaml.FrameworkElement obj);
 
+        /// <summary>
+        /// Sets the <see cref="LayoutLengthProperty"/> attached property for a given element.
+        /// </summary>
+        /// <param name="obj">The element on which to set the property value.</param>
+        /// <param name="value">The <see cref="GridLength"/> to apply.</param>
         static void SetLayoutLength(Microsoft.UI.Xaml.FrameworkElement obj, Microsoft.UI.Xaml.GridLength value);
     }
 }

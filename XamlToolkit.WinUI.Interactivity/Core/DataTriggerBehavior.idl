@@ -2,32 +2,82 @@ import "Trigger.idl";
 
 namespace XamlToolkit.WinUI.Interactivity
 {
+    /// <summary>
+    /// Represents one ternary condition.
+    /// </summary>
     enum ComparisonConditionType
     {
+        /// <summary>
+        /// Specifies an equal condition.
+        /// </summary>
         Equal,
+
+        /// <summary>
+        /// Specifies a not equal condition.
+        /// </summary>
         NotEqual,
+
+        /// <summary>
+        /// Specifies a less than condition.
+        /// </summary>
         LessThan,
+
+        /// <summary>
+        /// Specifies a less than or equal condition.
+        /// </summary>
         LessThanOrEqual,
+
+        /// <summary>
+        /// Specifies a greater than condition.
+        /// </summary>
         GreaterThan,
+
+        /// <summary>
+        /// Specifies a greater than or equal condition.
+        /// </summary>
         GreaterThanOrEqual
     };
 
+    /// <summary>
+    /// A behavior that performs actions when the bound data meets a specified condition.
+    /// </summary>
     [webhosthidden]
     runtimeclass DataTriggerBehavior : Trigger
     {
+        /// <summary>Initializes a new instance of the DataTriggerBehavior class.</summary>
         DataTriggerBehavior();
 
+        /// <summary>
+        /// Identifies the <seealso cref="Binding"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty BindingProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <seealso cref="ComparisonCondition"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ComparisonConditionProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <seealso cref="Value"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the bound object that the <see cref="DataTriggerBehavior"/> will listen to. This is a dependency property.
+        /// </summary>
         Object Binding;
+
+        /// <summary>
+        /// Gets or sets the type of comparison to be performed between <see cref="DataTriggerBehavior.Binding"/> and <see cref="DataTriggerBehavior.Value"/>. This is a dependency property.
+        /// </summary>
         XamlToolkit.WinUI.Interactivity.ComparisonConditionType ComparisonCondition;
+
+        /// <summary>
+        /// Gets or sets the value to be compared with the value of <see cref="DataTriggerBehavior.Binding"/>. This is a dependency property.
+        /// </summary>
         Object Value;
     }
 }

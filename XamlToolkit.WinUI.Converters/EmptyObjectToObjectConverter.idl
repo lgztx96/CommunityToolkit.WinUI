@@ -11,6 +11,7 @@ namespace XamlToolkit.WinUI.Converters
     [webhosthidden]
     unsealed runtimeclass EmptyObjectToObjectConverter : Microsoft.UI.Xaml.DependencyObject, Microsoft.UI.Xaml.Data.IValueConverter
     {
+        /// <summary>Initializes a new instance of the EmptyObjectToObjectConverter class.</summary>
         EmptyObjectToObjectConverter();
 
         /// <summary>

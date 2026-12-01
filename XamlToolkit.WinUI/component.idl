@@ -1,101 +1,231 @@
 
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// Provides attached dependency properties for the <see cref="UIElement"/>
+    /// </summary>
     [webhosthidden]
     static runtimeclass UIElementExtensions
     {
+        /// <summary>
+        /// Attached <see cref="DependencyProperty"/> that indicates whether or not the contents of the target <see cref="UIElement"/> should always be clipped to their parent's bounds.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ClipToBoundsProperty{ get; };
 
+        /// <summary>
+        /// Gets the value of <see cref="ClipToBoundsProperty"/>
+        /// </summary>
+        /// <param name="element">The <see cref="UIElement"/> to read the property value from</param>
+        /// <returns>The <see cref="bool"/> associated with the <see cref="FrameworkElement"/></returns>.
         static Boolean GetClipToBounds(Microsoft.UI.Xaml.UIElement element);
 
+        /// <summary>
+        /// Sets the value of <see cref="ClipToBoundsProperty"/>
+        /// </summary>
+        /// <param name="element">The <see cref="UIElement"/> to set the property to</param>
+        /// <param name="value">The new value of the attached property</param>
         static void SetClipToBounds(Microsoft.UI.Xaml.UIElement element, Boolean value);
 
+        /// <summary>
+        /// Provides the distance in a <see cref="Point"/> from the passed in element to the element being called on.
+        /// For instance, calling child.CoordinatesFrom(container) will return the position of the child within the container.
+        /// Helper for <see cref="UIElement.TransformToVisual(UIElement)"/>.
+        /// </summary>
+        /// <param name="target">Element to measure distance.</param>
+        /// <param name="parent">Starting parent element to provide coordinates from.</param>
+        /// <returns><see cref="Point"/> containing difference in position of elements.</returns>
         static Windows.Foundation.Point CoordinatesFrom(Microsoft.UI.Xaml.UIElement target, Microsoft.UI.Xaml.UIElement parent);
 
+        /// <summary>
+        /// Provides the distance in a <see cref="Point"/> to the passed in element from the element being called on.
+        /// For instance, calling container.CoordinatesTo(child) will return the position of the child within the container.
+        /// Helper for <see cref="UIElement.TransformToVisual(UIElement)"/>.
+        /// </summary>
+        /// <param name="parent">Starting parent element to provide coordinates from.</param>
+        /// <param name="target">Element to measure distance to.</param>
+        /// <returns><see cref="Point"/> containing difference in position of elements.</returns>
         static Windows.Foundation.Point CoordinatesTo(Microsoft.UI.Xaml.UIElement parent, Microsoft.UI.Xaml.UIElement target);
 
+        /// <summary>Identifies the Cursor dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty CursorProperty{ get; };
 
+        /// <summary>Gets the value of the Cursor property.</summary>
         static Microsoft.UI.Input.InputSystemCursorShape GetCursor(Microsoft.UI.Xaml.FrameworkElement obj);
 
+        /// <summary>Sets the value of the Cursor property.</summary>
         static void SetCursor(Microsoft.UI.Xaml.FrameworkElement obj, Microsoft.UI.Input.InputSystemCursorShape value);
     }
 
+    /// <summary>
+    /// Any user control can implement this interface to provide a custom alpha mask to it's parent DropShadowPanel
+    /// </summary>
     [webhosthidden]
     interface IAlphaMaskProvider
     {
+        /// <summary>
+        /// Gets a value indicating whether the AlphaMask needs to be retrieved after the element has loaded.
+        /// </summary>
         Boolean WaitUntilLoaded { get; };
 
+        /// <summary>
+        /// This method should return the appropiate alpha mask to be used in the shadow of this control
+        /// </summary>
+        /// <returns>The alpha mask as a composition brush</returns>
         Microsoft.UI.Composition.CompositionBrush GetAlphaMask();
     }
 
+    /// <summary>
+    /// Class which maintains the context of a <see cref="DropShadow"/> for a particular <see cref="UIElement"/> linked to the definition of that shadow provided by the <see cref="AttachedShadowBase"/> implementation being used.
+    /// </summary>
     [webhosthidden]
     runtimeclass AttachedShadowElementContext
     {
+        /// <summary>
+        /// Gets the <see cref="AttachedShadowBase"/> that contains this <see cref="AttachedShadowElementContext"/>.
+        /// </summary>
         [noexcept]
         AttachedShadowBase Parent{ get; };
 
+        /// <summary>
+        /// Gets the <see cref="FrameworkElement"/> this instance is attached to
+        /// </summary>
         [noexcept]
         Microsoft.UI.Xaml.FrameworkElement Element{ get; };
 
+        /// <summary>
+        /// Gets the <see cref="Visual"/> for the <see cref="FrameworkElement"/> this instance is attached to.
+        /// </summary>
         [noexcept]
         Microsoft.UI.Composition.Visual ElementVisual{ get; };
 
+        /// <summary>
+        /// Gets the <see cref="Windows.UI.Composition.Compositor"/> for this instance.
+        /// </summary>
         [noexcept]
         Microsoft.UI.Composition.Compositor Compositor{ get; };
 
+        /// <summary>
+        /// Gets the <see cref="SpriteVisual"/> that contains the <see cref="DropShadow">shadow</see> for this instance
+        /// </summary>
         [noexcept]
         Microsoft.UI.Composition.SpriteVisual SpriteVisual{ get; };
 
+        /// <summary>
+        /// Gets the <see cref="DropShadow"/> that is rendered on this instance's <see cref="Element"/>
+        /// </summary>
         [noexcept]
         Microsoft.UI.Composition.DropShadow Shadow{ get; };
 
+        /// <summary>
+        /// Gets a value indicating whether or not this <see cref="AttachedShadowElementContext"/> has been initialized.
+        /// </summary>
         [noexcept]
         Boolean IsInitialized{ get; };
 
+        /// <summary>
+        /// Retries a resource with the specified key and type
+        /// </summary>
+        /// <typeparam name="T">The type of the resource being retrieved.</typeparam>
+        /// <param name="key">Key to use to lookup the resource.</param>
+        /// <returns>The resource if available, otherwise default value.</returns>
         Object GetResource(String key);
 
+        /// <summary>
+        /// Adds a resource to this instance's resource dictionary with the specified key
+        /// </summary>
+        /// <typeparam name="T">The type of the resource being added.</typeparam>
+        /// <param name="key">Key to use to lookup the resource later.</param>
+        /// <param name="resource">Object to store within the resource dictionary.</param>
+        /// <returns>The added resource</returns>
         Object AddResource(String key, Object value);
 
+        /// <summary>
+        /// Removes an existing resource with the specified key and type, and <see cref="IDisposable.Dispose">disposes</see> it
+        /// </summary>
+        /// <typeparam name="T">The type of the resource being removed.</typeparam>
+        /// <param name="key">Key to use to lookup the resource.</param>
+        /// <returns>The resource that was removed, if any</returns>
         void RemoveAndDisposeResource(String key);
 
+        /// <summary>
+        /// Disposes of any resources that implement <see cref="IDisposable"/> and then clears all resources
+        /// </summary>
         void ClearAndDisposeResources();
 
         void DisconnectFromElement();
     }
 
+    /// <summary>
+    /// Interface representing the common properties found within an attached shadow, <see cref="AttachedShadowBase"/> for implementation.
+    /// </summary>
     [webhosthidden]
     interface IAttachedShadow
     {
+        /// <summary>
+        /// Gets or sets the blur radius of the shadow.
+        /// </summary>
         Double BlurRadius;
 
+        /// <summary>
+        /// Gets or sets the opacity of the shadow.
+        /// </summary>
         Double Opacity;
 
+        /// <summary>
+        /// Gets or sets the offset of the shadow as a string representation of a <see cref="System.Numerics.Vector3"/>.
+        /// </summary>
         String Offset;
 
+        /// <summary>
+        /// Gets or sets the color of the shadow.
+        /// </summary>
         Windows.UI.Color Color;
 
+        /// <summary>
+        /// Get the associated <see cref="AttachedShadowElementContext"/> for the specified <see cref="FrameworkElement"/>.
+        /// </summary>
+        /// <returns>The <see cref="AttachedShadowElementContext"/> for the element.</returns>
         AttachedShadowElementContext GetElementContext(Microsoft.UI.Xaml.FrameworkElement element);
 
+        /// <summary>
+        /// Gets an enumeration over the current list of <see cref="AttachedShadowElementContext"/> of elements using this shared shadow definition.
+        /// </summary>
+        /// <returns>Enumeration of <see cref="AttachedShadowElementContext"/> objects.</returns>
         Windows.Foundation.Collections.IIterable<AttachedShadowElementContext> EnumerateElementContexts();
     }
 
+    /// <summary>
+    /// The base class for attached shadows. (Not supported in Uno.)
+    /// </summary>
     [webhosthidden]
     unsealed runtimeclass AttachedShadowBase : Microsoft.UI.Xaml.DependencyObject, IAttachedShadow
     {
+        /// <summary>Initializes a new instance of the AttachedShadowBase class.</summary>
         AttachedShadowBase();
         
+        /// <summary>
+        /// The <see cref="DependencyProperty"/> for <see cref="BlurRadius"/>.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty BlurRadiusProperty{ get; };
 
+        /// <summary>
+        /// The <see cref="DependencyProperty"/> for <see cref="Color"/>.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ColorProperty{ get; };
 
+        /// <summary>
+        /// The <see cref="DependencyProperty"/> for <see cref="Opacity"/>.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty OffsetProperty{ get; };
 
+        /// <summary>
+        /// The <see cref="DependencyProperty"/> for <see cref="Opacity"/>
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty OpacityProperty{ get; };
 
@@ -103,61 +233,148 @@ namespace XamlToolkit.WinUI
 
         void DisconnectElement(Microsoft.UI.Xaml.FrameworkElement element);
 
+        /// <summary>
+        /// Use this method as the <see cref="PropertyChangedCallback"/> for <see cref="DependencyProperty">DependencyProperties</see> in derived classes.
+        /// </summary>
         static void OnDependencyPropertyChanged(Object sender, Microsoft.UI.Xaml.DependencyPropertyChangedEventArgs args);
 
+        /// <summary>
+        /// Override to handle when the <see cref="AttachedShadowElementContext"/> for an element is being initialized.
+        /// </summary>
+        /// <param name="context">The <see cref="AttachedShadowElementContext"/> that is being initialized.</param>
         overridable void OnElementContextInitialized(AttachedShadowElementContext context);
 
+        /// <summary>
+        /// Override to handle when the <see cref="AttachedShadowElementContext"/> for an element is being uninitialized.
+        /// </summary>
+        /// <param name="context">The <see cref="AttachedShadowElementContext"/> that is being uninitialized.</param>
         overridable void OnElementContextUninitialized(AttachedShadowElementContext context);
 
+        /// <summary>
+        /// Gets a value indicating whether or not OnSizeChanged should be called when <see cref="FrameworkElement.SizeChanged"/> is fired.
+        /// </summary>
         overridable Boolean SupportsOnSizeChangedEvent();
 
+        /// <summary>
+        /// Update the mask that gives the shadow its shape.
+        /// </summary>
         void UpdateShadowMask(AttachedShadowElementContext context);
 
+        /// <summary>
+        /// Update the clipping on the shadow's <see cref="SpriteVisual"/>.
+        /// </summary>
         void UpdateShadowClip(AttachedShadowElementContext context);
 
+        /// <summary>
+        /// Get a <see cref="CompositionBrush"/> in the shape of the element that is casting the shadow.
+        /// </summary>
+        /// <returns>A <see cref="CompositionBrush"/> representing the shape of an element.</returns>
         overridable Microsoft.UI.Composition.CompositionBrush GetShadowMask(XamlToolkit.WinUI.AttachedShadowElementContext context);
 
+        /// <summary>
+        /// Get the <see cref="CompositionClip"/> for the shadow's <see cref="SpriteVisual"/>
+        /// </summary>
+        /// <returns>A <see cref="CompositionClip"/> for the extent of the shadowed area.</returns>
         overridable Microsoft.UI.Composition.CompositionClip GetShadowClip(XamlToolkit.WinUI.AttachedShadowElementContext context);
 
+        /// <summary>
+        /// Sets <see cref="AttachedShadowElementContext.SpriteVisual"/> as a child visual on <see cref="AttachedShadowElementContext.Element"/>
+        /// </summary>
+        /// <param name="context">The <see cref="AttachedShadowElementContext"/> this operation will be performed on.</param>
         overridable void SetElementChildVisual(AttachedShadowElementContext context);
 
+        /// <summary>
+        /// This method is called when a DependencyProperty is changed.
+        /// </summary>
         overridable void OnPropertyChanged(AttachedShadowElementContext context, Microsoft.UI.Xaml.DependencyProperty property, Object oldValue, Object newValue);
 
+        /// <summary>
+        /// This method is called when the element size changes, and <see cref="SupportsOnSizeChangedEvent"/> = <see cref="bool">true</see>.
+        /// </summary>
+        /// <param name="context">The <see cref="AttachedShadowElementContext"/> for the <see cref="FrameworkElement"/> firing its SizeChanged event</param>
+        /// <param name="newSize">The new size of the <see cref="FrameworkElement"/></param>
+        /// <param name="previousSize">The previous size of the <see cref="FrameworkElement"/></param>
         overridable void OnSizeChanged(AttachedShadowElementContext context, Windows.Foundation.Size newSize, Windows.Foundation.Size previousSize);
     }
 
+    /// <summary>
+    /// Helper class for attaching <see cref="AttachedShadowBase"/> shadows to <see cref="FrameworkElement"/>s.
+    /// </summary>
     [webhosthidden]
     static runtimeclass Effects
     {
+        /// <summary>
+        /// Gets the shadow attached to a <see cref="FrameworkElement"/> by getting the value of the <see cref="ShadowProperty"/> property.
+        /// </summary>
+        /// <param name="obj">The <see cref="FrameworkElement"/> the <see cref="AttachedShadowBase"/> is attached to.</param>
+        /// <returns>The <see cref="AttachedShadowBase"/> that is attached to the <paramref name="obj">FrameworkElement.</paramref></returns>
         static AttachedShadowBase GetShadow(Microsoft.UI.Xaml.FrameworkElement obj);
 
+        /// <summary>
+        /// Attaches a shadow to an element by setting the <see cref="ShadowProperty"/> property.
+        /// </summary>
+        /// <param name="obj">The <see cref="FrameworkElement"/> to attach the shadow to.</param>
+        /// <param name="value">The <see cref="AttachedShadowBase"/> that will be attached to the element</param>
         static void SetShadow(Microsoft.UI.Xaml.FrameworkElement obj, AttachedShadowBase value);
 
+        /// <summary>
+        /// Attached <see cref="DependencyProperty"/> for setting an <see cref="AttachedShadowBase"/> to a <see cref="FrameworkElement"/>.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ShadowProperty{ get; };
     }
 
+    /// <summary>
+    /// Defines a color in Hue/Saturation/Lightness (HSL) space.
+    /// </summary>
     [webhosthidden]
     struct HslColor
     {
+        /// <summary>
+        /// The Hue in 0..360 range.
+        /// </summary>
         Double H;
 
+        /// <summary>
+        /// The Saturation in 0..1 range.
+        /// </summary>
         Double S;
 
+        /// <summary>
+        /// The Lightness in 0..1 range.
+        /// </summary>
         Double L;
 
+        /// <summary>
+        /// The Alpha/opacity in 0..1 range.
+        /// </summary>
         Double A;
     };
 
+    /// <summary>
+    /// Defines a color in Hue/Saturation/Value (HSV) space.
+    /// </summary>
     [webhosthidden]
     struct HsvColor
     {
+        /// <summary>
+        /// The Hue in 0..360 range.
+        /// </summary>
         Double H;
 
+        /// <summary>
+        /// The Saturation in 0..1 range.
+        /// </summary>
         Double S;
 
+        /// <summary>
+        /// The Value in 0..1 range.
+        /// </summary>
         Double V;
 
+        /// <summary>
+        /// The Alpha/opacity in 0..1 range.
+        /// </summary>
         Double A;
     };
 }

@@ -2,10 +2,16 @@ import "BoolToObjectConverter.idl";
 
 namespace XamlToolkit.WinUI.Converters
 {
+    /// <summary>
+    /// This class converts a boolean value into a Visibility enumeration.
+    /// </summary>
     [webhosthidden]
     [default_interface]
     runtimeclass BoolToVisibilityConverter : BoolToObjectConverter
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BoolToVisibilityConverter"/> class.
+        /// </summary>
         BoolToVisibilityConverter();
     }
 }

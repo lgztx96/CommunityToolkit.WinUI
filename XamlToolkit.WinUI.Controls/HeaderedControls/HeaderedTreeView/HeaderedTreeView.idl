@@ -1,28 +1,72 @@
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Represents a <see cref="TreeView"/> and has a header.
+    /// </summary>
     [webhosthidden]
     unsealed runtimeclass HeaderedTreeView : Microsoft.UI.Xaml.Controls.TreeView
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HeaderedTreeView"/> class.
+        /// </summary>
         HeaderedTreeView();
 
+        /// <summary>
+        /// Identifies the <see cref="Header"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the data used for the header of each control.
+        /// </summary>
         Object Header;
 
+        /// <summary>
+        /// Identifies the <see cref="HeaderTemplate"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the template used to display the content of the control's header.
+        /// </summary>
         Microsoft.UI.Xaml.DataTemplate HeaderTemplate;
 
+        /// <summary>
+        /// Identifies the <see cref="Footer"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty FooterProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the data used for the Footer of each control.
+        /// </summary>
         Object Footer;
 
+        /// <summary>
+        /// Identifies the <see cref="FooterTemplate"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty FooterTemplateProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the template used to display the content of the control's Footer.
+        /// </summary>
         Microsoft.UI.Xaml.DataTemplate FooterTemplate;
 
+        /// <summary>
+        /// Called when the <see cref="Footer"/> property changes.
+        /// </summary>
+        /// <param name="oldValue">The old value of the <see cref="Footer"/> property.</param>
+        /// <param name="newValue">The new value of the <see cref="Footer"/> property.</param>
         overridable void OnFooterChanged(Object oldValue, Object newValue);
 
+        /// <summary>
+        /// Called when the <see cref="Header"/> property changes.
+        /// </summary>
+        /// <param name="oldValue">The old value of the <see cref="Header"/> property.</param>
+        /// <param name="newValue">The new value of the <see cref="Header"/> property.</param>
         overridable void OnHeaderChanged(Object oldValue, Object newValue);
     }
 }

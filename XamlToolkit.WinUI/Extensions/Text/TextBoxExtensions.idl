@@ -2,89 +2,246 @@ import "Extensions/Text/SurfaceDialOptions.idl";
 
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// Regex validation mode.
+    /// </summary>
     enum ValidationMode
     {
+        /// <summary>
+        /// Update <see cref="IsValidProperty"/> with validation result at text changed.
+        /// </summary>
         Normal,
+
+        /// <summary>
+        /// Update <see cref="IsValidProperty"/> with validation result and in case the textbox is not valid clear its value when the TextBox lose focus
+        /// </summary>
         Forced,
+
+        /// <summary>
+        /// Update <see cref="IsValidProperty"/> with validation result at text changed and clear the newest character at input which is not valid
+        /// </summary>
         Dynamic
     };
 
+    /// <summary>
+    /// Specify the type of validation required
+    /// </summary>
     enum ValidationType
     {
+        /// <summary>
+        /// The default validation that required property Regex to be setted
+        /// </summary>
         Custom,
+
+        /// <summary>
+        /// Email validation
+        /// </summary>
         Email,
+
+        /// <summary>
+        /// Number validation
+        /// </summary>
         Number,
+
+        /// <summary>
+        /// Decimal validation
+        /// </summary>
         Decimal,
+
+        /// <summary>
+        /// Text only validation
+        /// </summary>
         Characters,
+
+        /// <summary>
+        /// Phone number validation
+        /// </summary>
         PhoneNumber
     };
 
+    /// <summary>
+    /// Provides attached dependency properties for the <see cref="TextBox"/> type.
+    /// </summary>
     [webhosthidden]
     static runtimeclass TextBoxExtensions
     {
         // Mask attached properties
+
+        /// <summary>
+        /// Represents a mask/format for the textbox that the user must follow
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty MaskProperty{ get; };
 
+        /// <summary>
+        /// Gets mask value
+        /// </summary>
+        /// <param name="obj">TextBox control</param>
+        /// <returns>mask value</returns>
         static String GetMask(Microsoft.UI.Xaml.Controls.TextBox obj);
 
+        /// <summary>
+        /// Sets textbox mask property which represents mask/format for the textbox that the user must follow
+        /// </summary>
+        /// <param name="obj">TextBox Control</param>
+        /// <param name="value">Mask Value</param>
         static void SetMask(Microsoft.UI.Xaml.Controls.TextBox obj, String value);
 
+        /// <summary>
+        /// Represents the mask place holder which represents the variable character that the user can edit in the textbox
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty MaskPlaceholderProperty{ get; };
 
+        /// <summary>
+        /// Gets placeholder value
+        /// </summary>
+        /// <param name="obj">TextBox control</param>
+        /// <returns>placeholder value</returns>
         static String GetMaskPlaceholder(Microsoft.UI.Xaml.Controls.TextBox obj);
 
+        /// <summary>
+        /// Sets placeholder property which represents the variable character that the user can edit in the textbox
+        /// </summary>
+        /// <param name="obj">TextBox Control</param>
+        /// <param name="value">placeholder Value</param>
         static void SetMaskPlaceholder(Microsoft.UI.Xaml.Controls.TextBox obj, String value);
 
+        /// <summary>
+        /// Represents the custom mask that the user can create to add his own variable characters based on regex expression
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty CustomMaskProperty{ get; };
 
+        /// <summary>
+        /// Gets CustomMask value
+        /// </summary>
+        /// <param name="obj">TextBox control</param>
+        /// <returns>CustomMask value</returns>
         static String GetCustomMask(Microsoft.UI.Xaml.Controls.TextBox obj);
 
+        /// <summary>
+        /// Sets CustomMask property which represents the custom mask that the user can create to add his own variable characters based on certain regex expression
+        /// </summary>
+        /// <param name="obj">TextBox Control</param>
+        /// <param name="value">CustomMask Value</param>
         static void SetCustomMask(Microsoft.UI.Xaml.Controls.TextBox obj, String value);
 
         // Regex attached properties
 
+        /// <summary>
+        /// Identifies the Regex attached dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty RegexProperty{ get; };
 
+        /// <summary>
+        /// Gets the value of the TextBoxRegex.Regex XAML attached property from the specified TextBox.
+        /// </summary>
+        /// <param name="textBox">TextBox to get Regex property from.</param>
+        /// <returns>The regular expression assigned to the TextBox</returns>
         static String GetRegex(Microsoft.UI.Xaml.Controls.TextBox obj);
 
+        /// <summary>
+        /// Sets the value of the TextBoxRegex.Regex XAML attached property for a target TextBox.
+        /// </summary>
+        /// <param name="textBox">The TextBox to set the regular expression on</param>
+        /// <param name="value">Regex value</param>
         static void SetRegex(Microsoft.UI.Xaml.Controls.TextBox obj, String value);
 
+        /// <summary>
+        /// Identifies the IsValid attached dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsValidProperty{ get; };
 
+        /// <summary>
+        /// Gets the value of the TextBoxRegex.IsValid XAML attached property from the specified TextBox.
+        /// </summary>
+        /// <param name="textBox">TextBox to be validated.</param>
+        /// <returns>TextBox regular expression validation result</returns>
         static Boolean GetIsValid(Microsoft.UI.Xaml.Controls.TextBox obj);
 
+        /// <summary>
+        /// Sets the value of the TextBoxRegex.IsValid XAML attached property for a target TextBox.
+        /// </summary>
+        /// <param name="textBox">TextBox to be assigned the property</param>
+        /// <param name="value">A value indicating if the Text is valid according to the Regex property.</param>
         static void SetIsValid(Microsoft.UI.Xaml.Controls.TextBox obj, Boolean value);
 
+        /// <summary>
+        /// Identifies the ValidationMode attached dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ValidationModeProperty{ get; };
 
+        /// <summary>
+        /// Gets the value of the TextBoxRegex.ValidationMode XAML attached property from the specified TextBox.
+        /// </summary>
+        /// <param name="textBox">TextBox to get the <see cref="ValidationMode"/> from</param>
+        /// <returns>TextBox <see cref="ValidationMode"/> value</returns>
         static ValidationMode GetValidationMode(Microsoft.UI.Xaml.Controls.TextBox obj);
 
+        /// <summary>
+        /// Sets the value of the TextBoxRegex.ValidationMode XAML attached property for a target TextBox.
+        /// </summary>
+        /// <param name="textBox">TextBox to set the <see cref="ValidationMode"/> on.</param>
+        /// <param name="value">TextBox <see cref="ValidationMode"/> value</param>
         static void SetValidationMode(Microsoft.UI.Xaml.Controls.TextBox obj, ValidationMode value);
 
+        /// <summary>
+        /// Identifies the ValidationType attached dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ValidationTypeProperty{ get; };
 
+        /// <summary>
+        /// Gets the value of the TextBoxRegex.ValidationType XAML attached property from the specified TextBox.
+        /// </summary>
+        /// <param name="textBox">TextBox to get <see cref="ValidationType"/> from.</param>
+        /// <returns>TextBox <see cref="ValidationType"/> Value</returns>
         static ValidationType GetValidationType(Microsoft.UI.Xaml.Controls.TextBox obj);
 
+        /// <summary>
+        /// Sets the value of the TextBoxRegex.ValidationType XAML attached property for a target TextBox.
+        /// </summary>
+        /// <param name="textBox">TextBox to set the <see cref="ValidationType"/> on.</param>
+        /// <param name="value">TextBox <see cref="ValidationType"/> value</param>
         static void SetValidationType(Microsoft.UI.Xaml.Controls.TextBox obj, ValidationType value);
 
         // SurfaceDial attached properties
 
+        /// <summary>
+        /// The <see cref="SurfaceDialOptions"/> instance containing properties to configure the Surface Dial support for a <see cref="TextBox"/>.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SurfaceDialOptionsProperty{ get; };
 
+        /// <summary>
+        /// Gets the value for <see cref="SurfaceDialOptionsProperty"/>.
+        /// </summary>
+        /// <param name="textBox">The target <see cref="TextBox"/> control.</param>
+        /// <returns>The value of <see cref="SurfaceDialOptionsProperty"/> for <paramref name="textBox"/>.</returns>
         static SurfaceDialOptions GetSurfaceDialOptions(Microsoft.UI.Xaml.Controls.TextBox obj);
 
+        /// <summary>
+        /// Sets the value for <see cref="SurfaceDialOptionsProperty"/>.
+        /// </summary>
+        /// <param name="textBox">The target <see cref="TextBox"/> control.</param>
+        /// <param name="value">The value to set the property to.</param>
         static void SetSurfaceDialOptions(Microsoft.UI.Xaml.Controls.TextBox obj, SurfaceDialOptions value);
 
+        /// <summary>
+        /// Gets a value indicating whether this attached proeprty is supported.
+        /// </summary>
         static Boolean IsSurfaceDialOptionsSupported{ get; };
 
+        /// <summary>
+        /// Gets or sets the controller for the Surface Dial.
+        /// The <see cref="RadialController"/> can be set from your app logic in case you use Surface Dial in other custom cases than on a <see cref="TextBox"/>.
+        /// This helper class will do everything for you, but if you want to control the Menu Items and/or wish to use the same Surface Dial instance
+        /// This is the property for the static controller so you can access it if needed.
+        /// </summary>
         static Windows.UI.Input.RadialController Controller{ get; set; };
     };
 }

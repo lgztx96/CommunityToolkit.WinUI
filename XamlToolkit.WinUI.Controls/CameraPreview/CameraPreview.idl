@@ -2,24 +2,53 @@ import "CameraPreview/PreviewFailedEventArgs.idl";
 
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Camera Control to preview video. Can subscribe to video frames, software bitmap when they arrive.
+    /// </summary>
     [webhosthidden]
     runtimeclass CameraPreview : Microsoft.UI.Xaml.Controls.Control
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CameraPreview"/> class.
+        /// </summary>
         CameraPreview();
 
+        /// <summary>
+        /// Gets or sets a value indicating whether Frame Source Group Button is visible or not
+        /// </summary>
         Boolean IsFrameSourceGroupButtonVisible;
 
+        /// <summary>
+        /// Using a DependencyProperty as the backing store for <see cref="IsFrameSourceGroupButtonVisible "/>.  This enables animation, styling, binding, etc...
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsFrameSourceGroupButtonVisibleProperty{ get; };
 
+        /// <summary>
+        /// Gets Camera Helper
+        /// </summary>
         XamlToolkit.WinUI.Helpers.CameraHelper CameraHelper{ get; };
 
+        /// <summary>
+        /// Event raised when camera preview fails.
+        /// </summary>
         event Windows.Foundation.EventHandler<PreviewFailedEventArgs> PreviewFailed;
 
+        /// <summary>
+        /// Initialize control with a default CameraHelper instance for video preview and frame capture.
+        /// </summary>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         Windows.Foundation.IAsyncAction StartAsync();
 
+        /// <summary>
+        /// Initialize control with a default CameraHelper instance for video preview and frame capture.
+        /// </summary>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         Windows.Foundation.IAsyncAction StartAsync(XamlToolkit.WinUI.Helpers.CameraHelper cameraHelper);
 
+        /// <summary>
+        /// Stops preview.
+        /// </summary>
         void Stop();
     }
 }

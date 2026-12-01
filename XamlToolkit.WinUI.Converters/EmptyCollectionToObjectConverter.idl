@@ -13,6 +13,7 @@ namespace XamlToolkit.WinUI.Converters
     [default_interface]
     unsealed runtimeclass EmptyCollectionToObjectConverter : XamlToolkit.WinUI.Converters.EmptyObjectToObjectConverter
     {
+        /// <summary>Initializes a new instance of the EmptyCollectionToObjectConverter class.</summary>
         EmptyCollectionToObjectConverter();
     }
 }

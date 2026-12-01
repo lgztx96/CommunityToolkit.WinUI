@@ -1,17 +1,36 @@
 ﻿namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// A panel that arranges its children in equal columns.
+    /// </summary>
     [webhosthidden]
     runtimeclass EqualPanel : Microsoft.UI.Xaml.Controls.Panel
     {
+        /// <summary>
+        /// Creates a new instance of the <see cref="EqualPanel"/> class.
+        /// </summary>
         EqualPanel();
 
+        /// <summary>
+        /// Gets or sets the panel orientation.
+        /// </summary>
         Microsoft.UI.Xaml.Controls.Orientation Orientation;
 
+        /// <summary>
+        /// Backing <see cref="DependencyProperty"/> for the <see cref="Orientation"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the spacing between items.
+        /// </summary>
         Double Spacing;
 
+        /// <summary>
+        /// Identifies the Spacing dependency property.
+        /// </summary>
+        /// <returns>The identifier for the <see cref="Spacing"/> dependency property.</returns>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SpacingProperty{ get; };
     }

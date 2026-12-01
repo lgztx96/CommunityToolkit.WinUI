@@ -1,13 +1,25 @@
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// <see cref="StyleSelector"/> used by <see cref="TokenizingTextBox"/> to choose the proper <see cref="TokenizingTextBoxItem"/> container style (text entry or token).
+    /// </summary>
     [webhosthidden]
     runtimeclass TokenizingTextBoxStyleSelector : Microsoft.UI.Xaml.Controls.StyleSelector
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TokenizingTextBoxStyleSelector"/> class.
+        /// </summary>
         TokenizingTextBoxStyleSelector();
 
+        /// <summary>
+        /// Gets or sets the <see cref="Style"/> of a token item.
+        /// </summary>
         [noexcept]
         Microsoft.UI.Xaml.Style TokenStyle;
 
+        /// <summary>
+        /// Gets or sets the <see cref="Style"/> of a text entry item.
+        /// </summary>
         [noexcept]
         Microsoft.UI.Xaml.Style TextStyle;
     }

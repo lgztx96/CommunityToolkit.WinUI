@@ -1,84 +1,237 @@
 namespace XamlToolkit.WinUI
 {
+	/// <summary>
+	/// Extension methods and attached properties for <see cref="Visual"/> objects
+	/// </summary>
 	[webhosthidden]
     static runtimeclass VisualExtensions 
     {
+		/// <summary>
+		/// Retrieves the <see cref="Visual"/> object of a <see cref="UIElement"/>
+		/// </summary>
+		/// <param name="element">The <see cref="UIElement"/></param>
+		/// <returns>The <see cref="Visual"/> backing the <see cref="UIElement"/></returns>
 		static Microsoft.UI.Composition.Visual GetVisual(Microsoft.UI.Xaml.UIElement element);
 
+		/// <summary>
+		/// Gets the <see cref="Visual.AnchorPoint"/> of a UIElement in a string form
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <returns>A <see cref="Vector2"/> string representation of the <see cref="Visual.AnchorPoint"/></returns>
 		static String GetAnchorPoint(Microsoft.UI.Xaml.DependencyObject obj);
 
+		/// <summary>
+		/// Sets the <see cref="Visual.AnchorPoint"/> of a UIElement in a string form
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <param name="value">The string representation of the <see cref="Vector2"/> to be set</param>
 		static void SetAnchorPoint(Microsoft.UI.Xaml.DependencyObject obj, String value);
 
+		/// <summary>
+		/// Gets the <see cref="Visual.CenterPoint"/> of a UIElement in a string form
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <returns>A <see cref="Vector3"/> string representation of the <see cref="Visual.CenterPoint"/></returns>
 		static String GetCenterPoint(Microsoft.UI.Xaml.DependencyObject obj);
 
+		/// <summary>
+		/// Sets the <see cref="Visual.CenterPoint"/> of a UIElement in a string form
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <param name="value">The string representation of the <see cref="Vector3"/> to be set</param>
 		static void SetCenterPoint(Microsoft.UI.Xaml.DependencyObject obj, String value);
 
+		/// <summary>
+		/// Gets the <see cref="Visual.Offset"/> of a UIElement in a string form
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <returns>A <see cref="Vector3"/> string representation of the <see cref="Visual.Offset"/></returns>
 		static String GetOffset(Microsoft.UI.Xaml.DependencyObject obj);
 
+		/// <summary>
+		/// Sets the <see cref="Visual.Offset"/> of a UIElement in a string form
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <param name="value">The string representation of the <see cref="Vector3"/> to be set</param>
 		static void SetOffset(Microsoft.UI.Xaml.DependencyObject obj, String value);
 
+		/// <summary>
+		/// Gets the <c>"Translation"</c> property of the underlying <see cref="Visual"/> object for a <see cref="UIElement"/>, in <see cref="string"/> form.
+		/// </summary>
+		/// <param name="obj">The <see cref="DependencyObject"/> instance.</param>
+		/// <returns>The <see cref="string"/> representation of the <c>"Translation"</c> property property.</returns>
 		static String GetTranslation(Microsoft.UI.Xaml.DependencyObject obj);
 
+		/// <summary>
+		/// Sets the <c>"Translation"</c> property of the underlying <see cref="Visual"/> object for a <see cref="UIElement"/>, in <see cref="string"/> form.
+		/// </summary>
+		/// <param name="obj">The <see cref="DependencyObject"/> instance.</param>
+		/// <param name="value">The <see cref="string"/> representation of the <c>"Translation"</c> property property to be set.</param>
 		static void SetTranslation(Microsoft.UI.Xaml.DependencyObject obj, String value);
 
+		/// <summary>
+		/// Gets the <see cref="Visual.Opacity"/> of a UIElement
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <returns>The <see cref="Visual.Opacity"/> of the <see cref="UIElement"/></returns>
 		static Double GetOpacity(Microsoft.UI.Xaml.DependencyObject obj);
 
+		/// <summary>
+		/// Sets the <see cref="Visual.Opacity"/> of a UIElement
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <param name="value">The opacity to be set between 0.0 and 1.0</param>
 		static void SetOpacity(Microsoft.UI.Xaml.DependencyObject obj, Double value);
 
+		/// <summary>
+		/// Gets the <see cref="Visual.RotationAngle"/> of a UIElement in radians
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <returns>The <see cref="Visual.RotationAngle"/> of the <see cref="UIElement"/></returns>
 		static Double GetRotationAngle(Microsoft.UI.Xaml.DependencyObject obj);
 
+		/// <summary>
+		/// Sets the <see cref="Visual.RotationAngle"/> of a UIElement in radians
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <param name="value">The rotation in radians</param>
 		static void SetRotationAngle(Microsoft.UI.Xaml.DependencyObject obj, Double value);
 
+		/// <summary>
+		/// Gets the <see cref="Visual.RotationAngleInDegrees"/> of a UIElement in degrees
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <returns>The <see cref="Visual.RotationAngleInDegrees"/> of the <see cref="UIElement"/></returns>
 		static Double GetRotationAngleInDegrees(Microsoft.UI.Xaml.DependencyObject obj);
 
+		/// <summary>
+		/// Sets the <see cref="Visual.RotationAngleInDegrees"/> of a UIElement in radians
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <param name="value">The rotation in degrees</param>
 		static void SetRotationAngleInDegrees(Microsoft.UI.Xaml.DependencyObject obj, Double value);
 
+		/// <summary>
+		/// Gets the <see cref="Visual.RotationAxis"/> of a UIElement in a string form
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <returns>A <see cref="Vector3"/> string representation of the <see cref="Visual.RotationAxis"/></returns>
 		static String GetRotationAxis(Microsoft.UI.Xaml.DependencyObject obj);
 
+		/// <summary>
+		/// Sets the <see cref="Visual.RotationAxis"/> of a UIElement in a string form
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <param name="value">The string representation of the <see cref="Vector3"/> to be set</param>
 		static void SetRotationAxis(Microsoft.UI.Xaml.DependencyObject obj, String value);
 
+		/// <summary>
+		/// Gets the <see cref="Visual.Scale"/> of a UIElement in a string form
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <returns>A <see cref="Vector3"/> string representation of the <see cref="Visual.Scale"/></returns>
 		static String GetScale(Microsoft.UI.Xaml.DependencyObject obj);
 
+		/// <summary>
+		/// Sets the <see cref="Visual.Scale"/> of a UIElement in a string form
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <param name="value">The string representation of the <see cref="Vector3"/> to be set</param>
 		static void SetScale(Microsoft.UI.Xaml.DependencyObject obj, String value);
 
+		/// <summary>
+		/// Gets the <see cref="Visual.Size"/> of a UIElement in a string form
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <returns>A <see cref="Vector2"/> string representation of the <see cref="Visual.Size"/></returns>
 		static String GetSize(Microsoft.UI.Xaml.DependencyObject obj);
 
+		/// <summary>
+		/// Sets the <see cref="Visual.Size"/> of a UIElement in a string form
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <param name="value">The string representation of the <see cref="Vector2"/> to be set</param>
 		static void SetSize(Microsoft.UI.Xaml.DependencyObject obj, String value);
 
+		/// <summary>
+		/// Gets the <see cref="Visual.CenterPoint"/> of the <see cref="UIElement"/> normalized between 0.0 and 1.0
+		/// is centered even when the visual is resized
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <returns>a string representing Vector2 as the normalized <see cref="Visual.CenterPoint"/></returns>
 		static String GetNormalizedCenterPoint(Microsoft.UI.Xaml.DependencyObject obj);
 
+		/// <summary>
+		/// Sets the normalized <see cref="Visual.CenterPoint"/> of the <see cref="UIElement"/>
+		/// is centered even when the visual is resized
+		/// </summary>
+		/// <param name="obj">The <see cref="UIElement"/></param>
+		/// <param name="value">A string representing a Vector2 normalized between 0.0 and 1.0</param>
 		static void SetNormalizedCenterPoint(Microsoft.UI.Xaml.DependencyObject obj, String value);
 
+		/// <summary>
+		/// Identifies the AnchorPointProperty attached property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty AnchorPointProperty{ get; };
 
+		/// <summary>
+		/// Identifies the CenterPoint attached property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty CenterPointProperty{ get; };
 
+		/// <summary>
+		/// Identifies the Offset attached property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty OffsetProperty{ get; };
 
+		/// <summary>
+		/// Identifies the Translation attached property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty TranslationProperty{ get; };
 
+		/// <summary>
+		/// Identifies the Opacity attached property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty OpacityProperty{ get; };
 
+		/// <summary>
+		/// Identifies the RotationAngle attached property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty RotationAngleProperty{ get; };
 
+		/// <summary>
+		/// Identifies the RotationAngleInDegrees attached property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty RotationAngleInDegreesProperty{ get; };
 
+		/// <summary>
+		/// Identifies the RotationAxis attached property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty RotationAxisProperty{ get; };
 
+		/// <summary>
+		/// Identifies the Scale attached property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ScaleProperty{ get; };
 
+		/// <summary>
+		/// Identifies the Size attached property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty SizeProperty{ get; };
 
+		/// <summary>
+		/// Identifies the NormalizedCenterPoint attached property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty NormalizedCenterPointProperty{ get; };
     }

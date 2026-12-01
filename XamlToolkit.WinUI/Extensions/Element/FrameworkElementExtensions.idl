@@ -1,20 +1,46 @@
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// Provides attached dependency properties for the <see cref="FrameworkElement"/> type.
+    /// </summary>
     [webhosthidden]
     static runtimeclass FrameworkElementExtensions
     {
+        /// <summary>
+        /// Attached <see cref="DependencyProperty"/> for retrieving a parent <see cref="object"/> for the <see cref="AncestorProperty"/>
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty AncestorProperty{ get; };
 
+        /// <summary>
+        /// Retrieves the parent object of this framework element found of the given <see cref="AncestorTypeProperty"/>.
+        /// </summary>
+        /// <param name="obj">FrameworkElement</param>
+        /// <returns>Parent object</returns>
         static Object GetAncestor(Microsoft.UI.Xaml.DependencyObject obj);
 
+        /// <summary>
+        /// Sets the parent object of the framework element (internal).
+        /// </summary>
+        /// <param name="obj">Parent object</param>
+        /// <param name="value">FrameworkElement</param>
         static void SetAncestor(Microsoft.UI.Xaml.DependencyObject obj, Object value);
 
+        /// <summary>
+        /// Attached <see cref="DependencyProperty"/> for retrieving a parent <see cref="object"/> for the <see cref="AncestorProperty"/> based on the provided <see cref="Type"/> in the <see cref="AncestorTypeProperty"/>.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty AncestorTypeProperty{ get; };
 
+        /// <summary>
+        /// Gets the Type of Ancestor to look for from this element.
+        /// </summary>
+        /// <returns>Type of Ancestor to look for from this element</returns>
         static Windows.UI.Xaml.Interop.TypeName GetAncestorType(Microsoft.UI.Xaml.FrameworkElement obj);
 
+        /// <summary>
+        /// Sets the <see cref="Type"/> to look for from this element and place in the <see cref="AncestorProperty"/>.
+        /// </summary>
         static void SetAncestorType(Microsoft.UI.Xaml.FrameworkElement obj, Windows.UI.Xaml.Interop.TypeName value);
     }
 }

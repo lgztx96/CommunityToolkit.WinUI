@@ -1,12 +1,24 @@
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// Enables a state if an Object is <c>null</c> or a String/IEnumerable is empty
+    /// </summary>
     [webhosthidden]
     runtimeclass IsNullOrEmptyStateTrigger : Microsoft.UI.Xaml.StateTriggerBase
     {
+        /// <summary>
+        /// Creates a new instance of <see cref="IsNullOrEmptyStateTrigger"/>.
+        /// </summary>
         IsNullOrEmptyStateTrigger();
 
+        /// <summary>
+        /// Gets or sets the value used to check for <c>null</c> or empty.
+        /// </summary>
         Object Value;
 
+        /// <summary>
+        /// Identifies the <see cref="Value"/> DependencyProperty
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
     }

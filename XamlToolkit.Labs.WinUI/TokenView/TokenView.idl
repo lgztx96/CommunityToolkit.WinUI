@@ -2,21 +2,38 @@ import "TokenVIew/TokenItemRemovingEventArgs.idl";
 
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// This is an controĺ easily visualize tokens, to create filtering experiences.
+    /// </summary>
     [webhosthidden]
     unsealed runtimeclass TokenView : Microsoft.UI.Xaml.Controls.ListViewBase
     {
+        /// <summary>
+        /// Creates a new instance of the <see cref="TokenView"/> class.
+        /// </summary>
         TokenView();
 
+        /// <summary>
+        /// Gets or sets if tokens are wrapped.
+        /// </summary>
         Boolean IsWrapped;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="IsWrapped"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsWrappedProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets if tokens can be removed.
+        /// </summary>
         Boolean CanRemoveTokens;
 
+        /// <summary>Identifies the CanRemoveTokens dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty CanRemoveTokensProperty{ get; };
 
+        /// <summary>Occurs when the TokenItemRemoving event is raised.</summary>
         event Windows.Foundation.EventHandler<TokenItemRemovingEventArgs> TokenItemRemoving;
 
         overridable void OnIsWrappedPropertyChanged(Boolean oldValue, Boolean newValue);

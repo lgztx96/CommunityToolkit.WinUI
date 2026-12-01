@@ -9,6 +9,7 @@ namespace XamlToolkit.WinUI.Behaviors
     [webhosthidden]
     runtimeclass KeyDownTriggerBehavior : XamlToolkit.WinUI.Interactivity.Trigger
     {
+        /// <summary>Initializes a new instance of the KeyDownTriggerBehavior class.</summary>
         KeyDownTriggerBehavior();
 
         /// <summary>
@@ -33,15 +34,27 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         Boolean HandledEventsToo;
 
+        /// <summary>
+        /// Identifies the <see cref="Key"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty KeyProperty { get; };
 
+        /// <summary>
+        /// Identifies the <see cref="Modifiers"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ModifiersProperty { get; };
 
+        /// <summary>
+        /// Identifies the <see cref="ModifiersEnabled"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ModifiersEnabledProperty { get; };
 
+        /// <summary>
+        /// Identifies the <see cref="HandledEventsToo"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty HandledEventsTooProperty { get; };
     }

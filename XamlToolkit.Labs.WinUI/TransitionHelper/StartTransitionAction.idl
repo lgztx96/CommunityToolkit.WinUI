@@ -2,18 +2,34 @@
 
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// An <see cref="IAction"/> implementation that can trigger a target <see cref="TransitionHelper"/> instance.
+    /// </summary>
     [webhosthidden]
     runtimeclass StartTransitionAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
     {
+        /// <summary>Initializes a new instance of the StartTransitionAction class.</summary>
         StartTransitionAction();
 
+        /// <summary>
+        /// Identifies the <seealso cref="Transition"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TransitionProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the linked <see cref="TransitionHelper"/> instance to invoke.
+        /// </summary>
         TransitionHelper Transition;
 
+        /// <summary>
+        /// Gets or sets the source control of the <seealso cref="Transition"/>.
+        /// </summary>
         Microsoft.UI.Xaml.FrameworkElement Source;
 
+        /// <summary>
+        /// Gets or sets the target control of the <seealso cref="Transition"/>.
+        /// </summary>
         Microsoft.UI.Xaml.FrameworkElement Target;
     }
 }

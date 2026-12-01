@@ -1,20 +1,49 @@
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// Provides attached dependency properties and methods for the <see cref="ScrollViewer"/> control.
+    /// </summary>
     [webhosthidden]
     static runtimeclass ScrollViewerExtensions
     {
+        /// <summary>
+        /// Attached <see cref="DependencyProperty"/> for binding a <see cref="Thickness"/> for the horizontal <see cref="ScrollBar"/> of a <see cref="ScrollViewer"/>
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty HorizontalScrollBarMarginProperty{ get; };
 
+        /// <summary>
+        /// Attached <see cref="DependencyProperty"/> for binding a <see cref="Thickness"/> for the vertical <see cref="ScrollBar"/> of a <see cref="ScrollViewer"/>
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty VerticalScrollBarMarginProperty{ get; };
 
+        /// <summary>
+        /// Gets the <see cref="Thickness"/> associated with the specified vertical <see cref="ScrollBar"/> of a <see cref="ScrollViewer"/>
+        /// </summary>
+        /// <param name="obj">The <see cref="FrameworkElement"/> to get the associated <see cref="Thickness"/> from</param>
+        /// <returns>The <see cref="Thickness"/> associated with the <see cref="FrameworkElement"/></returns>
         static Microsoft.UI.Xaml.Thickness GetVerticalScrollBarMargin(Microsoft.UI.Xaml.FrameworkElement obj);
 
+        /// <summary>
+        /// Sets the <see cref="Thickness"/> associated with the specified vertical <see cref="ScrollBar"/> of a <see cref="ScrollViewer"/>
+        /// </summary>
+        /// <param name="obj">The <see cref="FrameworkElement"/> to associate the <see cref="Thickness"/> with</param>
+        /// <param name="value">The <see cref="Thickness"/> for binding to the <see cref="FrameworkElement"/></param>
         static void SetVerticalScrollBarMargin(Microsoft.UI.Xaml.FrameworkElement obj, Microsoft.UI.Xaml.Thickness value);
 
+        /// <summary>
+        /// Gets the <see cref="Thickness"/> associated with the specified horizontal <see cref="ScrollBar"/> of a <see cref="ScrollViewer"/>
+        /// </summary>
+        /// <param name="obj">The <see cref="FrameworkElement"/> to get the associated <see cref="Thickness"/> from</param>
+        /// <returns>The <see cref="Thickness"/> associated with the <see cref="FrameworkElement"/></returns>
         static Microsoft.UI.Xaml.Thickness GetHorizontalScrollBarMargin(Microsoft.UI.Xaml.FrameworkElement obj);
 
+        /// <summary>
+        /// Sets the <see cref="Thickness"/> associated with the specified horizontal <see cref="ScrollBar"/> of a <see cref="ScrollViewer"/>
+        /// </summary>
+        /// <param name="obj">The <see cref="FrameworkElement"/> to associate the <see cref="Thickness"/> with</param>
+        /// <param name="value">The <see cref="Thickness"/> for binding to the <see cref="FrameworkElement"/></param>
         static void SetHorizontalScrollBarMargin(Microsoft.UI.Xaml.FrameworkElement obj, Microsoft.UI.Xaml.Thickness value);
     }
 }

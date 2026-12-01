@@ -1,20 +1,43 @@
 ﻿namespace XamlToolkit.WinUI.Controls.Primitives
 {
+    /// <summary>
+    /// Presents a <see cref="ColorPicker"/>'s preview color with optional accent colors.
+    /// </summary>
     [webhosthidden]
     runtimeclass ColorPreviewer : Microsoft.UI.Xaml.Controls.Control
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ColorPreviewer"/> class.
+        /// </summary>
         ColorPreviewer();
 
+        /// <summary>
+        /// Gets or sets the HSV color represented by the color previewer.
+        /// This is the preferred color property for accuracy.
+        /// </summary>
         XamlToolkit.WinUI.HsvColor HsvColor;
 
+        /// <summary>
+        /// Identifies the <see cref="HsvColor"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty HsvColorProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets a value indicating whether accent colors are shown along
+        /// with the preview color.
+        /// </summary>
         Boolean ShowAccentColors;
 
+        /// <summary>
+        /// Identifies the <see cref="ShowAccentColors"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ShowAccentColorsProperty{ get; };
 
+        /// <summary>
+        /// Event for when a color change is requested by user interaction with the previewer.
+        /// </summary>
         event Windows.Foundation.EventHandler<XamlToolkit.WinUI.HsvColor> ColorChangeRequested;
     }
 }

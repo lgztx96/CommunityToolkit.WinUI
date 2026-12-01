@@ -2,30 +2,75 @@ import "IAction.idl";
 
 namespace XamlToolkit.WinUI.Interactivity
 {
+    /// <summary>
+    /// Executes a specified <see cref="global::System.Windows.Input.ICommand"/> when invoked. 
+    /// </summary>
     [webhosthidden]
     runtimeclass InvokeCommandAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
     {
+        /// <summary>Initializes a new instance of the InvokeCommandAction class.</summary>
         InvokeCommandAction();
 
+        /// <summary>
+        /// Identifies the <seealso cref="Command"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty CommandProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <seealso cref="CommandParameter"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty CommandParameterProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <seealso cref="InputConverter"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty InputConverterProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <seealso cref="InputConverterParameter"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty InputConverterParameterProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <seealso cref="InputConverterLanguage"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty InputConverterLanguageProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the command this action should invoke. This is a dependency property.
+        /// </summary>
         Microsoft.UI.Xaml.Input.ICommand Command;
+
+        /// <summary>
+        /// Gets or sets the parameter that is passed to <see cref="global::System.Windows.Input.ICommand.Execute(object)"/>.
+        /// If this is not set, the parameter from the <seealso cref="Execute(object, object)"/> method will be used.
+        /// This is an optional dependency property.
+        /// </summary>
         Object CommandParameter;
+
+        /// <summary>
+        /// Gets or sets the converter that is run on the parameter from the <seealso cref="Execute(object, object)"/> method.
+        /// This is an optional dependency property.
+        /// </summary>
         Microsoft.UI.Xaml.Data.IValueConverter InputConverter;
+
+        /// <summary>
+        /// Gets or sets the parameter that is passed to the <see cref="IValueConverter.Convert"/>
+        /// method of <see cref="InputConverter"/>.
+        /// This is an optional dependency property.
+        /// </summary>
         Object InputConverterParameter;
+
+        /// <summary>
+        /// Gets or sets the language that is passed to the <see cref="IValueConverter.Convert"/>
+        /// method of <see cref="InputConverter"/>.
+        /// This is an optional dependency property.
+        /// </summary>
         String InputConverterLanguage;
     }
 }

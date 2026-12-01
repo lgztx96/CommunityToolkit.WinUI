@@ -1,17 +1,35 @@
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// Represents a <see cref="DataTable"/> column.
+    /// </summary>
     [webhosthidden]
     runtimeclass DataColumn : Microsoft.UI.Xaml.Controls.ContentControl
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataColumn"/> class.
+        /// </summary>
         DataColumn();
 
+        /// <summary>
+        /// Gets or sets whether the column can be resized by the user.
+        /// </summary>
         Boolean CanResize;
 
+        /// <summary>
+        /// Identifies the <see cref="CanResize"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty CanResizeProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the desired width of the column upon initialization. Defaults to a <see cref="GridLength"/> of 1 <see cref="GridUnitType.Star"/>.
+        /// </summary>
         Microsoft.UI.Xaml.GridLength DesiredWidth;
 
+        /// <summary>
+        /// Identifies the <see cref="DesiredWidth"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty DesiredWidthProperty{ get; };
     }

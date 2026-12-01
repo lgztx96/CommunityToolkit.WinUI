@@ -1,113 +1,304 @@
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// A Modern UI Radial Gauge using XAML and Composition API.
+    /// The scale of the gauge is a clockwise arc that sweeps from MinAngle (default lower left, at -150°) to MaxAngle (default lower right, at +150°).
+    /// </summary>
     [webhosthidden]
     runtimeclass RadialGauge : Microsoft.UI.Xaml.Controls.Primitives.RangeBase
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RadialGauge"/> class.
+        /// Create a default radial gauge control.
+        /// </summary>
         RadialGauge();
 
+        /// <summary>
+        /// Identifies the <see cref="IsInteractive"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsInteractiveProperty{ get; };
 
+        /// <summary>
+        /// Identifies the ScaleWidth dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ScaleWidthProperty{ get; };
 
+        /// <summary>
+        /// Identifies the optional StepSize property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty StepSizeProperty{ get; };
 
+        /// <summary>
+        /// Identifies the NeedleBrush dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty NeedleBrushProperty{ get; };
 
+        /// <summary>
+        /// Identifies the NeedleBrush dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty NeedleBorderBrushProperty{ get; };
 
+        /// <summary>
+        /// Identifies the Unit dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty UnitProperty{ get; };
 
+        /// <summary>
+        /// Identifies the TrailBrush dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TrailBrushProperty{ get; };
 
+        /// <summary>
+        /// Identifies the ScaleBrush dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ScaleBrushProperty{ get; };
 
+        /// <summary>
+        /// Identifies the ScaleTickBrush dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ScaleTickBrushProperty{ get; };
 
+        /// <summary>
+        /// Identifies the TickBrush dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TickBrushProperty{ get; };
 
+        /// <summary>
+        /// Identifies the ValueStringFormat dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ValueStringFormatProperty{ get; };
 
+        /// <summary>
+        /// Identifies the NeedleLength dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty NeedleLengthProperty{ get; };
 
+        /// <summary>
+        /// Identifies the NeedleLength dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty NeedleBorderThicknessProperty{ get; };
 
+        /// <summary>
+        /// Identifies the NeedleWidth dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty NeedleWidthProperty{ get; };
 
+        /// <summary>
+        /// Identifies the ScalePadding dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ScalePaddingProperty{ get; };
 
+        /// <summary>
+        /// Identifies the ScaleTickWidth dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ScaleTickWidthProperty{ get; };
 
+        /// <summary>
+        /// Identifies the ScaleTickWidth dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ScaleTickLengthProperty{ get; };
 
+        /// <summary>
+        /// Identifies the ScaleTickWidth dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ScaleTickCornerRadiusProperty{ get; };
 
+        /// <summary>
+        /// Identifies the TickSpacing dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TickSpacingProperty{ get; };
 
+        /// <summary>
+        /// Identifies the TickWidth dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TickWidthProperty{ get; };
 
+        /// <summary>
+        /// Identifies the TickLength dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TickLengthProperty{ get; };
 
+        /// <summary>
+        /// Identifies the TickPadding dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TickPaddingProperty{ get; };
 
+        /// <summary>
+        /// Identifies the TickCornerRadius dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TickCornerRadiusProperty{ get; };
 
+        /// <summary>
+        /// Identifies the MinAngle dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty MinAngleProperty{ get; };
 
+        /// <summary>
+        /// Identifies the MaxAngle dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty MaxAngleProperty{ get; };
 
+        /// <summary>
+        /// Identifies the ValueAngle dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ValueAngleProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the control accepts setting its value through interaction.
+        /// </summary>
         Boolean IsInteractive;
+
+        /// <summary>
+        /// Gets or sets the width of the scale, in percentage of the gauge radius.
+        /// </summary>
         Double ScaleWidth;
+
+        /// <summary>
+        /// Gets or sets the rounding interval for the Value.
+        /// </summary>
         Double StepSize;
+
+        /// <summary>
+        /// Gets or sets the needle brush.
+        /// </summary>
         Microsoft.UI.Xaml.Media.SolidColorBrush NeedleBrush;
+
+        /// <summary>
+        /// Gets or sets the needle border brush.
+        /// </summary>
         Microsoft.UI.Xaml.Media.SolidColorBrush NeedleBorderBrush;
+
+        /// <summary>
+        /// Gets or sets the displayed unit measure.
+        /// </summary>
         String Unit;
+
+        /// <summary>
+        /// Gets or sets the trail brush.
+        /// </summary>
         Microsoft.UI.Xaml.Media.Brush TrailBrush;
+
+        /// <summary>
+        /// Gets or sets the scale brush.
+        /// </summary>
         Microsoft.UI.Xaml.Media.Brush ScaleBrush;
+
+        /// <summary>
+        /// Gets or sets the scale tick brush.
+        /// </summary>
         Microsoft.UI.Xaml.Media.SolidColorBrush ScaleTickBrush;
+
+        /// <summary>
+        /// Gets or sets the outer tick brush.
+        /// </summary>
         Microsoft.UI.Xaml.Media.SolidColorBrush TickBrush;
+
+        /// <summary>
+        /// Gets or sets the value string format.
+        /// </summary>
         String ValueStringFormat;
+
+        /// <summary>
+        /// Gets or sets the tick spacing, in units. Values of zero or less will be ignored when drawing.
+        /// </summary>
         Int32 TickSpacing;
+
+        /// <summary>
+        /// Gets or sets the needle length, in percentage of the gauge radius.
+        /// </summary>
         Double NeedleLength;
+
+        /// <summary>
+        /// Gets or sets the needle length, in percentage of the gauge radius.
+        /// </summary>
         Double NeedleBorderThickness;
+
+        /// <summary>
+        /// Gets or sets the needle width, in percentage of the gauge radius.
+        /// </summary>
         Double NeedleWidth;
+
+        /// <summary>
+        /// Gets or sets the distance of the scale from the outside of the control, in percentage of the gauge radius.
+        /// </summary>
         Double ScalePadding;
+
+        /// <summary>
+        /// Gets or sets the distance of the ticks from the outside of the control, in percentage of the gauge radius.
+        /// </summary>
         Double TickPadding;
+
+        /// <summary>
+        /// Gets or sets the width of the scale ticks, in percentage of the gauge radius.
+        /// </summary>
         Double ScaleTickWidth;
+
+        /// <summary>
+        /// Gets or sets the length of the ticks, in percentage of the gauge radius.
+        /// </summary>
         Double ScaleTickLength;
+
+        /// <summary>
+        /// Gets or sets the length of the ticks, in percentage of the gauge radius.
+        /// </summary>
         Double TickLength;
+
+        /// <summary>
+        /// Gets or sets the width of the ticks, in percentage of the gauge radius.
+        /// </summary>
         Double TickWidth;
+
+        /// <summary>
+        /// Gets or sets the scale tick cornerradius.
+        /// </summary>
         Double ScaleTickCornerRadius;
+
+        /// <summary>
+        /// Gets or sets the CornerRadius of the ticks, in percentage of the gauge radius.
+        /// </summary>
         Double TickCornerRadius;
+
+        /// <summary>
+        /// Gets or sets the start angle of the scale, which corresponds with the Minimum value, in degrees.
+        /// </summary>
+        /// <remarks>Changing MinAngle may require retemplating the control.</remarks>
         Int32 MinAngle;
+
+        /// <summary>
+        /// Gets or sets the end angle of the scale, which corresponds with the Maximum value, in degrees.
+        /// </summary>
+        /// <remarks>Changing MaxAngle may require retemplating the control.</remarks>
         Int32 MaxAngle;
+
+        /// <summary>
+        /// Gets or sets the current angle of the needle (between MinAngle and MaxAngle). Setting the angle will update the Value.
+        /// </summary>
         Double ValueAngle;
     }
 }

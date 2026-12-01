@@ -6,6 +6,7 @@ namespace XamlToolkit.WinUI.Behaviors
     [webhosthidden]
     runtimeclass FadeHeaderBehavior : Microsoft.UI.Xaml.DependencyObject, [default] XamlToolkit.WinUI.Interactivity.IBehavior
     {
+        /// <summary>Initializes a new instance of the FadeHeaderBehavior class.</summary>
         FadeHeaderBehavior();
     }
 }

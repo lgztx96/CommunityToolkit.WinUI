@@ -5,10 +5,13 @@ namespace XamlToolkit.WinUI.Animations
     [webhosthidden]
     runtimeclass ThicknessKeyFrame 
     {
+        /// <summary>Initializes a new instance of the ThicknessKeyFrame class.</summary>
         ThicknessKeyFrame();
 
+        /// <summary>Gets or sets the value of the Value property.</summary>
         Windows.Foundation.IReference<Microsoft.UI.Xaml.Thickness> Value;
 
+        /// <summary>Identifies the Value dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
     }

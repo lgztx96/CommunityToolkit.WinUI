@@ -2,29 +2,60 @@ import "MetadataControl/MetadataItem.idl";
 
 namespace XamlToolkit.WinUI.Controls
 {
+	/// <summary>
+	/// Display <see cref="MetadataItem"/>s separated by bullets.
+	/// </summary>
 	[webhosthidden]
 	runtimeclass MetadataControl : Microsoft.UI.Xaml.Controls.Control
 	{
+		/// <summary>
+		/// Initializes a new instance of the <see cref="MetadataControl"/> class.
+		/// </summary>
 		MetadataControl();
 
+		/// <summary>
+		/// The DP to store the <see cref="Separator"/> property value.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty SeparatorProperty{ get; };
 
+		/// <summary>
+		/// The DP to store the <see cref="AccessibleSeparator"/> property value.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty AccessibleSeparatorProperty{ get; };
 
+		/// <summary>
+		/// The DP to store the <see cref="Items"/> property value.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ItemsProperty{ get; };
 
+		/// <summary>
+		/// The DP to store the TextBlockStyle value.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty TextBlockStyleProperty{ get; };
 
+		/// <summary>
+		/// Gets or sets the separator to display between the <see cref="MetadataItem"/>.
+		/// </summary>
 		String Separator;
 
+		/// <summary>
+		/// Gets or sets the separator that will be used to generate the accessible string representing the control content.
+		/// </summary>
 		String AccessibleSeparator;
 
+		/// <summary>
+		/// Gets or sets the <see cref="MetadataItem"/> to display in the control.
+		/// If it implements <see cref="INotifyCollectionChanged"/>, the control will automatically update itself.
+		/// </summary>
 		Windows.Foundation.Collections.IVector<MetadataItem> Items;
 
+		/// <summary>
+		/// Gets or sets the <see cref="Style"/> to use on the inner <see cref="TextBlock"/> control.
+		/// </summary>
 		Microsoft.UI.Xaml.Style TextBlockStyle;
 	}
 }

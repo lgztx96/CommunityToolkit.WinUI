@@ -1,17 +1,33 @@
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// Enables a state if the value is not equal to another value
+    /// </summary>
     [webhosthidden]
     runtimeclass IsNotEqualStateTrigger : Microsoft.UI.Xaml.StateTriggerBase
     {
+        /// <summary>Initializes a new instance of the IsNotEqualStateTrigger class.</summary>
         IsNotEqualStateTrigger();
 
+        /// <summary>
+        /// Gets or sets the value for comparison.
+        /// </summary>
         Object Value;
 
+        /// <summary>
+        /// Identifies the <see cref="Value"/> DependencyProperty
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the value to compare inequality to.
+        /// </summary>
         Object To;
 
+        /// <summary>
+        /// Identifies the <see cref="To"/> DependencyProperty
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
     }

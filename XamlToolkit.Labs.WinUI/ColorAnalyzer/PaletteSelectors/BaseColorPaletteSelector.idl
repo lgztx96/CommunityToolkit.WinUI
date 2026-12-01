@@ -2,10 +2,14 @@ import "ColorAnalyzer/PaletteSelectors/ColorPaletteSelector.idl";
 
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A <see cref="ColorPaletteSelector"/> based on the least "colorful" color.
+    /// </summary>
     [webhosthidden]
     [default_interface]
     runtimeclass BaseColorPaletteSelector : ColorPaletteSelector
     {
+        /// <summary>Initializes a new instance of the BaseColorPaletteSelector class.</summary>
         BaseColorPaletteSelector();
     }
 }

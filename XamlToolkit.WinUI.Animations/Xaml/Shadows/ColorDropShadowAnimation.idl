@@ -10,25 +10,34 @@ namespace XamlToolkit.WinUI.Animations
     [contentproperty("KeyFrames")]
     runtimeclass ColorDropShadowAnimation : Animation
     {
+        /// <summary>Initializes a new instance of the ColorDropShadowAnimation class.</summary>
         ColorDropShadowAnimation();
 
+        /// <summary>Gets or sets the value of the Target property.</summary>
         XamlToolkit.WinUI.IAttachedShadow Target;
 
+		/// <summary>Identifies the Target dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty TargetProperty{ get; };
 
+        /// <summary>Gets or sets the value of the To property.</summary>
         Windows.Foundation.IReference<Windows.UI.Color> To;
 
+		/// <summary>Identifies the To dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
 
+        /// <summary>Gets or sets the value of the From property.</summary>
         Windows.Foundation.IReference<Windows.UI.Color> From;
 
+		/// <summary>Identifies the From dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty FromProperty{ get; };
 
+        /// <summary>Gets or sets the value of the KeyFrames property.</summary>
         Windows.Foundation.Collections.IVector<ColorKeyFrame> KeyFrames;
 
+        /// <summary>Identifies the KeyFrames dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty KeyFramesProperty{ get; };
     }

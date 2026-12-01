@@ -27,6 +27,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Windows.Foundation.IReference<Double> To;
 
+		/// <summary>Identifies the To dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
 
@@ -35,6 +36,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Windows.Foundation.IReference<Double> From;
 
+		/// <summary>Identifies the From dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty FromProperty{ get; };
 
@@ -53,6 +55,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Windows.Foundation.Collections.IVector<ScalarKeyFrame> KeyFrames;
 
+		/// <summary>Identifies the KeyFrames dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty KeyFramesProperty{ get; };
     }

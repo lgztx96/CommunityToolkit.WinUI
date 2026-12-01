@@ -10,6 +10,7 @@ namespace XamlToolkit.WinUI.Converters
     [webhosthidden]
     runtimeclass TypeToObjectConverter : Microsoft.UI.Xaml.DependencyObject, Microsoft.UI.Xaml.Data.IValueConverter
     {
+        /// <summary>Initializes a new instance of the TypeToObjectConverter class.</summary>
         TypeToObjectConverter();
 
         /// <summary>

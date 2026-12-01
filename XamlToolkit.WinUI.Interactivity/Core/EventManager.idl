@@ -1,16 +1,42 @@
 namespace XamlToolkit.WinUI.Interactivity
 {
+    /// <summary>
+    /// Represents an action to be invoked when an event is raised.
+    /// </summary>
+    /// <param name="eventArgs">The event arguments.</param>
     [webhosthidden]
     delegate void EventAction(Object eventArgs);
 
+    /// <summary>
+    /// Provides methods for registering and unregistering event handlers
+    /// by event name.
+    /// </summary>
+    /// <remarks>
+    /// Event names are assumed to be unique.
+    /// </remarks>
     [webhosthidden]
     static runtimeclass EventManager 
     {
+        /// <summary>
+        /// Registers an action to be invoked when the specified event is raised.
+        /// </summary>
+        /// <param name="eventName">The name of the event to register.</param>
+        /// <param name="sender">The object that raises the event.</param>
+        /// <param name="action">The action to invoke when the event is raised.</param>
+        /// <returns>
+        /// A token that can be used to unregister the event handler.
+        /// </returns>
         static Windows.Foundation.EventRegistrationToken Register(
             String eventName,
             Object sender,
             EventAction action);
 
+        /// <summary>
+        /// Unregisters a previously registered event handler.
+        /// </summary>
+        /// <param name="eventName">The name of the event to unregister.</param>
+        /// <param name="sender">The object that raises the event.</param>
+        /// <param name="token">The registration token returned by Register.</param>
         static void Unregister(
             String eventName,
             Object sender,

@@ -6,14 +6,30 @@ import "Visuals/AttachedVisualFactoryBase.idl";
 
 namespace XamlToolkit.WinUI.Media
 {
+    /// <summary>
+    /// Attached properties to support attaching custom pipelines to UI elements.
+    /// </summary>
     [webhosthidden]
     static runtimeclass UIElementExtensions
     {
+        /// <summary>
+        /// Identifies the VisualFactory XAML attached property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty VisualFactoryProperty{ get; };
 
+        /// <summary>
+        /// Gets the value of <see cref="VisualFactoryProperty"/>.
+        /// </summary>
+        /// <param name="element">The <see cref="UIElement"/> to get the value for.</param>
+        /// <returns>The retrieved <see cref="AttachedVisualFactoryBase"/> item.</returns>
         static AttachedVisualFactoryBase GetVisualFactory(Microsoft.UI.Xaml.UIElement element);
 
+        /// <summary>
+        /// Sets the value of <see cref="VisualFactoryProperty"/>.
+        /// </summary>
+        /// <param name="element">The <see cref="UIElement"/> to set the value for.</param>
+        /// <param name="value">The <see cref="AttachedVisualFactoryBase"/> value to set.</param>
         static void SetVisualFactory(Microsoft.UI.Xaml.UIElement element, AttachedVisualFactoryBase value);
     };
 }

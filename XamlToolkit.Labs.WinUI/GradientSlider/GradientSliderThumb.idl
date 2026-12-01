@@ -1,17 +1,40 @@
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A thumb for adjusting a <see cref="Microsoft.UI.Xaml.Media.GradientStop"/> in a <see cref="GradientSlider"/>.
+    /// </summary>
     [webhosthidden]
     runtimeclass GradientSliderThumb : Microsoft.UI.Xaml.Controls.Control
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="GradientSliderThumb"/> class.
+        /// </summary>
         GradientSliderThumb();
 
+        /// <summary>
+        /// Gets or sets the <see cref="GradientStop"/> the thumb controls.
+        /// </summary>
         Microsoft.UI.Xaml.Media.GradientStop GradientStop;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="GradientStop"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty GradientStopProperty{ get; };
 
+        /// <summary>
+        /// Fires when the <see cref="GradientSliderThumb"/> captures the pointer.
+        /// </summary>
         event Microsoft.UI.Xaml.Controls.Primitives.DragStartedEventHandler DragStarted;
+
+        /// <summary>
+        /// Fires as the <see cref="GradientSliderThumb"/> is moved while capturing the pointer.
+        /// </summary>
         event Microsoft.UI.Xaml.Controls.Primitives.DragDeltaEventHandler DragDelta;
+
+        /// <summary>
+        /// Fires when the <see cref="GradientSliderThumb"/> releases the captured pointer.
+        /// </summary>
         event Microsoft.UI.Xaml.Controls.Primitives.DragCompletedEventHandler DragCompleted;
     }
 }

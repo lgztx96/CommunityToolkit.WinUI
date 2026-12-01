@@ -8,6 +8,7 @@ namespace XamlToolkit.WinUI.Behaviors
     [default_interface]
 	runtimeclass AnimationCompletedTriggerBehavior : XamlToolkit.WinUI.Interactivity.Trigger
     {
+        /// <summary>Initializes a new instance of the AnimationCompletedTriggerBehavior class.</summary>
         AnimationCompletedTriggerBehavior();
     }
 }

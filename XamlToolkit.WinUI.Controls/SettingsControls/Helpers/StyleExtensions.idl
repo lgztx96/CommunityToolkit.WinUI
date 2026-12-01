@@ -1,11 +1,27 @@
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Helper class for setting a ResourceDictionary on a Style.
+    /// </summary>
+    /// <remarks>
+    /// Adapted from https://github.com/rudyhuyn/XamlPlus
+    /// </remarks>
     [webhosthidden]
     static runtimeclass StyleExtensions
     {
+        /// <summary>
+        /// Get a ResourceDictionary from a Style.
+        /// </summary>
         static Microsoft.UI.Xaml.ResourceDictionary GetResources(Microsoft.UI.Xaml.Style obj);
+
+        /// <summary>
+        /// Set the <see cref="ResourcesProperty"/> on a Style to a ResourceDictionary value.
+        /// </summary>
         static void SetResources(Microsoft.UI.Xaml.Style obj, Microsoft.UI.Xaml.ResourceDictionary value);
 
+        /// <summary>
+        /// Attached property to set a Style to a ResourceDictionary value.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ResourcesProperty{ get; };
     }

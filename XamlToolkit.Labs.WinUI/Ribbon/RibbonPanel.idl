@@ -1,9 +1,14 @@
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A panel which will set the <see cref="RibbonCollapsibleGroup"/> items in a collapsed state if there is not enough space to render them.
+    /// It is used by the <see cref="Ribbon"/> control.
+    /// </summary>
     [webhosthidden]
     [default_interface]
     runtimeclass RibbonPanel : Microsoft.UI.Xaml.Controls.Panel
     {
+        /// <summary>Initializes a new instance of the RibbonPanel class.</summary>
         RibbonPanel();
     }
 }

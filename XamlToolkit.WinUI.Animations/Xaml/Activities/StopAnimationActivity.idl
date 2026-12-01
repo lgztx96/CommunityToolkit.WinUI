@@ -9,6 +9,7 @@ namespace XamlToolkit.WinUI.Animations
     [webhosthidden]
     runtimeclass StopAnimationActivity : Activity
     {
+        /// <summary>Initializes a new instance of the StopAnimationActivity class.</summary>
         StopAnimationActivity();
 
         /// <summary>
@@ -16,6 +17,9 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         AnimationSet Animation;
 
+		/// <summary>
+		/// Identifies the <seealso cref="Animation"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty AnimationProperty{ get; };
 
@@ -25,6 +29,9 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Microsoft.UI.Xaml.UIElement TargetObject;
 
+		/// <summary>
+		/// Identifies the <seealso cref="TargetObject"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty TargetObjectProperty{ get; };
     }

@@ -11,6 +11,9 @@ namespace XamlToolkit.WinUI.Behaviors
     [contentproperty("Targets")]
     runtimeclass FocusBehavior : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IBehavior
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FocusBehavior"/> class.
+        /// </summary>
         FocusBehavior();
 
         /// <summary>
@@ -18,6 +21,9 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         FocusTargetList Targets;
 
+        /// <summary>
+        /// The DP to store the <see cref="Targets"/> property value.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TargetsProperty { get; };
 
@@ -26,6 +32,9 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         Windows.Foundation.TimeSpan FocusEngagementTimeout;
 
+        /// <summary>
+        /// The DP to store the <see cref="FocusEngagementTimeout"/> property value.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty FocusEngagementTimeoutProperty { get; };
     }

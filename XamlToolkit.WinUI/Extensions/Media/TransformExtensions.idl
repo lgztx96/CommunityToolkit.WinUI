@@ -3,18 +3,23 @@
     [webhosthidden]
     static runtimeclass TransformExtensions
     {
+        /// <summary>Gets the value of the Matrix property.</summary>
         [default_overload]
         static Microsoft.UI.Xaml.Media.Matrix GetMatrix(Microsoft.UI.Xaml.Media.Transform transform);
 
+        /// <summary>Gets the value of the Matrix property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.Media.Matrix GetMatrix(Microsoft.UI.Xaml.Media.RotateTransform transform);
 
+        /// <summary>Gets the value of the Matrix property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.Media.Matrix GetMatrix(Microsoft.UI.Xaml.Media.ScaleTransform transform);
 
+        /// <summary>Gets the value of the Matrix property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.Media.Matrix GetMatrix(Microsoft.UI.Xaml.Media.SkewTransform transform);
 
+        /// <summary>Gets the value of the Matrix property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.Media.Matrix GetMatrix(Microsoft.UI.Xaml.Media.TranslateTransform transform);
     }

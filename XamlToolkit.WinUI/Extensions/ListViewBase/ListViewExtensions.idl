@@ -1,59 +1,184 @@
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// Stretch direction
+    /// </summary>
     enum ItemContainerStretchDirection
     {
+        /// <summary>
+        /// Horizontal stretch
+        /// </summary>
         Horizontal,
+
+        /// <summary>
+        /// Vertical stretch
+        /// </summary>
         Vertical,
+
+        /// <summary>
+        /// Horizontal and Vertical stretch
+        /// </summary>
         Both
     };
 
+    /// <summary>
+    /// Item Position
+    /// </summary>
     enum ScrollItemPlacement
     {
+        /// <summary>
+        /// If visible then it will not scroll, if not then item will be aligned to the nearest edge
+        /// </summary>
         Default,
+
+        /// <summary>
+        /// Aligned left
+        /// </summary>
         Left,
+
+        /// <summary>
+        /// Aligned top
+        /// </summary>
         Top,
+
+        /// <summary>
+        /// Aligned center
+        /// </summary>
         Center,
+
+        /// <summary>
+        /// Aligned right
+        /// </summary>
         Right,
+
+        /// <summary>
+        /// Aligned bottom
+        /// </summary>
         Bottom
     };
 
+    /// <summary>
+    /// Provides attached dependency properties for the <see cref="ListViewBase"/>
+    /// </summary>
     [webhosthidden]
     static runtimeclass ListViewExtensions
     {
+        /// <summary>
+        /// Attached <see cref="DependencyProperty"/> for binding a <see cref="Brush"/> as an alternate background color to a <see cref="ListViewBase"/>
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty AlternateColorProperty{ get; };
 
+        /// <summary>
+        /// Attached <see cref="DependencyProperty"/> for binding a <see cref="DataTemplate"/> as an alternate template to a <see cref="ListViewBase"/>
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty AlternateItemTemplateProperty{ get; };
 
+        /// <summary>
+        /// Attached <see cref="DependencyProperty"/> for binding an <see cref="ICommand"/> to handle ListViewBase Item interaction by means of <see cref="ListViewBase"/> ItemClick event. ListViewBase IsItemClickEnabled must be set to true.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty CommandProperty{ get; };
 
+		/// <summary>
+		/// Attached <see cref="DependencyProperty"/> for setting the container content stretch direction on the <see cref="ListViewBase"/>
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ItemContainerStretchDirectionProperty{ get; };
 
+        /// <summary>
+        /// Gets the alternate <see cref="Brush"/> associated with the specified <see cref="ListViewBase"/>
+        /// </summary>
+        /// <param name="obj">The <see cref="ListViewBase"/> to get the associated <see cref="Brush"/> from</param>
+        /// <returns>The <see cref="Brush"/> associated with the <see cref="ListViewBase"/></returns>
         static Microsoft.UI.Xaml.Media.Brush GetAlternateColor(Microsoft.UI.Xaml.Controls.ListViewBase obj);
 
+        /// <summary>
+        /// Sets the alternate <see cref="Brush"/> associated with the specified <see cref="DependencyObject"/>
+        /// </summary>
+        /// <param name="obj">The <see cref="ListViewBase"/> to associate the <see cref="Brush"/> with</param>
+        /// <param name="value">The <see cref="Brush"/> for binding to the <see cref="ListViewBase"/></param>
         static void SetAlternateColor(Microsoft.UI.Xaml.Controls.ListViewBase obj, Microsoft.UI.Xaml.Media.Brush value);
 
+        /// <summary>
+        /// Gets the <see cref="DataTemplate"/> associated with the specified <see cref="ListViewBase"/>
+        /// </summary>
+        /// <param name="obj">The <see cref="ListViewBase"/> to get the associated <see cref="DataTemplate"/> from</param>
+        /// <returns>The <see cref="DataTemplate"/> associated with the <see cref="ListViewBase"/></returns>
         static Microsoft.UI.Xaml.DataTemplate GetAlternateItemTemplate(Microsoft.UI.Xaml.Controls.ListViewBase obj);
 
+        /// <summary>
+        /// Sets the <see cref="DataTemplate"/> associated with the specified <see cref="ListViewBase"/>
+        /// </summary>
+        /// <param name="obj">The <see cref="ListViewBase"/> to associate the <see cref="DataTemplate"/> with</param>
+        /// <param name="value">The <see cref="DataTemplate"/> for binding to the <see cref="ListViewBase"/></param>
         static void SetAlternateItemTemplate(Microsoft.UI.Xaml.Controls.ListViewBase obj, Microsoft.UI.Xaml.DataTemplate value);
 
+        /// <summary>
+        /// Gets the <see cref="ICommand"/> associated with the specified <see cref="ListViewBase"/>
+        /// </summary>
+        /// <param name="obj">The <see cref="ListViewBase"/> to get the associated <see cref="ICommand"/> from</param>
+        /// <returns>The <see cref="ICommand"/> associated with the <see cref="ListViewBase"/></returns>
         static Microsoft.UI.Xaml.Input.ICommand GetCommand(Microsoft.UI.Xaml.Controls.ListViewBase obj);
 
+        /// <summary>
+        /// Sets the <see cref="ICommand"/> associated with the specified <see cref="ListViewBase"/>
+        /// </summary>
+        /// <param name="obj">The <see cref="ListViewBase"/> to associate the <see cref="ICommand"/> with</param>
+        /// <param name="value">The <see cref="ICommand"/> for binding to the <see cref="ListViewBase"/></param>
         static void SetCommand(Microsoft.UI.Xaml.Controls.ListViewBase obj, Microsoft.UI.Xaml.Input.ICommand value);
 
+		/// <summary>
+		/// Gets the stretch <see cref="ItemContainerStretchDirection"/> associated with the specified <see cref="ListViewBase"/>
+		/// </summary>
+		/// <param name="obj">The <see cref="ListViewBase"/> to get the associated <see cref="ItemContainerStretchDirection"/> from</param>
+		/// <returns>The <see cref="ItemContainerStretchDirection"/> associated with the <see cref="ListViewBase"/></returns>
 		static Windows.Foundation.IReference<ItemContainerStretchDirection> GetItemContainerStretchDirection(Microsoft.UI.Xaml.Controls.ListViewBase obj);
 
+		/// <summary>
+		/// Sets the stretch <see cref="ItemContainerStretchDirection"/> associated with the specified <see cref="ListViewBase"/>
+		/// </summary>
+		/// <param name="obj">The <see cref="ListViewBase"/> to associate the <see cref="ItemContainerStretchDirection"/> with</param>
+		/// <param name="value">The <see cref="ItemContainerStretchDirection"/> for binding to the <see cref="ListViewBase"/></param>
 		static void SetItemContainerStretchDirection(Microsoft.UI.Xaml.Controls.ListViewBase obj, Windows.Foundation.IReference<ItemContainerStretchDirection> value);
 
+        /// <summary>
+        /// Deselects all items in list.
+        /// </summary>
+        /// <param name="list"><see cref="ListViewBase"/></param>
         static void DeselectAll(Microsoft.UI.Xaml.Controls.ListViewBase list);
 
+        /// <summary>
+        /// Selects all items in the list (or first one), if possible.
+        /// </summary>
+        /// <param name="list"><see cref="ListViewBase"/></param>
         static void SelectAllSafe(Microsoft.UI.Xaml.Controls.ListViewBase list);
 
+        /// <summary>
+        /// Smooth scrolling the list to bring the specified index into view
+        /// </summary>
+        /// <param name="listViewBase">List to scroll</param>
+        /// <param name="index">The index to bring into view. Index can be negative.</param>
+        /// <param name="itemPlacement">Set the item placement after scrolling</param>
+        /// <param name="disableAnimation">Set true to disable animation</param>
+        /// <param name="scrollIfVisible">Set false to disable scrolling when the corresponding item is in view</param>
+        /// <param name="additionalHorizontalOffset">Adds additional horizontal offset</param>
+        /// <param name="additionalVerticalOffset">Adds additional vertical offset</param>
+        /// <returns>Returns <see cref="Task"/> that completes after scrolling</returns>
         static Windows.Foundation.IAsyncAction SmoothScrollIntoViewWithIndexAsync(Microsoft.UI.Xaml.Controls.ListViewBase listViewBase, Int32 index, ScrollItemPlacement itemPlacement, Boolean disableAnimation, Boolean scrollIfVisible, Int32 additionalHorizontalOffset, Int32 additionalVerticalOffset);
 
+        /// <summary>
+        /// Smooth scrolling the list to bring the specified data item into view
+        /// </summary>
+        /// <param name="listViewBase">List to scroll</param>
+        /// <param name="item">The data item to bring into view</param>
+        /// <param name="itemPlacement">Set the item placement after scrolling</param>
+        /// <param name="disableAnimation">Set true to disable animation</param>
+        /// <param name="scrollIfVisible">Set true to disable scrolling when the corresponding item is in view</param>
+        /// <param name="additionalHorizontalOffset">Adds additional horizontal offset</param>
+        /// <param name="additionalVerticalOffset">Adds additional vertical offset</param>
+        /// <returns>Returns <see cref="Task"/> that completes after scrolling</returns>
         static Windows.Foundation.IAsyncAction SmoothScrollIntoViewWithItemAsync(Microsoft.UI.Xaml.Controls.ListViewBase listViewBase, Object item, ScrollItemPlacement itemPlacement, Boolean disableAnimation, Boolean scrollIfVisible, Int32 additionalHorizontalOffset, Int32 additionalVerticalOffset);
     }
 }

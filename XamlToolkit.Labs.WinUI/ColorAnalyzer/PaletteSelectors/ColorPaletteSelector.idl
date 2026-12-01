@@ -1,29 +1,61 @@
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A struct containing palettized color info.
+    /// </summary>
     [webhosthidden]
     struct PaletteColor
     {
+        /// <summary>
+        /// Gets the color of the <see cref="PaletteColor"/>.
+        /// </summary>
         Windows.UI.Color Color;
 
+        /// <summary>
+        /// Gets the fraction of the image the color covers.
+        /// </summary>
+        /// <remarks>
+        /// Multiply by 100 to get the percentage of the image the color represents.
+        /// </remarks>
         Single Weight;
     };
 
+    /// <summary>
+    /// A base class for selecting colors from a palette extracted by the <see cref="ColorPaletteSampler"/>.
+    /// </summary>
     [webhosthidden]
     [default_interface]
     unsealed runtimeclass ColorPaletteSelector : Microsoft.UI.Xaml.DependencyObject
     {
+        /// <summary>Initializes a new instance of the ColorPaletteSelector class.</summary>
         ColorPaletteSelector();
 
+        /// <summary>
+        /// Gets the list of colors selected from the palette.
+        /// </summary>
         Windows.Foundation.Collections.IVector<Windows.UI.Color> SelectedColors{ get; };
 
+        /// <summary>
+        /// An attached property that defines the <see cref="IList{Color}"/> of colors selected from the palette.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SelectedColorsProperty{ get; };
 
+		/// <summary>
+		/// Gets or sets the minimum number of colors permitted to select from the palette.
+		/// </summary>
 		Int32 MinColorCount;
 
+        /// <summary>
+        /// An attached property that defines the minimum number of colors permitted to select from the palette.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty MinColorCountProperty{ get; };
 
+        /// <summary>
+        /// Selects a set of colors from a palette to create a sub-group.
+        /// </summary>
+        /// <param name="palette">The color info extracted by the <see cref="ColorPaletteSampler"/>.</param>
         void SelectColors(Windows.Foundation.Collections.IIterable<PaletteColor> palette);
     }
 }

@@ -1,12 +1,35 @@
 namespace XamlToolkit.WinUI.Interactivity
 {
+    /// <summary>
+    /// Provides various standard operations for working with <seealso cref="VisualStateManager"/>.
+    /// </summary>
     [webhosthidden]
     static runtimeclass VisualStateUtilities
     {
+        /// <summary>
+        /// Transitions the control between two states.
+        /// </summary>
+        /// <param name="control">The <see cref="Control"/> to transition between states.</param>
+        /// <param name="stateName">The state to transition to.</param>
+        /// <param name="useTransitions">True to use a <see cref="VisualTransition"/> to transition between states; otherwise, false.</param>
+        /// <returns>True if the <paramref name="control"/> is successfully transitioned to the new state; otherwise, false.</returns>
+        /// <exception cref="global::System.ArgumentNullException"><paramref name="control"/> or <paramref name="stateName"/> is null.</exception>
         static Boolean GoToState(Microsoft.UI.Xaml.Controls.Control control, String stateName, Boolean useTransitions);
 
+        /// <summary>
+        /// Gets the value of the VisualStateManager.VisualStateGroups attached property.
+        /// </summary>
+        /// <param name="element">The <see cref="FrameworkElement"/> from which to get the VisualStateManager.VisualStateGroups.</param>
+        /// <returns>The list of VisualStateGroups in the given element.</returns>
+        /// <exception cref="global::System.ArgumentNullException"><paramref name="element"/> is null.</exception>
         static IVector<Microsoft.UI.Xaml.VisualStateGroup> GetVisualStateGroups(Microsoft.UI.Xaml.FrameworkElement element);
 
+        /// <summary>
+        /// Find the nearest parent which contains visual states.
+        /// </summary>
+        /// <param name="element">The <see cref="FrameworkElement"/> from which to find the nearest stateful control.</param>
+        /// <returns>The nearest <see cref="Control"/> that contains visual states; else null.</returns>
+        /// <exception cref="global::System.ArgumentNullException"><paramref name="element"/> is null.</exception>
         static Microsoft.UI.Xaml.Controls.Control FindNearestStatefulControl(Microsoft.UI.Xaml.FrameworkElement element);
     }
 }

@@ -1,12 +1,24 @@
 ﻿namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A control that applies an opacity mask to its content.
+    /// </summary>
     [webhosthidden]
     runtimeclass OpacityMaskView : Microsoft.UI.Xaml.Controls.ContentControl
     {
+        /// <summary>
+        /// Creates a new instance of the <see cref="OpacityMaskView"/> class.
+        /// </summary>
         OpacityMaskView();
 
+        /// <summary>
+        /// Gets or sets a <see cref="UIElement"/> as the opacity mask that is applied to alpha-channel masking for the rendered content of the content.
+        /// </summary>
         Microsoft.UI.Xaml.UIElement OpacityMask;
 
+        /// <summary>
+        /// Identifies the <see cref="OpacityMask"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty OpacityMaskProperty{ get; };
     }

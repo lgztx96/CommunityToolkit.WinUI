@@ -1,18 +1,43 @@
 ﻿namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Control that implements support for transformations as if applied by LayoutTransform.
+    /// </summary>
     [webhosthidden]
     [contentproperty("Child")]
     runtimeclass LayoutTransformControl : Microsoft.UI.Xaml.Controls.Control
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="LayoutTransformControl"/> class.
+        /// </summary>
         LayoutTransformControl();
 
+        /// <summary>
+        /// Gets or sets the single child of the LayoutTransformControl.
+        /// </summary>
+        /// <remarks>
+        /// Corresponds to WPF's Decorator.Child
+        /// property.
+        /// </remarks>
         Microsoft.UI.Xaml.FrameworkElement Child;
 
+        /// <summary>
+        /// Identifies the ChildProperty.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ChildProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the Transform of the LayoutTransformControl.
+        /// </summary>
+        /// <remarks>
+        /// Corresponds to UIElement.RenderTransform.
+        /// </remarks>
         Microsoft.UI.Xaml.Media.Transform Transform;
 
+        /// <summary>
+        /// Identifies the TransformProperty dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TransformProperty{ get; };
     }

@@ -1,18 +1,34 @@
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A generic shimmer control that can be used to construct a beautiful loading effect.
+    /// </summary>
     [webhosthidden]
     runtimeclass Shimmer : Microsoft.UI.Xaml.Controls.Control
     {
+        /// <summary>Initializes a new instance of the Shimmer class.</summary>
         Shimmer();
 
+        /// <summary>
+        /// Identifies the <see cref="Duration"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty DurationProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="IsActive"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsActiveProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the animation duration
+        /// </summary>
         Windows.Foundation.TimeSpan Duration;
 
+        /// <summary>
+        /// Gets or sets if the animation is playing
+        /// </summary>
         Boolean IsActive;
     }
 }

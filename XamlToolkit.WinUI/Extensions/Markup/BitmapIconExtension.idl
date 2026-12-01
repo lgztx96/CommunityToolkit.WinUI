@@ -1,13 +1,23 @@
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// Custom <see cref="MarkupExtension"/> which can provide <see cref="BitmapIcon"/> values.
+    /// </summary>
     [webhosthidden]
     runtimeclass BitmapIconExtension : Microsoft.UI.Xaml.Markup.MarkupExtension
     {
+        /// <summary>Initializes a new instance of the BitmapIconExtension class.</summary>
         BitmapIconExtension();
 
+        /// <summary>
+        /// Gets or sets the <see cref="Uri"/> representing the image to display.
+        /// </summary>
         [noexcept]
         Windows.Foundation.Uri Source;
 
+        /// <summary>
+        /// Gets or sets a value indicating whether to display the icon as monochrome.
+        /// </summary>
         [noexcept]
         Boolean ShowAsMonochrome;
     }

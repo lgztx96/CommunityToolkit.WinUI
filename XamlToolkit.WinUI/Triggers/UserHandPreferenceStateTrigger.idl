@@ -1,12 +1,25 @@
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// Trigger for switching UI based on whether the user favors their left or right hand.
+    /// </summary>
     [webhosthidden]
     runtimeclass UserHandPreferenceStateTrigger : Microsoft.UI.Xaml.StateTriggerBase
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UserHandPreferenceStateTrigger"/> class.
+        /// </summary>
         UserHandPreferenceStateTrigger();
 
+        /// <summary>
+        /// Gets or sets the hand preference to trigger on.
+        /// </summary>
+        /// <value>A value from the <see cref="HandPreference"/> enum.</value>
         Windows.UI.ViewManagement.HandPreference HandPreference;
 
+        /// <summary>
+        /// Identifies the <see cref="HandPreference"/> DependencyProperty
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty HandPreferenceProperty{ get; };
     }

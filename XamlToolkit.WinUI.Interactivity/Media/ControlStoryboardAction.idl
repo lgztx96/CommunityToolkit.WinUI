@@ -2,28 +2,71 @@ import "IAction.idl";
 
 namespace XamlToolkit.WinUI.Interactivity
 {
+    /// <summary>
+    /// Represents operations that can be applied to <seealso cref="Storyboard"/>.
+    /// </summary>
     enum ControlStoryboardOption
     {
+        /// <summary>
+        /// Specifies the play operation.
+        /// </summary>
         Play,
+
+        /// <summary>
+        /// Specifies the stop operation.
+        /// </summary>
         Stop,
+
+        /// <summary>
+        /// Specifies the TogglePlayPause operation.
+        /// </summary>
         TogglePlayPause,
+
+        /// <summary>
+        /// Specifies the pause operation.
+        /// </summary>
         Pause,
+
+        /// <summary>
+        /// Specifies the resume operation.
+        /// </summary>
         Resume,
+
+        /// <summary>
+        /// Specifies the SkipToFill operation.
+        /// </summary>
         SkipToFill
     };
 
+    /// <summary>
+    /// An action that will change the state of the specified <seealso cref="Microsoft.UI.Xaml.Media.Animation.Storyboard"/> when executed.
+    /// </summary>
     [webhosthidden]
     runtimeclass ControlStoryboardAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
     {
+        /// <summary>Initializes a new instance of the ControlStoryboardAction class.</summary>
         ControlStoryboardAction();
 
+        /// <summary>
+        /// Identifies the <seealso cref="ControlStoryboardOption"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ControlStoryboardOptionProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <seealso cref="Storyboard"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty StoryboardProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the action to execute on the <see cref="Microsoft.UI.Xaml.Media.Animation.Storyboard"/>. This is a dependency property.
+        /// </summary>
         XamlToolkit.WinUI.Interactivity.ControlStoryboardOption ControlStoryboardOption;
+
+        /// <summary>
+        /// Gets or sets the targeted <see cref="Microsoft.UI.Xaml.Media.Animation.Storyboard"/>. This is a dependency property.
+        /// </summary>
         Microsoft.UI.Xaml.Media.Animation.Storyboard Storyboard;
     }
 }

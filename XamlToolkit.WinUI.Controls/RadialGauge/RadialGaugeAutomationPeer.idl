@@ -2,11 +2,23 @@ import "RadialGauge/RadialGauge.idl";
 
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Exposes <see cref="RadialGauge"/> to Microsoft UI Automation.
+    /// </summary>
     [webhosthidden]
     runtimeclass RadialGaugeAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.RangeBaseAutomationPeer, Microsoft.UI.Xaml.Automation.Provider.IRangeValueProvider
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RadialGaugeAutomationPeer"/> class.
+        /// </summary>
+        /// <param name="owner">The owner element to create for.</param>
         RadialGaugeAutomationPeer(XamlToolkit.WinUI.Controls.RadialGauge owner);
 
+        /// <summary>
+        /// Raises the property changed event for this AutomationPeer for the provided identifier.
+        /// </summary>
+        /// <param name="oldValue">Old value</param>
+        /// <param name="newValue">New value</param>
         void RaiseValueChangedEvent(Double oldValue, Double newValue);
     }
 }

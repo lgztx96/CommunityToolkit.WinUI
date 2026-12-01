@@ -12,6 +12,9 @@ namespace XamlToolkit.WinUI.Converters
     [default_interface]
     runtimeclass DoubleToVisibilityConverter : XamlToolkit.WinUI.Converters.DoubleToObjectConverter
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DoubleToVisibilityConverter"/> class.
+        /// </summary>
         DoubleToVisibilityConverter();
     }
 }

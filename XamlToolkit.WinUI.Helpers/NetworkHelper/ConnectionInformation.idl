@@ -32,6 +32,7 @@ namespace XamlToolkit.WinUI.Helpers
     [webhosthidden]
     runtimeclass ConnectionInformation
     {
+        /// <summary>Initializes a new instance of the ConnectionInformation class.</summary>
         ConnectionInformation();
 
         /// <summary>

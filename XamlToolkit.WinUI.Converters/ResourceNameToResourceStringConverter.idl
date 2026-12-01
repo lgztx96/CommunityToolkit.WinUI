@@ -10,6 +10,7 @@ namespace XamlToolkit.WinUI.Converters
     [webhosthidden]
     runtimeclass ResourceNameToResourceStringConverter : [default] Microsoft.UI.Xaml.Data.IValueConverter
     {
+        /// <summary>Initializes a new instance of the ResourceNameToResourceStringConverter class.</summary>
         ResourceNameToResourceStringConverter();
     }
 }

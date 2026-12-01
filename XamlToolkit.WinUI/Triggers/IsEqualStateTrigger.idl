@@ -1,17 +1,41 @@
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// Enables a state if the value is equal to another value
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// Example: Trigger if a value is null
+    /// <code lang="xaml">
+    ///     &lt;triggers:EqualsStateTrigger Value="{x:Bind MyObject, Mode=OneWay}" EqualTo="{x:Null}" />
+    /// </code>
+    /// </para>
+    /// </remarks>
     [webhosthidden]
     runtimeclass IsEqualStateTrigger : Microsoft.UI.Xaml.StateTriggerBase
     {
+        /// <summary>Initializes a new instance of the IsEqualStateTrigger class.</summary>
         IsEqualStateTrigger();
 
+        /// <summary>
+        /// Gets or sets the value for comparison.
+        /// </summary>
         Object Value;
 
+        /// <summary>
+        /// Identifies the <see cref="Value"/> DependencyProperty
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the value to compare equality to.
+        /// </summary>
         Object To;
 
+        /// <summary>
+        /// Identifies the <see cref="To"/> DependencyProperty
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
     }

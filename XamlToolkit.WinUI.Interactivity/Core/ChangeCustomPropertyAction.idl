@@ -2,22 +2,45 @@ import "IAction.idl";
 
 namespace XamlToolkit.WinUI.Interactivity
 {
+    /// <summary>
+    /// An action that changes a specified property (via PropertyPath/ICustomProperty)
+    /// to a specified value when invoked.
+    /// </summary>
     [webhosthidden]
     runtimeclass ChangeCustomPropertyAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
     {
+        /// <summary>Initializes a new instance of the ChangeCustomPropertyAction class.</summary>
         ChangeCustomPropertyAction();
 
+        /// <summary>Identifies the PropertyName dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty PropertyNameProperty{ get; };
 
+        /// <summary>Identifies the TargetObject dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TargetObjectProperty{ get; };
 
+        /// <summary>Identifies the Value dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the name of the property to change.
+        /// This is a dependency property.
+        /// </summary>
         Microsoft.UI.Xaml.PropertyPath PropertyName;
+
+        /// <summary>
+        /// Gets or sets the object whose property will be changed.
+        /// If TargetObject is not set or cannot be resolved, the sender of Execute will be used.
+        /// This is a dependency property.
+        /// </summary>
         Object TargetObject;
+
+        /// <summary>
+        /// Gets or sets the value to set.
+        /// This is a dependency property.
+        /// </summary>
         Object Value;
     }
 }

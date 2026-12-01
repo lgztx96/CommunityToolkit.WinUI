@@ -2,13 +2,23 @@ import "ColorAnalyzer/ColorSources/ColorSource.idl";
 
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A <see cref="ColorSource"/> that gets pixel data from a <see cref="UIElement"/>.
+    /// </summary>
     [webhosthidden]
     runtimeclass UIColorSource : ColorSource
     {
+        /// <summary>Initializes a new instance of the UIColorSource class.</summary>
         UIColorSource();
 
+        /// <summary>
+        /// Gets or sets the <see cref="UIElement"/> source sampled for a color palette.
+        /// </summary>
         Microsoft.UI.Xaml.UIElement Source;
 
+        /// <summary>
+        /// Gets the <see cref="DependencyProperty"/> for the <see cref="Source"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SourceProperty{ get; };
     }

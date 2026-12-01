@@ -1,13 +1,34 @@
 ﻿namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// Extensions for the <see cref="Rect"/> type.
+    /// </summary>
     [webhosthidden]
     static runtimeclass RectExtensions
     {
+        /// <summary>
+        /// Determines if a rectangle intersects with another rectangle.
+        /// </summary>
+        /// <param name="rect1">The first rectangle to test.</param>
+        /// <param name="rect2">The second rectangle to test.</param>
+        /// <returns>This method returns <see langword="true"/> if there is any intersection, otherwise <see langword="false"/>.</returns>
         static Boolean IntersectsWith(Windows.Foundation.Rect rect1, Windows.Foundation.Rect rect2);
 
+        /// <summary>
+        /// Creates a new <see cref="Size"/> of the specified <see cref="Rect"/>'s width and height.
+        /// </summary>
+        /// <param name="rect">Rectangle to size.</param>
+        /// <returns>Size of rectangle.</returns>
         [noexcept]
         static Windows.Foundation.Size ToSize(Windows.Foundation.Rect rect);
 
+        /// <summary>
+        /// Implement WPF's <c>Rect.Transform(Matrix)</c> logic.
+        /// </summary>
+        /// <param name="rectangle">The rectangle to transform.</param>
+        /// <param name="matrix">The matrix to use to transform the rectangle.
+        /// </param>
+        /// <returns>The transformed rectangle.</returns>
         static Windows.Foundation.Rect Transform(Windows.Foundation.Rect rectangle, Microsoft.UI.Xaml.Media.Matrix matrix);
     }
 }

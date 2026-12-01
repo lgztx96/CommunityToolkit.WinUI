@@ -4,6 +4,7 @@ namespace XamlToolkit.WinUI.Controls
     [default_interface]
     runtimeclass CornerRadiusConverter : Microsoft.UI.Xaml.Data.IValueConverter
     {
+        /// <summary>Initializes a new instance of the CornerRadiusConverter class.</summary>
         CornerRadiusConverter();
     }
 }

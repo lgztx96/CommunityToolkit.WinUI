@@ -2,18 +2,38 @@ import "Trigger.idl";
 
 namespace XamlToolkit.WinUI.Interactivity
 {
+	/// <summary>
+	/// A behavior that listens for a specified event on its source and executes its actions when that event is fired.
+	/// </summary>
 	[webhosthidden]
 	runtimeclass EventTriggerBehavior : Trigger
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="EventTriggerBehavior"/> class.
+        /// </summary>
         EventTriggerBehavior();
 
+		/// <summary>
+		/// Identifies the <seealso cref="EventName"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty EventNameProperty{ get; };
 
+		/// <summary>
+		/// Identifies the <seealso cref="SourceObject"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty SourceObjectProperty{ get; };
 
+		/// <summary>
+		/// Gets or sets the name of the event to listen for. This is a dependency property.
+		/// </summary>
 		String EventName;
+
+		/// <summary>
+		/// Gets or sets the source object from which this behavior listens for events.
+		/// If <seealso cref="SourceObject"/> is not set, the source will default to <seealso cref="XamlToolkit.WinUI.Interactivity.Behavior.AssociatedObject"/>. This is a dependency property.
+		/// </summary>
 		Object SourceObject;
     }
 }
