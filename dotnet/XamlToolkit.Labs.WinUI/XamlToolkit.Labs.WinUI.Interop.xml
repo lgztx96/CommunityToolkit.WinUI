@@ -272,7 +272,7 @@
         </member>
         <member name="P:XamlToolkit.Labs.WinUI.StreamColorSource.Source">
             <summary>
-            Gets or sets the <see cref="UIElement"/> source sampled for a color palette.
+            Gets or sets the stream source sampled for a color palette.
             </summary>
         </member>
         <member name="P:XamlToolkit.Labs.WinUI.StreamColorSource.SourceProperty">
