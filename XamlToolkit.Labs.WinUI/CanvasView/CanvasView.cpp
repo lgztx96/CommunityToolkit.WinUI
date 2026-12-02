@@ -154,20 +154,28 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         {
             fe.SetValue(property, value);
         }
-        else if (const auto subfe = subBinding.DataItem().try_as<winrt::FrameworkElement>())
+        else
         {
-            SetBindingExpressionValue(subfe, property, value);
-        }
-        else if (const auto dataItem = subBinding.DataItem();
-            dataItem && subBinding.ParentBinding().Path())
-        {
-            const auto path = subBinding.ParentBinding().Path().Path();
-
-            if (const auto propertyProvider = dataItem.try_as<winrt::ICustomPropertyProvider>())
+            const auto dataItem = subBinding.DataItem();
+            if (const auto subfe = dataItem.try_as<winrt::FrameworkElement>())
             {
-                if (const auto customProperty = propertyProvider.GetCustomProperty(path))
+                SetBindingExpressionValue(subfe, property, value);
+            }
+            else
+            {
+                const auto parentBinding = subBinding.ParentBinding();
+                const auto bindingPath = parentBinding.Path();
+                if (dataItem && bindingPath)
                 {
-                    customProperty.SetValue(dataItem, value);
+                    const auto path = bindingPath.Path();
+
+                    if (const auto propertyProvider = dataItem.try_as<winrt::ICustomPropertyProvider>())
+                    {
+                        if (const auto customProperty = propertyProvider.GetCustomProperty(path))
+                        {
+                            customProperty.SetValue(dataItem, value);
+                        }
+                    }
                 }
             }
         }

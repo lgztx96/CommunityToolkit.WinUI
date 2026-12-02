@@ -282,16 +282,17 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			auto anim = factory->GetAnimation(compositor, reversed, useReversedKeyframes, inverseEasingFunction, target);
 			if (duration.has_value()) anim.Duration(duration.value());
 			const auto& startTarget = target ? target : visual;
-			startTarget.StartAnimation(anim.Target(), anim);
+			const auto animationTarget = anim.Target();
+			startTarget.StartAnimation(animationTarget, anim);
 			if (startProgress.has_value())
 			{
-				if (auto ctrl = startTarget.TryGetAnimationController(anim.Target()))
+				if (auto ctrl = startTarget.TryGetAnimationController(animationTarget))
 				{
 					ctrl.Progress(startProgress.value());
 				}
 			}
 
-			compositionAnimations.emplace_back(startTarget, anim.Target());
+			compositionAnimations.emplace_back(startTarget, animationTarget);
 		}
 
 		batch.End();

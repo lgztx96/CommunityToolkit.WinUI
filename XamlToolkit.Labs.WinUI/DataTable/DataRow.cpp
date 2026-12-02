@@ -55,7 +55,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			auto header = itemsPresenter.Header();
             if (header.try_as<winrt::Grid>() || header.try_as<winrt::XamlToolkit::Labs::WinUI::DataTable>())
             {
-                panel = itemsPresenter.Header().try_as<winrt::Panel>();
+                panel = header.try_as<winrt::Panel>();
             }
             else
             {
@@ -110,10 +110,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
             {
                 // TODO: Need to check visibility
                 // Measure all children since we need to determine the row's height at minimum
+                const auto parentTableChildren = _parentTable.Children();
                 for (uint32_t i = 0; i < childCount; i++)
                 {
                     auto childElement = children.GetAt(i);
-                    auto dataColumn = _parentTable.Children().GetAt(i).try_as<winrt::XamlToolkit::Labs::WinUI::DataColumn>();
+                    auto dataColumn = parentTableChildren.GetAt(i).try_as<winrt::XamlToolkit::Labs::WinUI::DataColumn>();
 
 					if (dataColumn == nullptr) continue;
 
@@ -171,14 +172,15 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
             // Fallback for Grid Hybrid scenario...
             else if (auto grid = _parentPanel.try_as<winrt::Grid>();
                 grid && _parentPanel.Children().Size() == childCount
-                && grid.ColumnDefinitions().Size() == Children().Size())
+                && grid.ColumnDefinitions().Size() == childCount)
             {
                 // TODO: Need to check visibility
                 // Measure all children since we need to determine the row's height at minimum
+                const auto columnDefinitions = grid.ColumnDefinitions();
                 for (uint32_t i = 0; i < childCount; i++)
                 {
                     auto childElement = children.GetAt(i);
-					auto colDef = grid.ColumnDefinitions().GetAt(i);
+					auto colDef = columnDefinitions.GetAt(i);
                     if (colDef.Width().GridUnitType == winrt::GridUnitType::Pixel)
                     {
                         childElement.Measure(winrt::Size(static_cast<float>(colDef.Width().Value), availableSize.Height));
@@ -230,20 +232,30 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
             auto elements = Children()
                 | std::ranges::views::filter([](auto&& e) { return e.Visibility() == winrt::Visibility::Visible; });
 
-            for (const auto& child : elements)
+for (const auto& child : elements)
             {
-                if (auto grid = _parentPanel.try_as<winrt::Grid>(); grid &&
-                    column < grid.ColumnDefinitions().Size())
+                winrt::ColumnDefinitionCollection columnDefinitions{ nullptr };
+                if (auto grid = _parentPanel.try_as<winrt::Grid>())
                 {
-                    width = grid.ColumnDefinitions().GetAt(column++).ActualWidth();
+                    columnDefinitions = grid.ColumnDefinitions();
+                }
+
+                if (columnDefinitions && column < columnDefinitions.Size())
+                {
+                    width = columnDefinitions.GetAt(column++).ActualWidth();
                 }
                 // TODO: Need to check Column visibility here as well...
                 else
                 {
-                    if (auto table = _parentPanel.try_as<winrt::XamlToolkit::Labs::WinUI::DataTable>(); table && column < table.Children().Size()) {
-                        // TODO: This is messy...
-						auto col = table.Children().GetAt(column++).try_as<winrt::XamlToolkit::Labs::WinUI::DataColumn>();
-                        width = (col) ? col.ActualWidth() : 0;
+                    if (auto table = _parentPanel.try_as<winrt::XamlToolkit::Labs::WinUI::DataTable>(); table)
+                    {
+                        const auto tableChildren = table.Children();
+                        if (column < tableChildren.Size())
+                        {
+                            // TODO: This is messy...
+                            auto col = tableChildren.GetAt(column++).try_as<winrt::XamlToolkit::Labs::WinUI::DataColumn>();
+                            width = (col) ? col.ActualWidth() : 0;
+                        }
                     }
                 }
 
