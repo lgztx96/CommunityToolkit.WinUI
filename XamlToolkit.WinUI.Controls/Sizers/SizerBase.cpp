@@ -91,9 +91,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
         if (auto sizerBase = d.try_as<class_type>())
         {
             auto gripper = winrt::get_self<SizerBase>(sizerBase)->get_strong();
-            winrt::VisualStateManager::GoToState(sizerBase, gripper->Orientation() == winrt::Orientation::Vertical ? VerticalState : HorizontalState, true);
+            const auto orientation = gripper->Orientation();
+            winrt::VisualStateManager::GoToState(sizerBase, orientation == winrt::Orientation::Vertical ? VerticalState : HorizontalState, true);
 
-            auto cursorByOrientation = gripper->Orientation() == winrt::Orientation::Vertical ? CursorEnum::SizeWestEast : CursorEnum::SizeNorthSouth;
+            auto cursorByOrientation = orientation == winrt::Orientation::Vertical ? CursorEnum::SizeWestEast : CursorEnum::SizeNorthSouth;
 
             // See if there's been a cursor override, otherwise we'll pick
             auto cursor = gripper->ReadLocalValue(CursorProperty);

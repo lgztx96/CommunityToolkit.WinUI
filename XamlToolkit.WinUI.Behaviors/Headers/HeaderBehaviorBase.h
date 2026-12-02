@@ -111,10 +111,11 @@ namespace winrt::XamlToolkit::WinUI::Behaviors
             }
 
             auto itemsControl = FindAscendant<winrt::ItemsControl>(associatedObject);
-            if (itemsControl && itemsControl.ItemsPanelRoot())
+            const auto itemsPanelRoot = itemsControl ? itemsControl.ItemsPanelRoot() : nullptr;
+            if (itemsPanelRoot)
             {
                 // This appears to be important to force the items within the ScrollViewer of an ItemsControl behind our header element.
-                winrt::Canvas::SetZIndex(itemsControl.ItemsPanelRoot(), -1);
+                winrt::Canvas::SetZIndex(itemsPanelRoot, -1);
             }
             else
             {
@@ -195,9 +196,10 @@ namespace winrt::XamlToolkit::WinUI::Behaviors
             }
 
             auto point = element.TransformToVisual(scroller).TransformPoint(winrt::Point{ 0, 0 });
-            if (point.Y < associatedObject.ActualHeight())
+            const auto headerHeight = associatedObject.ActualHeight();
+            if (point.Y < headerHeight)
             {
-                scroller.ChangeView(nullptr, scroller.VerticalOffset() - (associatedObject.ActualHeight() - point.Y), nullptr, false);
+                scroller.ChangeView(nullptr, scroller.VerticalOffset() - (headerHeight - point.Y), nullptr, false);
             }
         }
 

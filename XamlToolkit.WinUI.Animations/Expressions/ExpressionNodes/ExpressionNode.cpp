@@ -236,7 +236,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::Expressions
 
     winrt::hstring ExpressionNode::ToExpressionStringInternal()
     {
-        auto const nodeInfo = ExpressionFunctions::GetNodeInfoFromType(NodeType);
+        const auto nodeInfo = ExpressionFunctions::GetNodeInfoFromType(NodeType);
         winrt::hstring result;
 
         switch (nodeInfo.NodeOperationKind)

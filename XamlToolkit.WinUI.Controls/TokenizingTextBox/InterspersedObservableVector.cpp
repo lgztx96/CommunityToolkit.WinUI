@@ -566,28 +566,29 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
         winrt::IObservableVector<winrt::IInspectable> const&,
         winrt::IVectorChangedEventArgs const& args)
     {
+        const auto index = args.Index();
         switch (args.CollectionChange())
         {
         case winrt::CollectionChange::ItemInserted:
             if (!_isInsertingOriginal)
             {
-                MoveKeysForward(args.Index(), 1);
+                MoveKeysForward(index, 1);
             }
 
             _isInsertingOriginal = false;
-            RaiseVectorChanged(winrt::CollectionChange::ItemInserted, ToOuterIndex(args.Index()));
+            RaiseVectorChanged(winrt::CollectionChange::ItemInserted, ToOuterIndex(index));
             break;
 
         case winrt::CollectionChange::ItemRemoved:
         {
-            const uint32_t outerIndex = ToOuterIndexAfterRemoval(args.Index());
+            const uint32_t outerIndex = ToOuterIndexAfterRemoval(index);
             MoveKeysBackward(outerIndex, 1);
             RaiseVectorChanged(winrt::CollectionChange::ItemRemoved, outerIndex);
             break;
         }
 
         case winrt::CollectionChange::ItemChanged:
-            RaiseVectorChanged(winrt::CollectionChange::ItemChanged, ToOuterIndex(args.Index()));
+            RaiseVectorChanged(winrt::CollectionChange::ItemChanged, ToOuterIndex(index));
             break;
 
         case winrt::CollectionChange::Reset:

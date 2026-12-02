@@ -116,10 +116,13 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			return;
 		}
 
-		bool activate = MinWidth() <= targetElement.ActualWidth() &&
-			targetElement.ActualWidth() < MaxWidth() &&
-			MinHeight() <= targetElement.ActualHeight() &&
-			targetElement.ActualHeight() < MaxHeight();
+		const auto width = targetElement.ActualWidth();
+		const auto height = targetElement.ActualHeight();
+
+		bool activate = MinWidth() <= width &&
+			width < MaxWidth() &&
+			MinHeight() <= height &&
+			height < MaxHeight();
 
 		IsActive = activate;
 		SetActive(activate);

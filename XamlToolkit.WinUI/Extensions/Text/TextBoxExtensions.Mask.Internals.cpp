@@ -183,13 +183,13 @@ namespace winrt::XamlToolkit::WinUI::implementation
             }
         }
 
-        if (textbox.Text().empty())
+        const auto textboxInitialValue = textbox.Text();
+        if (textboxInitialValue.empty())
         {
             textbox.Text(displayText);
         }
         else
         {
-            const auto textboxInitialValue = textbox.Text();
             textbox.Text(displayText);
             int oldSelectionStart = state->OldSelectionStart;
             SetTextBoxValue(textboxInitialValue, textbox, state->EscapedMask, escapedChars, representationDictionary, placeHolder, oldSelectionStart);
@@ -313,9 +313,11 @@ namespace winrt::XamlToolkit::WinUI::implementation
         wchar_t placeholder,
         int oldSelectionStart)
     {
-        int maxLength = (static_cast<int>(newValue.length()) + oldSelectionStart) < static_cast<int>(mask.length())
-            ? (static_cast<int>(newValue.length()) + oldSelectionStart)
-            : static_cast<int>(mask.length());
+        const int newValueLength = static_cast<int>(newValue.length());
+        const int maskLength = static_cast<int>(mask.length());
+        int maxLength = (newValueLength + oldSelectionStart) < maskLength
+            ? (newValueLength + oldSelectionStart)
+            : maskLength;
 
         std::wstring textArray{ textbox.Text() };
 
@@ -385,6 +387,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
         // Delete or backspace is triggered
         // if the new length is less than or equal the old text - the old selection length then a delete or backspace is triggered with or without selection and no characters is added
         const auto text = textbox.Text();
+        const auto selectionStart = textbox.SelectionStart();
         if (text.size() < oldText.size()
             && text.size() <= oldText.size() - oldSelectionLength)
         {
@@ -392,7 +395,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
             if (oldSelectionLength == 0)
             {
                 // backspace else delete
-                if (oldSelectionStart != textbox.SelectionStart())
+                if (oldSelectionStart != selectionStart)
                 {
                     deleteBackspaceIndex++;
                 }
@@ -428,7 +431,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
         int singleOrMultiSelectionIndex = oldSelectionLength == 0 ? oldSelectionLength + 1 : oldSelectionLength;
 
         // Case change due to Text property is assigned a value (Ex Textbox.Text="value")
-        if (textbox.SelectionStart() == 0 && textbox.FocusState() == winrt::FocusState::Unfocused)
+        if (selectionStart == 0 && textbox.FocusState() == winrt::FocusState::Unfocused)
         {
             const auto& displayText = state->DefaultDisplayText;
             if (text.empty())
@@ -452,8 +455,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
         if (!isDeleteOrBackspace)
         {
             // In case the change happened due to user input
-            wchar_t selectedChar = textbox.SelectionStart() > 0 ?
-                textbox.Text()[textbox.SelectionStart() - 1] :
+            wchar_t selectedChar = selectionStart > 0 ?
+                text[selectionStart - 1] :
                 placeHolder;
 
             wchar_t maskChar = escapedMask[newSelectionIndex];

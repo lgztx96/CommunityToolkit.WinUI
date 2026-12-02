@@ -77,17 +77,18 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
         if (!_animationProperties || !_scrollViewer) return;
 
         double headerHeight = AssociatedObject().ActualHeight();
-        if (_headerPosition + headerHeight < _scrollViewer.VerticalOffset())
+        const auto verticalOffset = _scrollViewer.VerticalOffset();
+        if (_headerPosition + headerHeight < verticalOffset)
         {
             // scrolling down: move header down, so it is just above screen
-            _headerPosition = _scrollViewer.VerticalOffset() - headerHeight;
+            _headerPosition = verticalOffset - headerHeight;
             _animationProperties.InsertScalar(L"OffsetY", static_cast<float>(_headerPosition));
         }
-        else if (_headerPosition > _scrollViewer.VerticalOffset())
+        else if (_headerPosition > verticalOffset)
         {
             // scrolling up: move header up, align with top border.
             // the expression animation makes sure it never really is shown below border, so no lag effect!
-            _headerPosition = _scrollViewer.VerticalOffset();
+            _headerPosition = verticalOffset;
             _animationProperties.InsertScalar(L"OffsetY", static_cast<float>(_headerPosition));
         }
     }

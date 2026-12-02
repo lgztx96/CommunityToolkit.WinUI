@@ -77,17 +77,21 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	winrt::Size DockPanel::ArrangeOverride(winrt::Size finalSize)
 	{
 		auto children = Children();
-		if (children.Size() == 0)
+		const auto childrenSize = children.Size();
+		if (childrenSize == 0)
 			return finalSize;
 
 		auto padding = Padding();
+		const auto horizontalSpacing = HorizontalSpacing();
+		const auto verticalSpacing = VerticalSpacing();
 
 		auto currentBounds = winrt::Rect(
 			static_cast<float>(padding.Left),
 			static_cast<float>(padding.Top),
 			static_cast<float>(std::max<double>(0, finalSize.Width - padding.Left - padding.Right)),
 			static_cast<float>(std::max<double>(0, finalSize.Height - padding.Top - padding.Bottom)));
-		auto childrenCount = LastChildFill() ? children.Size() - 1 : children.Size();
+		const auto lastChildFill = LastChildFill();
+		auto childrenCount = lastChildFill ? childrenSize - 1 : childrenSize;
 
 		for (auto index = 0; index < static_cast<int32_t>(childrenCount); ++index)
 		{
@@ -102,7 +106,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 				width = std::min<double>(child.DesiredSize().Width, currentBounds.Width);
 				child.Arrange(winrt::Rect(currentBounds.X, currentBounds.Y, static_cast<float>(width), currentBounds.Height));
-				width += HorizontalSpacing();
+				width += horizontalSpacing;
 				currentBounds.X += static_cast<float>(width);
 				currentBounds.Width = static_cast<float>(std::max<double>(0, currentBounds.Width - width));
 
@@ -111,7 +115,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 				height = std::min<double>(child.DesiredSize().Height, currentBounds.Height);
 				child.Arrange(winrt::Rect(currentBounds.X, currentBounds.Y, currentBounds.Width, static_cast<float>(height)));
-				height += VerticalSpacing();
+				height += verticalSpacing;
 				currentBounds.Y += static_cast<float>(height);
 				currentBounds.Height = static_cast<float>(std::max<double>(0, currentBounds.Height - height));
 
@@ -120,7 +124,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 				width = std::min<double>(child.DesiredSize().Width, currentBounds.Width);
 				child.Arrange(winrt::Rect(currentBounds.X + currentBounds.Width - static_cast<float>(width), currentBounds.Y, static_cast<float>(width), currentBounds.Height));
-				width += HorizontalSpacing();
+				width += horizontalSpacing;
 				currentBounds.Width = std::max<float>(0, currentBounds.Width - static_cast<float>(width));
 
 				break;
@@ -128,16 +132,16 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 				height = std::min<double>(child.DesiredSize().Height, currentBounds.Height);
 				child.Arrange(winrt::Rect(currentBounds.X, currentBounds.Y + currentBounds.Height - static_cast<float>(height), currentBounds.Width, static_cast<float>(height)));
-				height += VerticalSpacing();
+				height += verticalSpacing;
 				currentBounds.Height = std::max<float>(0, currentBounds.Height - static_cast<float>(height));
 
 				break;
 			}
 		}
 
-		if (LastChildFill() && children.Size() > 0)
+		if (lastChildFill && childrenSize > 0)
 		{
-			auto child = children.GetAt(children.Size() - 1);
+			auto child = children.GetAt(childrenSize - 1);
 			child.Arrange(winrt::Rect(currentBounds.X, currentBounds.Y, currentBounds.Width, currentBounds.Height));
 		}
 
@@ -147,14 +151,18 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	winrt::Size DockPanel::MeasureOverride(winrt::Size availableSize)
 	{
 		auto children = Children();
+		const auto childrenSize = children.Size();
 		auto parentWidth = 0.0;
 		auto parentHeight = 0.0;
 		auto accumulatedWidth = 0.0;
 		auto accumulatedHeight = 0.0;
 
+		const auto horizontalSpacingValue = HorizontalSpacing();
+		const auto verticalSpacingValue = VerticalSpacing();
 		auto horizontalSpacing = false;
 		auto verticalSpacing = false;
-		auto childrenCount = LastChildFill() ? children.Size() - 1 : children.Size();
+		const auto lastChildFill = LastChildFill();
+		auto childrenCount = lastChildFill ? childrenSize - 1 : childrenSize;
 
 		for (auto index = 0; index < static_cast<int32_t>(childrenCount); ++index)
 		{
@@ -173,7 +181,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				parentHeight = std::max<double>(parentHeight, accumulatedHeight + childDesiredSize.Height);
 				if (child.Visibility() == winrt::Visibility::Visible)
 				{
-					accumulatedWidth += HorizontalSpacing();
+					accumulatedWidth += horizontalSpacingValue;
 					horizontalSpacing = true;
 				}
 
@@ -185,7 +193,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				parentWidth = std::max<double>(parentWidth, accumulatedWidth + childDesiredSize.Width);
 				if (child.Visibility() == winrt::Visibility::Visible)
 				{
-					accumulatedHeight += VerticalSpacing();
+					accumulatedHeight += verticalSpacingValue;
 					verticalSpacing = true;
 				}
 
@@ -194,9 +202,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 		}
 
-		if (LastChildFill() && children.Size() > 0)
+		if (lastChildFill && childrenSize > 0)
 		{
-			auto child = children.GetAt(children.Size() - 1);
+			auto child = children.GetAt(childrenSize - 1);
 			auto childConstraint = winrt::Size(
 				std::max<float>(0, availableSize.Width - static_cast<float>(accumulatedWidth)),
 				std::max<float>(0, availableSize.Height - static_cast<float>(accumulatedHeight)));
@@ -211,9 +219,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		else
 		{
 			if (horizontalSpacing)
-				accumulatedWidth -= HorizontalSpacing();
+				accumulatedWidth -= horizontalSpacingValue;
 			if (verticalSpacing)
-				accumulatedHeight -= VerticalSpacing();
+				accumulatedHeight -= verticalSpacingValue;
 		}
 
 		// Make sure the final accumulated size is reflected in parentSize.

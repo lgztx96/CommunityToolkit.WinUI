@@ -120,17 +120,22 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::VirtualizingLayoutContext const& context,
 		winrt::Size const& availableSize)
 	{
-		if (context.ItemCount() == 0)
+		const auto itemCount = context.ItemCount();
+		if (itemCount == 0)
 		{
 			return winrt::Size(availableSize.Width, 0);
 		}
 
-		if ((context.RealizationRect().Width == 0) && (context.RealizationRect().Height == 0))
+		const auto realizationRect = context.RealizationRect();
+		if ((realizationRect.Width == 0) && (realizationRect.Height == 0))
 		{
 			return winrt::Size(availableSize.Width, 0.0f);
 		}
 
 		const auto state = GetAsStackState(context.LayoutState());
+		const auto desiredColumnWidth = DesiredColumnWidth();
+		const auto columnSpacing = ColumnSpacing();
+		const auto rowSpacing = RowSpacing();
 
 		float availableWidth = availableSize.Width;
 		float availableHeight = availableSize.Height;
@@ -139,12 +144,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		int numColumns;
 		if (ItemsStretch() == StaggeredLayoutItemsStretch::None)
 		{
-			columnWidth = std::isnan(DesiredColumnWidth()) ? availableWidth : std::min<double>(DesiredColumnWidth(), availableWidth);
-			numColumns = std::max(1, static_cast<int>(std::floor(availableWidth / (columnWidth + ColumnSpacing()))));
+			columnWidth = std::isnan(desiredColumnWidth) ? availableWidth : std::min<double>(desiredColumnWidth, availableWidth);
+			numColumns = std::max(1, static_cast<int>(std::floor(availableWidth / (columnWidth + columnSpacing))));
 		}
 		else
 		{
-			if (std::isnan(DesiredColumnWidth()) || DesiredColumnWidth() > availableWidth)
+			if (std::isnan(desiredColumnWidth) || desiredColumnWidth > availableWidth)
 			{
 				columnWidth = availableWidth;
 				numColumns = 1;
@@ -152,9 +157,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			else
 			{
 				// 0.0001 is to prevent floating point errors
-				auto tempAvailableWidth = availableWidth + ColumnSpacing() - 0.0001;
-				numColumns = static_cast<int>(std::floor(tempAvailableWidth / (DesiredColumnWidth() + ColumnSpacing())));
-				columnWidth = tempAvailableWidth / numColumns - ColumnSpacing();
+				auto tempAvailableWidth = availableWidth + columnSpacing - 0.0001;
+				numColumns = static_cast<int>(std::floor(tempAvailableWidth / (desiredColumnWidth + columnSpacing)));
+				columnWidth = tempAvailableWidth / numColumns - columnSpacing;
 			}
 		}
 
@@ -166,7 +171,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		state->ColumnWidth(columnWidth);
 
-		double totalWidth = state->ColumnWidth() + ((numColumns - 1) * (state->ColumnWidth() + ColumnSpacing()));
+		double totalWidth = columnWidth + ((numColumns - 1) * (columnWidth + columnSpacing));
 		if (totalWidth > availableWidth)
 		{
 			numColumns--;
@@ -182,56 +187,59 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			state->ClearColumns();
 		}
 
-		if (std::abs(RowSpacing() - state->RowSpacing()) > std::numeric_limits<double>::epsilon())
+		if (std::abs(rowSpacing - state->RowSpacing()) > std::numeric_limits<double>::epsilon())
 		{
 			// If the RowSpacing changes the height of the rows will be different.
 			// The columns stores the height so we'll want to clear them out to
 			// get the proper height
 			state->ClearColumns();
-			state->RowSpacing(RowSpacing());
+			state->RowSpacing(rowSpacing);
 		}
 
 		auto columnHeights = std::make_unique<double[]>(numColumns);
 		auto itemsPerColumn = std::make_unique<int[]>(numColumns);
 		std::unordered_set<int> deadColumns;
 
-		for (int i = 0; i < context.ItemCount(); i++)
+		for (int i = 0; i < itemCount; i++)
 		{
 			int columnIndex = GetColumnIndex({ columnHeights.get(), static_cast<size_t>(numColumns) });
 
 			bool measured = false;
 			StaggeredItem* item = state->GetItemAt(i);
+			winrt::UIElement itemElement = item->Element();
 			if (item->Height() == 0)
 			{
 				// Item has not been measured yet. Get the element and store the values
-				item->Element(context.GetOrCreateElementAt(i));
-				item->Element().Measure(Windows::Foundation::Size(static_cast<float>(state->ColumnWidth()), static_cast<float>(availableHeight)));
-				item->Height(item->Element().DesiredSize().Height);
+				itemElement = context.GetOrCreateElementAt(i);
+				item->Element(itemElement);
+				itemElement.Measure(Windows::Foundation::Size(static_cast<float>(columnWidth), static_cast<float>(availableHeight)));
+				item->Height(itemElement.DesiredSize().Height);
 				measured = true;
 			}
 
-			double spacing = itemsPerColumn[columnIndex] > 0 ? RowSpacing() : 0;
-			item->Top(columnHeights[columnIndex] + spacing);
-			double bottom = item->Top() + item->Height();
+			double spacing = itemsPerColumn[columnIndex] > 0 ? rowSpacing : 0;
+			const auto top = columnHeights[columnIndex] + spacing;
+			item->Top(top);
+			double bottom = top + item->Height();
 			columnHeights[columnIndex] = bottom;
 			itemsPerColumn[columnIndex]++;
 			state->AddItemToColumn(item, columnIndex);
 
-			if (bottom < winrt::RectHelper::GetTop(context.RealizationRect()))
+			if (bottom < winrt::RectHelper::GetTop(realizationRect))
 			{
 				// The bottom of the element is above the realization area
-				if (item->Element())
+				if (itemElement)
 				{
-					context.RecycleElement(item->Element());
+					context.RecycleElement(itemElement);
 					item->Element(nullptr);
 				}
 			}
-			else if (item->Top() > winrt::RectHelper::GetBottom(context.RealizationRect()))
+			else if (top > winrt::RectHelper::GetBottom(realizationRect))
 			{
 				// The top of the element is below the realization area
-				if (item->Element())
+				if (itemElement)
 				{
-					context.RecycleElement(item->Element());
+					context.RecycleElement(itemElement);
 					item->Element(nullptr);
 				}
 
@@ -240,14 +248,16 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			else if (!measured)
 			{
 				// We ALWAYS want to measure an item that will be in the bounds
-				item->Element(context.GetOrCreateElementAt(i));
-				item->Element().Measure(winrt::Size(static_cast<float>(state->ColumnWidth()), static_cast<float>(availableHeight)));
-				if (item->Height() != item->Element().DesiredSize().Height)
+				itemElement = context.GetOrCreateElementAt(i);
+				item->Element(itemElement);
+				itemElement.Measure(winrt::Size(static_cast<float>(columnWidth), static_cast<float>(availableHeight)));
+				const auto elementHeight = itemElement.DesiredSize().Height;
+				if (item->Height() != elementHeight)
 				{
 					// this item changed size; we need to recalculate layout for everything after this
 					state->RemoveFromIndex(i + 1);
-					item->Height(item->Element().DesiredSize().Height);
-					columnHeights[columnIndex] = item->Top() + item->Height();
+					item->Height(elementHeight);
+					columnHeights[columnIndex] = top + elementHeight;
 				}
 			}
 
@@ -264,35 +274,41 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::Size StaggeredLayout::ArrangeOverride(winrt::VirtualizingLayoutContext const& context, winrt::Size const& finalSize)
 	{
-		if ((context.RealizationRect().Width == 0) && (context.RealizationRect().Height == 0))
+		const auto realizationRect = context.RealizationRect();
+		if ((realizationRect.Width == 0) && (realizationRect.Height == 0))
 		{
 			return finalSize;
 		}
 
 		auto state = GetAsStackState(context.LayoutState());
+		const auto numberOfColumns = state->NumberOfColumns();
+		const auto columnWidth = state->ColumnWidth();
+		const auto columnSpacing = ColumnSpacing();
 
-		for (int columnIndex = 0; columnIndex < state->NumberOfColumns(); columnIndex++)
+		for (int columnIndex = 0; columnIndex < numberOfColumns; columnIndex++)
 		{
 			const auto& layout = state->GetColumnLayout(columnIndex);
 			for (size_t i = 0; i < layout.size(); i++)
 			{
 				const StaggeredItem* item = layout[i];
-				double bottom = item->Top() + item->Height();
-				if (bottom < winrt::RectHelper::GetTop(context.RealizationRect()))
+				const auto itemTop = item->Top();
+				const auto itemHeight = item->Height();
+				double bottom = itemTop + itemHeight;
+				if (bottom < winrt::RectHelper::GetTop(realizationRect))
 				{
 					// element is above the realization bounds
 					continue;
 				}
 
-				if (item->Top() <= winrt::RectHelper::GetBottom(context.RealizationRect()))
+				if (itemTop <= winrt::RectHelper::GetBottom(realizationRect))
 				{
-					double itemHorizontalOffset = (state->ColumnWidth() * columnIndex) + (ColumnSpacing() * columnIndex);
+					double itemHorizontalOffset = (columnWidth * columnIndex) + (columnSpacing * columnIndex);
 
 					winrt::Rect bounds = winrt::Rect(
 						static_cast<float>(itemHorizontalOffset),
-						static_cast<float>(item->Top()),
-						static_cast<float>(state->ColumnWidth()),
-						static_cast<float>(item->Height()));
+						static_cast<float>(itemTop),
+						static_cast<float>(columnWidth),
+						static_cast<float>(itemHeight));
 					winrt::UIElement element = context.GetOrCreateElementAt(item->Index());
 					element.Arrange(bounds);
 				}
@@ -318,13 +334,18 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			state->RemoveFromIndex(args.NewStartingIndex());
 			break;
 		case winrt::NotifyCollectionChangedAction::Replace:
-			state->RemoveFromIndex(args.NewStartingIndex());
-			state->RecycleElementAt(args.NewStartingIndex());
+		{
+			const auto newStartingIndex = args.NewStartingIndex();
+			state->RemoveFromIndex(newStartingIndex);
+			state->RecycleElementAt(newStartingIndex);
 			break;
+		}
 		case winrt::NotifyCollectionChangedAction::Move:
 		{
-			int minIndex = std::min(args.NewStartingIndex(), args.OldStartingIndex());
-			int maxIndex = std::max(args.NewStartingIndex(), args.OldStartingIndex());
+			const auto newStartingIndex = args.NewStartingIndex();
+			const auto oldStartingIndex = args.OldStartingIndex();
+			int minIndex = std::min(newStartingIndex, oldStartingIndex);
+			int maxIndex = std::max(newStartingIndex, oldStartingIndex);
 			state->RemoveRange(minIndex, maxIndex);
 		}
 		break;

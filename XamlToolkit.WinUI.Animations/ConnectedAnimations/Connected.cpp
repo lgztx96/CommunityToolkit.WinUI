@@ -228,7 +228,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
         auto& listAnimProps = it->second.ListAnimProperties;
 
-        if (!std::ranges::any_of(listAnimProps, [&](auto const& item)
+        if (!std::ranges::any_of(listAnimProps, [&](const auto& item)
             {
                 return item.ListViewBase == listViewBase &&
                     item.ElementName == elementName;

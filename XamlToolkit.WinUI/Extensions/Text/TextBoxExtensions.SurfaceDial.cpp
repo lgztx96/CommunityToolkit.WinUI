@@ -68,8 +68,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
             _stepTextMenuItem = winrt::RadialControllerMenuItem::CreateFromKnownIcon(L"Step Text Box", options.Icon());
         }
 
-        _controller.Menu().Items().Append(_stepTextMenuItem);
-        _controller.Menu().SelectMenuItem(_stepTextMenuItem);
+        const auto menu = _controller.Menu();
+        menu.Items().Append(_stepTextMenuItem);
+        menu.SelectMenuItem(_stepTextMenuItem);
 
         _controller.UseAutomaticHapticFeedback(options.EnableHapticFeedback());
         _controller.RotationResolutionInDegrees(options.RotationResolutionInDegrees());

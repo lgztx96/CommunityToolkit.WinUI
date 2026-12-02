@@ -9,6 +9,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	winrt::IInspectable SymbolIconSourceExtension::ProvideValue() const
 	{
+		const auto fontSize = FontSize();
+		const auto foreground = Foreground();
+
 		winrt::FontIconSource fontIcon;
 		fontIcon.Glyph(winrt::hstring{ static_cast<wchar_t>(Symbol()) });
 		fontIcon.FontFamily(TextIconExtension::SymbolThemeFontFamily());
@@ -17,14 +20,14 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		fontIcon.IsTextScaleFactorEnabled(IsTextScaleFactorEnabled());
 		fontIcon.MirroredWhenRightToLeft(MirroredWhenRightToLeft());
 
-		if (FontSize() > 0)
+		if (fontSize > 0)
 		{
-			fontIcon.FontSize(FontSize());
+			fontIcon.FontSize(fontSize);
 		}
 
-		if (Foreground())
+		if (foreground)
 		{
-			fontIcon.Foreground(Foreground());
+			fontIcon.Foreground(foreground);
 		}
 
 		return fontIcon;

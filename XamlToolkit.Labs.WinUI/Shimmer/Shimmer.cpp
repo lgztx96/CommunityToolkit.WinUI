@@ -160,21 +160,24 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         }
 
         auto rootVisual = winrt::XamlToolkit::WinUI::VisualExtensions::GetVisual(_shape);
-        _sizeAnimation = rootVisual.Compositor().CreateExpressionAnimation(L"rootVisual.Size");
+        const auto compositor = rootVisual.Compositor();
+        const auto duration = Duration();
+
+        _sizeAnimation = compositor.CreateExpressionAnimation(L"rootVisual.Size");
         _sizeAnimation.SetReferenceParameter(L"rootVisual", rootVisual);
 
         _shapeVisual.StartAnimation(L"Size", _sizeAnimation);
         _rectangleGeometry.StartAnimation(L"Size", _sizeAnimation);
 
-        _gradientStartPointAnimation = rootVisual.Compositor().CreateVector2KeyFrameAnimation();
-        _gradientStartPointAnimation.Duration(Duration());
+        _gradientStartPointAnimation = compositor.CreateVector2KeyFrameAnimation();
+        _gradientStartPointAnimation.Duration(duration);
         _gradientStartPointAnimation.IterationBehavior(winrt::AnimationIterationBehavior::Forever);
         _gradientStartPointAnimation.InsertKeyFrame(0.0f, winrt::float2(InitialStartPointX, 0.0f));
         _gradientStartPointAnimation.InsertKeyFrame(1.0f, winrt::float2::zero());
         _shimmerMaskGradient.StartAnimation(L"StartPoint", _gradientStartPointAnimation);
 
-        _gradientEndPointAnimation = rootVisual.Compositor().CreateVector2KeyFrameAnimation();
-        _gradientEndPointAnimation.Duration(Duration());
+        _gradientEndPointAnimation = compositor.CreateVector2KeyFrameAnimation();
+        _gradientEndPointAnimation.Duration(duration);
         _gradientEndPointAnimation.IterationBehavior(winrt::AnimationIterationBehavior::Forever);
         _gradientEndPointAnimation.InsertKeyFrame(0.0f, winrt::float2(1.0f, 0.0f)); //Vector2.One
         _gradientEndPointAnimation.InsertKeyFrame(1.0f, winrt::float2(-InitialStartPointX, 1.0f));

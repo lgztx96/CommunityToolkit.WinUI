@@ -71,8 +71,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
                 child.Measure(fixedSize);
             }
 
-            desiredSize.Width += child.DesiredSize().Width;
-            desiredSize.Height = std::max(desiredSize.Height, child.DesiredSize().Height);
+            const auto childDesiredSize = child.DesiredSize();
+            desiredSize.Width += childDesiredSize.Width;
+            desiredSize.Height = std::max(desiredSize.Height, childDesiredSize.Height);
         }
 
         if (desiredSize.Width > availableSize.Width)

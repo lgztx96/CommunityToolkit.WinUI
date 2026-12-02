@@ -43,9 +43,13 @@ namespace winrt::XamlToolkit::WinUI::Interactivity
     void DataBindingHelper::RefreshBinding(winrt::DependencyObject const& target, winrt::DependencyProperty const& property)
     {
         const auto binding = target.ReadLocalValue(property).try_as<winrt::BindingExpression>();
-        if (binding && binding.ParentBinding())
+        if (binding)
         {
-            winrt::BindingOperations::SetBinding(target, property, binding.ParentBinding());
+            const auto parentBinding = binding.ParentBinding();
+            if (parentBinding)
+            {
+                winrt::BindingOperations::SetBinding(target, property, parentBinding);
+            }
         }
     }
 }

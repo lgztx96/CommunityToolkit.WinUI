@@ -767,17 +767,18 @@ namespace winrt::XamlToolkit::WinUI::Animations
                 {
                     winrt::CompositionObject target{ nullptr };
                     auto animation = factory->GetAnimation(visual, target);
+                    const auto animationTarget = animation.Target();
 
                     if (target == nullptr)
                     {
-                        visual.StartAnimation(animation.Target(), animation);
+                        visual.StartAnimation(animationTarget, animation);
                     }
                     else
                     {
-                        target.StartAnimation(animation.Target(), animation);
+                        target.StartAnimation(animationTarget, animation);
                     }
 
-                    compositionAnimations.emplace_back(target ? target : visual, animation.Target());
+                    compositionAnimations.emplace_back(target ? target : visual, animationTarget);
                 }
 
                 batch.End();

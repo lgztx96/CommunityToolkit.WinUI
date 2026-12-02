@@ -1077,22 +1077,24 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (ColorPanelSelector)
 		{
-			if (!ColorPanelSelector.SelectedItem() &&
-				ColorPanelSelector.Items().Size() > 0)
+			const auto currentSelectedItem = ColorPanelSelector.SelectedItem();
+			const auto items = ColorPanelSelector.Items();
+
+			if (!currentSelectedItem && items.Size() > 0)
 			{
 				// As a failsafe, forcefully select the first item
-				selectedItem = ColorPanelSelector.Items().GetAt(0);
+				selectedItem = items.GetAt(0);
 			}
 			else
 			{
-				selectedItem = ColorPanelSelector.SelectedItem();
+				selectedItem = currentSelectedItem;
 			}
 
 			if (const auto selectedElement = selectedItem.try_as<winrt::UIElement>(); 
 				selectedElement && selectedElement.Visibility() == winrt::Visibility::Collapsed)
 			{
 				// Select the first visible item instead
-				for (const auto& item : ColorPanelSelector.Items())
+				for (const auto& item : items)
 				{
 					if (const auto element = item.try_as<winrt::UIElement>(); 
 						element && element.Visibility() == winrt::Visibility::Visible)
@@ -1123,11 +1125,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			 * See the OnColorChanged callback below
 			 */
 			auto self = winrt::get_self<ColorPicker>(senderControl);
-			if (args.Property() == CustomPaletteProperty())
+			const auto property = args.Property();
+			if (property == CustomPaletteProperty())
 			{
 				self->OnColorPaletteChanged();
 			}
-			else if (args.Property() == IsColorPaletteVisibleProperty())
+			else if (property == IsColorPaletteVisibleProperty())
 			{
 				self->UpdateVisualState(false);
 				self->ValidateSelectedPanel();
@@ -1139,13 +1142,15 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		if (const auto palette = CustomPalette())
 		{
-			CustomPaletteColumnCount(palette.ColorCount());
+			const auto colorCount = palette.ColorCount();
+			const auto shadeCount = palette.ShadeCount();
+			CustomPaletteColumnCount(colorCount);
 			auto customPaletteColors = CustomPaletteColors();
 			customPaletteColors.Clear();
 
-			for (int shadeIndex = 0; shadeIndex < palette.ShadeCount(); shadeIndex++)
+			for (int shadeIndex = 0; shadeIndex < shadeCount; shadeIndex++)
 			{
-				for (int colorIndex = 0; colorIndex < palette.ColorCount(); colorIndex++)
+				for (int colorIndex = 0; colorIndex < colorCount; colorIndex++)
 				{
 					customPaletteColors.Append(palette.GetColor(colorIndex, shadeIndex));
 				}

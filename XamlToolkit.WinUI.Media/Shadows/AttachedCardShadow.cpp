@@ -49,16 +49,20 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
             context.AddResource(
                 SurfaceBrushResourceKey,
                 compositor.CreateSurfaceBrush(visualSurface)).as<winrt::CompositionSurfaceBrush>();
-        shapeVisual.Size({ context.Element().RenderSize().Width,context.Element().RenderSize().Height });
-        visualSurface.SourceSize(shapeVisual.Size());
-        geometry.Size(shapeVisual.Size());
+        const auto renderSize = context.Element().RenderSize();
+        const auto size = winrt::float2(renderSize.Width, renderSize.Height);
+        shapeVisual.Size(size);
+        visualSurface.SourceSize(size);
+        geometry.Size(size);
 
         return surfaceBrush;
     }
 
     winrt::CompositionClip AttachedCardShadow::GetShadowClip(winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context) const
     {
-        if (InnerContentClipMode() != InnerContentClipMode::CompositionGeometricClip || context.Compositor() == nullptr)
+        const auto compositor = context.Compositor();
+        const auto cornerRadius = static_cast<float>(CornerRadius());
+        if (InnerContentClipMode() != InnerContentClipMode::CompositionGeometricClip || compositor == nullptr)
         {
             context.RemoveAndDisposeResource(PathGeometryResourceKey);
             context.RemoveAndDisposeResource(ClipResourceKey);
@@ -72,22 +76,23 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
         // Note: This does cause an issue if the element does clip itself to its bounds, as then
         // the shadowed area is clipped as well.
         auto pathGeom = context.GetResource(PathGeometryResourceKey).try_as<winrt::CompositionPathGeometry>();
-        if (pathGeom == nullptr) pathGeom = context.AddResource(PathGeometryResourceKey, context.Compositor().CreatePathGeometry()).as<winrt::CompositionPathGeometry>();
+        if (pathGeom == nullptr) pathGeom = context.AddResource(PathGeometryResourceKey, compositor.CreatePathGeometry()).as<winrt::CompositionPathGeometry>();
         auto clip = context.GetResource(ClipResourceKey).try_as<winrt::CompositionGeometricClip>();
-        if (clip == nullptr) clip = context.AddResource(ClipResourceKey, context.Compositor().CreateGeometricClip(pathGeom)).as<winrt::CompositionGeometricClip>();
+        if (clip == nullptr) clip = context.AddResource(ClipResourceKey, compositor.CreateGeometricClip(pathGeom)).as<winrt::CompositionGeometricClip>();
 
         // Create rounded rectangle geometry at a larger size that compensates for the size of the stroke,
         // as we want the inside edge of the stroke to match the edges of the element.
         // Additionally, the inside edge of the stroke will have a smaller radius than the radius we specified.
         // Using "(StrokeThickness / 2) + Radius" as our rectangle's radius will give us an inside stroke radius that matches the radius we want.
+        const auto element = context.Element();
         auto canvasRectangle = winrt::CanvasGeometry::CreateRoundedRectangle(
             nullptr,
             -MaxBlurRadius / 2,
             -MaxBlurRadius / 2,
-            static_cast<float>(context.Element().ActualWidth()) + MaxBlurRadius,
-            static_cast<float>(context.Element().ActualHeight()) + MaxBlurRadius,
-            (MaxBlurRadius / 2) + static_cast<float>(CornerRadius()),
-            (MaxBlurRadius / 2) + static_cast<float>(CornerRadius()));
+            static_cast<float>(element.ActualWidth()) + MaxBlurRadius,
+            static_cast<float>(element.ActualHeight()) + MaxBlurRadius,
+            (MaxBlurRadius / 2) + cornerRadius,
+            (MaxBlurRadius / 2) + cornerRadius);
 
         auto canvasStroke = canvasRectangle.Stroke(MaxBlurRadius);
 
@@ -98,8 +103,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
     void AttachedCardShadow::UpdateVisualOpacityMask(AttachedShadowElementContext const& context) const
     {
+        const auto compositor = context.Compositor();
         if (InnerContentClipMode() != InnerContentClipMode::CompositionMaskBrush
-            || context.Compositor() == nullptr)
+            || compositor == nullptr)
         {
             context.RemoveAndDisposeResource(OpacityMaskShapeVisualResourceKey);
             context.RemoveAndDisposeResource(OpacityMaskGeometryResourceKey);
@@ -112,12 +118,12 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
         // Create ShapeVisual, and CompositionSpriteShape with geometry, these will provide the visuals for the opacity mask.
         winrt::ShapeVisual shapeVisual = context.GetResource(OpacityMaskShapeVisualResourceKey).try_as<winrt::ShapeVisual>();
-        if (!shapeVisual) shapeVisual = context.AddResource(OpacityMaskShapeVisualResourceKey, context.Compositor().CreateShapeVisual()).as<ShapeVisual>();
+        if (!shapeVisual) shapeVisual = context.AddResource(OpacityMaskShapeVisualResourceKey, compositor.CreateShapeVisual()).as<ShapeVisual>();
 
         winrt::CompositionRoundedRectangleGeometry geometry = context.GetResource(OpacityMaskGeometryResourceKey).try_as<winrt::CompositionRoundedRectangleGeometry>();
-        if (!geometry) geometry = context.AddResource(OpacityMaskGeometryResourceKey, context.Compositor().CreateRoundedRectangleGeometry()).as<CompositionRoundedRectangleGeometry>();
+        if (!geometry) geometry = context.AddResource(OpacityMaskGeometryResourceKey, compositor.CreateRoundedRectangleGeometry()).as<CompositionRoundedRectangleGeometry>();
         winrt::CompositionSpriteShape shape = context.GetResource(OpacityMaskSpriteShapeResourceKey).try_as<winrt::CompositionSpriteShape>();
-        if (!shape) shape = context.AddResource(OpacityMaskSpriteShapeResourceKey, context.Compositor().CreateSpriteShape(geometry)).as<CompositionSpriteShape>();
+        if (!shape) shape = context.AddResource(OpacityMaskSpriteShapeResourceKey, compositor.CreateSpriteShape(geometry)).as<CompositionSpriteShape>();
 
         // Set the attributes of the geometry, and add the CompositionSpriteShape to the ShapeVisual.
         // The geometry will have a thick outline and no fill, meaning that when used as a mask,
@@ -125,27 +131,33 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
         geometry.Offset(winrt::float2(MaxBlurRadius / 2));
         geometry.CornerRadius(winrt::float2((MaxBlurRadius / 2) + static_cast<float>(CornerRadius())));
         shape.StrokeThickness(MaxBlurRadius);
-        if (!shape.StrokeBrush()) shape.StrokeBrush(context.Compositor().CreateColorBrush(winrt::Microsoft::UI::Colors::Black()));
+        if (!shape.StrokeBrush()) shape.StrokeBrush(compositor.CreateColorBrush(winrt::Microsoft::UI::Colors::Black()));
 
-        if (uint32_t index; !shapeVisual.Shapes().IndexOf(shape, index))
+        const auto shapes = shapeVisual.Shapes();
+        if (uint32_t index; !shapes.IndexOf(shape, index))
         {
-            shapeVisual.Shapes().Append(shape);
+            shapes.Append(shape);
         }
 
         // Create CompositionVisualSurface using the ShapeVisual as the source visual.
         winrt::CompositionVisualSurface visualSurface = context.GetResource(OpacityMaskShapeVisualSurfaceResourceKey).try_as<winrt::CompositionVisualSurface>();
-        if (!visualSurface) visualSurface = context.AddResource(OpacityMaskShapeVisualSurfaceResourceKey, context.Compositor().CreateVisualSurface()).as<CompositionVisualSurface>();
+        if (!visualSurface) visualSurface = context.AddResource(OpacityMaskShapeVisualSurfaceResourceKey, compositor.CreateVisualSurface()).as<CompositionVisualSurface>();
         visualSurface.SourceVisual(shapeVisual);
 
-        geometry.Size(winrt::float2(static_cast<float>(context.Element().ActualWidth()), static_cast<float>(context.Element().ActualHeight())) + winrt::float2(MaxBlurRadius));
+        const auto element = context.Element();
+        const auto elementWidth = static_cast<float>(element.ActualWidth());
+        const auto elementHeight = static_cast<float>(element.ActualHeight());
 
-        visualSurface.SourceSize(winrt::float2{ static_cast<float>(context.Element().ActualWidth()), static_cast<float>(context.Element().ActualHeight()) } + winrt::float2(MaxBlurRadius * 2));
-        shapeVisual.Size(visualSurface.SourceSize());
+        geometry.Size(winrt::float2(elementWidth, elementHeight) + winrt::float2(MaxBlurRadius));
+
+        const auto sourceSize = winrt::float2{ elementWidth, elementHeight } + winrt::float2(MaxBlurRadius * 2);
+        visualSurface.SourceSize(sourceSize);
+        shapeVisual.Size(sourceSize);
 
         // Create a CompositionSurfaceBrush using the CompositionVisualSurface as the source, this essentially converts the ShapeVisual into a brush.
         // This brush can then be used as a mask.
         winrt::CompositionSurfaceBrush opacityMask = context.GetResource(OpacityMaskShapeVisualSurfaceBrushResourceKey).try_as<winrt::CompositionSurfaceBrush>();
-        if (!opacityMask) opacityMask = context.AddResource(OpacityMaskShapeVisualSurfaceBrushResourceKey, context.Compositor().CreateSurfaceBrush()).as<CompositionSurfaceBrush>();
+        if (!opacityMask) opacityMask = context.AddResource(OpacityMaskShapeVisualSurfaceBrushResourceKey, compositor.CreateSurfaceBrush()).as<CompositionSurfaceBrush>();
         opacityMask.Surface(visualSurface);
     }
 
@@ -175,28 +187,34 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
     void AttachedCardShadow::SetElementChildVisual(AttachedShadowElementContext const& context)
     {
-        if (auto opacityMask = context.GetResource(OpacityMaskShapeVisualSurfaceBrushResourceKey).try_as<winrt::CompositionSurfaceBrush>(); opacityMask && context.Compositor())
+        const auto compositor = context.Compositor();
+        if (auto opacityMask = context.GetResource(OpacityMaskShapeVisualSurfaceBrushResourceKey).try_as<winrt::CompositionSurfaceBrush>(); opacityMask && compositor)
         {
             // If the resource for OpacityMaskShapeVisualSurfaceBrushResourceKey exists it means this.InnerContentClipMode == CompositionVisualSurface,
             // which means we need to take some steps to set up an opacity mask.
 
+            const auto element = context.Element();
+            const auto elementWidth = static_cast<float>(element.ActualWidth());
+            const auto elementHeight = static_cast<float>(element.ActualHeight());
+
             // Create a CompositionVisualSurface, and use the SpriteVisual containing the shadow as the source.
             winrt::CompositionVisualSurface shadowVisualSurface = context.GetResource(OpacityMaskVisualSurfaceResourceKey).try_as<winrt::CompositionVisualSurface>();
-            if (!shadowVisualSurface) shadowVisualSurface = context.AddResource(OpacityMaskVisualSurfaceResourceKey, context.Compositor().CreateVisualSurface()).as<CompositionVisualSurface>();
-            shadowVisualSurface.SourceVisual(context.SpriteVisual());
-            if (auto spriteVisual = context.SpriteVisual())
+            if (!shadowVisualSurface) shadowVisualSurface = context.AddResource(OpacityMaskVisualSurfaceResourceKey, compositor.CreateVisualSurface()).as<CompositionVisualSurface>();
+            const auto spriteVisual = context.SpriteVisual();
+            shadowVisualSurface.SourceVisual(spriteVisual);
+            if (spriteVisual)
             {
                 spriteVisual.RelativeSizeAdjustment(winrt::float2::zero());
-                spriteVisual.Size({ static_cast<float>(context.Element().ActualWidth()), static_cast<float>(context.Element().ActualHeight()) });
+                spriteVisual.Size({ elementWidth, elementHeight });
             }
 
             // Adjust the offset and size of the CompositionVisualSurface to accommodate the thick outline of the shape created in UpdateVisualOpacityMask().
             shadowVisualSurface.SourceOffset(winrt::float2(-MaxBlurRadius));
-            shadowVisualSurface.SourceSize(winrt::float2(static_cast<float>(context.Element().ActualWidth()), static_cast<float>(context.Element().ActualHeight())) + winrt::float2(144.0f));
+            shadowVisualSurface.SourceSize(winrt::float2(elementWidth, elementHeight) + winrt::float2(144.0f));
 
             // Create a CompositionSurfaceBrush from the CompositionVisualSurface. This allows us to render the shadow in a brush.
             winrt::CompositionSurfaceBrush shadowSurfaceBrush = context.GetResource(OpacityMaskSurfaceBrushResourceKey).try_as<winrt::CompositionSurfaceBrush>();
-            if (!shadowSurfaceBrush) shadowSurfaceBrush = context.AddResource(OpacityMaskSurfaceBrushResourceKey, context.Compositor().CreateSurfaceBrush()).as<winrt::CompositionSurfaceBrush>();
+            if (!shadowSurfaceBrush) shadowSurfaceBrush = context.AddResource(OpacityMaskSurfaceBrushResourceKey, compositor.CreateSurfaceBrush()).as<winrt::CompositionSurfaceBrush>();
             shadowSurfaceBrush.Surface(shadowVisualSurface);
             shadowSurfaceBrush.Stretch(winrt::CompositionStretch::None);
 
@@ -204,19 +222,19 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
             // and the CompositionSurfaceBrush created in UpdateVisualOpacityMask() as the mask.
             // This creates a brush that renders the shadow with its inner portion clipped out.
             winrt::CompositionMaskBrush maskBrush = context.GetResource(OpacityMaskBrushResourceKey).try_as<winrt::CompositionMaskBrush>();
-            if (!maskBrush) maskBrush = context.AddResource(OpacityMaskBrushResourceKey, context.Compositor().CreateMaskBrush()).as<CompositionMaskBrush>();
+            if (!maskBrush) maskBrush = context.AddResource(OpacityMaskBrushResourceKey, compositor.CreateMaskBrush()).as<CompositionMaskBrush>();
             maskBrush.Source(shadowSurfaceBrush);
             maskBrush.Mask(opacityMask);
 
             // Create a SpriteVisual and set its brush to the CompositionMaskBrush created in the previous step,
             // then set it as the child of the element in the context.
             winrt::SpriteVisual visual = context.GetResource(OpacityMaskVisualResourceKey).try_as<winrt::SpriteVisual>();
-            if (!visual) visual = context.AddResource(OpacityMaskVisualResourceKey, context.Compositor().CreateSpriteVisual()).as<SpriteVisual>();
+            if (!visual) visual = context.AddResource(OpacityMaskVisualResourceKey, compositor.CreateSpriteVisual()).as<SpriteVisual>();
             visual.RelativeSizeAdjustment(winrt::float2::one());
             visual.Offset(winrt::float3(-MaxBlurRadius, -MaxBlurRadius, 0));
             visual.Size(winrt::float2(MaxBlurRadius * 2));
             visual.Brush(maskBrush);
-            winrt::ElementCompositionPreview::SetElementChildVisual(context.Element(), visual);
+            winrt::ElementCompositionPreview::SetElementChildVisual(element, visual);
         }
         else
         {
@@ -224,10 +242,10 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
             // Reset context.SpriteVisual.Size and RelativeSizeAdjustment to default values
             // as they may be changed in the block above.
-            if (context.SpriteVisual())
+            if (const auto spriteVisual = context.SpriteVisual())
             {
-                context.SpriteVisual().Size(winrt::float2::zero());
-                context.SpriteVisual().RelativeSizeAdjustment(winrt::float2::one());
+                spriteVisual.Size(winrt::float2::zero());
+                spriteVisual.RelativeSizeAdjustment(winrt::float2::one());
             }
 
             context.RemoveAndDisposeResource(OpacityMaskVisualSurfaceResourceKey);
@@ -260,9 +278,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
             opacityMaskVisualSurface.SourceSize(sizeAsVec2 + winrt::float2(MaxBlurRadius * 2));
         }
 
-        if (context.SpriteVisual() && InnerContentClipMode() == InnerContentClipMode::CompositionMaskBrush)
+        if (const auto spriteVisual = context.SpriteVisual(); spriteVisual && InnerContentClipMode() == InnerContentClipMode::CompositionMaskBrush)
         {
-            context.SpriteVisual().Size(sizeAsVec2);
+            spriteVisual.Size(sizeAsVec2);
         }
 
         UpdateShadowClip(context);

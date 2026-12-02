@@ -36,13 +36,15 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
     void TokenView::TokenViewScroller_ViewChanging([[maybe_unused]] winrt::IInspectable const& sender, winrt::ScrollViewerViewChangingEventArgs const& e)
     {
+        const auto finalView = e.FinalView();
+        const auto horizontalOffset = finalView.HorizontalOffset();
         if (_tokenViewScrollBackButton)
         {
-            if (e.FinalView().HorizontalOffset() < 1)
+            if (horizontalOffset < 1)
             {
                 _tokenViewScrollBackButton.Visibility(winrt::Visibility::Collapsed);
             }
-            else if (e.FinalView().HorizontalOffset() > 1)
+            else if (horizontalOffset > 1)
             {
                 _tokenViewScrollBackButton.Visibility(winrt::Visibility::Visible);
             }
@@ -52,11 +54,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         {
             if (_tokenViewScroller)
             {
-                if (e.FinalView().HorizontalOffset() > _tokenViewScroller.ScrollableWidth() - 1)
+                const auto scrollableWidth = _tokenViewScroller.ScrollableWidth();
+                if (horizontalOffset > scrollableWidth - 1)
                 {
                     _tokenViewScrollForwardButton.Visibility(winrt::Visibility::Collapsed);
                 }
-                else if (e.FinalView().HorizontalOffset() < _tokenViewScroller.ScrollableWidth() - 1)
+                else if (horizontalOffset < scrollableWidth - 1)
                 {
                     _tokenViewScrollForwardButton.Visibility(winrt::Visibility::Visible);
                 }
@@ -104,9 +107,10 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
     void TokenView::Token_Removing([[maybe_unused]] winrt::IInspectable const& sender, winrt::XamlToolkit::Labs::WinUI::TokenItemRemovingEventArgs const& e)
     {
-        if (auto item = ItemFromContainer(e.TokenItem()))
+        const auto tokenItem = e.TokenItem();
+        if (auto item = ItemFromContainer(tokenItem))
         {
-            auto args = winrt::make_self<TokenItemRemovingEventArgs>(item, e.TokenItem());
+            auto args = winrt::make_self<TokenItemRemovingEventArgs>(item, tokenItem);
             TokenItemRemoving.invoke(*this, *args);
 
             if (auto itemsSource = ItemsSource().try_as<winrt::IVector<winrt::IInspectable>>())

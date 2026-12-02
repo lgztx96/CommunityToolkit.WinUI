@@ -9,27 +9,32 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	winrt::IInspectable FontIconSourceExtension::ProvideValue() const
 	{
-		if (Glyph().empty()) {
+		const auto glyph = Glyph();
+		if (glyph.empty()) {
 			throw hresult_invalid_argument(
 				L"Glyph property must be set on FontIconSourceExtension before calling ProvideValue.");
 		}
 
+		const auto fontFamily = FontFamily();
+		const auto fontSize = FontSize();
+		const auto foreground = Foreground();
+
 		winrt::FontIconSource fontIcon;
-		fontIcon.Glyph(Glyph());
-		fontIcon.FontFamily(FontFamily() ? FontFamily() : TextIconExtension::SymbolThemeFontFamily());
+		fontIcon.Glyph(glyph);
+		fontIcon.FontFamily(fontFamily ? fontFamily : TextIconExtension::SymbolThemeFontFamily());
 		fontIcon.FontWeight(FontWeight());
 		fontIcon.FontStyle(FontStyle());
 		fontIcon.IsTextScaleFactorEnabled(IsTextScaleFactorEnabled());
 		fontIcon.MirroredWhenRightToLeft(MirroredWhenRightToLeft());
 
-		if (FontSize() > 0)
+		if (fontSize > 0)
 		{
-			fontIcon.FontSize(FontSize());
+			fontIcon.FontSize(fontSize);
 		}
 
-		if (Foreground())
+		if (foreground)
 		{
-			fontIcon.Foreground(Foreground());
+			fontIcon.Foreground(foreground);
 		}
 
 		return fontIcon;

@@ -174,10 +174,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 			RowSpec(winrt::GridLength const& layout, UVCoord const& desiredSize)
 			{
+				const auto desiredU = desiredSize.U();
+				const auto desiredV = desiredSize.V();
+
 				switch (layout.GridUnitType)
 				{
 				case winrt::GridUnitType::Auto:
-					ReservedSpace = desiredSize.U();
+					ReservedSpace = desiredU;
 					break;
 
 				case winrt::GridUnitType::Pixel:
@@ -186,12 +189,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 				case winrt::GridUnitType::Star:
 					PortionsSum = layout.Value;
-					MinPortionSize = desiredSize.U() / layout.Value;
+					MinPortionSize = desiredU / layout.Value;
 					break;
 				}
 
-				MaxInAxisSize = desiredSize.U();
-				MaxOffAxisSize = desiredSize.V();
+				MaxInAxisSize = desiredU;
+				MaxOffAxisSize = desiredV;
 				ItemsCount = 1;
 			}
 
