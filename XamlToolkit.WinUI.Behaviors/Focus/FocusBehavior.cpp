@@ -74,7 +74,8 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
         });
 
         const auto targets = Targets();
-        for (uint32_t i = 0; i < targets.Size(); i++)
+        const auto targetCount = targets.Size();
+        for (uint32_t i = 0; i < targetCount; i++)
         {
             if (const auto target = targets.GetAt(i).try_as<winrt::XamlToolkit::WinUI::Behaviors::FocusTarget>())
             {
@@ -123,7 +124,8 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
     void FocusBehavior::ApplyFocus()
     {
         const auto targets = Targets();
-        if (targets.Size() == 0)
+        const auto targetCount = targets.Size();
+        if (targetCount == 0)
         {
             return;
         }
@@ -150,7 +152,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
         bool hasListViewBaseControl = false;
         bool allLoaded = true;
 
-        for (uint32_t i = 0; i < targets.Size(); i++)
+        for (uint32_t i = 0; i < targetCount; i++)
         {
             auto target = targets.GetAt(i).try_as<winrt::XamlToolkit::WinUI::Behaviors::FocusTarget>();
             if (!target) continue;

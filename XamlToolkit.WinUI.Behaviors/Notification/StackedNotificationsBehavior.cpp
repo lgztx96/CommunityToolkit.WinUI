@@ -150,10 +150,11 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
         auto impl = winrt::get_self<Notification>(notification);
         uint32_t overrides = impl->Overrides();
 
-        if (!notification.Title().empty())
+        const auto title = notification.Title();
+        if (!title.empty())
         {
             _initialTitle = infoBar.Title();
-            infoBar.Title(notification.Title());
+            infoBar.Title(title);
         }
 
         infoBar.Message(notification.Message());
