@@ -90,13 +90,14 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
     void ItemsReorderAnimation::OnContainerContentChanging(winrt::ListViewBase const& sender, winrt::ContainerContentChangingEventArgs const& args)
     {
+        const auto itemContainer = args.ItemContainer();
         if (args.InRecycleQueue())
         {
-            PokeUIElementZIndex(args.ItemContainer());
+            PokeUIElementZIndex(itemContainer);
         }
         else
         {
-            auto visual = winrt::ElementCompositionPreview::GetElementVisual(args.ItemContainer());
+            auto visual = winrt::ElementCompositionPreview::GetElementVisual(itemContainer);
             auto animationCollection = sender.GetValue(ReorderAnimationProperty()).try_as<winrt::ImplicitAnimationCollection>();
             visual.ImplicitAnimations(animationCollection);
         }
@@ -104,9 +105,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
     void ItemsReorderAnimation::OnChoosingItemContainer([[maybe_unused]] winrt::ListViewBase const& sender, winrt::ChoosingItemContainerEventArgs const& args)
     {
-        if (args.ItemContainer())
+        if (const auto itemContainer = args.ItemContainer())
         {
-            PokeUIElementZIndex(args.ItemContainer());
+            PokeUIElementZIndex(itemContainer);
         }
     }
 

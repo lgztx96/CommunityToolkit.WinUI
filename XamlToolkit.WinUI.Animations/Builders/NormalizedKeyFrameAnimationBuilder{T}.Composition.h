@@ -36,11 +36,12 @@ namespace winrt::XamlToolkit::WinUI::Animations
         winrt::AnimationDelayBehavior delayBehavior,
         std::span<TKeyFrame> keyFrames)
     {
+        const auto compositor = target.Compositor();
         winrt::KeyFrameAnimation animation{ nullptr };
 
         if constexpr (std::is_same_v<T, bool>)
         {
-            winrt::BooleanKeyFrameAnimation boolAnimation = target.Compositor().CreateBooleanKeyFrameAnimation();
+            winrt::BooleanKeyFrameAnimation boolAnimation = compositor.CreateBooleanKeyFrameAnimation();
 
             for (auto& keyFrame : keyFrames)
             {
@@ -56,7 +57,7 @@ namespace winrt::XamlToolkit::WinUI::Animations
         }
         else if constexpr (std::is_same_v<T, float>)
         {
-            winrt::ScalarKeyFrameAnimation scalarAnimation = target.Compositor().CreateScalarKeyFrameAnimation();
+            winrt::ScalarKeyFrameAnimation scalarAnimation = compositor.CreateScalarKeyFrameAnimation();
 
             for (auto& keyFrame : keyFrames)
             {
@@ -65,15 +66,17 @@ namespace winrt::XamlToolkit::WinUI::Animations
                     continue;
                 }
 
-                winrt::CompositionEasingFunction easingFunction = winrt::CompositorExtensions::TryCreateEasingFunction(target.Compositor(), keyFrame.GetEasingType(), keyFrame.GetEasingMode());
+                winrt::CompositionEasingFunction easingFunction = winrt::CompositorExtensions::TryCreateEasingFunction(compositor, keyFrame.GetEasingType(), keyFrame.GetEasingMode());
+                const auto progress = keyFrame.GetNormalizedProgress(duration);
+                const auto value = keyFrame.GetValue();
 
                 if (easingFunction)
                 {
-                    scalarAnimation.InsertKeyFrame(keyFrame.GetNormalizedProgress(duration), keyFrame.GetValue(), easingFunction);
+                    scalarAnimation.InsertKeyFrame(progress, value, easingFunction);
                 }
                 else
                 {
-                    scalarAnimation.InsertKeyFrame(keyFrame.GetNormalizedProgress(duration), keyFrame.GetValue());
+                    scalarAnimation.InsertKeyFrame(progress, value);
                 }
             }
 
@@ -81,7 +84,7 @@ namespace winrt::XamlToolkit::WinUI::Animations
         }
         else if constexpr (std::is_same_v<T, double>)
         {
-            winrt::ScalarKeyFrameAnimation scalarAnimation = target.Compositor().CreateScalarKeyFrameAnimation();
+            winrt::ScalarKeyFrameAnimation scalarAnimation = compositor.CreateScalarKeyFrameAnimation();
 
             for (auto& keyFrame : keyFrames)
             {
@@ -90,16 +93,17 @@ namespace winrt::XamlToolkit::WinUI::Animations
                     continue;
                 }
 
-                winrt::CompositionEasingFunction easingFunction = winrt::CompositorExtensions::TryCreateEasingFunction(target.Compositor(), keyFrame.GetEasingType(), keyFrame.GetEasingMode());
-
+                winrt::CompositionEasingFunction easingFunction = winrt::CompositorExtensions::TryCreateEasingFunction(compositor, keyFrame.GetEasingType(), keyFrame.GetEasingMode());
+                const auto progress = keyFrame.GetNormalizedProgress(duration);
                 float value = static_cast<float>(keyFrame.GetValue());
+
                 if (easingFunction)
                 {
-                    scalarAnimation.InsertKeyFrame(keyFrame.GetNormalizedProgress(duration), value, easingFunction);
+                    scalarAnimation.InsertKeyFrame(progress, value, easingFunction);
                 }
                 else
                 {
-                    scalarAnimation.InsertKeyFrame(keyFrame.GetNormalizedProgress(duration), value);
+                    scalarAnimation.InsertKeyFrame(progress, value);
                 }
             }
 
@@ -107,7 +111,7 @@ namespace winrt::XamlToolkit::WinUI::Animations
         }
         else if constexpr (std::is_same_v<T, winrt::float2>)
         {
-            winrt::Vector2KeyFrameAnimation vector2Animation = target.Compositor().CreateVector2KeyFrameAnimation();
+            winrt::Vector2KeyFrameAnimation vector2Animation = compositor.CreateVector2KeyFrameAnimation();
 
             for (auto& keyFrame : keyFrames)
             {
@@ -116,15 +120,17 @@ namespace winrt::XamlToolkit::WinUI::Animations
                     continue;
                 }
 
-                winrt::CompositionEasingFunction easingFunction = winrt::CompositorExtensions::TryCreateEasingFunction(target.Compositor(), keyFrame.GetEasingType(), keyFrame.GetEasingMode());
+                winrt::CompositionEasingFunction easingFunction = winrt::CompositorExtensions::TryCreateEasingFunction(compositor, keyFrame.GetEasingType(), keyFrame.GetEasingMode());
+                const auto progress = keyFrame.GetNormalizedProgress(duration);
+                const auto value = keyFrame.GetValue();
 
                 if (easingFunction)
                 {
-                    vector2Animation.InsertKeyFrame(keyFrame.GetNormalizedProgress(duration), keyFrame.GetValue(), easingFunction);
+                    vector2Animation.InsertKeyFrame(progress, value, easingFunction);
                 }
                 else
                 {
-                    vector2Animation.InsertKeyFrame(keyFrame.GetNormalizedProgress(duration), keyFrame.GetValue());
+                    vector2Animation.InsertKeyFrame(progress, value);
                 }
             }
 
@@ -132,7 +138,7 @@ namespace winrt::XamlToolkit::WinUI::Animations
         }
         else if constexpr (std::is_same_v<T, winrt::float3>)
         {
-            winrt::Vector3KeyFrameAnimation vector3Animation = target.Compositor().CreateVector3KeyFrameAnimation();
+            winrt::Vector3KeyFrameAnimation vector3Animation = compositor.CreateVector3KeyFrameAnimation();
 
             for (auto& keyFrame : keyFrames)
             {
@@ -141,15 +147,17 @@ namespace winrt::XamlToolkit::WinUI::Animations
                     continue;
                 }
 
-                winrt::CompositionEasingFunction easingFunction = winrt::CompositorExtensions::TryCreateEasingFunction(target.Compositor(), keyFrame.GetEasingType(), keyFrame.GetEasingMode());
+                winrt::CompositionEasingFunction easingFunction = winrt::CompositorExtensions::TryCreateEasingFunction(compositor, keyFrame.GetEasingType(), keyFrame.GetEasingMode());
+                const auto progress = keyFrame.GetNormalizedProgress(duration);
+                const auto value = keyFrame.GetValue();
 
                 if (easingFunction)
                 {
-                    vector3Animation.InsertKeyFrame(keyFrame.GetNormalizedProgress(duration), keyFrame.GetValue(), easingFunction);
+                    vector3Animation.InsertKeyFrame(progress, value, easingFunction);
                 }
                 else
                 {
-                    vector3Animation.InsertKeyFrame(keyFrame.GetNormalizedProgress(duration), keyFrame.GetValue());
+                    vector3Animation.InsertKeyFrame(progress, value);
                 }
             }
 
@@ -157,7 +165,7 @@ namespace winrt::XamlToolkit::WinUI::Animations
         }
         else if constexpr (std::is_same_v<T, winrt::float4>)
         {
-            winrt::Vector4KeyFrameAnimation vector4Animation = target.Compositor().CreateVector4KeyFrameAnimation();
+            winrt::Vector4KeyFrameAnimation vector4Animation = compositor.CreateVector4KeyFrameAnimation();
 
             for (auto& keyFrame : keyFrames)
             {
@@ -166,15 +174,17 @@ namespace winrt::XamlToolkit::WinUI::Animations
                     continue;
                 }
 
-                winrt::CompositionEasingFunction easingFunction = winrt::CompositorExtensions::TryCreateEasingFunction(target.Compositor(), keyFrame.GetEasingType(), keyFrame.GetEasingMode());
+                winrt::CompositionEasingFunction easingFunction = winrt::CompositorExtensions::TryCreateEasingFunction(compositor, keyFrame.GetEasingType(), keyFrame.GetEasingMode());
+                const auto progress = keyFrame.GetNormalizedProgress(duration);
+                const auto value = keyFrame.GetValue();
 
                 if (easingFunction)
                 {
-                    vector4Animation.InsertKeyFrame(keyFrame.GetNormalizedProgress(duration), keyFrame.GetValue(), easingFunction);
+                    vector4Animation.InsertKeyFrame(progress, value, easingFunction);
                 }
                 else
                 {
-                    vector4Animation.InsertKeyFrame(keyFrame.GetNormalizedProgress(duration), keyFrame.GetValue());
+                    vector4Animation.InsertKeyFrame(progress, value);
                 }
             }
 
@@ -182,7 +192,7 @@ namespace winrt::XamlToolkit::WinUI::Animations
         }
         else if constexpr (std::is_same_v<T, winrt::Color>)
         {
-            winrt::ColorKeyFrameAnimation colorAnimation = target.Compositor().CreateColorKeyFrameAnimation();
+            winrt::ColorKeyFrameAnimation colorAnimation = compositor.CreateColorKeyFrameAnimation();
 
             for (auto& keyFrame : keyFrames)
             {
@@ -191,15 +201,17 @@ namespace winrt::XamlToolkit::WinUI::Animations
                     continue;
                 }
 
-                winrt::CompositionEasingFunction easingFunction = winrt::CompositorExtensions::TryCreateEasingFunction(target.Compositor(), keyFrame.GetEasingType(), keyFrame.GetEasingMode());
+                winrt::CompositionEasingFunction easingFunction = winrt::CompositorExtensions::TryCreateEasingFunction(compositor, keyFrame.GetEasingType(), keyFrame.GetEasingMode());
+                const auto progress = keyFrame.GetNormalizedProgress(duration);
+                const auto value = keyFrame.GetValue();
 
                 if (easingFunction)
                 {
-                    colorAnimation.InsertKeyFrame(keyFrame.GetNormalizedProgress(duration), keyFrame.GetValue(), easingFunction);
+                    colorAnimation.InsertKeyFrame(progress, value, easingFunction);
                 }
                 else
                 {
-                    colorAnimation.InsertKeyFrame(keyFrame.GetNormalizedProgress(duration), keyFrame.GetValue());
+                    colorAnimation.InsertKeyFrame(progress, value);
                 }
             }
 
@@ -207,7 +219,7 @@ namespace winrt::XamlToolkit::WinUI::Animations
         }
         else if constexpr (std::is_same_v<T, winrt::quaternion>)
         {
-            winrt::QuaternionKeyFrameAnimation quaternionAnimation = target.Compositor().CreateQuaternionKeyFrameAnimation();
+            winrt::QuaternionKeyFrameAnimation quaternionAnimation = compositor.CreateQuaternionKeyFrameAnimation();
 
             for (auto& keyFrame : keyFrames)
             {
@@ -216,15 +228,17 @@ namespace winrt::XamlToolkit::WinUI::Animations
                     continue;
                 }
 
-                winrt::CompositionEasingFunction easingFunction = winrt::CompositorExtensions::TryCreateEasingFunction(target.Compositor(), keyFrame.GetEasingType(), keyFrame.GetEasingMode());
+                winrt::CompositionEasingFunction easingFunction = winrt::CompositorExtensions::TryCreateEasingFunction(compositor, keyFrame.GetEasingType(), keyFrame.GetEasingMode());
+                const auto progress = keyFrame.GetNormalizedProgress(duration);
+                const auto value = keyFrame.GetValue();
 
                 if (easingFunction)
                 {
-                    quaternionAnimation.InsertKeyFrame(keyFrame.GetNormalizedProgress(duration), keyFrame.GetValue(), easingFunction);
+                    quaternionAnimation.InsertKeyFrame(progress, value, easingFunction);
                 }
                 else
                 {
-                    quaternionAnimation.InsertKeyFrame(keyFrame.GetNormalizedProgress(duration), keyFrame.GetValue());
+                    quaternionAnimation.InsertKeyFrame(progress, value);
                 }
             }
 

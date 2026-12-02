@@ -62,10 +62,15 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
                 throw winrt::hresult_invalid_argument(L"ExplicitTarget property cannot be null");
             }
 
+            const auto delay = this->Delay();
+            const auto duration = this->Duration();
+            const auto easingType = this->EasingType();
+            const auto easingMode = this->EasingMode();
+
             auto builder = NormalizedKeyFrameAnimationBuilderComposition<parsed_value_type>(
                 explicitTarget,
-                this->Delay() ? this->Delay().Value() : AnimationExtensions::DefaultDelay(),
-                this->Duration() ? this->Duration().Value() : AnimationExtensions::DefaultDuration(),
+                delay ? delay.Value() : AnimationExtensions::DefaultDelay(),
+                duration ? duration.Value() : AnimationExtensions::DefaultDuration(),
                 this->Repeat(),
                 this->DelayBehavior());
 
@@ -87,8 +92,8 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
                 if (to.has_value())
                 {
                     builder.KeyFrame(1.0, to.value(),
-                        this->EasingType() ? this->EasingType().Value() : Animations::AnimationExtensions::DefaultEasingType(),
-                        this->EasingMode() ? this->EasingMode().Value() : Animations::AnimationExtensions::DefaultEasingMode());
+                        easingType ? easingType.Value() : Animations::AnimationExtensions::DefaultEasingType(),
+                        easingMode ? easingMode.Value() : Animations::AnimationExtensions::DefaultEasingMode());
                 }
 
                 if (from.has_value())
