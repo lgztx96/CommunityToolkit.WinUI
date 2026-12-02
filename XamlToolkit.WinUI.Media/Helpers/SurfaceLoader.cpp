@@ -214,9 +214,10 @@ namespace winrt::XamlToolkit::WinUI::Media::Helpers
 
 		// Calculate the surface size
 		auto size = bitmap.Size();
+		const auto bitmapSizeInPixels = bitmap.SizeInPixels();
 		auto sizeInPixels = winrt::Size{
-			static_cast<float>(bitmap.SizeInPixels().Width),
-			static_cast<float>(bitmap.SizeInPixels().Height)
+			static_cast<float>(bitmapSizeInPixels.Width),
+			static_cast<float>(bitmapSizeInPixels.Height)
 		};
 
 		// Get the device and the target surface
