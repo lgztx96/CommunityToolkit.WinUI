@@ -24,31 +24,35 @@ namespace winrt::XamlToolkit::WinUI::Controls
             else
             {
                 // Clone theme dictionaries
-                if (source.ThemeDictionaries())
+                const auto themeDictionaries = source.ThemeDictionaries();
+                if (themeDictionaries)
                 {
-                    for (const auto& theme : source.ThemeDictionaries())
+                    const auto destinationThemeDictionaries = destination.ThemeDictionaries();
+                    for (const auto& theme : themeDictionaries)
                     {
                         if (auto themedResource = theme.Value().try_as<winrt::ResourceDictionary>())
                         {
                             winrt::ResourceDictionary themeDictionary;
                             CopyFrom(themeDictionary, themedResource);
-                            destination.ThemeDictionaries().Insert(theme.Key(), themeDictionary);
+                            destinationThemeDictionaries.Insert(theme.Key(), themeDictionary);
                         }
                         else
                         {
-                            destination.ThemeDictionaries().Insert(theme.Key(), theme.Value());
+                            destinationThemeDictionaries.Insert(theme.Key(), theme.Value());
                         }
                     }
                 }
 
                 // Clone merged dictionaries
-                if (source.MergedDictionaries())
+                const auto mergedDictionaries = source.MergedDictionaries();
+                if (mergedDictionaries)
                 {
-                    for (const auto& mergedResource : source.MergedDictionaries())
+                    const auto destinationMergedDictionaries = destination.MergedDictionaries();
+                    for (const auto& mergedResource : mergedDictionaries)
                     {
                         winrt::ResourceDictionary themeDictionary;
                         CopyFrom(themeDictionary, mergedResource);
-                        destination.MergedDictionaries().Append(themeDictionary);
+                        destinationMergedDictionaries.Append(themeDictionary);
                     }
                 }
 

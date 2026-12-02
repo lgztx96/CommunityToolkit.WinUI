@@ -115,14 +115,15 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				auto col = winrt::Grid::GetColumn(child);
 				auto rowspan = winrt::Grid::GetRowSpan(child);
 				auto colspan = winrt::Grid::GetColumnSpan(child);
+				const auto autoLayout = GetAutoLayout(child);
 
 				// If an element needs to be forced in the 0, 0 position,
 				// they should manually set UniformGrid.AutoLayout to False for that element.
-				if ((row == 0 && col == 0 && GetAutoLayout(child) == nullptr))
+				if ((row == 0 && col == 0 && autoLayout == nullptr))
 				{
 					SetAutoLayout(child, true);
 				}
-				else if (auto layout = GetAutoLayout(child); layout && layout.GetBoolean())
+				else if (autoLayout && autoLayout.GetBoolean())
 				{
 					SetAutoLayout(child, true);
 				}
@@ -228,13 +229,16 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	// Provides the next spot in the boolean array with a 'false' value.
 	std::generator<std::tuple<int, int>> UniformGrid::GetFreeSpot(TakenSpotsReferenceHolder* arrayref, int firstcolumn, bool topdown)
 	{
+		const auto height = arrayref->Height();
+		const auto width = arrayref->Width();
+
 		if (topdown)
 		{
-			int rows = arrayref->Height();
+			int rows = height;
 
 			// Layout spots from Top-Bottom, Left-Right (right-left handled automatically by Grid with Flow-Direction).
 			// Effectively transpose the Grid Layout.
-			for (int c = 0; c < arrayref->Width(); c++)
+			for (int c = 0; c < width; c++)
 			{
 				int start = (c == 0 && firstcolumn > 0 && firstcolumn < rows) ? firstcolumn : 0;
 				for (int r = start; r < rows; r++)
@@ -248,12 +252,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 		else
 		{
-			int columns = arrayref->Width();
+			int columns = width;
 
 			// Layout spots as normal from Left-Right.
 			// (right-left handled automatically by Grid with Flow-Direction
 			// during its layout, internal model is always left-right).
-			for (int r = 0; r < arrayref->Height(); r++)
+			for (int r = 0; r < height; r++)
 			{
 				int start = (r == 0 && firstcolumn > 0 && firstcolumn < columns) ? firstcolumn : 0;
 				for (int c = start; c < columns; c++)

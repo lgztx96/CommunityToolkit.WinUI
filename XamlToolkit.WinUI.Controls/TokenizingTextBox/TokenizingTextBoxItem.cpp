@@ -154,7 +154,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void TokenizingTextBoxItem::UpdateAutoSuggestBoxAppearance()
 	{
-		for (auto const& property : {
+		for (const auto& property : {
 			TokenizingTextBox::AutoSuggestBoxStyleProperty(),
 			winrt::ItemsControl::DisplayMemberPathProperty(),
 			TokenizingTextBox::SuggestedItemTemplateProperty(),
@@ -255,9 +255,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			chosenItem = chosenSuggestion;
 		}
-		else if (!IsNullOrWhiteSpace(args.QueryText()))
+		else
 		{
-			chosenItem = winrt::box_value(args.QueryText());
+			const auto queryText = args.QueryText();
+			if (!IsNullOrWhiteSpace(queryText))
+			{
+				chosenItem = winrt::box_value(queryText);
+			}
 		}
 
 		if (chosenItem)
@@ -325,11 +329,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		auto trimed = Trim(text);
 
 		// Look for Token Delimiters to create new tokens when text changes.
-		if (auto delimiter = owner->TokenDelimiter(); !delimiter.empty() && trimed.contains(delimiter))
+		const auto tokenDelimiter = owner->TokenDelimiter();
+		if (!tokenDelimiter.empty() && trimed.contains(tokenDelimiter))
 		{
-			bool lastDelimited = trimed.back() == owner->TokenDelimiter()[0];
+			bool lastDelimited = trimed.back() == tokenDelimiter[0];
 
-			auto tokens = Split(trimed, std::wstring_view(owner->TokenDelimiter())) | std::ranges::to<std::vector>();
+			auto tokens = Split(trimed, std::wstring_view(tokenDelimiter)) | std::ranges::to<std::vector>();
 
 			int numberToProcess = lastDelimited ? static_cast<int>(tokens.size()) : static_cast<int>(tokens.size()) - 1;
 			for (int position = 0; position < numberToProcess; position++)
@@ -438,20 +443,27 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void TokenizingTextBoxItem::AutoSuggestTextBox_SelectionChanging([[maybe_unused]] winrt::TextBox const& sender, winrt::TextBoxSelectionChangingEventArgs const& args)
 	{
-		_isSelectedFocusOnFirstCharacter = args.SelectionLength() > 0 && args.SelectionStart() == 0 && _autoSuggestTextBox.SelectionStart() > 0;
+		const auto argsSelectionStart = args.SelectionStart();
+		const auto argsSelectionLength = args.SelectionLength();
+		const auto currentSelectionStart = _autoSuggestTextBox.SelectionStart();
+		const auto currentSelectionLength = _autoSuggestTextBox.SelectionLength();
+		const auto textLength = static_cast<int>(_autoSuggestTextBox.Text().size());
+
+		_isSelectedFocusOnFirstCharacter = argsSelectionLength > 0 && argsSelectionStart == 0 && currentSelectionStart > 0;
 		_isSelectedFocusOnLastCharacter =
 			//// see if we are NOW on the last character.
 			//// test if the new selection includes the last character, and the current selection doesn't
-			(args.SelectionStart() + args.SelectionLength() == static_cast<int>(_autoSuggestTextBox.Text().size())) &&
-			(_autoSuggestTextBox.SelectionStart() + _autoSuggestTextBox.SelectionLength() != static_cast<int>(_autoSuggestTextBox.Text().size()));
+			(argsSelectionStart + argsSelectionLength == textLength) &&
+			(currentSelectionStart + currentSelectionLength != textLength);
 	}
 
 	void TokenizingTextBoxItem::AutoSuggestTextBox_PreviewKeyDown([[maybe_unused]] winrt::IInspectable const& sender, winrt::KeyRoutedEventArgs const& e)
 	{
-		if (IsCaretAtStart() && (e.Key() == winrt::VirtualKey::Back || e.Key() == winrt::VirtualKey::Left))
+		const auto key = e.Key();
+		if (IsCaretAtStart() && (key == winrt::VirtualKey::Back || key == winrt::VirtualKey::Left))
 		{
 			// if the back key is pressed and there is any selection in the text box then the text box can handle it
-			if ((e.Key() == winrt::VirtualKey::Left && _isSelectedFocusOnFirstCharacter) ||
+			if ((key == winrt::VirtualKey::Left && _isSelectedFocusOnFirstCharacter) ||
 				_autoSuggestTextBox.SelectionLength() == 0)
 			{
 				auto owner = OwnerAsImpl(Owner());
@@ -467,7 +479,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				}
 			}
 		}
-		else if (IsCaretAtEnd() && e.Key() == winrt::VirtualKey::Right)
+		else if (IsCaretAtEnd() && key == winrt::VirtualKey::Right)
 		{
 			// if the back key is pressed and there is any selection in the text box then the text box can handle it
 			if (_isSelectedFocusOnLastCharacter || _autoSuggestTextBox.SelectionLength() == 0)
@@ -485,7 +497,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				}
 			}
 		}
-		else if (e.Key() == winrt::VirtualKey::A && TokenizingTextBox::IsControlPressed())
+		else if (key == winrt::VirtualKey::A && TokenizingTextBox::IsControlPressed())
 		{
 			auto owner = OwnerAsImpl(Owner());
 			// Need to provide this shortcut from the textbox only, as ListViewBase will do it for us on token.

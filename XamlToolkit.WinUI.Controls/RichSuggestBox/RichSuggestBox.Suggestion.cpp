@@ -65,7 +65,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			if (!eventArgs->Cancel() && !cancellationToken.is_canceled())
 			{
 				_suggestionChoice = 0;
-				ShowSuggestionsPopup(_suggestionsList ? _suggestionsList.Items() && _suggestionsList.Items().Size() > 0 : false);
+				bool hasItems = false;
+				if (_suggestionsList)
+				{
+					const auto items = _suggestionsList.Items();
+					hasItems = items && items.Size() > 0;
+				}
+				ShowSuggestionsPopup(hasItems);
 			}
 		}
 		else
@@ -223,11 +229,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 		else
 		{
-			double editBoxWidth = _richEditBox.ActualWidth() - padding.Left - padding.Right;
+			double editBoxActualWidth = _richEditBox.ActualWidth();
+			double editBoxWidth = editBoxActualWidth - padding.Left - padding.Right;
 			if (_suggestionPopup.HorizontalOffset() == 0 && editBoxWidth > 0)
 			{
 				auto normalizedX = selectionRect.X / editBoxWidth;
-				_suggestionPopup.HorizontalOffset((_richEditBox.ActualWidth() - _suggestionsContainer.ActualWidth()) * normalizedX);
+				_suggestionPopup.HorizontalOffset((editBoxActualWidth - _suggestionsContainer.ActualWidth()) * normalizedX);
 			}
 		}
 

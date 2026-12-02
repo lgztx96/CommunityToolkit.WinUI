@@ -262,13 +262,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
                 break;
             }
 
-            if (auto container = ContainerFromItem(selectedItems.GetAt(0)).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
+            const auto selectedItem = selectedItems.GetAt(0);
+            if (auto container = ContainerFromItem(selectedItem).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
             {
                 auto self = winrt::get_self<TokenizingTextBoxItem>(container)->get_strong();
                 if (IndexFromContainer(container) != static_cast<int>(Items().Size()) - 1)
                 {
                     // if its a text box, remove any selected text, and if its then empty remove the container, unless its focused
-                    if (selectedItems.GetAt(0).try_as<ITokenStringContainer>())
+                    if (selectedItem.try_as<ITokenStringContainer>())
                     {
                         const auto& asb = self->_autoSuggestTextBox;
 

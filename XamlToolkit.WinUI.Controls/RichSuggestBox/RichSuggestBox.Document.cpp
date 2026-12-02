@@ -23,11 +23,16 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
     void RichSuggestBox::ExpandSelectionOnPartialTokenSelect(winrt::ITextSelection const& selection, ITextRange const& tokenRange)
     {
+        const auto selectionStart = selection.StartPosition();
+        const auto selectionEnd = selection.EndPosition();
+        const auto tokenStart = tokenRange.StartPosition();
+        const auto tokenEnd = tokenRange.EndPosition();
+
         switch (selection.Type())
         {
         case winrt::SelectionType::InsertionPoint:
             // Snap selection to token on click
-            if (tokenRange.StartPosition() < selection.StartPosition() && selection.EndPosition() < tokenRange.EndPosition())
+            if (tokenStart < selectionStart && selectionEnd < tokenEnd)
             {
                 selection.Expand(winrt::TextRangeUnit::Link);
                 InvokeTokenSelected(selection);
@@ -38,8 +43,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
         case winrt::SelectionType::Normal:
             // We do not want user to partially select a token since pasting to a partial token can break
             // the token tracking system, which can result in unwanted character formatting issues.
-            if ((tokenRange.StartPosition() <= selection.StartPosition() && selection.EndPosition() < tokenRange.EndPosition()) ||
-                (tokenRange.StartPosition() < selection.StartPosition() && selection.EndPosition() <= tokenRange.EndPosition()))
+            if ((tokenStart <= selectionStart && selectionEnd < tokenEnd) ||
+                (tokenStart < selectionStart && selectionEnd <= tokenEnd))
             {
                 // TODO: Figure out how to expand selection without breaking selection flow (with Shift select or pointer sweep select)
                 selection.Expand(winrt::TextRangeUnit::Link);
@@ -111,9 +116,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
         if (token.Active() && token.RangeStart() != range.StartPosition() && token.RangeEnd() != range.EndPosition())
         {
             winrt::guid guid = winrt::GuidHelper::CreateNewGuid();
-            if (TryCommitSuggestionIntoDocument(range, token.DisplayText(), guid, CreateTokenFormat(range), false))
+            const auto displayText = token.DisplayText();
+            if (TryCommitSuggestionIntoDocument(range, displayText, guid, CreateTokenFormat(range), false))
             {
-                token = winrt::make<RichSuggestToken>(guid, token.DisplayText());
+                token = winrt::make<RichSuggestToken>(guid, displayText);
                 token.Active(true);
                 token.Item(token.Item());
                 token.UpdateTextRange(range);
@@ -144,8 +150,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
             range.SetText(winrt::TextSetOptions::Unhide, displayText);
         }
 
-        auto formatBefore = range.CharacterFormat().GetClone();
-        range.CharacterFormat().SetClone(format);
+        const auto characterFormat = range.CharacterFormat();
+        auto formatBefore = characterFormat.GetClone();
+        characterFormat.SetClone(format);
         PadRange(range, formatBefore);
         range.Link(winrt::format(LR"("{}")", winrt::to_hstring(id)));
 
@@ -164,7 +171,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
             clone.Collapse(false);
             if (auto document = TextDocument())
             {
-                document.Selection().SetRange(clone.EndPosition(), clone.EndPosition());
+                const auto cloneEnd = clone.EndPosition();
+                document.Selection().SetRange(cloneEnd, cloneEnd);
             }
         }
 

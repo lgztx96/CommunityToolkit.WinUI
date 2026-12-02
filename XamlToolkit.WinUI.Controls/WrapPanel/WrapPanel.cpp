@@ -131,10 +131,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
         auto padding = Padding();
         auto orientation = Orientation();
         auto children = Children();
+        const auto childrenSize = children.Size();
         auto paddingStart = UvMeasure(orientation, padding.Left, padding.Top);
         auto paddingEnd = UvMeasure(orientation, padding.Right, padding.Bottom);
 
-        if (children.Size() == 0)
+        if (childrenSize == 0)
         {
             auto emptySize = paddingStart.Add(paddingEnd).ToSize(orientation);
             return emptySize;
@@ -178,7 +179,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
             finalMeasure.U = std::max<double>(finalMeasure.U, position.U);
         };
 
-        auto lastIndex = static_cast<int>(children.Size()) - 1;
+        auto lastIndex = static_cast<int>(childrenSize) - 1;
         for (auto i = 0; i < lastIndex; i++)
         {
             Arrange(children.GetAt(i));

@@ -105,8 +105,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		drawingSession.Close();
 
 		auto pixelBytes = offScreen.GetPixelBytes();
+		const auto pixelSize = offScreen.SizeInPixels();
 		auto bitmapEncoder = co_await winrt::BitmapEncoder::CreateAsync(GetEncoderId(bitmapFileFormat), stream);
-		bitmapEncoder.SetPixelData(winrt::BitmapPixelFormat::Bgra8, winrt::BitmapAlphaMode::Premultiplied, offScreen.SizeInPixels().Width, offScreen.SizeInPixels().Height, 96.0, 96.0, pixelBytes);
+		bitmapEncoder.SetPixelData(winrt::BitmapPixelFormat::Bgra8, winrt::BitmapAlphaMode::Premultiplied, pixelSize.Width, pixelSize.Height, 96.0, 96.0, pixelBytes);
 		co_await bitmapEncoder.FlushAsync();
 	}
 

@@ -178,9 +178,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void SettingsCard::Control_PreviewKeyUp([[maybe_unused]] winrt::IInspectable const& sender, winrt::KeyRoutedEventArgs const& e)
 	{
-		if (e.Key() == winrt::VirtualKey::Enter ||
-			e.Key() == winrt::VirtualKey::Space ||
-			e.Key() == winrt::VirtualKey::GamepadA)
+		const auto key = e.Key();
+		if (key == winrt::VirtualKey::Enter ||
+			key == winrt::VirtualKey::Space ||
+			key == winrt::VirtualKey::GamepadA)
 		{
 			winrt::VisualStateManager::GoToState(*this, NormalState, true);
 		}
@@ -188,9 +189,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void SettingsCard::Control_PreviewKeyDown([[maybe_unused]] winrt::IInspectable const& sender, winrt::KeyRoutedEventArgs const& e)
 	{
-		if (e.Key() == winrt::VirtualKey::Enter ||
-			e.Key() == winrt::VirtualKey::Space ||
-			e.Key() == winrt::VirtualKey::GamepadA)
+		const auto key = e.Key();
+		if (key == winrt::VirtualKey::Enter ||
+			key == winrt::VirtualKey::Space ||
+			key == winrt::VirtualKey::GamepadA)
 		{
 			// Check if the active focus is on the card itself - only then we show the pressed state.
 			if (GetFocusedElement().try_as<class_type>())
@@ -329,14 +331,20 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void SettingsCard::CheckVerticalSpacingState(winrt::VisualState const& s)
 	{
 		// On state change, checking if the Content should be wrapped (e.g. when the card is made smaller or the ContentAlignment is set to Vertical). If the Content and the Header or Description are not null, we add spacing between the Content and the Header/Description.
-		if (s && (s.Name() == RightWrappedState || s.Name() == RightWrappedNoIconState || s.Name() == VerticalState) && (Content()) && (!IsNullOrEmptyString(Header()) || !IsNullOrEmptyString(Description())))
+		if (s)
 		{
-			winrt::VisualStateManager::GoToState(*this, ContentSpacingState, true);
+			auto stateName = s.Name();
+
+			if ((stateName == RightWrappedState || stateName == RightWrappedNoIconState || stateName == VerticalState)
+				&& Content()
+				&& (!IsNullOrEmptyString(Header()) || !IsNullOrEmptyString(Description())))
+			{
+				winrt::VisualStateManager::GoToState(*this, ContentSpacingState, true);
+				return;
+			}
 		}
-		else
-		{
-			winrt::VisualStateManager::GoToState(*this, NoContentSpacingState, true);
-		}
+
+		winrt::VisualStateManager::GoToState(*this, NoContentSpacingState, true);
 	}
 
 	winrt::FrameworkElement SettingsCard::GetFocusedElement()
