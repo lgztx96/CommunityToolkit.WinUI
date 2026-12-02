@@ -39,11 +39,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			{
 				return name;
 			}
-			else
+
+			if (auto headerString = owner.Header().try_as<winrt::hstring>())
 			{
-				if (auto headerString = owner.Header().try_as<winrt::hstring>(); headerString && !headerString->empty())
+				winrt::hstring header = headerString.value();
+				if (!header.empty())
 				{
-					return headerString.value();
+					return header;
 				}
 			}
 		}

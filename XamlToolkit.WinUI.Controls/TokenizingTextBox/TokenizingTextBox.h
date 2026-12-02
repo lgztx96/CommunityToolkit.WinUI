@@ -61,9 +61,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		static bool IsControlPressed();
 
-		bool PauseTokenClearOnFocus;
+		bool PauseTokenClearOnFocus{ false };
 
-		bool IsClearingForClick;
+		bool IsClearingForClick{ false };
 
 		winrt::DependencyObject GetContainerForItemOverride() const;
 

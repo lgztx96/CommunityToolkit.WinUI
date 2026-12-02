@@ -85,7 +85,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void ImageCropper::UpdateCroppedRect(ThumbPosition position, winrt::Point diffPos)
 	{
-		if ((diffPos.X == 0 && diffPos.X == 0) || !IsValidRect(CanvasRect()))
+		if ((diffPos.X == 0 && diffPos.Y == 0) || !IsValidRect(CanvasRect()))
 		{
 			return;
 		}

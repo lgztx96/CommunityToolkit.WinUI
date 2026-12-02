@@ -46,7 +46,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::Storyboard _tabChangedStoryboard{ nullptr };
 
 		winrt::XamlToolkit::WinUI::Controls::TabbedCommandBarItem _previousSelectedItem{ nullptr };
-		int64_t _visibilityChangedToken;
+		int64_t _visibilityChangedToken{ 0 };
 	};
 }
 

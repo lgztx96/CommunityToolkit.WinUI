@@ -111,7 +111,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnApplyTemplateAutoSuggestBox(winrt::AutoSuggestBox const& box);
 
-		winrt::IAsyncAction AutoSuggestBox_QuerySubmitted(winrt::AutoSuggestBox const& sender, winrt::AutoSuggestBoxQuerySubmittedEventArgs const& args);
+		winrt::IAsyncAction AutoSuggestBox_QuerySubmitted(winrt::AutoSuggestBox sender, winrt::AutoSuggestBoxQuerySubmittedEventArgs const& args);
 
 		void AutoSuggestBox_SuggestionChosen(winrt::AutoSuggestBox const& sender, winrt::AutoSuggestBoxSuggestionChosenEventArgs const& args) const;
 

@@ -278,7 +278,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 						// grab any selected text
 						const auto selectionStart = asb.SelectionStart();
 						const auto selectionLength = asb.SelectionLength();
-						const std::wstring_view sv = asb.Text();
+						const auto text = asb.Text();
+						const std::wstring_view sv = text;
 						std::wstring tempStr{ sv.substr(0, selectionStart) };
 
 						if ((selectionStart + selectionLength) < static_cast<int>(sv.size()))

@@ -431,7 +431,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		}
 	}
 
-	winrt::IAsyncAction ListViewExtensions::ChangeViewAsync(winrt::ScrollViewer const& scrollViewer, std::optional<double> horizontalOffset, std::optional<double> verticalOffset, std::optional<float> zoomFactor, bool disableAnimation)
+	winrt::IAsyncAction ListViewExtensions::ChangeViewAsync(winrt::ScrollViewer scrollViewer, std::optional<double> horizontalOffset, std::optional<double> verticalOffset, std::optional<float> zoomFactor, bool disableAnimation)
 	{
 		const auto scrollableWidth = scrollViewer.ScrollableWidth();
 		if (horizontalOffset > scrollableWidth)

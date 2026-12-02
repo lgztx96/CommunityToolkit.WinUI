@@ -99,8 +99,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			static UvMeasure Zero() { return UvMeasure{ 0.0, 0.0 }; }
 
-			double U;
-			double V;
+			double U{ 0.0 };
+			double V{ 0.0 };
 
 			UvMeasure() = default;
 

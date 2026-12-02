@@ -154,9 +154,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 	private:
 		winrt::fire_and_forget UpdateBackground(winrt::XamlToolkit::WinUI::HsvColor color);
 
-		winrt::Size oldSize;
-		winrt::Size measuredSize;
-		winrt::Size cachedSize;
+		winrt::Size oldSize{};
+		winrt::Size measuredSize{};
+		winrt::Size cachedSize{};
 	};
 }
 

@@ -11,6 +11,25 @@ import winrt.Microsoft.UI.Dispatching;
 
 namespace winrt::XamlToolkit::WinUI::Animations
 {
+	namespace
+	{
+		winrt::fire_and_forget StartListConnectedAnimationAsync(
+			winrt::Microsoft::UI::Xaml::Controls::ListViewBase listView,
+			winrt::IInspectable parameter,
+			winrt::hstring elementName,
+			winrt::ConnectedAnimation animation)
+		{
+			try
+			{
+				co_await listView.TryStartConnectedAnimationAsync(animation, parameter, elementName);
+			}
+			catch (...)
+			{
+				animation.Cancel();
+			}
+		}
+	}
+
 	ConnectedAnimationHelper::ConnectedAnimationHelper(winrt::Frame const& frame)
 	{
 		if (!frame)
@@ -178,19 +197,13 @@ namespace winrt::XamlToolkit::WinUI::Animations
 
 								// give time to the UI thread to scroll the list
 								const auto dispatcherQueue = winrt::Microsoft::UI::Dispatching::DispatcherQueue::GetForCurrentThread();
-								dispatcherQueue.TryEnqueue([=]() -> winrt::fire_and_forget
+								dispatcherQueue.TryEnqueue([=]()
 								{
-									try
-									{
-										co_await listAnimProperty.ListViewBase.TryStartConnectedAnimationAsync(
-											connectedAnimation,
-											parameter,
-											listAnimProperty.ElementName);
-									}
-									catch (...)
-									{
-										connectedAnimation.Cancel();
-									}
+									StartListConnectedAnimationAsync(
+										listAnimProperty.ListViewBase,
+										parameter,
+										listAnimProperty.ElementName,
+										connectedAnimation);
 								});
 
 								animationHandled = true;

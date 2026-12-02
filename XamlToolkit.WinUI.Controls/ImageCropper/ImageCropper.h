@@ -270,14 +270,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb _lowerRightThumb{ nullptr };
 
 		// Selection area
-		float _startX;
-		float _startY;
-		float _endX;
-		float _endY;
+		float _startX{ 0.0f };
+		float _startY{ 0.0f };
+		float _endX{ 0.0f };
+		float _endY{ 0.0f };
 
-		winrt::Rect _currentCroppedRect;
-		winrt::Rect _restrictedCropRect;
-		winrt::Rect _restrictedSelectRect;
+		winrt::Rect _currentCroppedRect{};
+		winrt::Rect _restrictedCropRect{};
+		winrt::Rect _restrictedSelectRect{};
 		winrt::RectangleGeometry _outerGeometry;
 		winrt::Microsoft::UI::Xaml::Media::Geometry _innerGeometry{ nullptr };
 		winrt::Microsoft::UI::Xaml::Media::Geometry _overlayGeometry{ nullptr };

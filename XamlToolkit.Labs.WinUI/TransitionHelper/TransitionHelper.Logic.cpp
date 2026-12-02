@@ -281,16 +281,6 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		auto opacityKey = opacityKeyReference ? opacityKeyReference.Value() : DefaultOpacityTransitionProgressKey();
 		auto [sourceOpacityFactory, targetOpacityFactory] = AnimateOpacity(duration, opacityKey);
 
-		controller.AddAnimationGroupFor(source,
-										std::move(sourceTranslationFactory),
-										std::move(sourceScaleFactory),
-										std::move(sourceOpacityFactory));
-
-		controller.AddAnimationGroupFor(target,
-										std::move(targetTranslationFactory),
-										std::move(targetScaleFactory),
-										std::move(targetOpacityFactory));
-
 		if (!sourceCoordinated.empty() && targetRoot)
 		{
 			auto targetControlBounds = winrt::Rect{ 0, 0, static_cast<float>(targetRoot.ActualWidth()), static_cast<float>(targetRoot.ActualHeight()) };
@@ -393,6 +383,16 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				}
 			}
 		}
+
+		controller.AddAnimationGroupFor(source,
+										std::move(sourceTranslationFactory),
+										std::move(sourceScaleFactory),
+										std::move(sourceOpacityFactory));
+
+		controller.AddAnimationGroupFor(target,
+										std::move(targetTranslationFactory),
+										std::move(targetScaleFactory),
+										std::move(targetOpacityFactory));
 	}
 
 	winrt::IAsyncAction TransitionHelper::AnimateIndependentElements(
