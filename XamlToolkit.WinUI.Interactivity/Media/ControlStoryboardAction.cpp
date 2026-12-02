@@ -93,17 +93,17 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
             const auto currentState = storyboard.GetCurrentState();
             if (currentState == winrt::ClockState::Stopped)
             {
-                SetIsPaused(Storyboard(), false);
+                SetIsPaused(storyboard, false);
                 storyboard.Begin();
             }
-            else if (GetIsPaused(Storyboard()))
+            else if (GetIsPaused(storyboard))
             {
-                SetIsPaused(Storyboard(), false);
+                SetIsPaused(storyboard, false);
                 storyboard.Resume();
             }
             else
             {
-                SetIsPaused(Storyboard(), true);
+                SetIsPaused(storyboard, true);
                 storyboard.Pause();
             }
         }
