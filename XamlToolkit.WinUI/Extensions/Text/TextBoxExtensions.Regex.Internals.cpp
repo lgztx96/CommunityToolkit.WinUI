@@ -158,7 +158,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
                     {
                         int selectionStart = textBox.SelectionStart();
                         if (selectionStart != 0) selectionStart = selectionStart - 1;
-                        auto currentText = std::wstring(textBox.Text());
+                        auto currentText = std::wstring(text);
                         currentText.erase(selectionStart, 1);
                         textBox.Text(currentText);
                         textBox.SelectionStart(selectionStart);
