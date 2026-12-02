@@ -438,16 +438,18 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
         auto newValue = winrt::unbox_value<double>(e.NewValue());
         rangeSelector->RangeMinToStepFrequency();
+        const auto minimum = rangeSelector->Minimum();
+        const auto maximum = rangeSelector->Maximum();
 
         if (rangeSelector->_valuesAssigned)
         {
-            if (newValue < rangeSelector->Minimum())
+            if (newValue < minimum)
             {
-                rangeSelector->RangeStart(rangeSelector->Minimum());
+                rangeSelector->RangeStart(minimum);
             }
-            else if (newValue > rangeSelector->Maximum())
+            else if (newValue > maximum)
             {
-                rangeSelector->RangeStart(rangeSelector->Maximum());
+                rangeSelector->RangeStart(maximum);
             }
 
             rangeSelector->SyncActiveRectangle();
@@ -481,16 +483,18 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
         auto newValue = winrt::unbox_value<double>(e.NewValue());
         rangeSelector->RangeMaxToStepFrequency();
+        const auto minimum = rangeSelector->Minimum();
+        const auto maximum = rangeSelector->Maximum();
 
         if (rangeSelector->_valuesAssigned)
         {
-            if (newValue < rangeSelector->Minimum())
+            if (newValue < minimum)
             {
-                rangeSelector->RangeEnd(rangeSelector->Minimum());
+                rangeSelector->RangeEnd(minimum);
             }
-            else if (newValue > rangeSelector->Maximum())
+            else if (newValue > maximum)
             {
-                rangeSelector->RangeEnd(rangeSelector->Maximum());
+                rangeSelector->RangeEnd(maximum);
             }
 
             rangeSelector->SyncActiveRectangle();

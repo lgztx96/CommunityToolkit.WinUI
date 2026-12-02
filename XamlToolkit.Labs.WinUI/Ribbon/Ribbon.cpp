@@ -176,14 +176,17 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
             return;
         }
 
-        if (_scrollViewer.ExtentWidth() <= _scrollViewer.ViewportWidth())
+        const auto extentWidth = _scrollViewer.ExtentWidth();
+        const auto viewportWidth = _scrollViewer.ViewportWidth();
+        if (extentWidth <= viewportWidth)
         {
             winrt::VisualStateManager::GoToState(*this, NoButtonsStateTemplatePart, true);
             return;
         }
 
-        auto showDecrement = _scrollViewer.HorizontalOffset() >= 1;
-        auto showIncrement = _scrollViewer.ExtentWidth() - _scrollViewer.HorizontalOffset() - _scrollViewer.ViewportWidth() >= 1;
+        const auto horizontalOffset = _scrollViewer.HorizontalOffset();
+        auto showDecrement = horizontalOffset >= 1;
+        auto showIncrement = extentWidth - horizontalOffset - viewportWidth >= 1;
         if (showDecrement && showIncrement)
         {
             winrt::VisualStateManager::GoToState(*this, BothButtonsStateTemplatePart, true);

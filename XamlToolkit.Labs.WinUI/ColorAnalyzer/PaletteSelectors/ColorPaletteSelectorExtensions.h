@@ -19,13 +19,15 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
             winrt::IVector<winrt::Color> colors, uint32_t minCount, uint32_t index = 0)
         {
             // If we already have enough colors, do nothing.
-            if (colors.Size() >= minCount)
+            auto count = colors.Size();
+            if (count >= minCount)
                 return colors;
 
             auto nthColor = colors.GetAt(index);
-            while (colors.Size() < minCount)
+            while (count < minCount)
             {
                 colors.Append(nthColor);
+                ++count;
             }
 
             return colors;

@@ -50,18 +50,19 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	{
 		if (auto fe = dependencyObject.try_as<winrt::FrameworkElement>())
 		{
+			const auto newValue = args.NewValue();
 			if (!fe.IsLoaded() || fe.Parent() == nullptr)
 			{
 				AttachAdornerOnLoad(fe);
 			}
-			else if (auto adorner = args.NewValue().try_as<winrt::UIElement>())
+			else if (auto adorner = newValue.try_as<winrt::UIElement>())
 			{
 				if (auto layer = co_await GetAdornerLayerAsync(fe))
 				{
 					AttachAdorner(layer, fe, adorner);
 				}
 			}
-			else if (args.NewValue() == nullptr)
+			else if (newValue == nullptr)
 			{
 				if (auto oldAdorner = args.OldValue().try_as<winrt::UIElement>())
 				{

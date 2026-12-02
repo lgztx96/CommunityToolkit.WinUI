@@ -68,8 +68,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		for (const auto& child : elements)
 		{
 			child.Measure(availableSize);
-			_maxItemWidth = std::max<double>(_maxItemWidth, child.DesiredSize().Width);
-			_maxItemHeight = std::max<double>(_maxItemHeight, child.DesiredSize().Height);
+			const auto desiredSize = child.DesiredSize();
+			_maxItemWidth = std::max<double>(_maxItemWidth, desiredSize.Width);
+			_maxItemHeight = std::max<double>(_maxItemHeight, desiredSize.Height);
 			_visibleItemsCount++;
 		}
 

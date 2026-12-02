@@ -52,8 +52,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
     void ImplicitAnimationSet::OnVectorChanged(winrt::IObservableVector<DependencyObject> const& sender, winrt::IVectorChangedEventArgs const& event)
     {
-        if (event.CollectionChange() == winrt::CollectionChange::ItemInserted ||
-            event.CollectionChange() == winrt::CollectionChange::ItemChanged)
+        const auto collectionChange = event.CollectionChange();
+        if (collectionChange == winrt::CollectionChange::ItemInserted ||
+            collectionChange == winrt::CollectionChange::ItemChanged)
         {
             const auto timeline = AsImplicitTimeline(sender.GetAt(event.Index()));
             if (const auto it = _itemsEventTokens.find(timeline); it != _itemsEventTokens.end())

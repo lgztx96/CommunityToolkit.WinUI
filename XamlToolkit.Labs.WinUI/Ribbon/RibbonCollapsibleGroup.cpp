@@ -120,7 +120,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
     void RibbonCollapsibleGroup::OnFlyoutKeyUp([[maybe_unused]] winrt::IInspectable const& sender, winrt::KeyRoutedEventArgs const& e)
     {
-        if (e.Key() != winrt::VirtualKey::Enter && e.Key() != winrt::VirtualKey::Space)
+        const auto key = e.Key();
+        if (key != winrt::VirtualKey::Enter && key != winrt::VirtualKey::Space)
         {
             return;
         }

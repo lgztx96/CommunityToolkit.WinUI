@@ -241,12 +241,16 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	/// </summary>
 	void TokenizingTextBox::FocusPrimaryAutoSuggestBox()
 	{
-		if (auto items = Items(); items && items.Size() > 0)
+		if (auto items = Items())
 		{
-			if (auto container = ContainerFromIndex(items.Size() - 1)
-				.try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
+			const auto itemCount = items.Size();
+			if (itemCount > 0)
 			{
-				container.Focus(winrt::FocusState::Programmatic);
+				if (auto container = ContainerFromIndex(itemCount - 1)
+					.try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
+				{
+					container.Focus(winrt::FocusState::Programmatic);
+				}
 			}
 		}
 	}
@@ -585,8 +589,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::IAsyncAction TokenizingTextBox::AddTokenAsync(winrt::IInspectable data, std::optional<bool> atEnd)
 	{
+		const auto maximumTokens = MaximumTokens();
 		if (ReadLocalValue(MaximumTokensProperty()) != winrt::DependencyProperty::UnsetValue() 
-			&& (MaximumTokens() <= 0 || MaximumTokens() <= static_cast<int>(_innerItemsSource.ItemsSource().Size())))
+			&& (maximumTokens <= 0 || maximumTokens <= static_cast<int>(_innerItemsSource.ItemsSource().Size())))
 		{
 			// No tokens for you
 			co_return;
@@ -605,9 +610,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				co_return;
 			}
 
-			if (tiaea->Item())
+			const auto item = tiaea->Item();
+			if (item)
 			{
-				data = tiaea->Item(); // Transformed by event implementor
+				data = item; // Transformed by event implementor
 			}
 		}
 
@@ -761,7 +767,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			if (auto newMaxTokens = e.NewValue().try_as<int>())
 			{
 				auto ttbSelf = winrt::get_self<TokenizingTextBox>(ttb)->get_strong();
-				int tokenCount = static_cast<int>(ttbSelf->_innerItemsSource.ItemsSource().Size());
+				const auto itemsSource = ttbSelf->_innerItemsSource.ItemsSource();
+				int tokenCount = static_cast<int>(itemsSource.Size());
 				if (tokenCount > 0 && tokenCount > newMaxTokens.value())
 				{
 					int tokensToRemove = tokenCount - std::max<int>(*newMaxTokens, 0);
@@ -769,7 +776,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					// Start at the end, remove any extra tokens.
 					for (auto i = tokenCount; i > tokenCount - tokensToRemove; --i)
 					{
-						auto token = ttbSelf->_innerItemsSource.ItemsSource().GetAt(i - 1);
+						auto token = itemsSource.GetAt(i - 1);
 
 						if (token)
 						{

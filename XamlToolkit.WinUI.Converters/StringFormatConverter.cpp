@@ -36,7 +36,7 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 
         try
         {
-            return std::visit([&](auto const& formatValue) -> winrt::IInspectable
+            return std::visit([&](const auto& formatValue) -> winrt::IInspectable
             {
                 using T = std::decay_t<decltype(formatValue)>;
 

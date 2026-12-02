@@ -79,10 +79,13 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
                 throw winrt::hresult_invalid_argument(L"The target shadow cannot be animated at this time.");
             }
 
+            const auto delay = this->Delay();
+            const auto duration = this->Duration();
+
             auto keyFrameBuilder = NormalizedKeyFrameAnimationBuilderComposition<parsed_value_type>(
                 explicitTarget,
-                this->Delay() ? this->Delay().Value() : delayHint.value_or(AnimationExtensions::DefaultDelay()),
-                this->Duration() ? this->Duration().Value() : durationHint.value_or(AnimationExtensions::DefaultDuration()),
+                delay ? delay.Value() : delayHint.value_or(AnimationExtensions::DefaultDelay()),
+                duration ? duration.Value() : durationHint.value_or(AnimationExtensions::DefaultDuration()),
                 this->Repeat(),
                 this->DelayBehavior());
 

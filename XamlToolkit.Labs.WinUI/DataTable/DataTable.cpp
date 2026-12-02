@@ -101,6 +101,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         {
             auto columnImpl = winrt::get_self<implementation::DataColumn>(column);
             auto currentWidth = columnImpl->CurrentWidth();
+            bool isAuto = false;
 
             if (winrt::GridLengthHelper::GetIsStar(currentWidth))
             {
@@ -129,15 +130,20 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
                 // Avoid negative values when columns don't fit `availableSize`. Otherwise the `Size` constructor will throw.
                 column.Measure(winrt::Size(std::max<float>(static_cast<float>(availableSize.Width - fixedWidth - autoSized), 0), availableSize.Height));
+                isAuto = true;
+            }
 
+            const auto columnDesiredSize = column.DesiredSize();
+            if (isAuto)
+            {
                 // Keep track of already 'allotted' space, use either the maximum child size (if we know it) or the header content
-                auto width = std::max<double>(column.DesiredSize().Width, columnImpl->MaxChildDesiredWidth);
+                auto width = std::max<double>(columnDesiredSize.Width, columnImpl->MaxChildDesiredWidth);
 
                 autoSized += width;
                 desiredWidth += width;
             }
 
-            maxHeight = std::max<double>(maxHeight, column.DesiredSize().Height);
+            maxHeight = std::max<double>(maxHeight, columnDesiredSize.Height);
         }
 
         if (proportionalUnits > 0)

@@ -21,15 +21,20 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         {
             if (auto item = context.GetItemAt(i).try_as<ICanvasLayoutItem>())
             {
+                const auto left = item.Left();
+                const auto top = item.Top();
+                const auto width = item.Width();
+                const auto height = item.Height();
+
                 // See if this item pushes our maximum boundary
-                maxWidth = std::max<int>(item.Left() + item.Width(), maxWidth);
-                maxHeight = std::max<int>(item.Top() + item.Height(), maxHeight);
+                maxWidth = std::max<int>(left + width, maxWidth);
+                maxHeight = std::max<int>(top + height, maxHeight);
 
                 // Calculate if this item is in our current viewport
-                float itemLeft = static_cast<float>(item.Left());
-                float itemTop = static_cast<float>(item.Top());
-                float itemWidth = static_cast<float>(item.Width());
-                float itemHeight = static_cast<float>(item.Height());
+                float itemLeft = static_cast<float>(left);
+                float itemTop = static_cast<float>(top);
+                float itemWidth = static_cast<float>(width);
+                float itemHeight = static_cast<float>(height);
 
                 winrt::Rect rect(itemLeft, itemTop, itemWidth, itemHeight);
                 rect = winrt::RectHelper::Intersect(rect, realizationRect);
@@ -38,20 +43,21 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
                 bool nowInView = rect.Width > 0 || rect.Height > 0;
 
                 // If it wasn't visible and now is, realize the container
-                if (nowInView && !item.IsInView())
+                const auto wasInView = item.IsInView();
+                if (nowInView && !wasInView)
                 {
                     auto element = context.GetOrCreateElementAt(i);
                     element.Measure(winrt::Size(itemWidth, itemHeight));
                 }
                 // If it was visible, but now isn't recycle the container
-                else if (!nowInView && item.IsInView())
+                else if (!nowInView && wasInView)
                 {
                     auto element = context.GetOrCreateElementAt(i);
                     context.RecycleElement(element);
                 }
 
                 // Update our current visibility
-                item.IsInView(rect.Width > 0 || rect.Height > 0);
+                item.IsInView(nowInView);
             }
         }
 

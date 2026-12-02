@@ -142,9 +142,10 @@ namespace winrt::XamlToolkit::WinUI::Animations
                 if (auto strongFrame = weakFrame.get())
                 {
                     auto forwardStack = strongFrame.ForwardStack();
-                    if (forwardStack.Size() > 0)
+                    const auto forwardStackSize = forwardStack.Size();
+                    if (forwardStackSize > 0)
                     {
-                        parameter = forwardStack.GetAt(forwardStack.Size() - 1).Parameter();
+                        parameter = forwardStack.GetAt(forwardStackSize - 1).Parameter();
                     }
                 }
             }

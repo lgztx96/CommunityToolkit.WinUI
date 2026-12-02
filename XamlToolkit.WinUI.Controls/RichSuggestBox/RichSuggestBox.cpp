@@ -326,30 +326,31 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			co_return;
 		}
 
+		const auto itemCount = itemsList.Size();
 		auto key = args.Key();
 		switch (key)
 		{
 		case winrt::VirtualKey::Up:
-			if (itemsList.Size() == 1)
+			if (itemCount == 1)
 			{
 				args.Handled(true);
 				UpdateSuggestionsListSelectedItem(1);
 				break;
 			}
 			args.Handled(true);
-			_suggestionChoice = _suggestionChoice <= 0 ? itemsList.Size() : _suggestionChoice - 1;
+			_suggestionChoice = _suggestionChoice <= 0 ? itemCount : _suggestionChoice - 1;
 			UpdateSuggestionsListSelectedItem(_suggestionChoice);
 			break;
 
 		case winrt::VirtualKey::Down:
-			if (itemsList.Size() == 1)
+			if (itemCount == 1)
 			{
 				args.Handled(true);
 				UpdateSuggestionsListSelectedItem(1);
 				break;
 			}
 			args.Handled(true);
-			_suggestionChoice = _suggestionChoice >= static_cast<int>(itemsList.Size()) ? 0 : _suggestionChoice + 1;
+			_suggestionChoice = _suggestionChoice >= static_cast<int>(itemCount) ? 0 : _suggestionChoice + 1;
 			UpdateSuggestionsListSelectedItem(_suggestionChoice);
 			break;
 

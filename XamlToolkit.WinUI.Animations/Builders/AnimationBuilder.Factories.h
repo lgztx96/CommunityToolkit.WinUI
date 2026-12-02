@@ -37,7 +37,8 @@ namespace winrt::XamlToolkit::WinUI::Animations
 
             CompositionAnimation GetAnimation(CompositionObject const& targetHint, CompositionObject& target) override
             {
-                auto easing = CompositorExtensions::TryCreateEasingFunction(targetHint.Compositor(), easingType, easingMode);
+                const auto compositor = targetHint.Compositor();
+                const auto easing = CompositorExtensions::TryCreateEasingFunction(compositor, easingType, easingMode);
                 AnimationIterationBehavior iterationBehavior;
                 int iterationCount;
                 RepeatOptionHelper::ToBehaviorAndCount(repeat, iterationBehavior, iterationCount);
@@ -47,13 +48,13 @@ namespace winrt::XamlToolkit::WinUI::Animations
                 if constexpr (std::is_same_v<T, bool>)
                 {
                     return CompositorExtensions::CreateBooleanKeyFrameAnimation(
-                        targetHint.Compositor(), property, to, from, delay, duration,
+                        compositor, property, to, from, delay, duration,
                         AnimationExtensions::DefaultDelayBehavior(), AnimationDirection::Normal, iterationBehavior, iterationCount);
                 }
                 else if constexpr (std::is_same_v<T, float>)
                 {
                     return CompositorExtensions::CreateScalarKeyFrameAnimation(
-                        targetHint.Compositor(), property, to, from, delay, duration, easing,
+                        compositor, property, to, from, delay, duration, easing,
                         AnimationExtensions::DefaultDelayBehavior(), AnimationDirection::Normal, iterationBehavior, iterationCount);
                 }
                 else if constexpr (std::is_same_v<T, double>)
@@ -61,37 +62,37 @@ namespace winrt::XamlToolkit::WinUI::Animations
                     std::optional<float> fromValue = from ? std::optional<float>(static_cast<float>(from.value())) : std::nullopt;
 
                     return CompositorExtensions::CreateScalarKeyFrameAnimation(
-                        targetHint.Compositor(), property, static_cast<float>(to), fromValue, delay, duration, easing,
+                        compositor, property, static_cast<float>(to), fromValue, delay, duration, easing,
                         AnimationExtensions::DefaultDelayBehavior(), AnimationDirection::Normal, iterationBehavior, iterationCount);
                 }
                 else if constexpr (std::is_same_v<T, winrt::Windows::Foundation::Numerics::float2>)
                 {
                     return CompositorExtensions::CreateVector2KeyFrameAnimation(
-                        targetHint.Compositor(), property, to, from, delay, duration, easing,
+                        compositor, property, to, from, delay, duration, easing,
                         AnimationExtensions::DefaultDelayBehavior(), AnimationDirection::Normal, iterationBehavior, iterationCount);
                 }
                 else if constexpr (std::is_same_v<T, winrt::Windows::Foundation::Numerics::float3>)
                 {
                     return CompositorExtensions::CreateVector3KeyFrameAnimation(
-                        targetHint.Compositor(), property, to, from, delay, duration, easing,
+                        compositor, property, to, from, delay, duration, easing,
                         AnimationExtensions::DefaultDelayBehavior(), AnimationDirection::Normal, iterationBehavior, iterationCount);
                 }
                 else if constexpr (std::is_same_v<T, winrt::Windows::Foundation::Numerics::float4>)
                 {
                     return CompositorExtensions::CreateVector4KeyFrameAnimation(
-                        targetHint.Compositor(), property, to, from, delay, duration, easing,
+                        compositor, property, to, from, delay, duration, easing,
                         AnimationExtensions::DefaultDelayBehavior(), AnimationDirection::Normal, iterationBehavior, iterationCount);
                 }
                 else if constexpr (std::is_same_v<T, winrt::Windows::UI::Color>)
                 {
                     return CompositorExtensions::CreateColorKeyFrameAnimation(
-                        targetHint.Compositor(), property, to, from, delay, duration, easing,
+                        compositor, property, to, from, delay, duration, easing,
                         AnimationExtensions::DefaultDelayBehavior(), AnimationDirection::Normal, iterationBehavior, iterationCount);
                 }
                 else if constexpr (std::is_same_v<T, winrt::Windows::Foundation::Numerics::quaternion>)
                 {
                     return CompositorExtensions::CreateQuaternionKeyFrameAnimation(
-                        targetHint.Compositor(), property, to, from, delay, duration, easing,
+                        compositor, property, to, from, delay, duration, easing,
                         AnimationExtensions::DefaultDelayBehavior(), AnimationDirection::Normal, iterationBehavior, iterationCount);
                 }
                 else
@@ -164,15 +165,16 @@ namespace winrt::XamlToolkit::WinUI::Animations
             CompositionAnimation GetAnimation(CompositionObject const& targetHint, CompositionObject& target) override
             {
                 auto visual = targetHint.as<Visual>();
+                const auto compositor = visual.Compositor();
                 auto clip = visual.Clip().try_as<InsetClip>();
 
                 if (!clip)
                 {
-                    clip = visual.Compositor().CreateInsetClip();
+                    clip = compositor.CreateInsetClip();
                     visual.Clip(clip);
                 }
 
-                auto easing = CompositorExtensions::TryCreateEasingFunction(clip.Compositor(), easingType, easingMode);
+                auto easing = CompositorExtensions::TryCreateEasingFunction(compositor, easingType, easingMode);
 
                 AnimationIterationBehavior iterationBehavior;
                 int iterationCount;
@@ -181,7 +183,7 @@ namespace winrt::XamlToolkit::WinUI::Animations
                 target = clip;
 
                 return CompositorExtensions::CreateScalarKeyFrameAnimation(
-                    clip.Compositor(), property, to, from, delay, duration, easing,
+                    compositor, property, to, from, delay, duration, easing,
                     AnimationExtensions::DefaultDelayBehavior(), AnimationDirection::Normal, iterationBehavior, iterationCount);
             }
 

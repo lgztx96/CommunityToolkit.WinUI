@@ -117,9 +117,10 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
             else
             {
                 // Verify selected group is part of existing FrameSourceGroups
+                const auto groupId = _group.Id();
                 for (const auto& group : _frameSourceGroups)
                 {
-                    if (group.Id() == _group.Id())
+                    if (group.Id() == groupId)
                     {
                         _group = group;
                         break;
@@ -188,7 +189,8 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
         {
             co_await _mediaCapture.InitializeAsync(settings);
 
-            for (const auto& kvp : _mediaCapture.FrameSources())
+            const auto frameSources = _mediaCapture.FrameSources();
+            for (const auto& kvp : frameSources)
             {
                 const auto& value = kvp.Value();
                 const auto& info = value.Info();
@@ -202,7 +204,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 
             if (_previewFrameSource == nullptr)
             {
-                for (const auto& kvp : _mediaCapture.FrameSources())
+                for (const auto& kvp : frameSources)
                 {
                     const auto& value = kvp.Value();
                     const auto& info = value.Info();

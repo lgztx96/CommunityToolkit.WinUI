@@ -55,14 +55,17 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
                 throw winrt::hresult_invalid_argument(L"Target property cannot be null");
             }
 
+            const auto delay = this->Delay();
+            const auto duration = this->Duration();
+
             return builder.NormalizedKeyFrames<parsed_value_type>(
                 explicitTarget,
                 [this, easingTypeHint, easingModeHint](Animations::INormalizedKeyFrameAnimationBuilder<parsed_value_type>& keyFrameBuilder)
                 {
                     this->AnimationBase<TTraits>::AppendToBuilder(keyFrameBuilder, easingTypeHint, easingModeHint);
                 },
-                this->Delay() ? this->Delay().Value() : delayHint,
-                this->Duration() ? this->Duration().Value() : durationHint,
+                delay ? delay.Value() : delayHint,
+                duration ? duration.Value() : durationHint,
                 this->Repeat(),
                 this->DelayBehavior(),
                 Layer());

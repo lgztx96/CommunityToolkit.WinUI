@@ -131,8 +131,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
             // NOTE: This check could be made O(log(n)) by tracking the thumbs positions in a sorted list and running a binary search
             _placeholderThumb.IsEnabled(!IsPointerOverThumb(posX));
 
-            auto thumbPosition = posX - _placeholderThumb.ActualWidth() / 2;
-            thumbPosition = std::clamp(thumbPosition, 0.0, _containerCanvas.ActualWidth() - _placeholderThumb.ActualWidth());
+            const auto placeholderWidth = _placeholderThumb.ActualWidth();
+            auto thumbPosition = posX - placeholderWidth / 2;
+            thumbPosition = std::clamp(thumbPosition, 0.0, _containerCanvas.ActualWidth() - placeholderWidth);
             winrt::Canvas::SetLeft(_placeholderThumb, thumbPosition);
         }
         else
@@ -203,7 +204,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
                 continue;
 
             auto thumbPos = winrt::Canvas::GetLeft(thumb);
-            if (position > thumbPos - thumb.ActualWidth() && position < thumbPos + (thumb.ActualWidth() * 2))
+            const auto thumbWidth = thumb.ActualWidth();
+            if (position > thumbPos - thumbWidth && position < thumbPos + (thumbWidth * 2))
                 return true;
         }
 

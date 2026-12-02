@@ -121,12 +121,13 @@ namespace winrt::XamlToolkit::WinUI::Media::Extensions
             target.StopAnimation(property);
 
             // Setup the animation to run
-            auto animation = target.Compositor().CreateVector4KeyFrameAnimation();
+            const auto compositor = target.Compositor();
+            auto animation = compositor.CreateVector4KeyFrameAnimation();
             animation.InsertKeyFrame(1.0f, value);
             animation.Duration(duration);
 
             // Get the batch and start the animations
-            auto batch = target.Compositor().CreateScopedBatch(winrt::CompositionBatchTypes::Animation);
+            auto batch = compositor.CreateScopedBatch(winrt::CompositionBatchTypes::Animation);
 
             wil::shared_event completionEvent(wil::EventOptions::ManualReset);
 

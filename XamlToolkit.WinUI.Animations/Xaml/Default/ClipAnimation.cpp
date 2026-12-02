@@ -23,13 +23,18 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
         std::optional<Thickness> from = From();
 
+        const auto delay = Delay();
+        const auto duration = Duration();
+        const auto easingType = EasingType();
+        const auto easingMode = EasingMode();
+
         return builder.Clip(
             to.Value(),
             from,
-            Delay() ? Delay().Value() : delayHint,
-            Duration() ? Duration().Value() : durationHint,
+            delay ? delay.Value() : delayHint,
+            duration ? duration.Value() : durationHint,
             Repeat(),
-            EasingType() ? EasingType().Value() : easingTypeHint.value_or(Animations::AnimationExtensions::DefaultEasingType()),
-            EasingMode() ? EasingMode().Value() : easingModeHint.value_or(Animations::AnimationExtensions::DefaultEasingMode()));
+            easingType ? easingType.Value() : easingTypeHint.value_or(Animations::AnimationExtensions::DefaultEasingType()),
+            easingMode ? easingMode.Value() : easingModeHint.value_or(Animations::AnimationExtensions::DefaultEasingMode()));
     }
 }

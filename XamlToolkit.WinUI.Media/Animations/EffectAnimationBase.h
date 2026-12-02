@@ -161,19 +161,23 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
                     L"built-in effects, make sure that the PipelineEffect.IsAnimatable property is set to true.");
             }
 
+            const auto delay = self.Delay();
+            const auto duration = self.Duration();
+
             auto keyFrameBuilder = NormalizedKeyFrameAnimationBuilderComposition<parsed_value_type>(
                 explicitTarget,
-                self.Delay() ? self.Delay().Value() : delayHint.value_or(AnimationExtensions::DefaultDelay()),
-                self.Duration() ? self.Duration().Value() : durationHint.value_or(AnimationExtensions::DefaultDuration()),
+                delay ? delay.Value() : delayHint.value_or(AnimationExtensions::DefaultDelay()),
+                duration ? duration.Value() : durationHint.value_or(AnimationExtensions::DefaultDuration()),
                 self.Repeat(),
                 self.DelayBehavior());
 
             self.EffectAnimationBase<TTraits>::AppendToBuilder(keyFrameBuilder, easingTypeHint, easingModeHint);
 
+            const auto brush = target.Brush();
             winrt::CompositionObject compositionTarget{ nullptr };
-            winrt::CompositionAnimation animation = keyFrameBuilder.GetAnimation(target.Brush(), compositionTarget);
+            winrt::CompositionAnimation animation = keyFrameBuilder.GetAnimation(brush, compositionTarget);
 
-            return builder.ExternalAnimation(target.Brush(), animation);
+            return builder.ExternalAnimation(brush, animation);
         }
 
     protected:

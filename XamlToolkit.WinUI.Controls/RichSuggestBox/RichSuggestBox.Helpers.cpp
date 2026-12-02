@@ -77,7 +77,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		// Get bounds of element from root of tree
 		auto point = UIElementExtensions::CoordinatesFrom(element, nullptr);
-		auto elementBounds = winrt::Rect(point.X, point.Y, static_cast<float>(element.ActualWidth()), static_cast<float>(element.ActualHeight()));
+		const auto elementHeight = element.ActualHeight();
+		auto elementBounds = winrt::Rect(point.X, point.Y, static_cast<float>(element.ActualWidth()), static_cast<float>(elementHeight));
 
 		// Apply offset
 		elementBounds.X += static_cast<float>(offsetX);
@@ -91,7 +92,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		elementBounds = winrt::RectHelper::Intersect(elementBounds, windowBounds);
 
 		// See if we are still fully visible within the Window
-		return elementBounds.Height >= element.ActualHeight();
+		return elementBounds.Height >= elementHeight;
 	}
 
 	winrt::hstring RichSuggestBox::EnforcePrefixesRequirements(winrt::hstring const& value)
@@ -161,8 +162,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 				linkRange.Collapse(false);
 				linkRange.Expand(winrt::TextRangeUnit::Link);
-				hasAdjacentToken = !linkRange.Link().empty() && linkRange.StartPosition() != previousStart;
-				previousStart = linkRange.StartPosition();
+				const auto currentStart = linkRange.StartPosition();
+				hasAdjacentToken = !linkRange.Link().empty() && currentStart != previousStart;
+				previousStart = currentStart;
 			}
 
 			nextIndex = range.GetIndex(winrt::TextRangeUnit::Link);

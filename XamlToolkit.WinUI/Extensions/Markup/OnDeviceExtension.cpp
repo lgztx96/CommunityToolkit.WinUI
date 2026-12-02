@@ -13,23 +13,28 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
         if (deviceFamily == L"Windows.Desktop")
         {
-            return Desktop() ? Desktop() : Default();
+            const auto desktop = Desktop();
+            return desktop ? desktop : Default();
         }
         else if (deviceFamily == L"Windows.Holographic")
         {
-            return Holographic() ? Holographic() : Default();
+            const auto holographic = Holographic();
+            return holographic ? holographic : Default();
         }
         else if (deviceFamily == L"Windows.IoT")
         {
-            return IoT() ? IoT() : Default();
+            const auto ioT = IoT();
+            return ioT ? ioT : Default();
         }
         else if (deviceFamily == L"Windows.Team")
         {
-            return Team() ? Team() : Default();
+            const auto team = Team();
+            return team ? team : Default();
         }
         else if (deviceFamily == L"Windows.Xbox")
         {
-            return Xbox() ? Xbox() : Default();
+            const auto xbox = Xbox();
+            return xbox ? xbox : Default();
         }
 
         return Default();

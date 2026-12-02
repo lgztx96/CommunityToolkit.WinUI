@@ -85,9 +85,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		auto itemSpacing = ItemSpacing();
 		auto itemStretch = ItemsStretch();
 		auto realJustification = RealJustification();
+		const auto orientation = Orientation();
 
         // Define XY/UV coordinate variables
-        UVCoord uvAvailableSize(availableSize.Width, availableSize.Height, Orientation());
+        UVCoord uvAvailableSize(availableSize.Width, availableSize.Height, orientation);
+        const auto availableU = uvAvailableSize.U();
+        const auto availableV = uvAvailableSize.V();
 
         RowSpec currentRowSpec;
 
@@ -113,12 +116,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         {
             // Measure the child's desired size and get layout
             child.Measure(availableSize);
-            UVCoord uvDesiredSize(child.DesiredSize(), Orientation());
+            UVCoord uvDesiredSize(child.DesiredSize(), orientation);
             auto layoutLength = GetLayoutLength(child);
 
             // Attempt to add the child to the current row/column
             RowSpec spec(layoutLength, uvDesiredSize);
-            if (!currentRowSpec.TryAdd(spec, itemSpacing, uvAvailableSize.U(), itemStretch, realJustification))
+            if (!currentRowSpec.TryAdd(spec, itemSpacing, availableU, itemStretch, realJustification))
             {
                 // Could not add to current row/column
                 // Start a new row/column
@@ -134,9 +137,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         _longestRowSize = std::max<double>(_longestRowSize, currentRowSpec.Measure(itemSpacing, itemStretch, realJustification));
 
         // Calculate final desired size
-        UVCoord uvSize(0, 0, Orientation());
+        UVCoord uvSize(0, 0, orientation);
         
-        uvSize.U(IsMainAxisStretch(uvAvailableSize.U()) ? uvAvailableSize.U() : _longestRowSize);
+        uvSize.U(IsMainAxisStretch(availableU) ? availableU : _longestRowSize);
         double vTotal = 0.0;
 
         for (const auto& rs : _rowSpecs)
@@ -153,8 +156,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         uvSize.V(vTotal);
         
         // Clamp to available size and return
-        uvSize.U(std::min<double>(uvSize.U(), uvAvailableSize.U()));
-        uvSize.V(std::min<double>(uvSize.V(), uvAvailableSize.V()));
+        uvSize.U(std::min<double>(uvSize.U(), availableU));
+        uvSize.V(std::min<double>(uvSize.V(), availableV));
         return uvSize.ToSize();
     }
 
@@ -218,13 +221,15 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		auto itemSpacing = ItemSpacing();
 		auto realJustification = RealJustification();
 		auto justifiedSpacing = JustifiedSpacing();
+		const auto finalU = uvFinalSize.U();
+		const auto itemsStretch = ItemsStretch();
         auto spacingTotalSize = GetTotalSpacing(row.ItemsCount, itemSpacing, realJustification);
-        auto remainingSpace = uvFinalSize.U() - row.ReservedSpace - spacingTotalSize;
+        auto remainingSpace = finalU - row.ReservedSpace - spacingTotalSize;
         auto portionSize = row.MinPortionSize;
 
         // Determine if the desired alignment is stretched.
         // Or if fixed row lengths are in use.
-        bool stretch = IsMainAxisStretch(uvFinalSize.U()) || justifiedSpacing;
+        bool stretch = IsMainAxisStretch(finalU) || justifiedSpacing;
 
         // Calculate portion size if stretching
         // Same logic applies for matching row lengths, since the size was determined during measure
@@ -238,12 +243,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
         // Set a flag for if the row is being forced to stretch
         // Also declare a variable for the effective items spacing. This will be adjusted if needed for justification.
-        bool forceStretch = justifiedSpacing && row.PortionsSum == 0 && ItemsStretch() != WrapPanelItemsStretch::None;
+        bool forceStretch = justifiedSpacing && row.PortionsSum == 0 && itemsStretch != WrapPanelItemsStretch::None;
 
         // Setup portionSize for forced stretching
         if (forceStretch)
         {
-            switch (ItemsStretch())
+            switch (itemsStretch)
             {
                 // The first child's size will be overridden to 1*
                 // Change portion size to fill remaining space plus its original size
@@ -260,13 +265,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
                 // All children's sizes will be overridden to 1*
                 // Change portion size to evenly distribute remaining space
             case WrapPanelItemsStretch::Equal:
-                portionSize = (uvFinalSize.U() - spacingTotalSize) / row.ItemsCount;
+                portionSize = (finalU - spacingTotalSize) / row.ItemsCount;
                 break;
 
                 // All children's sizes will be overridden to star sizes proportional to their original size
                 // Change portion size to distribute remaining space proportionally
             case WrapPanelItemsStretch::Proportional:
-                portionSize = (uvFinalSize.U() - spacingTotalSize) / row.ReservedSpace;
+                portionSize = (finalU - spacingTotalSize) / row.ReservedSpace;
                 break;
 
                 // Default case (should not be hit)
@@ -301,7 +306,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         }
 
         // Adjust the starting position
-        auto rowSize = row.Measure(itemSpacing, ItemsStretch(), realJustification);
+        auto rowSize = row.Measure(itemSpacing, itemsStretch, realJustification);
         switch (realJustification)
         {
         case WrapPanelItemsJustification::SpaceAround:
@@ -364,7 +369,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
     {
         // Get layout and desired size
         auto layoutLength = GetLayoutLength(child);
-        UVCoord uvDesiredSize(child.DesiredSize(), Orientation());
+        const auto orientation = Orientation();
+        UVCoord uvDesiredSize(child.DesiredSize(), orientation);
+        const auto desiredU = uvDesiredSize.U();
 
         // Override the layout based on the forced stretch method if necessary
         if (forceStretch)
@@ -410,7 +417,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         switch (layoutLength.GridUnitType)
         {
         case winrt::GridUnitType::Auto:
-            uSize = uvDesiredSize.U();
+            uSize = desiredU;
             break;
 
         case winrt::GridUnitType::Pixel:
@@ -422,12 +429,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
             break;
 
         default:
-            uSize = uvDesiredSize.U();
+            uSize = desiredU;
             break;
         }
 
         // Return the final size
-        UVCoord value(0, 0, Orientation());
+        UVCoord value(0, 0, orientation);
         value.U(uSize);
         value.V(row.MaxOffAxisSize);
         return value;

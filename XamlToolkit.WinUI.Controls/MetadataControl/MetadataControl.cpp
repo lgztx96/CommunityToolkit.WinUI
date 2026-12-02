@@ -174,7 +174,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 
 			winrt::Run run;
-			run.Text(unit.Label());
+			const auto unitLabel = unit.Label();
+			run.Text(unitLabel);
 			unitToAppend = run;
 
 			if (unit.Command())
@@ -201,7 +202,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 
 			const auto accessibleLabel = unit.AccessibleLabel();
-			const auto unitAccessibleLabel = !accessibleLabel.empty() ? accessibleLabel : unit.Label();
+			const auto unitAccessibleLabel = !accessibleLabel.empty() ? accessibleLabel : unitLabel;
 			winrt::AutomationProperties::SetName(unitToAppend, unitAccessibleLabel);
 			accessibleString.append(unitAccessibleLabel);
 
