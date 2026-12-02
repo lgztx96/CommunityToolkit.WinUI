@@ -95,7 +95,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		for (auto index = 0; index < static_cast<int32_t>(childrenCount); ++index)
 		{
-			auto child = children[index];
+			const auto& child = children[index];
 			if (child.Visibility() == winrt::Visibility::Collapsed)
 				continue;
 			auto dock = winrt::unbox_value<winrt::Dock>(child.GetValue(DockProperty()));
@@ -141,7 +141,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (lastChildFill && childrenSize > 0)
 		{
-			auto child = children[childrenSize - 1];
+			const auto& child = children[childrenSize - 1];
 			child.Arrange(winrt::Rect(currentBounds.X, currentBounds.Y, currentBounds.Width, currentBounds.Height));
 		}
 
@@ -166,7 +166,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		for (auto index = 0; index < static_cast<int32_t>(childrenCount); ++index)
 		{
-			auto child = children[index];
+			const auto& child = children[index];
 			auto childConstraint = winrt::Size(
 				std::max<float>(0, availableSize.Width - static_cast<float>(accumulatedWidth)),
 				std::max<float>(0, availableSize.Height - static_cast<float>(accumulatedHeight)));
@@ -204,7 +204,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (lastChildFill && childrenSize > 0)
 		{
-			auto child = children[childrenSize - 1];
+			const auto& child = children[childrenSize - 1];
 			auto childConstraint = winrt::Size(
 				std::max<float>(0, availableSize.Width - static_cast<float>(accumulatedWidth)),
 				std::max<float>(0, availableSize.Height - static_cast<float>(accumulatedHeight)));

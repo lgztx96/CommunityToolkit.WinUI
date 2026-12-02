@@ -130,7 +130,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 
 		uint32_t newIndex = (currentIndex < static_cast<int>(groupCount) - 1) ? currentIndex + 1 : 0;
-		const auto group = groups[newIndex];
+		const auto& group = groups[newIndex];
 		_frameSourceGroupButton.IsEnabled(false);
 		CameraHelper.FrameSourceGroup(group);
 		co_await InitializeAsync();

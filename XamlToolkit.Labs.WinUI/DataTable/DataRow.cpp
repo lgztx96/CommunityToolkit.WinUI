@@ -101,7 +101,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			// If we don't have a grid, just measure first child to get row height and take available space
 			if (_parentPanel == nullptr)
 			{
-				auto first = children[0];
+				const auto& first = children[0];
 				first.Measure(availableSize);
 				return winrt::Size(availableSize.Width, first.DesiredSize().Height);
 			}
@@ -113,7 +113,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				const auto parentTableChildren = wil::to_vector(_parentTable.Children());
 				for (uint32_t i = 0; i < childCount; i++)
 				{
-					auto childElement = children[i];
+					const auto& childElement = children[i];
 					auto dataColumn = parentTableChildren[i].try_as<winrt::XamlToolkit::Labs::WinUI::DataColumn>();
 
 					if (dataColumn == nullptr) continue;
@@ -176,8 +176,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				const auto columnDefinitions = wil::to_vector(grid.ColumnDefinitions());
 				for (uint32_t i = 0; i < childCount; i++)
 				{
-					auto childElement = children[i];
-					auto colDef = columnDefinitions[i];
+					const auto& childElement = children[i];
+					const auto& colDef = columnDefinitions[i];
 					if (colDef.Width().GridUnitType == winrt::GridUnitType::Pixel)
 					{
 						childElement.Measure(winrt::Size(static_cast<float>(colDef.Width().Value), availableSize.Height));
