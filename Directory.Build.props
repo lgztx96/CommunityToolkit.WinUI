@@ -11,6 +11,12 @@
 	<ItemDefinitionGroup>
 		<ClCompile>
 			<LanguageStandard>stdcpp23</LanguageStandard>
+			<AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)wil\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
 		</ClCompile>
 	</ItemDefinitionGroup>
+
+	<ItemGroup>
+		<Natvis Include="$(MSBuildThisFileDirectory)wil\natvis\wil.natvis" />
+		<Natvis Include="$(MSBuildThisFileDirectory)wil\natvis\wil.natstepfilter" />
+	</ItemGroup>
 </Project>
