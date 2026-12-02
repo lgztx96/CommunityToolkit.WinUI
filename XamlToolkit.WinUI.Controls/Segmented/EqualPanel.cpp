@@ -61,7 +61,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		_maxItemWidth = 0;
 		_maxItemHeight = 0;
 
-		auto elements = Children()
+		auto children = wil::to_vector(Children());
+		auto elements = children
 			| std::ranges::views::filter([](auto&& e) { return e.Visibility() == winrt::Visibility::Visible; });
 		_visibleItemsCount = 0;
 
@@ -146,7 +147,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_maxItemWidth = (finalSize.Width - (spacing * (_visibleItemsCount - 1))) / _visibleItemsCount;
 		}
 
-		auto elements = Children()
+		auto children = wil::to_vector(Children());
+		auto elements = children
 			| std::ranges::views::filter([](auto&& e) { return e.Visibility() == winrt::Visibility::Visible; });
 		for (const auto& child : elements)
 		{

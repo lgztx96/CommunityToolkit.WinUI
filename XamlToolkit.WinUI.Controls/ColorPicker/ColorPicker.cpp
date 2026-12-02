@@ -1094,7 +1094,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				selectedElement && selectedElement.Visibility() == winrt::Visibility::Collapsed)
 			{
 				// Select the first visible item instead
-				for (const auto& item : items)
+				for (const auto& item : wil::to_vector(items))
 				{
 					if (const auto element = item.try_as<winrt::UIElement>(); 
 						element && element.Visibility() == winrt::Visibility::Visible)

@@ -75,7 +75,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
             auto spriteVisual = visual.as<winrt::SpriteVisual>();
 
-            for (const auto& effect : Effects())
+            for (const auto& effect : wil::batched_range(Effects()))
             {
                 effect.NotifyCompositionBrushInUse(spriteVisual.Brush());
             }
@@ -90,7 +90,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
         {
             auto builder = Source() ? Source() : Pipelines::PipelineBuilder::FromBackdrop();
 
-            for (const auto& effect : Effects())
+            for (const auto& effect : wil::batched_range(Effects()))
             {
                 builder = effect.AppendToBuilder(builder);
             }

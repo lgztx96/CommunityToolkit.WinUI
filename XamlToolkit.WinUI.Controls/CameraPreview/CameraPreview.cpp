@@ -116,12 +116,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	winrt::IAsyncAction CameraPreview::FrameSourceGroupButton_ClickAsync(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e)
 	{
 		const auto oldGroup = CameraHelper.FrameSourceGroup();
-		const auto groupCount = _frameSourceGroups.Size();
+		const auto groups = wil::to_vector(_frameSourceGroups);
+		const auto groupCount = groups.size();
 		int currentIndex = 0;
 
 		for (uint32_t i = 0; i < groupCount; ++i)
 		{
-			if (_frameSourceGroups.GetAt(i).Id() == oldGroup.Id())
+			if (groups[i].Id() == oldGroup.Id())
 			{
 				currentIndex = i;
 				break;
@@ -129,7 +130,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 
 		uint32_t newIndex = (currentIndex < static_cast<int>(groupCount) - 1) ? currentIndex + 1 : 0;
-		const auto group = _frameSourceGroups.GetAt(newIndex);
+		const auto group = groups[newIndex];
 		_frameSourceGroupButton.IsEnabled(false);
 		CameraHelper.FrameSourceGroup(group);
 		co_await InitializeAsync();

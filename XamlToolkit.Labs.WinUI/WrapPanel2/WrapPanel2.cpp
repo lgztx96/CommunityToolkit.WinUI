@@ -94,7 +94,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
         RowSpec currentRowSpec;
 
-		auto children = Children();
+		auto children = wil::to_vector(Children());
 
         auto elements = children
             | std::views::filter([](const auto& e)
@@ -187,7 +187,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
         pos.V(GetStartByAlignment(GetOffAlignment(), contentHeight, uvFinalSize.V()));
 
-		auto children = Children();
+		auto children = wil::to_vector(Children());
         auto childQueue = children 
         | std::views::filter([](const auto& e)
         {

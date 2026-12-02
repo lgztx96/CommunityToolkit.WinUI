@@ -59,7 +59,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
                 double remainingWidth = availableSize.Width - desiredSize.Width;
 
                 double requestedWidth = std::numeric_limits<double>::infinity();
-                for (const auto& w : requestedWidths)
+                for (const auto& w : wil::to_vector(requestedWidths))
                 {
                     if (w <= remainingWidth)
                     {
@@ -137,7 +137,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
                     double remainingWidth = availableSize.Width + previousSize.Width - desiredSize.Width;
 
                     double requestedWidth = std::numeric_limits<double>::infinity();
-                    for (const auto& w : requestedWidths)
+                    for (const auto& w : wil::to_vector(requestedWidths))
                     {
                         if (w <= remainingWidth)
                         {

@@ -22,7 +22,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         {
             // Select accent colors
             std::vector<winrt::Windows::UI::Color> colors;
-            for (const auto& item : palette)
+            for (const auto& item : wil::batched_range(palette))
             {
                 colors.push_back(item.Color);
             }

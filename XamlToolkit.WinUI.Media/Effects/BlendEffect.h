@@ -66,7 +66,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
             }
 
             // Apply effects
-            for (const auto& effect : Effects())
+            for (const auto& effect : wil::batched_range(Effects()))
             {
                 sourcePipeline = effect.AppendToBuilder(sourcePipeline);
             }
@@ -78,7 +78,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
         {
             PipelineEffect::NotifyCompositionBrushInUse(brush);
 
-            for (const auto& effect : Effects())
+            for (const auto& effect : wil::batched_range(Effects()))
             {
                 effect.NotifyCompositionBrushInUse(brush);
             }

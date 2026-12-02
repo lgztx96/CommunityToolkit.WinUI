@@ -96,17 +96,17 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
         {
             // Now that we have all the data, we do the actual arrange pass
             auto childIndex = 0;
-            auto children = Children();
+            const auto children = wil::to_vector(Children());
             for (const auto& row : _rows)
             {
                 for (const auto& rect : row.ChildrenRects)
                 {
-                    auto child = children.GetAt(childIndex++);
+                    auto child = children[childIndex++];
                     while (child.Visibility() == winrt::Visibility::Collapsed)
                     {
                         // Collapsed children are not added into the rows,
                         // we skip them.
-                        child = children.GetAt(childIndex++);
+                        child = children[childIndex++];
                     }
 
                     auto arrangeRect = UvRect
@@ -130,8 +130,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
         auto padding = Padding();
         auto orientation = Orientation();
-        auto children = Children();
-        const auto childrenSize = children.Size();
+        auto children = wil::to_vector(Children());
+        const auto childrenSize = children.size();
         auto paddingStart = UvMeasure(orientation, padding.Left, padding.Top);
         auto paddingEnd = UvMeasure(orientation, padding.Right, padding.Bottom);
 
@@ -182,10 +182,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
         auto lastIndex = static_cast<int>(childrenSize) - 1;
         for (auto i = 0; i < lastIndex; i++)
         {
-            Arrange(children.GetAt(i));
+            Arrange(children[i]);
         }
 
-        Arrange(children.GetAt(lastIndex), StretchChild() == StretchChild::Last);
+        Arrange(children[lastIndex], StretchChild() == StretchChild::Last);
         if (currentRow.ChildrenRects.size() > 0)
         {
             _rows.emplace_back(currentRow);

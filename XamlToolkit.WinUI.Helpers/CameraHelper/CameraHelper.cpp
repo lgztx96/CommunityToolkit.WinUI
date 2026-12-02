@@ -190,7 +190,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
             co_await _mediaCapture.InitializeAsync(settings);
 
             const auto frameSources = _mediaCapture.FrameSources();
-            for (const auto& kvp : frameSources)
+            for (const auto& kvp : wil::batched_range(frameSources))
             {
                 const auto& value = kvp.Value();
                 const auto& info = value.Info();
@@ -204,7 +204,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 
             if (_previewFrameSource == nullptr)
             {
-                for (const auto& kvp : frameSources)
+                for (const auto& kvp : wil::batched_range(frameSources))
                 {
                     const auto& value = kvp.Value();
                     const auto& info = value.Info();

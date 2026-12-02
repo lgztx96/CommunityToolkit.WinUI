@@ -70,12 +70,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	winrt::Size UniformGrid::MeasureOverride(winrt::Size availableSize)
 	{
 		// Get all Visible FrameworkElement Children
-		auto visible = Children() | 
+		auto children = wil::to_vector(Children());
+		auto visible = children |
 		std::views::filter([](const auto& item)
 		{
 			return item.Visibility() != winrt::Visibility::Collapsed
 				&& static_cast<bool>(item.template try_as<winrt::FrameworkElement>());
-		}) | 
+		}) |
 		std::views::transform([](const auto& item)
 		{
 			return item.template as<winrt::FrameworkElement>();

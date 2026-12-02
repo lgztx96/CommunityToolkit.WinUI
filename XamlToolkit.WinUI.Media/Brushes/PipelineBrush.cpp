@@ -40,7 +40,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
     {
         auto builder = Source() ? Source() : Pipelines::PipelineBuilder::FromBackdrop();
 
-        for (const auto& effect : Effects())
+        for (const auto& effect : wil::batched_range(Effects()))
         {
             builder = effect.AppendToBuilder(builder);
         }
@@ -50,7 +50,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
     void PipelineBrush::OnCompositionBrushUpdated()
     {
-        for (const auto& effect : Effects())
+        for (const auto& effect : wil::batched_range(Effects()))
         {
             effect.NotifyCompositionBrushInUse(CompositionBrush());
         }

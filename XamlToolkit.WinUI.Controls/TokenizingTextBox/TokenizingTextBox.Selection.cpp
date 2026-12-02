@@ -144,7 +144,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
             // to avoid instantly clearing the selection of tokens
             this->PauseTokenClearOnFocus = true;
 
-            for (const auto& item : Items())
+            for (const auto& item : wil::to_vector(Items()))
             {
                 if (item.try_as<ITokenStringContainer>())
                 {
@@ -174,7 +174,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
     void TokenizingTextBox::ClearAllTextSelections(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& ignoreItem)
     {
         // Clear any selection in the text box
-        for (const auto& item : Items())
+        for (const auto& item : wil::to_vector(Items()))
         {
             if (item.try_as<ITokenStringContainer>())
             {

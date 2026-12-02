@@ -73,11 +73,10 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
             return true;
         });
 
-        const auto targets = Targets();
-        const auto targetCount = targets.Size();
-        for (uint32_t i = 0; i < targetCount; i++)
+        const auto targetItems = wil::to_vector(Targets());
+        for (const auto& targetItem : targetItems)
         {
-            if (const auto target = targets.GetAt(i).try_as<winrt::XamlToolkit::WinUI::Behaviors::FocusTarget>())
+            if (const auto target = targetItem.try_as<winrt::XamlToolkit::WinUI::Behaviors::FocusTarget>())
             {
                 const auto token = target.ControlChanged({ this, &FocusBehavior::OnTargetControlChanged });
                 _controlChangedTokens.emplace_back(target, token);
@@ -123,9 +122,8 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 
     void FocusBehavior::ApplyFocus()
     {
-        const auto targets = Targets();
-        const auto targetCount = targets.Size();
-        if (targetCount == 0)
+        const auto targetItems = wil::to_vector(Targets());
+        if (targetItems.empty())
         {
             return;
         }
@@ -152,9 +150,9 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
         bool hasListViewBaseControl = false;
         bool allLoaded = true;
 
-        for (uint32_t i = 0; i < targetCount; i++)
+        for (size_t i = 0; i < targetItems.size(); i++)
         {
-            auto target = targets.GetAt(i).try_as<winrt::XamlToolkit::WinUI::Behaviors::FocusTarget>();
+            auto target = targetItems[i].try_as<winrt::XamlToolkit::WinUI::Behaviors::FocusTarget>();
             if (!target) continue;
 
             auto control = target.Control();

@@ -56,7 +56,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
         auto names = profile.GetNetworkNames();
         if (names && names.Size() > 0)
         {
-            for (const auto& name : names)
+            for (const auto& name : wil::batched_range(names))
             {
                 _networkNames.push_back(name);
             }

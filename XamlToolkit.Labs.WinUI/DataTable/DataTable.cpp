@@ -70,7 +70,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
         double maxHeight = 0;
 
-        auto elements = Children()
+        auto children = wil::to_vector(Children());
+        auto elements = children
             | std::ranges::views::filter([](auto&& e) { return e.Visibility() == winrt::Visibility::Visible && e.template try_as<winrt::XamlToolkit::Labs::WinUI::DataColumn>(); })
             | std::ranges::views::transform([](auto&& e) { return e.template as<winrt::XamlToolkit::Labs::WinUI::DataColumn>(); })
             | std::ranges::to<std::vector>();
@@ -165,7 +166,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
         double proportionalUnits = 0;
         double autoSized = 0;
 
-        auto elements = Children()
+        auto children = wil::to_vector(Children());
+        auto elements = children
             | std::ranges::views::filter([](auto&& e) { return e.Visibility() == winrt::Visibility::Visible && e.template try_as<winrt::XamlToolkit::Labs::WinUI::DataColumn>(); })
             | std::ranges::views::transform([](auto&& e) { return e.template as<winrt::XamlToolkit::Labs::WinUI::DataColumn>(); });
 
