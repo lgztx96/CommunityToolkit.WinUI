@@ -32,7 +32,7 @@ jobs:
 
       - name: Restore NuGet packages
         working-directory: ${{ env.GITHUB_WORKSPACE }}
-        run: msbuild -t:restore ${{ env.SOLUTION_FILE }} -p:RestorePackagesConfig=true
+        run: msbuild -t:restore ${{ env.SOLUTION_FILE }}
 
       - name: Build solution
         run: |

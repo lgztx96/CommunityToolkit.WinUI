@@ -384,7 +384,6 @@
   <!-- None -->
   <ItemGroup>
     <None Include="XamlToolkit.WinUI.Media.def" />
-    <None Include="packages.config" />
   </ItemGroup>
   <!-- Midl -->
   <ItemGroup>
@@ -520,8 +519,4 @@
     </Midl>
   </ItemGroup>
   <!-- Natvis -->
-  <ItemGroup>
-    <Natvis Include="$(MSBuildThisFileDirectory)..\..\natvis\wil.natvis" />
-    <Natvis Include="$(MSBuildThisFileDirectory)..\..\natvis\wil.natstepfilter" />
-  </ItemGroup>
 </Project>
