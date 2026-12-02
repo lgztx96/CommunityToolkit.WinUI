@@ -69,8 +69,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		int32_t displayHeight = displayArea.OuterBounds().Height;
 
 		// Check if top/bottom are within confines of screen
-		return winrt::RectHelper::GetTop(elementBounds) * scaleFactor >= 0 
-			&& winrt::RectHelper::GetBottom(elementBounds) * scaleFactor <= displayHeight;
+		return winrt::RectHelper::GetTop(elementBounds) * scaleFactor >= 0 && winrt::RectHelper::GetBottom(elementBounds) * scaleFactor <= displayHeight;
 	}
 
 	bool RichSuggestBox::IsElementInsideWindow(winrt::FrameworkElement const& element, double offsetX, double offsetY)

@@ -148,9 +148,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			double itemVerticalOffset = columnHeights[columnIndex] + verticalOffset + (rowSpacing * itemsPerColumn[columnIndex]);
 
 			winrt::Rect bounds(
-				static_cast<float>(itemHorizontalOffset), 
-				static_cast<float>(itemVerticalOffset), 
-				static_cast<float>(_columnWidth), 
+				static_cast<float>(itemHorizontalOffset),
+				static_cast<float>(itemVerticalOffset),
+				static_cast<float>(_columnWidth),
 				static_cast<float>(elementHeight));
 
 			child.Arrange(bounds);

@@ -103,7 +103,6 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		}
 
 	private:
-
 		static void OnPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
 		static void OnAlignmentPropertyChanged(winrt::DependencyObject const& obj, winrt::DependencyProperty const& prop);
@@ -123,11 +122,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		public:
 			UVCoord(double x, double y, winrt::Orientation orientation)
 				: X(x), Y(y), _horizontal(orientation == winrt::Orientation::Horizontal)
-			{}
+			{
+			}
 
 			UVCoord(winrt::Size const& size, winrt::Orientation orientation)
 				: UVCoord(size.Width, size.Height, orientation)
-			{}
+			{
+			}
 
 			double U() const
 			{
@@ -291,5 +292,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
-	struct WrapPanel2 : WrapPanel2T<WrapPanel2, implementation::WrapPanel2>{ };
+	struct WrapPanel2 : WrapPanel2T<WrapPanel2, implementation::WrapPanel2>
+	{
+	};
 }

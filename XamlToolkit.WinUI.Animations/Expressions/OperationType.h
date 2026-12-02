@@ -6,45 +6,44 @@
 
 namespace winrt::XamlToolkit::WinUI::Animations::Expressions
 {
-    /// <summary>
-    /// Enum OperationType
-    /// </summary>
-    enum class OperationType
-    {
-        /// <summary>
-        /// The function
-        /// </summary>
-        Function,
+	/// <summary>
+	/// Enum OperationType
+	/// </summary>
+	enum class OperationType
+	{
+		/// <summary>
+		/// The function
+		/// </summary>
+		Function,
 
-        /// <summary>
-        /// The operator (takes two operands)
-        /// </summary>
-        Operator,
+		/// <summary>
+		/// The operator (takes two operands)
+		/// </summary>
+		Operator,
 
-        /// <summary>
-        /// The operator that only takes one operand
-        /// </summary>
-        UnaryOperator,
+		/// <summary>
+		/// The operator that only takes one operand
+		/// </summary>
+		UnaryOperator,
 
-        /// <summary>
-        /// The constant
-        /// </summary>
-        Constant,
+		/// <summary>
+		/// The constant
+		/// </summary>
+		Constant,
 
-        /// <summary>
-        /// The reference
-        /// </summary>
-        Reference,
+		/// <summary>
+		/// The reference
+		/// </summary>
+		Reference,
 
-        /// <summary>
-        /// The conditional
-        /// </summary>
-        Conditional,
+		/// <summary>
+		/// The conditional
+		/// </summary>
+		Conditional,
 
-        /// <summary>
-        /// The swizzle
-        /// </summary>
-        Swizzle,
-    };
+		/// <summary>
+		/// The swizzle
+		/// </summary>
+		Swizzle,
+	};
 }
-

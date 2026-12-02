@@ -250,7 +250,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 
 		auto isEffectiveRegion = IsSafePoint(_restrictedSelectRect, startPoint) &&
-			IsSafePoint(_restrictedSelectRect, endPoint);
+								 IsSafePoint(_restrictedSelectRect, endPoint);
 		auto selectedRect = ToRect(startPoint, endPoint);
 		if (!isEffectiveRegion)
 		{
@@ -492,12 +492,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		const auto layoutGridHeight = static_cast<float>(_layoutGrid.ActualHeight());
 
 		_outerGeometry.Rect(
-		{
-			static_cast<float>(-layoutGridPadding.Left),
-			static_cast<float>(-layoutGridPadding.Top),
-			layoutGridWidth,
-			layoutGridHeight
-		});
+			{ static_cast<float>(-layoutGridPadding.Left),
+			  static_cast<float>(-layoutGridPadding.Top),
+			  layoutGridWidth,
+			  layoutGridHeight });
 
 		switch (CropShape())
 		{
@@ -703,5 +701,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 	}
 
-	winrt::Point ImageCropper::SelectionAreaCenter() { return winrt::Point(((_endX - _startX) / 2) + _startX, ((_endY - _startY) / 2) + _startY); }
+	winrt::Point ImageCropper::SelectionAreaCenter()
+	{
+		return winrt::Point(((_endX - _startX) / 2) + _startX, ((_endY - _startY) / 2) + _startY);
+	}
 }

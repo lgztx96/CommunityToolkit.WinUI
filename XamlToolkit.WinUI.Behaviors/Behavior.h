@@ -7,78 +7,78 @@
 
 namespace winrt
 {
-    using namespace Microsoft::UI::Xaml;
+	using namespace Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Behaviors
 {
-    /// <summary>
-    /// A base class for behaviors, implementing the basic plumbing of IBehavior
-    /// </summary>
-    struct Behavior
-    {
-        /// <summary>
-        /// Gets the <see cref="DependencyObject"/> to which the behavior is attached.
-        /// </summary>
-        winrt::DependencyObject AssociatedObject() const noexcept
-        {
-            return _associatedObject.get();
-        }
+	/// <summary>
+	/// A base class for behaviors, implementing the basic plumbing of IBehavior
+	/// </summary>
+	struct Behavior
+	{
+		/// <summary>
+		/// Gets the <see cref="DependencyObject"/> to which the behavior is attached.
+		/// </summary>
+		winrt::DependencyObject AssociatedObject() const noexcept
+		{
+			return _associatedObject.get();
+		}
 
-        /// <summary>
-        /// Attaches the behavior to the specified <see cref="DependencyObject"/>.
-        /// </summary>
-        /// <param name="associatedObject">The <see cref="DependencyObject"/> to which to attach.</param>
-        /// <exception cref="global::System.ArgumentNullException"><paramref name="associatedObject"/> is null.</exception>
-        void Attach(winrt::DependencyObject const& associatedObject)
-        {
-            if (associatedObject == AssociatedObject())
-            {
-                return;
-            }
+		/// <summary>
+		/// Attaches the behavior to the specified <see cref="DependencyObject"/>.
+		/// </summary>
+		/// <param name="associatedObject">The <see cref="DependencyObject"/> to which to attach.</param>
+		/// <exception cref="global::System.ArgumentNullException"><paramref name="associatedObject"/> is null.</exception>
+		void Attach(winrt::DependencyObject const& associatedObject)
+		{
+			if (associatedObject == AssociatedObject())
+			{
+				return;
+			}
 
-            if (AssociatedObject())
-            {
-                throw winrt::hresult_error(E_FAIL, L"Cannot attach behavior multiple times.");
-            }
+			if (AssociatedObject())
+			{
+				throw winrt::hresult_error(E_FAIL, L"Cannot attach behavior multiple times.");
+			}
 
-            if (!associatedObject)
-            {
-                throw winrt::hresult_invalid_argument(L"associatedObject");
-            }
+			if (!associatedObject)
+			{
+				throw winrt::hresult_invalid_argument(L"associatedObject");
+			}
 
-            _associatedObject = associatedObject;
+			_associatedObject = associatedObject;
 
-            OnAttached();
-        }
+			OnAttached();
+		}
 
-        /// <summary>
-        /// Detaches the behaviors from the <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>.
-        /// </summary>
-        void Detach()
-        {
-            OnDetaching();
-            _associatedObject = nullptr;
-        }
+		/// <summary>
+		/// Detaches the behaviors from the <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>.
+		/// </summary>
+		void Detach()
+		{
+			OnDetaching();
+			_associatedObject = nullptr;
+		}
 
-        /// <summary>
-        /// Called after the behavior is attached to the <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>.
-        /// </summary>
-        /// <remarks>
-        /// Override this to hook up functionality to the <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>
-        /// </remarks>
-        virtual void OnAttached() = 0;
+		/// <summary>
+		/// Called after the behavior is attached to the <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>.
+		/// </summary>
+		/// <remarks>
+		/// Override this to hook up functionality to the <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>
+		/// </remarks>
+		virtual void OnAttached() = 0;
 
-        /// <summary>
-        /// Called when the behavior is being detached from its <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>.
-        /// </summary>
-        /// <remarks>
-        /// Override this to unhook functionality from the <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>
-        /// </remarks>
-        virtual void OnDetaching() = 0;
+		/// <summary>
+		/// Called when the behavior is being detached from its <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>.
+		/// </summary>
+		/// <remarks>
+		/// Override this to unhook functionality from the <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>
+		/// </remarks>
+		virtual void OnDetaching() = 0;
 
-    private:
-        winrt::weak_ref<winrt::DependencyObject> _associatedObject{ nullptr };
-    };
+	private:
+		winrt::weak_ref<winrt::DependencyObject> _associatedObject{ nullptr };
+	};
 
 }

@@ -11,52 +11,52 @@
 
 namespace winrt
 {
-    using namespace Windows::Foundation;
+	using namespace Windows::Foundation;
 	using namespace Windows::Foundation::Collections;
-    using namespace Microsoft::UI::Xaml::Automation;
-    using namespace Microsoft::UI::Xaml::Automation::Peers;
+	using namespace Microsoft::UI::Xaml::Automation;
+	using namespace Microsoft::UI::Xaml::Automation::Peers;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-    using owner_type = winrt::XamlToolkit::WinUI::Controls::RadialGauge;
+	using owner_type = winrt::XamlToolkit::WinUI::Controls::RadialGauge;
 
-    struct RadialGaugeAutomationPeer : RadialGaugeAutomationPeerT<RadialGaugeAutomationPeer>
-    {
-        RadialGaugeAutomationPeer(owner_type const& owner)
-            : RadialGaugeAutomationPeerT<RadialGaugeAutomationPeer>(owner)
-        {
-        }
+	struct RadialGaugeAutomationPeer : RadialGaugeAutomationPeerT<RadialGaugeAutomationPeer>
+	{
+		RadialGaugeAutomationPeer(owner_type const& owner)
+			: RadialGaugeAutomationPeerT<RadialGaugeAutomationPeer>(owner)
+		{
+		}
 
-        bool IsReadOnly() { return !Owner().as<owner_type>().IsInteractive(); }
+		bool IsReadOnly() { return !Owner().as<owner_type>().IsInteractive(); }
 
-        double LargeChange() { return Owner().as<owner_type>().StepSize(); }
+		double LargeChange() { return Owner().as<owner_type>().StepSize(); }
 
-        double Maximum() { return Owner().as<owner_type>().Maximum(); }
+		double Maximum() { return Owner().as<owner_type>().Maximum(); }
 
-        double Minimum() { return Owner().as<owner_type>().Minimum(); }
+		double Minimum() { return Owner().as<owner_type>().Minimum(); }
 
-        double SmallChange() { return Owner().as<owner_type>().StepSize(); }
+		double SmallChange() { return Owner().as<owner_type>().StepSize(); }
 
-        double Value() { return Owner().as<owner_type>().Value(); }
+		double Value() { return Owner().as<owner_type>().Value(); }
 
-        void SetValue(double value);
+		void SetValue(double value);
 
-        winrt::IVector<winrt::AutomationPeer> GetChildrenCore();
+		winrt::IVector<winrt::AutomationPeer> GetChildrenCore();
 
-        winrt::hstring GetNameCore();
+		winrt::hstring GetNameCore();
 
-        winrt::IInspectable GetPatternCore(winrt::PatternInterface patternInterface);
+		winrt::IInspectable GetPatternCore(winrt::PatternInterface patternInterface);
 
-        winrt::AutomationControlType GetAutomationControlTypeCore();
+		winrt::AutomationControlType GetAutomationControlTypeCore();
 
-        void RaiseValueChangedEvent(double oldValue, double newValue);
-    };
+		void RaiseValueChangedEvent(double oldValue, double newValue);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
-    struct RadialGaugeAutomationPeer : RadialGaugeAutomationPeerT<RadialGaugeAutomationPeer, implementation::RadialGaugeAutomationPeer>
-    {
-    };
+	struct RadialGaugeAutomationPeer : RadialGaugeAutomationPeerT<RadialGaugeAutomationPeer, implementation::RadialGaugeAutomationPeer>
+	{
+	};
 }

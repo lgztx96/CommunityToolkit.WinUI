@@ -14,11 +14,11 @@
 
 namespace winrt
 {
-    using namespace Windows::Foundation;
-    using namespace Microsoft::UI::Xaml;
-    using namespace Microsoft::UI::Composition;
-    using namespace Microsoft::UI::Xaml::Hosting;
-    using namespace Microsoft::UI::Xaml::Shapes;
+	using namespace Windows::Foundation;
+	using namespace Microsoft::UI::Xaml;
+	using namespace Microsoft::UI::Composition;
+	using namespace Microsoft::UI::Xaml::Hosting;
+	using namespace Microsoft::UI::Xaml::Shapes;
 }
 
 namespace winrt::XamlToolkit::WinUI::implementation
@@ -49,7 +49,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		winrt::CompositionBrush GetShadowMask(winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context);
 
-	    void OnSizeChanged(winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context, winrt::Size newSize, winrt::Size previousSize);
+		void OnSizeChanged(winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context, winrt::Size newSize, winrt::Size previousSize);
 
 		void OnPropertyChanged(winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context, winrt::DependencyProperty const& property, winrt::IInspectable const& oldValue, winrt::IInspectable const& newValue);
 

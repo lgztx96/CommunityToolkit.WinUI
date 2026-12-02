@@ -97,5 +97,6 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct CrossFadeEffect : CrossFadeEffectT<CrossFadeEffect, implementation::CrossFadeEffect>
-	{};
+	{
+	};
 }

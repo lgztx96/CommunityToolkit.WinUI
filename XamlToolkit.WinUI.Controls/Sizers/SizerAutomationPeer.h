@@ -9,30 +9,30 @@
 
 namespace winrt
 {
-    using namespace Microsoft::UI::Xaml::Automation;
-    using namespace Microsoft::UI::Xaml::Automation::Peers;
+	using namespace Microsoft::UI::Xaml::Automation;
+	using namespace Microsoft::UI::Xaml::Automation::Peers;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-    struct SizerAutomationPeer : SizerAutomationPeerT<SizerAutomationPeer>
-    {
-        SizerAutomationPeer(winrt::XamlToolkit::WinUI::Controls::SizerBase const& owner)
-            : SizerAutomationPeerT<SizerAutomationPeer>(owner)
-        {
-        }
+	struct SizerAutomationPeer : SizerAutomationPeerT<SizerAutomationPeer>
+	{
+		SizerAutomationPeer(winrt::XamlToolkit::WinUI::Controls::SizerBase const& owner)
+			: SizerAutomationPeerT<SizerAutomationPeer>(owner)
+		{
+		}
 
-        winrt::XamlToolkit::WinUI::Controls::SizerBase OwningSizer() const;
+		winrt::XamlToolkit::WinUI::Controls::SizerBase OwningSizer() const;
 
-        winrt::hstring GetClassNameCore() const;
+		winrt::hstring GetClassNameCore() const;
 
-        winrt::hstring GetNameCore() const;
-    };
+		winrt::hstring GetNameCore() const;
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
-    struct SizerAutomationPeer : SizerAutomationPeerT<SizerAutomationPeer, implementation::SizerAutomationPeer>
-    {
-    };
+	struct SizerAutomationPeer : SizerAutomationPeerT<SizerAutomationPeer, implementation::SizerAutomationPeer>
+	{
+	};
 }

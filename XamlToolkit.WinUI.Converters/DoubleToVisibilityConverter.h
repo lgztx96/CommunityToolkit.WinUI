@@ -32,6 +32,5 @@ namespace winrt::XamlToolkit::WinUI::Converters::factory_implementation
 {
 	struct DoubleToVisibilityConverter : DoubleToVisibilityConverterT<DoubleToVisibilityConverter, implementation::DoubleToVisibilityConverter>
 	{
-
 	};
 }

@@ -39,9 +39,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		bool IsAnimatedElement(winrt::DependencyObject const& element)
 		{
-			return !TransitionHelper::GetId(element).empty()
-				|| !TransitionHelper::GetCoordinatedTarget(element).empty()
-				|| TransitionHelper::GetIsIndependent(element);
+			return !TransitionHelper::GetId(element).empty() || !TransitionHelper::GetCoordinatedTarget(element).empty() || TransitionHelper::GetIsIndependent(element);
 		}
 
 		void FindDescendantsWithBFSAndPruneAndPredicate(
@@ -53,18 +51,23 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			for (int i = 0; i < childrenCount; ++i)
 			{
 				auto child = winrt::VisualTreeHelper::GetChild(element, i);
-				if (IsAnimatedElement(child)) result.push_back(child.as<winrt::UIElement>());
-				else if (!IsNotVisible(child)) searchQueue.push(child);
+				if (IsAnimatedElement(child))
+					result.push_back(child.as<winrt::UIElement>());
+				else if (!IsNotVisible(child))
+					searchQueue.push(child);
 			}
 			while (!searchQueue.empty())
 			{
-				auto parent = searchQueue.front(); searchQueue.pop();
+				auto parent = searchQueue.front();
+				searchQueue.pop();
 				auto count = winrt::VisualTreeHelper::GetChildrenCount(parent);
 				for (int j = 0; j < count; ++j)
 				{
 					auto child = winrt::VisualTreeHelper::GetChild(parent, j);
-					if (IsAnimatedElement(child)) result.push_back(child.as<winrt::UIElement>());
-					else if (!IsNotVisible(child)) searchQueue.push(child);
+					if (IsAnimatedElement(child))
+						result.push_back(child.as<winrt::UIElement>());
+					else if (!IsNotVisible(child))
+						searchQueue.push(child);
 				}
 			}
 		}
@@ -91,7 +94,10 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 					break;
 				}
 			}
-			if (!isDuplicate) { distinctElements.push_back(element); }
+			if (!isDuplicate)
+			{
+				distinctElements.push_back(element);
+			}
 		}
 
 		for (const auto& element : distinctElements)
@@ -222,8 +228,10 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		visual.StopAnimation(L"Scale.XY");
 		if (auto clip = visual.Clip().try_as<winrt::InsetClip>())
 		{
-			clip.StopAnimation(L"LeftInset"); clip.StopAnimation(L"TopInset");
-			clip.StopAnimation(L"RightInset"); clip.StopAnimation(L"BottomInset");
+			clip.StopAnimation(L"LeftInset");
+			clip.StopAnimation(L"TopInset");
+			clip.StopAnimation(L"RightInset");
+			clip.StopAnimation(L"BottomInset");
 		}
 		visual.Opacity(1);
 		visual.Scale({ 1, 1, 1 });
@@ -247,7 +255,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	winrt::IAsyncAction TransitionHelper::UpdateControlLayout(winrt::FrameworkElement const& target)
 	{
 		wil::shared_event evt(wil::EventOptions::ManualReset);
-		winrt::event_token tok = target.LayoutUpdated([&](auto&&, auto&&) { target.LayoutUpdated(tok); evt.SetEvent(); });
+		winrt::event_token tok = target.LayoutUpdated([&](auto&&, auto&&)
+		{ target.LayoutUpdated(tok); evt.SetEvent(); });
 		target.UpdateLayout();
 		co_await winrt::resume_on_signal(evt.get());
 	}
@@ -259,8 +268,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 	winrt::float4 TransitionHelper::GetFixedThickness(float left, float top, float right, float bottom, float defaultValue)
 	{
-		return winrt::float4
-		{
+		return winrt::float4{
 			left < AlmostZero ? defaultValue : left,
 			top < AlmostZero ? defaultValue : top,
 			right < AlmostZero ? defaultValue : right,
@@ -272,8 +280,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		winrt::float2 initialLocation, winrt::float2 initialSize,
 		winrt::float2 centerPoint, winrt::float2 targetScale)
 	{
-		auto tl = winrt::float2
-		{
+		auto tl = winrt::float2{
 			initialLocation.x + (1.f - targetScale.x) * centerPoint.x,
 			initialLocation.y + (1.f - targetScale.y) * centerPoint.y
 		};
@@ -292,8 +299,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		auto targetRight = winrt::RectHelper::GetRight(targetParentBounds);
 		auto targetBottom = winrt::RectHelper::GetBottom(targetParentBounds);
 
-		if (winrt::RectHelper::Contains(targetParentBounds, { transformedBounds.X, transformedBounds.Y })
-			&& winrt::RectHelper::Contains(targetParentBounds, { transformedRight, transformedBottom }))
+		if (winrt::RectHelper::Contains(targetParentBounds, { transformedBounds.X, transformedBounds.Y }) && winrt::RectHelper::Contains(targetParentBounds, { transformedRight, transformedBottom }))
 		{
 			return std::nullopt;
 		}

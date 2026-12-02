@@ -11,7 +11,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	std::wstring_view Trim(std::wstring_view sv);
 
-	template <typename charT>
+	template<typename charT>
 	constexpr auto Split(std::basic_string_view<charT> view, std::basic_string_view<charT> delim)
 	{
 		return std::views::split(view, delim) | std::views::transform([](auto&& range)

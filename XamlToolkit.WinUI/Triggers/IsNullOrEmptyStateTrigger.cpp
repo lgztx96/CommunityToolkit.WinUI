@@ -7,7 +7,10 @@
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	IsNullOrEmptyStateTrigger::IsNullOrEmptyStateTrigger() { UpdateTrigger(); }
+	IsNullOrEmptyStateTrigger::IsNullOrEmptyStateTrigger()
+	{
+		UpdateTrigger();
+	}
 
 	const wil::single_threaded_property<winrt::DependencyProperty> IsNullOrEmptyStateTrigger::ValueProperty =
 		winrt::DependencyProperty::Register(
@@ -60,28 +63,32 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		// Starting with INotifyCollectionChanged
 		if (const auto valNotifyCollection = val.try_as<winrt::INotifyCollectionChanged>())
 		{
-			_containerChangedToken = valNotifyCollection.CollectionChanged({ get_weak(), [this](auto&& source, auto&&) { SetActive(IsNullOrEmpty(source)); } });
+			_containerChangedToken = valNotifyCollection.CollectionChanged({ get_weak(), [this](auto&& source, auto&&)
+			{ SetActive(IsNullOrEmpty(source)); } });
 			return;
 		}
 
 		// Not INotifyCollectionChanged, try IObservableVector
 		if (const auto valObservableVector = val.try_as<winrt::IObservableVector<winrt::IInspectable>>())
 		{
-			_containerChangedToken = valObservableVector.VectorChanged({ get_weak(), [this](auto&& source, auto&&) { SetActive(IsNullOrEmpty(source)); } });
+			_containerChangedToken = valObservableVector.VectorChanged({ get_weak(), [this](auto&& source, auto&&)
+			{ SetActive(IsNullOrEmpty(source)); } });
 			return;
 		}
 
 		// Not IObservableVector, try IObservableMap
 		if (const auto valObservableMap = val.try_as<winrt::IObservableMap<winrt::IInspectable, winrt::IInspectable>>())
 		{
-			_containerChangedToken = valObservableMap.MapChanged({ get_weak(), [this](auto&& source, auto&&) { SetActive(IsNullOrEmpty(source)); } });
+			_containerChangedToken = valObservableMap.MapChanged({ get_weak(), [this](auto&& source, auto&&)
+			{ SetActive(IsNullOrEmpty(source)); } });
 			return;
 		}
 
 		// Not IObservableMap, try IBindableObservableVector
 		if (const auto valBindableObservableVector = val.try_as<winrt::IBindableObservableVector>())
 		{
-			_containerChangedToken = valBindableObservableVector.VectorChanged({ get_weak(), [this](auto&& source, auto&&) { SetActive(IsNullOrEmpty(source)); } });
+			_containerChangedToken = valBindableObservableVector.VectorChanged({ get_weak(), [this](auto&& source, auto&&)
+			{ SetActive(IsNullOrEmpty(source)); } });
 		}
 	}
 

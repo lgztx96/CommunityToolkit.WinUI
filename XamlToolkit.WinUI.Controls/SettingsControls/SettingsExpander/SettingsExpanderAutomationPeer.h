@@ -10,34 +10,34 @@
 
 namespace winrt
 {
-    using namespace Windows::Foundation;
-    using namespace Microsoft::UI::Xaml::Automation;
-    using namespace Microsoft::UI::Xaml::Automation::Peers;
+	using namespace Windows::Foundation;
+	using namespace Microsoft::UI::Xaml::Automation;
+	using namespace Microsoft::UI::Xaml::Automation::Peers;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-    struct SettingsExpanderAutomationPeer : SettingsExpanderAutomationPeerT<SettingsExpanderAutomationPeer>
-    {
-        using owner_type = winrt::XamlToolkit::WinUI::Controls::SettingsExpander;
+	struct SettingsExpanderAutomationPeer : SettingsExpanderAutomationPeerT<SettingsExpanderAutomationPeer>
+	{
+		using owner_type = winrt::XamlToolkit::WinUI::Controls::SettingsExpander;
 
-        SettingsExpanderAutomationPeer() = default;
+		SettingsExpanderAutomationPeer() = default;
 
-        SettingsExpanderAutomationPeer(owner_type const& owner);
+		SettingsExpanderAutomationPeer(owner_type const& owner);
 
-        winrt::AutomationControlType GetAutomationControlTypeCore();
+		winrt::AutomationControlType GetAutomationControlTypeCore();
 
-        winrt::hstring GetClassNameCore();
+		winrt::hstring GetClassNameCore();
 
-        winrt::hstring GetNameCore();
+		winrt::hstring GetNameCore();
 
-        void RaiseExpandedChangedEvent(bool newValue);
-    };
+		void RaiseExpandedChangedEvent(bool newValue);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
-    struct SettingsExpanderAutomationPeer : SettingsExpanderAutomationPeerT<SettingsExpanderAutomationPeer, implementation::SettingsExpanderAutomationPeer>
-    {
-    };
+	struct SettingsExpanderAutomationPeer : SettingsExpanderAutomationPeerT<SettingsExpanderAutomationPeer, implementation::SettingsExpanderAutomationPeer>
+	{
+	};
 }

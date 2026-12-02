@@ -15,7 +15,7 @@
 namespace winrt
 {
 	using namespace Windows::Foundation;
-    using namespace winrt::Windows::Foundation::Numerics;
+	using namespace winrt::Windows::Foundation::Numerics;
 	using namespace Windows::Storage::Streams;
 	using namespace Microsoft::UI::Xaml;
 	using namespace Microsoft::UI::Xaml::Media::Imaging;
@@ -23,25 +23,25 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-    struct UIColorSource : UIColorSourceT<UIColorSource, implementation::ColorSource>
-    {
-        UIColorSource() = default;
+	struct UIColorSource : UIColorSourceT<UIColorSource, implementation::ColorSource>
+	{
+		UIColorSource() = default;
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> SourceProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> SourceProperty;
 
-        winrt::UIElement Source() const;
-        void Source(winrt::UIElement const& value);
+		winrt::UIElement Source() const;
+		void Source(winrt::UIElement const& value);
 
-        winrt::IAsyncOperation<winrt::IRandomAccessStream> GetPixelDataAsync(int requestedSamples) override;
+		winrt::IAsyncOperation<winrt::IRandomAccessStream> GetPixelDataAsync(int requestedSamples) override;
 
-    private:
-        static void OnSourceChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
-    };
+	private:
+		static void OnSourceChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
+	};
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
-    struct UIColorSource : UIColorSourceT<UIColorSource, implementation::UIColorSource>
-    {
-    };
+	struct UIColorSource : UIColorSourceT<UIColorSource, implementation::UIColorSource>
+	{
+	};
 }

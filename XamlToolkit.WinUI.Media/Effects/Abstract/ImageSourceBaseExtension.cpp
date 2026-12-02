@@ -11,7 +11,10 @@
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-	winrt::Windows::Foundation::IInspectable ImageSourceBaseExtension::ProvideValue() { return nullptr; }
+	winrt::Windows::Foundation::IInspectable ImageSourceBaseExtension::ProvideValue()
+	{
+		return nullptr;
+	}
 
 	winrt::Windows::Foundation::IInspectable ImageSourceBaseExtension::ProvideValue(
 		[[maybe_unused]] winrt::Microsoft::UI::Xaml::IXamlServiceProvider const& provider)

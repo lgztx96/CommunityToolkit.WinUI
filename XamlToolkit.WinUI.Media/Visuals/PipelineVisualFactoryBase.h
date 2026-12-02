@@ -23,43 +23,43 @@ import winrt.XamlToolkit.WinUI.Media.Pipelines;
 
 namespace winrt
 {
-    using namespace winrt::Windows::Foundation;
-    using namespace winrt::Microsoft::UI::Xaml;
-    using namespace winrt::Microsoft::UI::Composition;
-    using namespace winrt::Microsoft::UI::Xaml::Hosting;
+	using namespace winrt::Windows::Foundation;
+	using namespace winrt::Microsoft::UI::Xaml;
+	using namespace winrt::Microsoft::UI::Composition;
+	using namespace winrt::Microsoft::UI::Xaml::Hosting;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// A base class that extends <see cref="AttachedVisualFactoryBase"/> by leveraging the <see cref="PipelineBuilder"/> APIs.
-    /// </summary>
-    struct PipelineVisualFactoryBase : PipelineVisualFactoryBaseT<PipelineVisualFactoryBase, AttachedVisualFactoryBase>
-    {
-        PipelineVisualFactoryBase() = default;
+	/// <summary>
+	/// A base class that extends <see cref="AttachedVisualFactoryBase"/> by leveraging the <see cref="PipelineBuilder"/> APIs.
+	/// </summary>
+	struct PipelineVisualFactoryBase : PipelineVisualFactoryBaseT<PipelineVisualFactoryBase, AttachedVisualFactoryBase>
+	{
+		PipelineVisualFactoryBase() = default;
 
-        /// <summary>
-        /// Creates a <see cref="Visual"/> to attach to the target element.
-        /// </summary>
-        winrt::IAsyncOperation<winrt::Visual> GetAttachedVisualAsync(winrt::UIElement const& element) override
-        {
-            auto compositor = winrt::CompositionTarget::GetCompositorForCurrentThread();
-            auto visual = compositor.CreateSpriteVisual();
-            auto brush = co_await OnPipelineRequested().BuildAsync();
-            visual.Brush(brush);
-            co_return visual;
-        }
+		/// <summary>
+		/// Creates a <see cref="Visual"/> to attach to the target element.
+		/// </summary>
+		winrt::IAsyncOperation<winrt::Visual> GetAttachedVisualAsync(winrt::UIElement const& element) override
+		{
+			auto compositor = winrt::CompositionTarget::GetCompositorForCurrentThread();
+			auto visual = compositor.CreateSpriteVisual();
+			auto brush = co_await OnPipelineRequested().BuildAsync();
+			visual.Brush(brush);
+			co_return visual;
+		}
 
-        /// <summary>
-        /// A method that builds and returns the <see cref="PipelineBuilder"/> pipeline to use in the current instance.
-        /// </summary>
-        virtual Pipelines::PipelineBuilder OnPipelineRequested() { return nullptr; };
-    };
+		/// <summary>
+		/// A method that builds and returns the <see cref="PipelineBuilder"/> pipeline to use in the current instance.
+		/// </summary>
+		virtual Pipelines::PipelineBuilder OnPipelineRequested() { return nullptr; };
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct PipelineVisualFactoryBase : PipelineVisualFactoryBaseT<PipelineVisualFactoryBase, implementation::PipelineVisualFactoryBase>
-    {
-    };
+	struct PipelineVisualFactoryBase : PipelineVisualFactoryBaseT<PipelineVisualFactoryBase, implementation::PipelineVisualFactoryBase>
+	{
+	};
 }

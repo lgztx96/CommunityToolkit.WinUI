@@ -12,21 +12,21 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 {
-    bool DesignTimeHelpers::IsRunningInLegacyDesignerMode()
-    {
-        static bool legacy = winrt::DesignMode::DesignModeEnabled() && !winrt::DesignMode::DesignMode2Enabled();
-        return legacy;
-    }
+	bool DesignTimeHelpers::IsRunningInLegacyDesignerMode()
+	{
+		static bool legacy = winrt::DesignMode::DesignModeEnabled() && !winrt::DesignMode::DesignMode2Enabled();
+		return legacy;
+	}
 
-    bool DesignTimeHelpers::IsRunningInEnhancedDesignerMode()
-    {
-        static bool enhanced = winrt::DesignMode::DesignModeEnabled() && winrt::DesignMode::DesignMode2Enabled();
-        return enhanced;
-    }
+	bool DesignTimeHelpers::IsRunningInEnhancedDesignerMode()
+	{
+		static bool enhanced = winrt::DesignMode::DesignModeEnabled() && winrt::DesignMode::DesignMode2Enabled();
+		return enhanced;
+	}
 
-    bool DesignTimeHelpers::IsRunningInApplicationRuntimeMode()
-    {
-        static bool runtime = !winrt::DesignMode::DesignModeEnabled();
-        return runtime;
-    }
+	bool DesignTimeHelpers::IsRunningInApplicationRuntimeMode()
+	{
+		static bool runtime = !winrt::DesignMode::DesignModeEnabled();
+		return runtime;
+	}
 }

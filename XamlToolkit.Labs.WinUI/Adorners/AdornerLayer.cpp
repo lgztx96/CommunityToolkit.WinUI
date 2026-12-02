@@ -126,7 +126,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 			return false;
 		});
-		
+
 		if (adornerLayerOrTopMostElement == nullptr)
 			adornerLayerOrTopMostElement = lastElement;
 
@@ -252,7 +252,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			adornerImpl->AdornerLayer(nullptr);
 
 			auto children = layer.Children();
-			if (uint32_t index; children.IndexOf(adorner, index)) 
+			if (uint32_t index; children.IndexOf(adorner, index))
 				children.RemoveAt(index);
 
 			winrt::VisualTreeHelper::DisconnectChildrenRecursive(adorner);

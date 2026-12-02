@@ -10,27 +10,26 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-    struct RangeChangedEventArgs : RangeChangedEventArgsT<RangeChangedEventArgs>
-    {
-        RangeChangedEventArgs() = default;
+	struct RangeChangedEventArgs : RangeChangedEventArgsT<RangeChangedEventArgs>
+	{
+		RangeChangedEventArgs() = default;
 
-        wil::single_threaded_property<double> OldValue;
+		wil::single_threaded_property<double> OldValue;
 
-        wil::single_threaded_property<double> NewValue;
+		wil::single_threaded_property<double> NewValue;
 
-        wil::single_threaded_property<RangeSelectorProperty> ChangedRangeProperty;
+		wil::single_threaded_property<RangeSelectorProperty> ChangedRangeProperty;
 
-        RangeChangedEventArgs(double oldValue, double newValue, RangeSelectorProperty changedRangeProperty) 
-            : OldValue(oldValue), NewValue(newValue), ChangedRangeProperty(changedRangeProperty)
-        {
-
-        }
-    };
+		RangeChangedEventArgs(double oldValue, double newValue, RangeSelectorProperty changedRangeProperty)
+			: OldValue(oldValue), NewValue(newValue), ChangedRangeProperty(changedRangeProperty)
+		{
+		}
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
-    struct RangeChangedEventArgs : RangeChangedEventArgsT<RangeChangedEventArgs, implementation::RangeChangedEventArgs>
-    {
-    };
+	struct RangeChangedEventArgs : RangeChangedEventArgsT<RangeChangedEventArgs, implementation::RangeChangedEventArgs>
+	{
+	};
 }

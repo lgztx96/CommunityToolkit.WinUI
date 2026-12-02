@@ -15,7 +15,7 @@
 #include <wil/cppwinrt_authoring.h>
 #endif
 
-namespace winrt 
+namespace winrt
 {
 	using namespace Windows::System;
 	using namespace Windows::Foundation;

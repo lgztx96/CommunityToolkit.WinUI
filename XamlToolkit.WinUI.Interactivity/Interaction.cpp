@@ -10,161 +10,161 @@
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {
-    const wil::single_threaded_property<winrt::DependencyProperty> Interaction::BehaviorsProperty =
-        winrt::DependencyProperty::RegisterAttached(
-            L"Behaviors",
-            winrt::xaml_typename<winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection>(),
-            winrt::xaml_typename<winrt::XamlToolkit::WinUI::Interactivity::Interaction>(),
-            winrt::PropertyMetadata(nullptr, &Interaction::OnBehaviorsChanged));
+	const wil::single_threaded_property<winrt::DependencyProperty> Interaction::BehaviorsProperty =
+		winrt::DependencyProperty::RegisterAttached(
+			L"Behaviors",
+			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection>(),
+			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Interactivity::Interaction>(),
+			winrt::PropertyMetadata(nullptr, &Interaction::OnBehaviorsChanged));
 
-    const wil::single_threaded_property<winrt::DependencyProperty> Interaction::BehaviorTrackerProperty =
-        winrt::DependencyProperty::RegisterAttached(
-            L"BehaviorTracker",
-            winrt::xaml_typename<winrt::IInspectable>(),
-            winrt::xaml_typename<winrt::XamlToolkit::WinUI::Interactivity::Interaction>(),
-            winrt::PropertyMetadata(nullptr));
-        
-    winrt::com_ptr<BehaviorTracker> Interaction::GetBehaviorTracker(winrt::FrameworkElement const& element)
-    {
-        const auto value = element.GetValue(BehaviorTrackerProperty());
-        if (!value)
-        {
-            return nullptr;
-        }
+	const wil::single_threaded_property<winrt::DependencyProperty> Interaction::BehaviorTrackerProperty =
+		winrt::DependencyProperty::RegisterAttached(
+			L"BehaviorTracker",
+			winrt::xaml_typename<winrt::IInspectable>(),
+			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Interactivity::Interaction>(),
+			winrt::PropertyMetadata(nullptr));
 
-        return winrt::get_self<BehaviorTracker>(value)->get_strong();
-    }
+	winrt::com_ptr<BehaviorTracker> Interaction::GetBehaviorTracker(winrt::FrameworkElement const& element)
+	{
+		const auto value = element.GetValue(BehaviorTrackerProperty());
+		if (!value)
+		{
+			return nullptr;
+		}
 
-    winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection Interaction::GetBehaviors(winrt::DependencyObject const& obj)
-    {
-        if (!obj)
-        {
-            throw winrt::hresult_invalid_argument(L"obj");
-        }
+		return winrt::get_self<BehaviorTracker>(value)->get_strong();
+	}
 
-        auto behaviors = obj.GetValue(BehaviorsProperty()).try_as<winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection>();
-        if (!behaviors)
-        {
-            behaviors = winrt::make<winrt::XamlToolkit::WinUI::Interactivity::implementation::BehaviorCollection>();
-            obj.SetValue(BehaviorsProperty(), behaviors);
+	winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection Interaction::GetBehaviors(winrt::DependencyObject const& obj)
+	{
+		if (!obj)
+		{
+			throw winrt::hresult_invalid_argument(L"obj");
+		}
 
-            if (const auto frameworkElement = obj.try_as<winrt::FrameworkElement>())
-            {
-                auto tracker = GetBehaviorTracker(frameworkElement);
-                if (!tracker)
-                {
-                    tracker = winrt::make_self<BehaviorTracker>();
-                    frameworkElement.SetValue(BehaviorTrackerProperty(), *tracker);
-                }
+		auto behaviors = obj.GetValue(BehaviorsProperty()).try_as<winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection>();
+		if (!behaviors)
+		{
+			behaviors = winrt::make<winrt::XamlToolkit::WinUI::Interactivity::implementation::BehaviorCollection>();
+			obj.SetValue(BehaviorsProperty(), behaviors);
 
-                if (!tracker->loadedToken)
-                {
-                    tracker->loadedToken = frameworkElement.Loaded(&Interaction::FrameworkElement_Loaded);
-                }
+			if (const auto frameworkElement = obj.try_as<winrt::FrameworkElement>())
+			{
+				auto tracker = GetBehaviorTracker(frameworkElement);
+				if (!tracker)
+				{
+					tracker = winrt::make_self<BehaviorTracker>();
+					frameworkElement.SetValue(BehaviorTrackerProperty(), *tracker);
+				}
 
-                if (frameworkElement.IsLoaded())
-                {
-                    FrameworkElement_Loaded(frameworkElement, nullptr);
-                }
-            }
-        }
+				if (!tracker->loadedToken)
+				{
+					tracker->loadedToken = frameworkElement.Loaded(&Interaction::FrameworkElement_Loaded);
+				}
 
-        return behaviors;
-    }
+				if (frameworkElement.IsLoaded())
+				{
+					FrameworkElement_Loaded(frameworkElement, nullptr);
+				}
+			}
+		}
 
-    void Interaction::SetBehaviors(
-        winrt::DependencyObject const& obj,
-        winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection const& value)
-    {
-        if (!obj)
-        {
-            throw winrt::hresult_invalid_argument(L"obj");
-        }
+		return behaviors;
+	}
 
-        obj.SetValue(BehaviorsProperty(), value);
-    }
+	void Interaction::SetBehaviors(
+		winrt::DependencyObject const& obj,
+		winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection const& value)
+	{
+		if (!obj)
+		{
+			throw winrt::hresult_invalid_argument(L"obj");
+		}
 
-    winrt::IIterable<winrt::IInspectable> Interaction::ExecuteActions(
-        winrt::IInspectable const& sender,
-        winrt::XamlToolkit::WinUI::Interactivity::ActionCollection const& actions,
-        winrt::IInspectable const& parameter)
-    {
-        if (!actions || winrt::Windows::ApplicationModel::DesignMode::DesignModeEnabled())
-        {
-            return winrt::single_threaded_vector<winrt::IInspectable>();
-        }
+		obj.SetValue(BehaviorsProperty(), value);
+	}
 
-        std::vector<winrt::IInspectable> results;
-        for (const auto& dependencyObject : actions)
-        {
-            const auto action = dependencyObject.as<winrt::XamlToolkit::WinUI::Interactivity::IAction>();
-            results.emplace_back(action.Execute(sender, parameter));
-        }
+	winrt::IIterable<winrt::IInspectable> Interaction::ExecuteActions(
+		winrt::IInspectable const& sender,
+		winrt::XamlToolkit::WinUI::Interactivity::ActionCollection const& actions,
+		winrt::IInspectable const& parameter)
+	{
+		if (!actions || winrt::Windows::ApplicationModel::DesignMode::DesignModeEnabled())
+		{
+			return winrt::single_threaded_vector<winrt::IInspectable>();
+		}
 
-        return winrt::single_threaded_vector(std::move(results));
-    }
+		std::vector<winrt::IInspectable> results;
+		for (const auto& dependencyObject : actions)
+		{
+			const auto action = dependencyObject.as<winrt::XamlToolkit::WinUI::Interactivity::IAction>();
+			results.emplace_back(action.Execute(sender, parameter));
+		}
 
-    void Interaction::OnBehaviorsChanged(
-        winrt::DependencyObject const& sender,
-        winrt::DependencyPropertyChangedEventArgs const& args)
-    {
-        const auto oldCollection = args.OldValue().try_as<winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection>();
-        const auto newCollection = args.NewValue().try_as<winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection>();
+		return winrt::single_threaded_vector(std::move(results));
+	}
 
-        if (oldCollection == newCollection)
-        {
-            return;
-        }
+	void Interaction::OnBehaviorsChanged(
+		winrt::DependencyObject const& sender,
+		winrt::DependencyPropertyChangedEventArgs const& args)
+	{
+		const auto oldCollection = args.OldValue().try_as<winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection>();
+		const auto newCollection = args.NewValue().try_as<winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection>();
 
-        if (oldCollection && oldCollection.AssociatedObject())
-        {
-            oldCollection.Detach();
-        }
+		if (oldCollection == newCollection)
+		{
+			return;
+		}
 
-        if (newCollection && sender)
-        {
-            newCollection.Attach(sender);
-        }
-    }
+		if (oldCollection && oldCollection.AssociatedObject())
+		{
+			oldCollection.Detach();
+		}
 
-    void Interaction::FrameworkElement_Loaded(
-        winrt::IInspectable const& sender,
-        [[maybe_unused]] winrt::RoutedEventArgs const& e)
-    {
-        if (const auto frameworkElement = sender.try_as<winrt::FrameworkElement>())
-        {
-            GetBehaviors(frameworkElement).Attach(frameworkElement);
+		if (newCollection && sender)
+		{
+			newCollection.Attach(sender);
+		}
+	}
 
-            if (const auto tracker = GetBehaviorTracker(frameworkElement))
-            {
-                if (!tracker->unloadedToken)
-                {
-                    tracker->unloadedToken = frameworkElement.Unloaded(&Interaction::FrameworkElement_Unloaded);
-                }
-            }
-        }
-    }
+	void Interaction::FrameworkElement_Loaded(
+		winrt::IInspectable const& sender,
+		[[maybe_unused]] winrt::RoutedEventArgs const& e)
+	{
+		if (const auto frameworkElement = sender.try_as<winrt::FrameworkElement>())
+		{
+			GetBehaviors(frameworkElement).Attach(frameworkElement);
 
-    void Interaction::FrameworkElement_Unloaded(
-        winrt::IInspectable const& sender,
-        [[maybe_unused]] winrt::RoutedEventArgs const& e)
-    {
-        if (const auto frameworkElement = sender.try_as<winrt::FrameworkElement>())
-        {
-            if (const auto tracker = GetBehaviorTracker(frameworkElement))
-            {
-                if (tracker->unloadedToken)
-                {
-                    frameworkElement.Unloaded(tracker->unloadedToken);
-                    tracker->unloadedToken = { 0 };
-                }
-            }
-            
-            if (const auto behaviors = frameworkElement.GetValue(BehaviorsProperty())
-                .try_as<winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection>())
-            {
-                behaviors.Detach();
-            }
-        }
-    }
+			if (const auto tracker = GetBehaviorTracker(frameworkElement))
+			{
+				if (!tracker->unloadedToken)
+				{
+					tracker->unloadedToken = frameworkElement.Unloaded(&Interaction::FrameworkElement_Unloaded);
+				}
+			}
+		}
+	}
+
+	void Interaction::FrameworkElement_Unloaded(
+		winrt::IInspectable const& sender,
+		[[maybe_unused]] winrt::RoutedEventArgs const& e)
+	{
+		if (const auto frameworkElement = sender.try_as<winrt::FrameworkElement>())
+		{
+			if (const auto tracker = GetBehaviorTracker(frameworkElement))
+			{
+				if (tracker->unloadedToken)
+				{
+					frameworkElement.Unloaded(tracker->unloadedToken);
+					tracker->unloadedToken = { 0 };
+				}
+			}
+
+			if (const auto behaviors = frameworkElement.GetValue(BehaviorsProperty())
+										   .try_as<winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection>())
+			{
+				behaviors.Detach();
+			}
+		}
+	}
 }

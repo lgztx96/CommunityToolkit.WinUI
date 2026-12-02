@@ -80,9 +80,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> OpacityProperty =
 			winrt::DependencyProperty::Register(L"Opacity",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(1.0), &AttachedShadowBase::OnDependencyPropertyChanged));
+												winrt::xaml_typename<double>(),
+												winrt::xaml_typename<class_type>(),
+												winrt::PropertyMetadata(winrt::box_value(1.0), &AttachedShadowBase::OnDependencyPropertyChanged));
 
 		double Opacity() const { return winrt::unbox_value<double>(GetValue(OpacityProperty())); }
 		void Opacity(double value) const { SetValue(OpacityProperty(), winrt::box_value(value)); }

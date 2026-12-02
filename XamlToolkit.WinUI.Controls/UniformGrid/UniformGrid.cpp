@@ -72,12 +72,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		// Get all Visible FrameworkElement Children
 		auto children = wil::to_vector(Children());
 		auto visible = children |
-		std::views::filter([](const auto& item)
+					   std::views::filter([](const auto& item)
 		{
-			return item.Visibility() != winrt::Visibility::Collapsed
-				&& static_cast<bool>(item.template try_as<winrt::FrameworkElement>());
-		}) |
-		std::views::transform([](const auto& item)
+			return item.Visibility() != winrt::Visibility::Collapsed && static_cast<bool>(item.template try_as<winrt::FrameworkElement>());
+		}) | std::views::transform([](const auto& item)
 		{
 			return item.template as<winrt::FrameworkElement>();
 		}) | std::ranges::to<std::vector>();
@@ -188,7 +186,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				}
 			}
 			else if (winrt::Grid::GetRow(child) < 0 || winrt::Grid::GetRow(child) >= rows ||
-				winrt::Grid::GetColumn(child) < 0 || winrt::Grid::GetColumn(child) >= columns)
+					 winrt::Grid::GetColumn(child) < 0 || winrt::Grid::GetColumn(child) >= columns)
 			{
 				child.Measure(winrt::SizeHelper::Empty());
 				_overflow.push_back(child);
@@ -219,7 +217,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		// Make sure all overflown elements have no size.
 		for (const auto& child : _overflow)
 		{
-			child.Arrange(winrt::Rect{ 0,0,0,0 });
+			child.Arrange(winrt::Rect{ 0, 0, 0, 0 });
 		}
 
 		_overflow.clear(); // Reset for next time.
@@ -246,7 +244,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				{
 					if (!arrayref->Get(r, c))
 					{
-						co_yield{ r, c };
+						co_yield { r, c };
 					}
 				}
 			}
@@ -265,7 +263,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				{
 					if (!arrayref->Get(r, c))
 					{
-						co_yield{ r, c };
+						co_yield { r, c };
 					}
 				}
 			}

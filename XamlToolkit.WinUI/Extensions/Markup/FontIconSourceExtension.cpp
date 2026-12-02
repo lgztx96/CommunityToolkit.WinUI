@@ -10,7 +10,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 	winrt::IInspectable FontIconSourceExtension::ProvideValue() const
 	{
 		const auto glyph = Glyph();
-		if (glyph.empty()) {
+		if (glyph.empty())
+		{
 			throw hresult_invalid_argument(
 				L"Glyph property must be set on FontIconSourceExtension before calling ProvideValue.");
 		}

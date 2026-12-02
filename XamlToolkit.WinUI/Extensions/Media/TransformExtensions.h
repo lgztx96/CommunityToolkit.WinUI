@@ -8,28 +8,28 @@
 
 namespace winrt
 {
-    using namespace ::winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
 }
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-    struct TransformExtensions
-    {
-        static winrt::Matrix GetMatrix(winrt::RotateTransform const& transform) noexcept;
+	struct TransformExtensions
+	{
+		static winrt::Matrix GetMatrix(winrt::RotateTransform const& transform) noexcept;
 
-        static winrt::Matrix GetMatrix(winrt::ScaleTransform const& transform) noexcept;
+		static winrt::Matrix GetMatrix(winrt::ScaleTransform const& transform) noexcept;
 
-        static winrt::Matrix GetMatrix(winrt::SkewTransform const& transform) noexcept;
+		static winrt::Matrix GetMatrix(winrt::SkewTransform const& transform) noexcept;
 
-        static winrt::Matrix GetMatrix(winrt::TranslateTransform const& transform) noexcept;
+		static winrt::Matrix GetMatrix(winrt::TranslateTransform const& transform) noexcept;
 
-        static winrt::Matrix GetMatrix(winrt::Transform const& transform);
-    };
+		static winrt::Matrix GetMatrix(winrt::Transform const& transform);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
-    struct TransformExtensions : TransformExtensionsT<TransformExtensions, implementation::TransformExtensions>
-    {
-    };
+	struct TransformExtensions : TransformExtensionsT<TransformExtensions, implementation::TransformExtensions>
+	{
+	};
 }

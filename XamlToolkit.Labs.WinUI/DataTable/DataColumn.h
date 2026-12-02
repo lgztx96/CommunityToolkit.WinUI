@@ -16,65 +16,65 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-    struct DataColumn : DataColumnT<DataColumn>
-    {
+	struct DataColumn : DataColumnT<DataColumn>
+	{
 		static constexpr auto PartColumnSizer = L"PART_ColumnSizer";
 
-        DataColumn();
+		DataColumn();
 
-        ~DataColumn();
+		~DataColumn();
 
-        bool CanResize() const;
-        void CanResize(bool value);
+		bool CanResize() const;
+		void CanResize(bool value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> CanResizeProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> CanResizeProperty;
 
-        winrt::GridLength DesiredWidth() const;
-        void DesiredWidth(winrt::GridLength value);
+		winrt::GridLength DesiredWidth() const;
+		void DesiredWidth(winrt::GridLength value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> DesiredWidthProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> DesiredWidthProperty;
 
-        wil::single_threaded_rw_property<double> MaxChildDesiredWidth;
+		wil::single_threaded_rw_property<double> MaxChildDesiredWidth;
 
-        winrt::GridLength CurrentWidth() const;
+		winrt::GridLength CurrentWidth() const;
 
-        void OnApplyTemplate();
+		void OnApplyTemplate();
 
-        void DataColumn_Loaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
+		void DataColumn_Loaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 
-        void DataColumn_Unloaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
+		void DataColumn_Unloaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 
-        void ColumnSizer_ManipulationDelta(winrt::IInspectable const& sender, winrt::ManipulationDeltaRoutedEventArgs const& e);
+		void ColumnSizer_ManipulationDelta(winrt::IInspectable const& sender, winrt::ManipulationDeltaRoutedEventArgs const& e);
 
-        void ColumnSizer_ManipulationCompleted(winrt::IInspectable const& sender, winrt::ManipulationCompletedRoutedEventArgs const& e);
+		void ColumnSizer_ManipulationCompleted(winrt::IInspectable const& sender, winrt::ManipulationCompletedRoutedEventArgs const& e);
 
-        void ColumnResizedByUserSizer();
+		void ColumnResizedByUserSizer();
 
-    private:
-        static void DesiredWidth_PropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
+	private:
+		static void DesiredWidth_PropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-        // Attaches (and, on unload, detaches) the column sizer: its TargetControl points back at this
-        // column, so the pair has to be broken while the column can still be released.
-        void AttachColumnSizer();
+		// Attaches (and, on unload, detaches) the column sizer: its TargetControl points back at this
+		// column, so the pair has to be broken while the column can still be released.
+		void AttachColumnSizer();
 
-        void DetachColumnSizer();
+		void DetachColumnSizer();
 
-        static inline winrt::GridLength StarLength = winrt::GridLength(1, winrt::GridUnitType::Star);
+		static inline winrt::GridLength StarLength = winrt::GridLength(1, winrt::GridUnitType::Star);
 
-        winrt::GridLength _currentWidth;
+		winrt::GridLength _currentWidth;
 
-        winrt::XamlToolkit::WinUI::Controls::ContentSizer _columnSizer{ nullptr };
+		winrt::XamlToolkit::WinUI::Controls::ContentSizer _columnSizer{ nullptr };
 
-        winrt::weak_ref<winrt::XamlToolkit::Labs::WinUI::DataTable> _parent;
+		winrt::weak_ref<winrt::XamlToolkit::Labs::WinUI::DataTable> _parent;
 
 		winrt::event_token _columnSizerManipulationDeltaToken;
-        winrt::event_token _columnSizerManipulationCompletedToken;
-    };
+		winrt::event_token _columnSizerManipulationCompletedToken;
+	};
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
-    struct DataColumn : DataColumnT<DataColumn, implementation::DataColumn>
-    {
-    };
+	struct DataColumn : DataColumnT<DataColumn, implementation::DataColumn>
+	{
+	};
 }

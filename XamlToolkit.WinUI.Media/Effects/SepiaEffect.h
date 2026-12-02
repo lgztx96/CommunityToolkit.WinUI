@@ -49,6 +49,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 			}
 			return builder.Sepia(static_cast<float>(Intensity()));
 		}
+
 	private:
 		double _intensity{ 0.5 };
 	};
@@ -57,5 +58,6 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct SepiaEffect : SepiaEffectT<SepiaEffect, implementation::SepiaEffect>
-	{};
+	{
+	};
 }

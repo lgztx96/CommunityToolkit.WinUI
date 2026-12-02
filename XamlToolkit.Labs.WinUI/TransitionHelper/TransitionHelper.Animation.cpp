@@ -53,12 +53,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		winrt::float4 to, std::optional<EasingFunctionFactory> easingFactory, std::optional<winrt::float4> from,
 		std::optional<winrt::TimeSpan> delay, std::optional<winrt::TimeSpan> duration) const
 	{
-		return
-		{
-			ClipScalarAnimationFactory(L"LeftInset",   to.x, from ? std::optional{from->x} : std::nullopt, delay, duration, easingFactory),
-			ClipScalarAnimationFactory(L"TopInset",    to.y, from ? std::optional{from->y} : std::nullopt, delay, duration, easingFactory),
-			ClipScalarAnimationFactory(L"RightInset",  to.z, from ? std::optional{from->z} : std::nullopt, delay, duration, easingFactory),
-			ClipScalarAnimationFactory(L"BottomInset", to.w, from ? std::optional{from->w} : std::nullopt, delay, duration, easingFactory)
+		return {
+			ClipScalarAnimationFactory(L"LeftInset", to.x, from ? std::optional{ from->x } : std::nullopt, delay, duration, easingFactory),
+			ClipScalarAnimationFactory(L"TopInset", to.y, from ? std::optional{ from->y } : std::nullopt, delay, duration, easingFactory),
+			ClipScalarAnimationFactory(L"RightInset", to.z, from ? std::optional{ from->z } : std::nullopt, delay, duration, easingFactory),
+			ClipScalarAnimationFactory(L"BottomInset", to.w, from ? std::optional{ from->w } : std::nullopt, delay, duration, easingFactory)
 		};
 	}
 
@@ -106,7 +105,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			direction);
 
 		const auto& keyFrames = (useReversedKeyframes && ReversedNormalizedKeyFrames.has_value())
-			? ReversedNormalizedKeyFrames : NormalizedKeyFrames;
+									? ReversedNormalizedKeyFrames
+									: NormalizedKeyFrames;
 
 		if (keyFrames.has_value())
 		{
@@ -140,7 +140,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			direction);
 
 		const auto& keyFrames = (useReversedKeyframes && ReversedNormalizedKeyFrames.has_value())
-			? ReversedNormalizedKeyFrames : NormalizedKeyFrames;
+									? ReversedNormalizedKeyFrames
+									: NormalizedKeyFrames;
 
 		if (keyFrames.has_value())
 		{
@@ -257,7 +258,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			tasks.push_back(StartAnimation(element, reversed, useReversedKeyframes, inverseEasingFunction, duration, startProgress, compositionAnimations));
 		}
 
-		for (const auto& t : tasks) co_await t;
+		for (const auto& t : tasks)
+			co_await t;
 	}
 
 	winrt::IAsyncAction TransitionHelper::KeyFrameAnimationGroupController::StartAnimation(
@@ -274,7 +276,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		auto compositor = visual.Compositor();
 		auto batch = compositor.CreateScopedBatch(winrt::CompositionBatchTypes::Animation);
 		wil::shared_event done(wil::EventOptions::ManualReset);
-		batch.Completed([done](auto&&, auto&&) { done.SetEvent(); });
+		batch.Completed([done](auto&&, auto&&)
+		{ done.SetEvent(); });
 
 		for (const auto& factory : it->second)
 		{

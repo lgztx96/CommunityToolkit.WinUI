@@ -17,12 +17,12 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {
-    /// <summary>
-    /// A base class for behaviors, implementing the basic plumbing of IBehavior.
-    /// </summary>
-    struct Behavior : BehaviorT<Behavior>
-    {
-        Behavior() = default;
+	/// <summary>
+	/// A base class for behaviors, implementing the basic plumbing of IBehavior.
+	/// </summary>
+	struct Behavior : BehaviorT<Behavior>
+	{
+		Behavior() = default;
 
 		/// <summary>
 		/// Gets the <see cref="DependencyObject"/> to which the behavior is attached.
@@ -86,12 +86,12 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 
 	private:
 		winrt::weak_ref<winrt::DependencyObject> _associatedObject{ nullptr };
-    };
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
-    struct Behavior : BehaviorT<Behavior, implementation::Behavior>
-    {
-    };
+	struct Behavior : BehaviorT<Behavior, implementation::Behavior>
+	{
+	};
 }

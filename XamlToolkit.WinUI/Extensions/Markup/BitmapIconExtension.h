@@ -34,5 +34,6 @@ namespace winrt::XamlToolkit::WinUI::implementation
 namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct BitmapIconExtension : BitmapIconExtensionT<BitmapIconExtension, implementation::BitmapIconExtension>
-	{};
+	{
+	};
 }

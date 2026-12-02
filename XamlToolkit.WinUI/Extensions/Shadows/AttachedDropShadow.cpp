@@ -19,7 +19,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	static inline bool Contains(winrt::VisualCollection const& collection, winrt::Visual const& visual)
 	{
-		return std::ranges::any_of(collection, [&](const auto& item) { return item == visual; });
+		return std::ranges::any_of(collection, [&](const auto& item)
+		{ return item == visual; });
 	}
 
 	void AttachedDropShadow::OnCastToPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
@@ -30,7 +31,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			if (auto element = e.OldValue().try_as<winrt::FrameworkElement>())
 			{
 				winrt::ElementCompositionPreview::SetElementChildVisual(element, nullptr);
-				if (shadow->_castToSizeChangedToken) 
+				if (shadow->_castToSizeChangedToken)
 				{
 					element.SizeChanged(shadow->_castToSizeChangedToken);
 					shadow->_castToSizeChangedToken = { 0 };
@@ -64,7 +65,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 					{
 						if (context.IsInitialized()
 							//&& prevChildren.IndexOf(context.SpriteVisual())
-							)
+						)
 						{
 							prevChildren.Remove(context.SpriteVisual());
 						}
@@ -82,13 +83,13 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 				shadow->_castToSizeChangedToken = elementNew.SizeChanged(
 					[shadowWeak(winrt::make_weak(obj))](auto& s, auto& e)
+				{
+					if (auto shadow = shadowWeak.get())
 					{
-						if (auto shadow = shadowWeak.get())
-						{
-							auto shadowSelf = winrt::get_self<AttachedDropShadow>(shadow)->get_strong();
-							shadowSelf->CastToElement_SizeChanged(s, e);
-						}
-					});
+						auto shadowSelf = winrt::get_self<AttachedDropShadow>(shadow)->get_strong();
+						shadowSelf->CastToElement_SizeChanged(s, e);
+					}
+				});
 
 				// Re-trigger updates to all shadow locations for new parent
 				shadow->CastToElement_SizeChanged(nullptr, nullptr);
@@ -118,7 +119,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		const auto spriteVisual = context.SpriteVisual();
 		if (_container
 			//&& _container.Children().Contains(spriteVisual)
-			)
+		)
 		{
 			_container.Children().Remove(spriteVisual);
 		}
@@ -128,7 +129,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			spriteVisual.StopAnimation(L"Size");
 		}
 
-		if (const auto element = context.Element()) 
+		if (const auto element = context.Element())
 		{
 			element.LayoutUpdated(constSelf->_layoutUpdatedToken);
 
@@ -186,7 +187,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			{
 				if (_container
 					//&& _container.Children().Contains(context.SpriteVisual())
-					)
+				)
 				{
 					_container.Children().Remove(context.SpriteVisual());
 				}
@@ -224,7 +225,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 						*elementLoadedToken = element.Loaded([elementLoadedToken, weakThis{ get_weak() }](auto& s, auto& e)
 						{
 							auto element = s.template try_as<winrt::FrameworkElement>();
-							if (auto shadow = weakThis.get()) {
+							if (auto shadow = weakThis.get())
+							{
 								shadow->CustomMaskedElement_Loaded(s, e);
 							}
 
@@ -261,7 +263,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 					// Create rounded rectangle geometry and add it to a shape
 					auto geometry = context.GetResource(RoundedRectangleGeometryResourceKey).try_as<winrt::CompositionRoundedRectangleGeometry>();
 					if (!geometry) geometry = context.AddResource(RoundedRectangleGeometryResourceKey,
-						compositor.CreateRoundedRectangleGeometry()).as<winrt::CompositionRoundedRectangleGeometry>();
+																  compositor.CreateRoundedRectangleGeometry())
+												  .as<winrt::CompositionRoundedRectangleGeometry>();
 
 					geometry.CornerRadius(winrt::float2(static_cast<float>(cornerRadius)));
 
@@ -287,8 +290,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 					// Now we have a rounded rectangle brush that can be used on as the mask for our shadow.
 					auto surfaceBrush = context.GetResource(SurfaceBrushResourceKey).try_as<winrt::CompositionSurfaceBrush>();
 					if (!surfaceBrush) surfaceBrush = context.AddResource(
-						SurfaceBrushResourceKey,
-						compositor.CreateSurfaceBrush(visualSurface)).as<winrt::CompositionSurfaceBrush>();
+																 SurfaceBrushResourceKey,
+																 compositor.CreateSurfaceBrush(visualSurface))
+														  .as<winrt::CompositionSurfaceBrush>();
 
 					winrt::float2 size(element.RenderSize());
 					shapeVisual.Size(size);

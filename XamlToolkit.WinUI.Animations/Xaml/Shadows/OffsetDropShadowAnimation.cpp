@@ -7,19 +7,19 @@
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-    winrt::hstring OffsetDropShadowAnimation::ExplicitTarget() const noexcept
-    {
-        return L"Offset";
-    }
+	winrt::hstring OffsetDropShadowAnimation::ExplicitTarget() const noexcept
+	{
+		return L"Offset";
+	}
 
-    winrt::XamlToolkit::WinUI::Animations::AnimationBuilder& OffsetDropShadowAnimation::AppendToBuilder(
-        winrt::XamlToolkit::WinUI::Animations::AnimationBuilder& builder,
-        winrt::UIElement const& parent,
-        std::optional<winrt::TimeSpan> delayHint,
-        std::optional<winrt::TimeSpan> durationHint,
-        std::optional<enum EasingType> easingTypeHint,
-        std::optional<winrt::EasingMode> easingModeHint)
-    {
-        return ShadowAnimationBase<OffsetDropShadowAnimationTraits>::AppendToBuilder(builder, parent, delayHint, durationHint, easingTypeHint, easingModeHint);
-    }
+	winrt::XamlToolkit::WinUI::Animations::AnimationBuilder& OffsetDropShadowAnimation::AppendToBuilder(
+		winrt::XamlToolkit::WinUI::Animations::AnimationBuilder& builder,
+		winrt::UIElement const& parent,
+		std::optional<winrt::TimeSpan> delayHint,
+		std::optional<winrt::TimeSpan> durationHint,
+		std::optional<enum EasingType> easingTypeHint,
+		std::optional<winrt::EasingMode> easingModeHint)
+	{
+		return ShadowAnimationBase<OffsetDropShadowAnimationTraits>::AppendToBuilder(builder, parent, delayHint, durationHint, easingTypeHint, easingModeHint);
+	}
 }

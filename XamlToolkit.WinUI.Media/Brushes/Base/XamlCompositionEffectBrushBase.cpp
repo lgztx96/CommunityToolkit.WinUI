@@ -11,100 +11,100 @@
 
 namespace winrt
 {
-    using namespace winrt::Microsoft::UI::Composition;
+	using namespace winrt::Microsoft::UI::Composition;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    void XamlCompositionEffectBrushBase::IsEnabled(bool value)
-    {
-        OnEnabledToggled(value);
-    }
+	void XamlCompositionEffectBrushBase::IsEnabled(bool value)
+	{
+		OnEnabledToggled(value);
+	}
 
-    winrt::fire_and_forget XamlCompositionEffectBrushBase::OnConnected()
-    {
-        auto strongThis = get_strong();
+	winrt::fire_and_forget XamlCompositionEffectBrushBase::OnConnected()
+	{
+		auto strongThis = get_strong();
 
-        auto lock = co_await _connectedMutex.lock_async();
+		auto lock = co_await _connectedMutex.lock_async();
 
-        if (CompositionBrush() == nullptr)
-        {
-            winrt::CompositionCapabilities compositionCapabilities;
+		if (CompositionBrush() == nullptr)
+		{
+			winrt::CompositionCapabilities compositionCapabilities;
 
-            // Abort if effects aren't supported.
-            if (!compositionCapabilities.AreEffectsSupported())
-            {
-                co_return;
-            }
+			// Abort if effects aren't supported.
+			if (!compositionCapabilities.AreEffectsSupported())
+			{
+				co_return;
+			}
 
-            if (_isEnabled)
-            {
-                if (auto builder = OnPipelineRequested())
-                {
-                    CompositionBrush(co_await builder.BuildAsync());
-                }
-            }
-            else
-            {
+			if (_isEnabled)
+			{
+				if (auto builder = OnPipelineRequested())
+				{
+					CompositionBrush(co_await builder.BuildAsync());
+				}
+			}
+			else
+			{
 				auto builder = co_await Pipelines::PipelineBuilder::FromColor(FallbackColor()).BuildAsync();
-                CompositionBrush(builder);
-            }
+				CompositionBrush(builder);
+			}
 
-            OnCompositionBrushUpdated();
-        }
+			OnCompositionBrushUpdated();
+		}
 
 		base_type::OnConnected();
-    }
+	}
 
-    void XamlCompositionEffectBrushBase::OnDisconnected()
-    {
-        if (auto brush = CompositionBrush())
-        {
-            brush.Close();
-            CompositionBrush(nullptr);
-            OnCompositionBrushUpdated();
-        }
+	void XamlCompositionEffectBrushBase::OnDisconnected()
+	{
+		if (auto brush = CompositionBrush())
+		{
+			brush.Close();
+			CompositionBrush(nullptr);
+			OnCompositionBrushUpdated();
+		}
 
 		base_type::OnDisconnected();
-    }
+	}
 
-    winrt::fire_and_forget XamlCompositionEffectBrushBase::OnEnabledToggled(bool value)
-    {
-        auto strongThis = get_strong();
+	winrt::fire_and_forget XamlCompositionEffectBrushBase::OnEnabledToggled(bool value)
+	{
+		auto strongThis = get_strong();
 
-        auto lock = co_await _connectedMutex.lock_async();
+		auto lock = co_await _connectedMutex.lock_async();
 
-        if (_isEnabled == value)
-        {
-            co_return;
-        }
+		if (_isEnabled == value)
+		{
+			co_return;
+		}
 
-        _isEnabled = value;
+		_isEnabled = value;
 
-        if (CompositionBrush())
-        {
-            winrt::CompositionCapabilities compositionCapabilities;
+		if (CompositionBrush())
+		{
+			winrt::CompositionCapabilities compositionCapabilities;
 
-            // Abort if effects aren't supported.
-            if (!compositionCapabilities.AreEffectsSupported())
-            {
-                co_return;
-            }
+			// Abort if effects aren't supported.
+			if (!compositionCapabilities.AreEffectsSupported())
+			{
+				co_return;
+			}
 
-            if (_isEnabled)
-            {
-                if (auto builder = OnPipelineRequested())
-                {
-                    CompositionBrush(co_await builder.BuildAsync());
-                }
-            }
-            else
-            {
-                auto builder = co_await Pipelines::PipelineBuilder::FromColor(FallbackColor()).BuildAsync();
-                CompositionBrush(builder);
-            }
+			if (_isEnabled)
+			{
+				if (auto builder = OnPipelineRequested())
+				{
+					CompositionBrush(co_await builder.BuildAsync());
+				}
+			}
+			else
+			{
+				auto builder = co_await Pipelines::PipelineBuilder::FromColor(FallbackColor()).BuildAsync();
+				CompositionBrush(builder);
+			}
 
-            OnCompositionBrushUpdated();
-        }
-    }
+			OnCompositionBrushUpdated();
+		}
+	}
 }

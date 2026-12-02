@@ -7,41 +7,41 @@
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-    winrt::IInspectable OnDeviceExtension::ProvideValue() const
-    {
-        auto deviceFamily = winrt::Windows::System::Profile::AnalyticsInfo::VersionInfo().DeviceFamily();
+	winrt::IInspectable OnDeviceExtension::ProvideValue() const
+	{
+		auto deviceFamily = winrt::Windows::System::Profile::AnalyticsInfo::VersionInfo().DeviceFamily();
 
-        if (deviceFamily == L"Windows.Desktop")
-        {
-            const auto desktop = Desktop();
-            return desktop ? desktop : Default();
-        }
-        else if (deviceFamily == L"Windows.Holographic")
-        {
-            const auto holographic = Holographic();
-            return holographic ? holographic : Default();
-        }
-        else if (deviceFamily == L"Windows.IoT")
-        {
-            const auto ioT = IoT();
-            return ioT ? ioT : Default();
-        }
-        else if (deviceFamily == L"Windows.Team")
-        {
-            const auto team = Team();
-            return team ? team : Default();
-        }
-        else if (deviceFamily == L"Windows.Xbox")
-        {
-            const auto xbox = Xbox();
-            return xbox ? xbox : Default();
-        }
+		if (deviceFamily == L"Windows.Desktop")
+		{
+			const auto desktop = Desktop();
+			return desktop ? desktop : Default();
+		}
+		else if (deviceFamily == L"Windows.Holographic")
+		{
+			const auto holographic = Holographic();
+			return holographic ? holographic : Default();
+		}
+		else if (deviceFamily == L"Windows.IoT")
+		{
+			const auto ioT = IoT();
+			return ioT ? ioT : Default();
+		}
+		else if (deviceFamily == L"Windows.Team")
+		{
+			const auto team = Team();
+			return team ? team : Default();
+		}
+		else if (deviceFamily == L"Windows.Xbox")
+		{
+			const auto xbox = Xbox();
+			return xbox ? xbox : Default();
+		}
 
-        return Default();
-    }
+		return Default();
+	}
 
-    winrt::IInspectable OnDeviceExtension::ProvideValue([[maybe_unused]] winrt::IXamlServiceProvider const& provider) const
-    {
-        return ProvideValue();
-    }
+	winrt::IInspectable OnDeviceExtension::ProvideValue([[maybe_unused]] winrt::IXamlServiceProvider const& provider) const
+	{
+		return ProvideValue();
+	}
 }

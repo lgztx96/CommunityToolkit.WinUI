@@ -11,8 +11,8 @@
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    Pipelines::PipelineBuilder BackdropInvertBrush::OnPipelineRequested()
-    {
-        return Pipelines::PipelineBuilder::FromBackdrop().Invert();
-    }
+	Pipelines::PipelineBuilder BackdropInvertBrush::OnPipelineRequested()
+	{
+		return Pipelines::PipelineBuilder::FromBackdrop().Invert();
+	}
 }

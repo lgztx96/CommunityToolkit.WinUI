@@ -23,19 +23,19 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
-    struct ColorToDisplayNameConverter : ColorToDisplayNameConverterT<ColorToDisplayNameConverter>
-    {
-        ColorToDisplayNameConverter() = default;
+	struct ColorToDisplayNameConverter : ColorToDisplayNameConverterT<ColorToDisplayNameConverter>
+	{
+		ColorToDisplayNameConverter() = default;
 
-        winrt::IInspectable Convert(winrt::IInspectable const& value, winrt::TypeName targetType, winrt::IInspectable const& parameter, winrt::hstring const& language);
+		winrt::IInspectable Convert(winrt::IInspectable const& value, winrt::TypeName targetType, winrt::IInspectable const& parameter, winrt::hstring const& language);
 
-        winrt::IInspectable ConvertBack(winrt::IInspectable const& value, winrt::TypeName targetType, winrt::IInspectable const& parameter, winrt::hstring const& language);
-    };
+		winrt::IInspectable ConvertBack(winrt::IInspectable const& value, winrt::TypeName targetType, winrt::IInspectable const& parameter, winrt::hstring const& language);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Converters::factory_implementation
 {
-    struct ColorToDisplayNameConverter : ColorToDisplayNameConverterT<ColorToDisplayNameConverter, implementation::ColorToDisplayNameConverter>
-    {
-    };
+	struct ColorToDisplayNameConverter : ColorToDisplayNameConverterT<ColorToDisplayNameConverter, implementation::ColorToDisplayNameConverter>
+	{
+	};
 }

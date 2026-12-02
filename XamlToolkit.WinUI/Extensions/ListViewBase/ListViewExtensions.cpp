@@ -47,14 +47,14 @@ namespace winrt::XamlToolkit::WinUI::implementation
 				auto weakList = winrt::make_weak(listViewBase);
 				ctx->_itemsVectorChangedRevoker = listViewBase.Items().VectorChanged(
 					winrt::auto_revoke, [weakList](
-						winrt::IObservableVector<winrt::IInspectable> const& items, 
-						winrt::IVectorChangedEventArgs const& args)
+											winrt::IObservableVector<winrt::IInspectable> const& items,
+											winrt::IVectorChangedEventArgs const& args)
+				{
+					if (const auto listViewBase = weakList.get())
 					{
-						if (const auto listViewBase = weakList.get())
-						{
-							ColorItemsVectorChanged(listViewBase, items, args);
-						}
-					});
+						ColorItemsVectorChanged(listViewBase, items, args);
+					}
+				});
 
 				ctx->_unloadedRevoker = listViewBase.Unloaded(winrt::auto_revoke, &ListViewExtensions::OnListViewBaseUnloaded);
 			}
@@ -306,12 +306,11 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			previousYOffset = scrollViewer.VerticalOffset();
 
 			wil::shared_event completionEvent(wil::EventOptions::ManualReset);
-			winrt::ScrollViewer::ViewChanged_revoker viewChangedRevoker
-			{
+			winrt::ScrollViewer::ViewChanged_revoker viewChangedRevoker{
 				scrollViewer.ViewChanged(winrt::auto_revoke, [completionEvent](auto&...)
-				{
-					completionEvent.SetEvent();
-				}) 
+			{
+				completionEvent.SetEvent();
+			})
 			};
 
 			listViewBase.ScrollIntoView(items.GetAt(index), winrt::ScrollIntoViewAlignment::Leading);

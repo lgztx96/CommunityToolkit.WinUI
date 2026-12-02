@@ -31,12 +31,12 @@ import winrt.XamlToolkit.WinUI.Controls;
 
 namespace winrt
 {
-    using namespace Windows::UI;
+	using namespace Windows::UI;
 	using namespace Windows::Foundation;
 	using namespace Windows::Foundation::Collections;
-    using namespace Microsoft::UI::Xaml;
-    using namespace Microsoft::UI::Xaml::Media;
-    using namespace Microsoft::UI::Xaml::Controls;
+	using namespace Microsoft::UI::Xaml;
+	using namespace Microsoft::UI::Xaml::Media;
+	using namespace Microsoft::UI::Xaml::Controls;
 	using namespace XamlToolkit::WinUI;
 }
 

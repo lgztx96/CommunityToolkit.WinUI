@@ -14,42 +14,42 @@
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-    /// <summary>
-    /// C++ counterpart for C# KeyFrame<TValue, TKeyFrame>.
-    /// WinRT IDL doesn't support generics, so this is a C++-only layering helper.
-    /// </summary>
-    template<typename TValue, typename TKeyFrame>
-    struct KeyFrameBase : KeyFrame, IKeyFrame<TKeyFrame>
-    {
-        KeyFrameBase() = default;
+	/// <summary>
+	/// C++ counterpart for C# KeyFrame<TValue, TKeyFrame>.
+	/// WinRT IDL doesn't support generics, so this is a C++-only layering helper.
+	/// </summary>
+	template<typename TValue, typename TKeyFrame>
+	struct KeyFrameBase : KeyFrame, IKeyFrame<TKeyFrame>
+	{
+		KeyFrameBase() = default;
 
-    public:
-        INormalizedKeyFrameAnimationBuilder<TKeyFrame>& AppendToBuilder(
-            INormalizedKeyFrameAnimationBuilder<TKeyFrame>& builder) override
-        {
-            auto keyFrameEasingType = this->EasingType();
-            auto keyFrameEasingMode = this->EasingMode();
-            enum EasingType itemEasingType = keyFrameEasingType ? keyFrameEasingType.Value() : Animations::AnimationExtensions::DefaultEasingType();
-            winrt::EasingMode itemEasingMode = keyFrameEasingMode ? keyFrameEasingMode.Value() : Animations::AnimationExtensions::DefaultEasingMode();
+	public:
+		INormalizedKeyFrameAnimationBuilder<TKeyFrame>& AppendToBuilder(
+			INormalizedKeyFrameAnimationBuilder<TKeyFrame>& builder) override
+		{
+			auto keyFrameEasingType = this->EasingType();
+			auto keyFrameEasingMode = this->EasingMode();
+			enum EasingType itemEasingType = keyFrameEasingType ? keyFrameEasingType.Value() : Animations::AnimationExtensions::DefaultEasingType();
+			winrt::EasingMode itemEasingMode = keyFrameEasingMode ? keyFrameEasingMode.Value() : Animations::AnimationExtensions::DefaultEasingMode();
 
-            if (auto expression = this->Expression(); !expression.empty())
-            {
-                return builder.ExpressionKeyFrame(this->Key(), expression, itemEasingType, itemEasingMode);
-            }
+			if (auto expression = this->Expression(); !expression.empty())
+			{
+				return builder.ExpressionKeyFrame(this->Key(), expression, itemEasingType, itemEasingMode);
+			}
 
-            if (auto parsedValue = GetParsedValue())
-            {
-                return builder.KeyFrame(this->Key(), parsedValue.value(), itemEasingType, itemEasingMode);
-            }
+			if (auto parsedValue = GetParsedValue())
+			{
+				return builder.KeyFrame(this->Key(), parsedValue.value(), itemEasingType, itemEasingMode);
+			}
 
-            return builder;
-        }
+			return builder;
+		}
 
-    protected:
-        /// <summary>
-        /// Gets the parsed <typeparamref name="TKeyFrame"/> values for <see cref="Value"/>.
-        /// </summary>
-        /// <returns>The parsed keyframe values as <typeparamref name="TKeyFrame"/>.</returns>
-        virtual std::optional<TKeyFrame> GetParsedValue() const = 0;
-    };
+	protected:
+		/// <summary>
+		/// Gets the parsed <typeparamref name="TKeyFrame"/> values for <see cref="Value"/>.
+		/// </summary>
+		/// <returns>The parsed keyframe values as <typeparamref name="TKeyFrame"/>.</returns>
+		virtual std::optional<TKeyFrame> GetParsedValue() const = 0;
+	};
 }

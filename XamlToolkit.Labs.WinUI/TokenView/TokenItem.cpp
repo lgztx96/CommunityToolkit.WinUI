@@ -15,15 +15,15 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			winrt::xaml_typename<bool>(),
 			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::TokenItem>(),
 			winrt::PropertyMetadata(winrt::box_value(false), [](auto& d, auto& e)
-			{
-				if (auto tokenItem = d.template try_as<winrt::XamlToolkit::Labs::WinUI::TokenItem>())
-				{
-					auto self = winrt::get_self<TokenItem>(tokenItem)->get_strong();
-					auto oldValue = winrt::unbox_value<bool>(e.OldValue());
-					auto newValue = winrt::unbox_value<bool>(e.NewValue());
-					self->OnIsRemoveablePropertyChanged(oldValue, newValue);
-				}
-			}));
+	{
+		if (auto tokenItem = d.template try_as<winrt::XamlToolkit::Labs::WinUI::TokenItem>())
+		{
+			auto self = winrt::get_self<TokenItem>(tokenItem)->get_strong();
+			auto oldValue = winrt::unbox_value<bool>(e.OldValue());
+			auto newValue = winrt::unbox_value<bool>(e.NewValue());
+			self->OnIsRemoveablePropertyChanged(oldValue, newValue);
+		}
+	}));
 
 	const wil::single_threaded_property<winrt::DependencyProperty> TokenItem::IconProperty =
 		winrt::DependencyProperty::Register(
@@ -31,15 +31,15 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			winrt::xaml_typename<winrt::IconElement>(),
 			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::TokenItem>(),
 			winrt::PropertyMetadata(nullptr, [](auto& d, auto& e)
-			{
-				if (auto tokenItem = d.template try_as<winrt::XamlToolkit::Labs::WinUI::TokenItem>())
-				{
-					auto self = winrt::get_self<TokenItem>(tokenItem)->get_strong();
-					auto oldValue = e.OldValue().template try_as<winrt::IconElement>();
-					auto newValue = e.NewValue().template try_as<winrt::IconElement>();
-					self->OnIconPropertyChanged(oldValue, newValue);
-				}
-			}));
+	{
+		if (auto tokenItem = d.template try_as<winrt::XamlToolkit::Labs::WinUI::TokenItem>())
+		{
+			auto self = winrt::get_self<TokenItem>(tokenItem)->get_strong();
+			auto oldValue = e.OldValue().template try_as<winrt::IconElement>();
+			auto newValue = e.NewValue().template try_as<winrt::IconElement>();
+			self->OnIconPropertyChanged(oldValue, newValue);
+		}
+	}));
 
 	TokenItem::TokenItem()
 	{

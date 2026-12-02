@@ -41,7 +41,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::fire_and_forget TokenizingTextBoxItem::final_release(std::unique_ptr<TokenizingTextBoxItem> self)
 	{
-		try 
+		try
 		{
 			co_await wil::resume_foreground(self->DispatcherQueue());
 			self->DisconnectEvents();
@@ -73,7 +73,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_clearButton)
 		{
-			_buttonClickToken = _clearButton.Click({ get_weak(), &TokenizingTextBoxItem::ClearButton_Click});
+			_buttonClickToken = _clearButton.Click({ get_weak(), &TokenizingTextBoxItem::ClearButton_Click });
 		}
 	}
 
@@ -94,12 +94,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			// We only want to 'remove' our token if we're not a textbox.
 			switch (e.Key())
 			{
-				case winrt::VirtualKey::Back:
-				case winrt::VirtualKey::Delete:
-				{
-					ClearAllAction.invoke(*this, e);
-					break;
-				}	
+			case winrt::VirtualKey::Back:
+			case winrt::VirtualKey::Delete:
+			{
+				ClearAllAction.invoke(*this, e);
+				break;
+			}
 			}
 		}
 	}
@@ -155,13 +155,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void TokenizingTextBoxItem::UpdateAutoSuggestBoxAppearance()
 	{
 		for (const auto& property : {
-			TokenizingTextBox::AutoSuggestBoxStyleProperty(),
-			winrt::ItemsControl::DisplayMemberPathProperty(),
-			TokenizingTextBox::SuggestedItemTemplateProperty(),
-			TokenizingTextBox::SuggestedItemsSourceProperty(),
-			TokenizingTextBox::PlaceholderTextProperty(),
-			TokenizingTextBox::TextMemberPathProperty(),
-			TokenizingTextBox::QueryIconProperty() })
+				 TokenizingTextBox::AutoSuggestBoxStyleProperty(),
+				 winrt::ItemsControl::DisplayMemberPathProperty(),
+				 TokenizingTextBox::SuggestedItemTemplateProperty(),
+				 TokenizingTextBox::SuggestedItemsSourceProperty(),
+				 TokenizingTextBox::PlaceholderTextProperty(),
+				 TokenizingTextBox::TextMemberPathProperty(),
+				 TokenizingTextBox::QueryIconProperty() })
 		{
 			UpdateAutoSuggestBoxAppearance(property);
 		}
@@ -215,7 +215,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 				// Workaround for https://github.com/microsoft/microsoft-ui-xaml/issues/2568
 				if (auto fis = queryIcon.try_as<FontIconSource>(); fis &&
-					fis.ReadLocalValue(winrt::FontIconSource::FontSizeProperty()) == winrt::DependencyProperty::UnsetValue())
+																   fis.ReadLocalValue(winrt::FontIconSource::FontSizeProperty()) == winrt::DependencyProperty::UnsetValue())
 				{
 					// This can be expensive, could we optimize?
 					// Also, this is changing the FontSize on the IconSource (which could be shared?)
@@ -523,9 +523,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					if (auto textBox = DependencyObjectEx::FindDescendant<winrt::TextBox>(_autoSuggestBox))
 					{
 						winrt::VisualStateManager::GoToState(textBox,
-							static_cast<int>(currentTokens) >= maxTokens
-								? TokenizingTextBox::PART_MaxReachedState
-								: L"Default", false);
+															 static_cast<int>(currentTokens) >= maxTokens
+																 ? TokenizingTextBox::PART_MaxReachedState
+																 : L"Default",
+															 false);
 					}
 				}
 			};

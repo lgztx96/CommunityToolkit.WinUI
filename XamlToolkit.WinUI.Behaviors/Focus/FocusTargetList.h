@@ -4,20 +4,20 @@
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 {
-    /// <summary>
-    /// A collection of FocusTarget.
-    /// </summary>
-    struct FocusTargetList : FocusTargetListT<FocusTargetList>
-    {
-        FocusTargetList();
+	/// <summary>
+	/// A collection of FocusTarget.
+	/// </summary>
+	struct FocusTargetList : FocusTargetListT<FocusTargetList>
+	{
+		FocusTargetList();
 
-        ~FocusTargetList();
-    };
+		~FocusTargetList();
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::factory_implementation
 {
-    struct FocusTargetList : FocusTargetListT<FocusTargetList, implementation::FocusTargetList>
-    {
-    };
+	struct FocusTargetList : FocusTargetListT<FocusTargetList, implementation::FocusTargetList>
+	{
+	};
 }

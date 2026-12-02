@@ -72,7 +72,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		// SetDefaultPalette();
 		StartDispatcherQueueTimer();
 		RegisterPropertyChangedCallback(WinUIColorPicker::IsColorChannelTextInputVisibleProperty(), { this, &ColorPicker::OnPanelVisibilityChanged });
-		RegisterPropertyChangedCallback(WinUIColorPicker::IsColorSpectrumVisibleProperty(), { this,&ColorPicker::OnPanelVisibilityChanged });
+		RegisterPropertyChangedCallback(WinUIColorPicker::IsColorSpectrumVisibleProperty(), { this, &ColorPicker::OnPanelVisibilityChanged });
 		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
 	}
 
@@ -109,12 +109,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	 *
 	 ***************************************************************************************/
 
-	 /// <summary>
-	 /// Gets whether or not the color is considered empty (all fields zero).
-	 /// In the future Color.IsEmpty will hopefully be added to UWP.
-	 /// </summary>
-	 /// <param name="color">The Windows.UI.Color to calculate with.</param>
-	 /// <returns>Whether the color is considered empty.</returns>
+	/// <summary>
+	/// Gets whether or not the color is considered empty (all fields zero).
+	/// In the future Color.IsEmpty will hopefully be added to UWP.
+	/// </summary>
+	/// <param name="color">The Windows.UI.Color to calculate with.</param>
+	/// <returns>Whether the color is considered empty.</returns>
 	bool ColorPicker::IsColorEmpty(winrt::Color color)
 	{
 		return color.A == 0x00 && color.R == 0x00 && color.G == 0x00 && color.B == 0x00;
@@ -133,9 +133,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		ColorSpectrumControl = GetTemplateChild(L"ColorSpectrumControl").try_as<winrt::ColorSpectrum>();
 		ColorSpectrumAlphaSlider = GetTemplateChild(L"ColorSpectrumAlphaSlider")
-			.try_as<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider>();
+									   .try_as<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider>();
 		ColorSpectrumThirdDimensionSlider = GetTemplateChild(L"ColorSpectrumThirdDimensionSlider")
-			.try_as<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider>();
+												.try_as<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider>();
 
 		HexInputTextBox = GetTemplateChild(L"HexInputTextBox").try_as<winrt::TextBox>();
 		ColorModeComboBox = GetTemplateChild(L"ColorModeComboBox").try_as<winrt::ComboBox>();
@@ -147,16 +147,16 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		AlphaChannelNumberBox = GetTemplateChild(L"AlphaChannelNumberBox").try_as<winrt::NumberBox>();
 
 		Channel1Slider = GetTemplateChild(L"Channel1Slider")
-			.try_as<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider>();
+							 .try_as<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider>();
 
 		Channel2Slider = GetTemplateChild(L"Channel2Slider")
-			.try_as<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider>();
+							 .try_as<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider>();
 
 		Channel3Slider = GetTemplateChild(L"Channel3Slider")
-			.try_as<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider>();
+							 .try_as<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider>();
 
 		AlphaChannelSlider = GetTemplateChild(L"AlphaChannelSlider")
-			.try_as<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider>();
+								 .try_as<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider>();
 
 		ColorPreviewer = GetTemplateChild(L"ColorPreviewer").try_as<winrt::ColorPreviewer>();
 
@@ -192,7 +192,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		if (connected && !callbacksConnected)
 		{
 			// Add callbacks for dependency properties
-			_colorPropertyChangedToken = RegisterPropertyChangedCallback(WinUIColorPicker::ColorProperty(), { get_weak(), &ColorPicker::OnColorChanged});
+			_colorPropertyChangedToken = RegisterPropertyChangedCallback(WinUIColorPicker::ColorProperty(), { get_weak(), &ColorPicker::OnColorChanged });
 
 			callbacksConnected = true;
 		}
@@ -220,28 +220,28 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					winrt::auto_revoke, { this, &ColorPicker::ColorPanelSelector_SelectionChanged });
 			}
 
-			if (ColorSpectrumControl) 
-			{ 
+			if (ColorSpectrumControl)
+			{
 				_colorSpectrumColorChangedRevoker = ColorSpectrumControl.ColorChanged(winrt::auto_revoke, { this, &ColorPicker::ColorSpectrum_ColorChanged });
 			}
 
 			if (ColorSpectrumControl)
-			{ 
+			{
 				_colorSpectrumGotFocusRevoker = ColorSpectrumControl.GotFocus(winrt::auto_revoke, { this, &ColorPicker::ColorSpectrum_GotFocus });
 			}
 
-			if (HexInputTextBox) 
-			{ 
-				_hexInputTextBoxKeyDownRevoker = HexInputTextBox.KeyDown(winrt::auto_revoke, { this, &ColorPicker::HexInputTextBox_KeyDown }); 
+			if (HexInputTextBox)
+			{
+				_hexInputTextBoxKeyDownRevoker = HexInputTextBox.KeyDown(winrt::auto_revoke, { this, &ColorPicker::HexInputTextBox_KeyDown });
 			}
 
-			if (HexInputTextBox) 
-			{ 
+			if (HexInputTextBox)
+			{
 				_hexInputTextBoxLostFocusRevoker = HexInputTextBox.LostFocus(winrt::auto_revoke, { this, &ColorPicker::HexInputTextBox_LostFocus });
 			}
 
 			if (ColorModeComboBox)
-			{ 
+			{
 				_colorModeComboBoxSelectionChangedRevoker = ColorModeComboBox.SelectionChanged(
 					winrt::auto_revoke, { this, &ColorPicker::ColorModeComboBox_SelectionChanged });
 			}
@@ -252,54 +252,54 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					winrt::auto_revoke, { this, &ColorPicker::PaletteColorsView_SelectionChanged });
 			}
 
-			if (Channel1NumberBox) 
+			if (Channel1NumberBox)
 			{
 				_channel1NumberBoxValueChangedRevoker = Channel1NumberBox.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelNumberBox_ValueChanged });
 			}
 
-			if (Channel2NumberBox) 
-			{ 
-				_channel2NumberBoxValueChangedRevoker = Channel2NumberBox.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelNumberBox_ValueChanged }); 
+			if (Channel2NumberBox)
+			{
+				_channel2NumberBoxValueChangedRevoker = Channel2NumberBox.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelNumberBox_ValueChanged });
 			}
 
 			if (Channel3NumberBox)
-			{ 
+			{
 				_channel3NumberBoxValueChangedRevoker = Channel3NumberBox.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelNumberBox_ValueChanged });
 			}
 
-			if (AlphaChannelNumberBox) 
-			{ 
+			if (AlphaChannelNumberBox)
+			{
 				_alphaChannelNumberBoxValueChangedRevoker = AlphaChannelNumberBox.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelNumberBox_ValueChanged });
 			}
 
-			if (Channel1Slider) 
-			{ 
+			if (Channel1Slider)
+			{
 				_channel1SliderValueChangedRevoker = Channel1Slider.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
 			}
 
 			if (Channel2Slider)
-			{ 
+			{
 				_channel2SliderValueChangedRevoker = Channel2Slider.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
 			}
 
 			if (Channel3Slider)
-			{ 
+			{
 				_channel3SliderValueChangedRevoker = Channel3Slider.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
 			}
 
 			if (AlphaChannelSlider)
-			{ 
+			{
 				_alphaChannelSliderValueChangedRevoker = AlphaChannelSlider.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
 			}
 
-			if (ColorSpectrumAlphaSlider) 
-			{ 
+			if (ColorSpectrumAlphaSlider)
+			{
 				_colorSpectrumAlphaSliderValueChangedRevoker = ColorSpectrumAlphaSlider.ValueChanged(
-					winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged }); 
+					winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
 			}
 
 			if (ColorSpectrumThirdDimensionSlider)
-			{ 
+			{
 				_colorSpectrumThirdDimensionSliderValueChangedRevoker = ColorSpectrumThirdDimensionSlider.ValueChanged(
 					winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
 			}
@@ -309,91 +309,92 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				_channel1SliderLoadedRevoker = Channel1Slider.Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
 			}
 
-			if (Channel2Slider) 
-			{ 
-				_channel2SliderLoadedRevoker = Channel2Slider.Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded }); 
+			if (Channel2Slider)
+			{
+				_channel2SliderLoadedRevoker = Channel2Slider.Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
 			}
 
 			if (Channel3Slider)
-			{ 
+			{
 				_channel3SliderLoadedRevoker = Channel3Slider.Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
 			}
 
 			if (AlphaChannelSlider)
-			{ 
+			{
 				_alphaChannelSliderLoadedRevoker = AlphaChannelSlider.Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
 			}
 
-			if (ColorSpectrumAlphaSlider) 
-			{ 
-				_colorSpectrumAlphaSliderLoadedRevoker = ColorSpectrumAlphaSlider.Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded }); 
+			if (ColorSpectrumAlphaSlider)
+			{
+				_colorSpectrumAlphaSliderLoadedRevoker = ColorSpectrumAlphaSlider.Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
 			}
 
-			if (ColorSpectrumThirdDimensionSlider) 
-			{ 
+			if (ColorSpectrumThirdDimensionSlider)
+			{
 				_colorSpectrumThirdDimensionSliderLoadedRevoker = ColorSpectrumThirdDimensionSlider.Loaded(
-				winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
+					winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
 			}
 
-			if (ColorPreviewer) 
-			{ 
+			if (ColorPreviewer)
+			{
 				_colorPreviewerColorChangeRequestedRevoker = ColorPreviewer.ColorChangeRequested(
-				winrt::auto_revoke, { this, &ColorPicker::ColorPreviewer_ColorChangeRequested }); 
+					winrt::auto_revoke, { this, &ColorPicker::ColorPreviewer_ColorChangeRequested });
 			}
 
-			if (CheckeredBackground1Border) 
-			{ 
+			if (CheckeredBackground1Border)
+			{
 				_checkeredBackground1BorderLoadedRevoker = CheckeredBackground1Border.Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
-			if (CheckeredBackground2Border) 
-			{ 
+			if (CheckeredBackground2Border)
+			{
 				_checkeredBackground2BorderLoadedRevoker = CheckeredBackground2Border.Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
-			if (CheckeredBackground3Border) 
-			{ 
+			if (CheckeredBackground3Border)
+			{
 				_checkeredBackground3BorderLoadedRevoker = CheckeredBackground3Border.Loaded(
-					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded }); 
+					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
 			if (CheckeredBackground4Border)
-			{ 
+			{
 				_checkeredBackground4BorderLoadedRevoker = CheckeredBackground4Border.Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
-			if (CheckeredBackground5Border) 
+			if (CheckeredBackground5Border)
 			{
 				_checkeredBackground5BorderLoadedRevoker = CheckeredBackground5Border.Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
-			if (CheckeredBackground6Border) 
+			if (CheckeredBackground6Border)
 			{
 				_checkeredBackground6BorderLoadedRevoker = CheckeredBackground6Border.Loaded(
-					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded }); 
+					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
-			if (CheckeredBackground7Border) 
-			{ _checkeredBackground7BorderLoadedRevoker = CheckeredBackground7Border.Loaded(
-				winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded }); 
+			if (CheckeredBackground7Border)
+			{
+				_checkeredBackground7BorderLoadedRevoker = CheckeredBackground7Border.Loaded(
+					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
-			if (CheckeredBackground8Border) 
-			{ 
+			if (CheckeredBackground8Border)
+			{
 				_checkeredBackground8BorderLoadedRevoker = CheckeredBackground8Border.Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
-			if (CheckeredBackground9Border) 
-			{ 
+			if (CheckeredBackground9Border)
+			{
 				_checkeredBackground9BorderLoadedRevoker = CheckeredBackground9Border.Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
-			if (CheckeredBackground10Border) 
+			if (CheckeredBackground10Border)
 			{
 				_checkeredBackground10BorderLoadedRevoker = CheckeredBackground10Border.Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
@@ -464,7 +465,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	int ColorPicker::Truth(std::initializer_list<bool> booleans)
 	{
-		return static_cast<int>(std::count_if(booleans.begin(), booleans.end(), [](bool b) { return b; }));
+		return static_cast<int>(std::count_if(booleans.begin(), booleans.end(), [](bool b)
+		{ return b; }));
 	}
 
 	/// <summary>
@@ -567,8 +569,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		// Coerce the value as needed
 		if (!IsAlphaEnabled())
 		{
-			newColor = winrt::Color
-			{
+			newColor = winrt::Color{
 				.A = 255,
 				.R = newColor.R,
 				.G = newColor.G,
@@ -629,8 +630,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				// Round the channels, be sure rounding matches with the scaling next
 				// Rounding of SVA requires at MINIMUM 2 decimal places
 				int decimals = 0;
-				hsvColor = HsvColor
-				{
+				hsvColor = HsvColor{
 					.H = round(hsvColor.H, decimals),
 					.S = round(hsvColor.S, 2 + decimals),
 					.V = round(hsvColor.V, 2 + decimals),
@@ -904,34 +904,33 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 			switch (channel)
 			{
-				case ColorChannel::Channel1:
-				{
-					hue = std::clamp((std::isnan(newValue) ? 0.0 : newValue), 0.0, 360.0);
-					break;
-				}
-				case ColorChannel::Channel2:
-				{
-					saturation = std::clamp((std::isnan(newValue) ? 0 : newValue) / 100.0, 0.0, 1.0);
-					break;
-				}
-				case ColorChannel::Channel3:
-				{
-					value = std::clamp((std::isnan(newValue) ? 0 : newValue) / 100, 0.0, 1.0);
-					break;
-				}
-				case ColorChannel::Alpha:
-				{
-					// Unlike color channels, default to no transparency
-					alpha = std::clamp((std::isnan(newValue) ? 100 : newValue) / 100, 0.0, 1.0);
-					break;
-				}
+			case ColorChannel::Channel1:
+			{
+				hue = std::clamp((std::isnan(newValue) ? 0.0 : newValue), 0.0, 360.0);
+				break;
+			}
+			case ColorChannel::Channel2:
+			{
+				saturation = std::clamp((std::isnan(newValue) ? 0 : newValue) / 100.0, 0.0, 1.0);
+				break;
+			}
+			case ColorChannel::Channel3:
+			{
+				value = std::clamp((std::isnan(newValue) ? 0 : newValue) / 100, 0.0, 1.0);
+				break;
+			}
+			case ColorChannel::Alpha:
+			{
+				// Unlike color channels, default to no transparency
+				alpha = std::clamp((std::isnan(newValue) ? 100 : newValue) / 100, 0.0, 1.0);
+				break;
+			}
 			}
 
 			newRgbColor = winrt::XamlToolkit::WinUI::Helpers::ColorHelper::FromHsv(hue, saturation, value, alpha);
 
 			// Must update HSV color
-			savedHsvColor = HsvColor
-			{
+			savedHsvColor = HsvColor{
 				.H = hue,
 				.S = saturation,
 				.V = value,
@@ -948,31 +947,30 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 			switch (channel)
 			{
-				case ColorChannel::Channel1:
-				{
-					red = static_cast<uint8_t>(std::clamp(std::isnan(newValue) ? 0 : newValue, 0.0, 255.0));
-					break;
-				}
-				case ColorChannel::Channel2:
-				{
-					green = static_cast<uint8_t>(std::clamp(std::isnan(newValue) ? 0 : newValue, 0.0, 255.0));
-					break;
-				}
-				case ColorChannel::Channel3:
-				{
-					blue = static_cast<uint8_t>(std::clamp(std::isnan(newValue) ? 0 : newValue, 0.0, 255.0));
-					break;
-				}
-				case ColorChannel::Alpha:
-				{
-					// Unlike color channels, default to no transparency
-					alpha = static_cast<uint8_t>(std::clamp(std::isnan(newValue) ? 255 : newValue, 0.0, 255.0));
-					break;
-				}
+			case ColorChannel::Channel1:
+			{
+				red = static_cast<uint8_t>(std::clamp(std::isnan(newValue) ? 0 : newValue, 0.0, 255.0));
+				break;
+			}
+			case ColorChannel::Channel2:
+			{
+				green = static_cast<uint8_t>(std::clamp(std::isnan(newValue) ? 0 : newValue, 0.0, 255.0));
+				break;
+			}
+			case ColorChannel::Channel3:
+			{
+				blue = static_cast<uint8_t>(std::clamp(std::isnan(newValue) ? 0 : newValue, 0.0, 255.0));
+				break;
+			}
+			case ColorChannel::Alpha:
+			{
+				// Unlike color channels, default to no transparency
+				alpha = static_cast<uint8_t>(std::clamp(std::isnan(newValue) ? 255 : newValue, 0.0, 255.0));
+				break;
+			}
 			}
 
-			newRgbColor = winrt::Color
-			{
+			newRgbColor = winrt::Color{
 				.A = alpha,
 				.R = red,
 				.G = green,
@@ -1090,13 +1088,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				selectedItem = currentSelectedItem;
 			}
 
-			if (const auto selectedElement = selectedItem.try_as<winrt::UIElement>(); 
+			if (const auto selectedElement = selectedItem.try_as<winrt::UIElement>();
 				selectedElement && selectedElement.Visibility() == winrt::Visibility::Collapsed)
 			{
 				// Select the first visible item instead
 				for (const auto& item : wil::to_vector(items))
 				{
-					if (const auto element = item.try_as<winrt::UIElement>(); 
+					if (const auto element = item.try_as<winrt::UIElement>();
 						element && element.Visibility() == winrt::Visibility::Visible)
 					{
 						selectedItem = item;
@@ -1213,9 +1211,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	 *
 	 ***************************************************************************************/
 
-	 /// <summary>
-	 /// Callback for when the <see cref="Microsoft.UI.Xaml.Controls.ColorPicker.Color"/> dependency property value changes.
-	 /// </summary>
+	/// <summary>
+	/// Callback for when the <see cref="Microsoft.UI.Xaml.Controls.ColorPicker.Color"/> dependency property value changes.
+	/// </summary>
 	void ColorPicker::OnColorChanged(winrt::DependencyObject const& d, winrt::DependencyProperty const& e)
 	{
 		// TODO: Coerce the value if Alpha is disabled, is this handled in the base ColorPicker?
@@ -1238,9 +1236,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	 *
 	 ***************************************************************************************/
 
-	 /// <summary>
-	 /// Event handler for when the control has finished loaded.
-	 /// </summary>
+	/// <summary>
+	/// Event handler for when the control has finished loaded.
+	/// </summary>
 	void ColorPicker::ColorPickerButton_Loaded([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
 		// Available but not currently used
@@ -1351,7 +1349,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		 *
 		 */
 
-		 // In the future Color.IsEmpty will hopefully be added to UWP
+		// In the future Color.IsEmpty will hopefully be added to UWP
 		if (IsColorEmpty(rgbColor))
 		{
 			/* The following code may be used in the future if ever the selected color is available
@@ -1470,10 +1468,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			{
 				static const auto converter = winrt::make<implementation::ColorToHexConverter>();
 				Color(converter.ConvertBack(
-					winrt::box_value(sender.as<winrt::TextBox>().Text()), 
-					winrt::xaml_typename<winrt::TextBox>(),
-					nullptr, 
-					L"").as<winrt::Color>());
+								   winrt::box_value(sender.as<winrt::TextBox>().Text()),
+								   winrt::xaml_typename<winrt::TextBox>(),
+								   nullptr,
+								   L"")
+						  .as<winrt::Color>());
 			}
 			catch (...)
 			{

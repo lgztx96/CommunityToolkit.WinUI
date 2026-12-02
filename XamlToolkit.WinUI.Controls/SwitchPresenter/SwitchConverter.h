@@ -66,6 +66,6 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct SwitchConverter : SwitchConverterT<SwitchConverter, implementation::SwitchConverter>
-	{	
+	{
 	};
 }

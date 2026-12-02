@@ -11,27 +11,27 @@
 
 namespace winrt
 {
-    using namespace Windows::Foundation;
-    using namespace Windows::Storage::Streams;
+	using namespace Windows::Foundation;
+	using namespace Windows::Storage::Streams;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-    struct ColorSource : ColorSourceT<ColorSource>
-    {
-        ColorSource() = default;
+	struct ColorSource : ColorSourceT<ColorSource>
+	{
+		ColorSource() = default;
 
-        wil::untyped_event<winrt::IInspectable> SourceUpdated;
+		wil::untyped_event<winrt::IInspectable> SourceUpdated;
 
-        virtual winrt::IAsyncOperation<winrt::IRandomAccessStream> GetPixelDataAsync([[maybe_unused]] int32_t requestedSamples) { return nullptr;  };
+		virtual winrt::IAsyncOperation<winrt::IRandomAccessStream> GetPixelDataAsync([[maybe_unused]] int32_t requestedSamples) { return nullptr; };
 
-        void InvokeSourceUpdated() { SourceUpdated.invoke(*this, nullptr); }
-    };
+		void InvokeSourceUpdated() { SourceUpdated.invoke(*this, nullptr); }
+	};
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
-    struct ColorSource : ColorSourceT<ColorSource, implementation::ColorSource>
-    {
-    };
+	struct ColorSource : ColorSourceT<ColorSource, implementation::ColorSource>
+	{
+	};
 }

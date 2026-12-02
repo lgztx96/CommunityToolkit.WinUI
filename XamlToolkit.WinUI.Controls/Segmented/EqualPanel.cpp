@@ -18,11 +18,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			L"Orientation",
 			winrt::xaml_typename<winrt::Orientation>(),
 			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata
-			{
+			winrt::PropertyMetadata{
 				winrt::box_value(winrt::Orientation::Horizontal),
-				&EqualPanel::OnEqualPanelPropertyChanged
-			});
+				&EqualPanel::OnEqualPanelPropertyChanged });
 
 	winrt::Orientation EqualPanel::Orientation() const
 	{
@@ -41,9 +39,15 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::xaml_typename<class_type>(),
 			winrt::PropertyMetadata(winrt::box_value(0.0), &EqualPanel::OnEqualPanelPropertyChanged));
 
-	double EqualPanel::Spacing() const { return winrt::unbox_value<double>(GetValue(SpacingProperty())); }
+	double EqualPanel::Spacing() const
+	{
+		return winrt::unbox_value<double>(GetValue(SpacingProperty()));
+	}
 
-	void EqualPanel::Spacing(double value) { return SetValue(SpacingProperty(), winrt::box_value(value)); }
+	void EqualPanel::Spacing(double value)
+	{
+		return SetValue(SpacingProperty(), winrt::box_value(value));
+	}
 
 	EqualPanel::EqualPanel()
 	{
@@ -62,8 +66,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		_maxItemHeight = 0;
 
 		auto children = wil::to_vector(Children());
-		auto elements = children
-			| std::ranges::views::filter([](auto&& e) { return e.Visibility() == winrt::Visibility::Visible; });
+		auto elements = children | std::ranges::views::filter([](auto&& e)
+		{ return e.Visibility() == winrt::Visibility::Visible; });
 		_visibleItemsCount = 0;
 
 		for (const auto& child : elements)
@@ -148,8 +152,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 
 		auto children = wil::to_vector(Children());
-		auto elements = children
-			| std::ranges::views::filter([](auto&& e) { return e.Visibility() == winrt::Visibility::Visible; });
+		auto elements = children | std::ranges::views::filter([](auto&& e)
+		{ return e.Visibility() == winrt::Visibility::Visible; });
 		for (const auto& child : elements)
 		{
 			child.Arrange(winrt::Rect(

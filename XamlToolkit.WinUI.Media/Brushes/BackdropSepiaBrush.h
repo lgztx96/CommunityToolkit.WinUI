@@ -16,37 +16,37 @@ import winrt.Microsoft.UI.Xaml;
 
 namespace winrt
 {
-    using namespace winrt::Microsoft::UI::Xaml;
+	using namespace winrt::Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// Brush which applies a SepiaEffect to the Backdrop.
-    /// </summary>
-    struct BackdropSepiaBrush : BackdropSepiaBrushT<BackdropSepiaBrush, XamlCompositionEffectBrushBase>
-    {
-        BackdropSepiaBrush() = default;
+	/// <summary>
+	/// Brush which applies a SepiaEffect to the Backdrop.
+	/// </summary>
+	struct BackdropSepiaBrush : BackdropSepiaBrushT<BackdropSepiaBrush, XamlCompositionEffectBrushBase>
+	{
+		BackdropSepiaBrush() = default;
 
-        double Intensity() const;
-        void Intensity(double value);
+		double Intensity() const;
+		void Intensity(double value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> IntensityProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> IntensityProperty;
 
-        Pipelines::PipelineBuilder OnPipelineRequested() override;
+		Pipelines::PipelineBuilder OnPipelineRequested() override;
 
-    private:
-        std::function<void(winrt::Microsoft::UI::Composition::CompositionBrush const&, float const&)> _setter;
+	private:
+		std::function<void(winrt::Microsoft::UI::Composition::CompositionBrush const&, float const&)> _setter;
 
-        static void OnIntensityChanged(
-            winrt::DependencyObject const& d,
-            winrt::DependencyPropertyChangedEventArgs const& e);
-    };
+		static void OnIntensityChanged(
+			winrt::DependencyObject const& d,
+			winrt::DependencyPropertyChangedEventArgs const& e);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct BackdropSepiaBrush : BackdropSepiaBrushT<BackdropSepiaBrush, implementation::BackdropSepiaBrush>
-    {
-    };
+	struct BackdropSepiaBrush : BackdropSepiaBrushT<BackdropSepiaBrush, implementation::BackdropSepiaBrush>
+	{
+	};
 }

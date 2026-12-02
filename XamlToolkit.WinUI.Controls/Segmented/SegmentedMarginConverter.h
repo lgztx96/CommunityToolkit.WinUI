@@ -39,9 +39,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		void RightItemMargin(winrt::Thickness const& value) { SetValue(RightItemMarginProperty(), winrt::box_value(value)); }
 
 		winrt::IInspectable Convert(
-			winrt::IInspectable const& value, 
-			winrt::TypeName const& targetType, 
-			winrt::IInspectable const& parameter, 
+			winrt::IInspectable const& value,
+			winrt::TypeName const& targetType,
+			winrt::IInspectable const& parameter,
 			winrt::hstring const& language) const;
 
 		winrt::IInspectable ConvertBack(

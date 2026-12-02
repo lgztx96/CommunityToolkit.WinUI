@@ -123,7 +123,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	winrt::IInspectable AttachedShadowElementContext::GetResource(std::wstring_view key)
 	{
-		if (auto iter = _resources.find(key); iter != _resources.end()) 
+		if (auto iter = _resources.find(key); iter != _resources.end())
 		{
 			return iter->second;
 		}

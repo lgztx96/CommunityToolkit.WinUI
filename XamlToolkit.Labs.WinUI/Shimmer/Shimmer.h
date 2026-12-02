@@ -47,12 +47,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				L"Duration",
 				winrt::xaml_typename<winrt::TimeSpan>(),
 				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata
-				{
+				winrt::PropertyMetadata{
 					winrt::box_value(winrt::TimeSpan{ std::chrono::milliseconds(1600) }),
-					&Shimmer::PropertyChanged
-				}
-			);
+					&Shimmer::PropertyChanged });
 
 		winrt::TimeSpan Duration() const
 		{

@@ -7,8 +7,8 @@
 
 namespace winrt::XamlToolkit::WinUI::Interactivity
 {
-    winrt::DependencyObject WinUIVisualTreeHelper::GetParent(winrt::DependencyObject const& reference) const
-    {
-        return winrt::Microsoft::UI::Xaml::Media::VisualTreeHelper::GetParent(reference);
-    }
+	winrt::DependencyObject WinUIVisualTreeHelper::GetParent(winrt::DependencyObject const& reference) const
+	{
+		return winrt::Microsoft::UI::Xaml::Media::VisualTreeHelper::GetParent(reference);
+	}
 }

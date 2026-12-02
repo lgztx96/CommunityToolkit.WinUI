@@ -14,7 +14,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls
 {
-	template <typename TPropertyType>
+	template<typename TPropertyType>
 	struct PropertyChangeEventSource
 	{
 	private:
@@ -32,11 +32,11 @@ namespace winrt::XamlToolkit::WinUI::Controls
 			: _source(source), _property(property)
 		{
 			_registrationToken = source.RegisterPropertyChangedCallback(property,
-				[this](winrt::DependencyObject const& sender, winrt::DependencyProperty const& dp)
-				{
-					auto value = winrt::unbox_value<TPropertyType>(sender.GetValue(dp));
-					ValueChanged.invoke(nullptr, value);
-				});
+																		[this](winrt::DependencyObject const& sender, winrt::DependencyProperty const& dp)
+			{
+				auto value = winrt::unbox_value<TPropertyType>(sender.GetValue(dp));
+				ValueChanged.invoke(nullptr, value);
+			});
 		}
 
 		wil::untyped_event<TPropertyType> ValueChanged;

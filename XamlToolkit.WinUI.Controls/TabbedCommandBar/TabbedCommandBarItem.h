@@ -35,15 +35,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				L"Header",
 				winrt::xaml_typename<winrt::Windows::Foundation::IInspectable>(),
 				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(L"") }
-			);
+				winrt::PropertyMetadata{ winrt::box_value(L"") });
 
 		winrt::IInspectable Header() const
 		{
 			return GetValue(HeaderProperty());
 		}
 
-		void Header(winrt::IInspectable const& value) 
+		void Header(winrt::IInspectable const& value)
 		{
 			SetValue(HeaderProperty(), value);
 		}

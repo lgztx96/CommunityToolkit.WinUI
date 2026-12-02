@@ -18,10 +18,10 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-    void AutoSelectBehavior::OnAssociatedObjectLoaded()
-    {
+	void AutoSelectBehavior::OnAssociatedObjectLoaded()
+	{
 		const auto associatedObject = BehaviorBase::AssociatedObject();
-        associatedObject.Focus(winrt::FocusState::Programmatic);
-        associatedObject.SelectAll();
-    }
+		associatedObject.Focus(winrt::FocusState::Programmatic);
+		associatedObject.SelectAll();
+	}
 }

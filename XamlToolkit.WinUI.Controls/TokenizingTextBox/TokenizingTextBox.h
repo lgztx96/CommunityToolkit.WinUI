@@ -107,8 +107,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		static const wil::single_threaded_property<winrt::DependencyProperty> AutoSuggestBoxStyleProperty;
 
-		winrt::Style AutoSuggestBoxStyle() const 
-		{ 
+		winrt::Style AutoSuggestBoxStyle() const
+		{
 			return GetValue(AutoSuggestBoxStyleProperty()).try_as<winrt::Style>();
 		}
 		void AutoSuggestBoxStyle(winrt::Style const& value) const { SetValue(AutoSuggestBoxStyleProperty(), value); }

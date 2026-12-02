@@ -10,38 +10,38 @@
 
 namespace winrt::XamlToolkit::WinUI::Animations::Expressions
 {
-    class ColorNode final : public ExpressionNodeBase<ColorNode>
-    {
-    public:
-        ColorNode() = default;
+	class ColorNode final : public ExpressionNodeBase<ColorNode>
+	{
+	public:
+		ColorNode() = default;
 
-        explicit ColorNode(winrt::Windows::UI::Color const& value)
-            : value(value)
-        {
-            NodeType = ExpressionNodeType::ConstantValue;
-        }
+		explicit ColorNode(winrt::Windows::UI::Color const& value)
+			: value(value)
+		{
+			NodeType = ExpressionNodeType::ConstantValue;
+		}
 
-        explicit ColorNode(winrt::hstring const& paramName)
-        {
-            ParamName = paramName;
-            NodeType = ExpressionNodeType::ConstantParameter;
-        }
+		explicit ColorNode(winrt::hstring const& paramName)
+		{
+			ParamName = paramName;
+			NodeType = ExpressionNodeType::ConstantParameter;
+		}
 
-        ColorNode(winrt::hstring const& paramName, winrt::Windows::UI::Color const& value)
-            : value(value)
-        {
-            ParamName = paramName;
-            NodeType = ExpressionNodeType::ConstantParameter;
-            SetColorParameter(paramName, value);
-        }
+		ColorNode(winrt::hstring const& paramName, winrt::Windows::UI::Color const& value)
+			: value(value)
+		{
+			ParamName = paramName;
+			NodeType = ExpressionNodeType::ConstantParameter;
+			SetColorParameter(paramName, value);
+		}
 
-    protected:
-        winrt::hstring GetValue() const override
-        {
-            return winrt::format(L"ColorRgb({},{},{},{})", value.A, value.R, value.G, value.B);
-        }
+	protected:
+		winrt::hstring GetValue() const override
+		{
+			return winrt::format(L"ColorRgb({},{},{},{})", value.A, value.R, value.G, value.B);
+		}
 
-    private:
-        winrt::Windows::UI::Color value{};
-    };
+	private:
+		winrt::Windows::UI::Color value{};
+	};
 }

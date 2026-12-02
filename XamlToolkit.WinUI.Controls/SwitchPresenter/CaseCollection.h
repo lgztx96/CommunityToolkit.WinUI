@@ -4,15 +4,15 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-    struct CaseCollection : CaseCollectionT<CaseCollection>
-    {
-        CaseCollection() = default;
-    };
+	struct CaseCollection : CaseCollectionT<CaseCollection>
+	{
+		CaseCollection() = default;
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
-    struct CaseCollection : CaseCollectionT<CaseCollection, implementation::CaseCollection>
-    {
-    };
+	struct CaseCollection : CaseCollectionT<CaseCollection, implementation::CaseCollection>
+	{
+	};
 }

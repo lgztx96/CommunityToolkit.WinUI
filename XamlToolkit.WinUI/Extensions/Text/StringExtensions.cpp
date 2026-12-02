@@ -38,9 +38,9 @@ namespace winrt::XamlToolkit::WinUI
 		}
 		else
 		{
-			auto vec = std::views::split(text, L","sv)
-				| std::views::transform([](auto&& range) { return std::wstring_view(range); })
-				| std::ranges::to<std::vector>();
+			auto vec = std::views::split(text, L","sv) | std::views::transform([](auto&& range)
+			{ return std::wstring_view(range); }) |
+					   std::ranges::to<std::vector>();
 
 			if (vec.size() == 2)
 			{
@@ -69,9 +69,9 @@ namespace winrt::XamlToolkit::WinUI
 		}
 		else
 		{
-			auto vec = std::views::split(text, L","sv)
-				| std::views::transform([](auto&& range) { return std::wstring_view(range); })
-				| std::ranges::to<std::vector>();
+			auto vec = std::views::split(text, L","sv) | std::views::transform([](auto&& range)
+			{ return std::wstring_view(range); }) |
+					   std::ranges::to<std::vector>();
 
 			if (vec.size() == 3)
 			{

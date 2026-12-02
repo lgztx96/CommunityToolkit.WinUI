@@ -7,50 +7,48 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-    SettingsExpanderAutomationPeer::SettingsExpanderAutomationPeer(owner_type const& owner)
-        : SettingsExpanderAutomationPeerT<SettingsExpanderAutomationPeer>(owner)
-    {
-    }
+	SettingsExpanderAutomationPeer::SettingsExpanderAutomationPeer(owner_type const& owner)
+		: SettingsExpanderAutomationPeerT<SettingsExpanderAutomationPeer>(owner)
+	{
+	}
 
-    winrt::AutomationControlType SettingsExpanderAutomationPeer::GetAutomationControlTypeCore()
-    {
-        return winrt::AutomationControlType::Group;
-    }
+	winrt::AutomationControlType SettingsExpanderAutomationPeer::GetAutomationControlTypeCore()
+	{
+		return winrt::AutomationControlType::Group;
+	}
 
-    winrt::hstring SettingsExpanderAutomationPeer::GetClassNameCore()
-    {
-        return winrt::xaml_typename<owner_type>().Name;
-    }
+	winrt::hstring SettingsExpanderAutomationPeer::GetClassNameCore()
+	{
+		return winrt::xaml_typename<owner_type>().Name;
+	}
 
-    winrt::hstring SettingsExpanderAutomationPeer::GetNameCore()
-    {
-        winrt::hstring name = base_type::GetNameCore();
+	winrt::hstring SettingsExpanderAutomationPeer::GetNameCore()
+	{
+		winrt::hstring name = base_type::GetNameCore();
 
-        if (auto owner = Owner().try_as<owner_type>())
-        {
-            if (!winrt::AutomationProperties::GetName(owner).empty())
-            {
-                name = winrt::AutomationProperties::GetName(owner);
-            }
-            else
-            {
-                if (auto headerString = owner.Header().try_as<winrt::hstring>(); headerString && !headerString->empty())
-                {
-                    name = headerString.value();
-                }
-            }
-        }
-        return name;
-    }
+		if (auto owner = Owner().try_as<owner_type>())
+		{
+			if (!winrt::AutomationProperties::GetName(owner).empty())
+			{
+				name = winrt::AutomationProperties::GetName(owner);
+			}
+			else
+			{
+				if (auto headerString = owner.Header().try_as<winrt::hstring>(); headerString && !headerString->empty())
+				{
+					name = headerString.value();
+				}
+			}
+		}
+		return name;
+	}
 
-    void SettingsExpanderAutomationPeer::RaiseExpandedChangedEvent(bool newValue)
-    {
-        winrt::ExpandCollapseState newState = newValue ? winrt::ExpandCollapseState::Expanded : winrt::ExpandCollapseState::Collapsed;
+	void SettingsExpanderAutomationPeer::RaiseExpandedChangedEvent(bool newValue)
+	{
+		winrt::ExpandCollapseState newState = newValue ? winrt::ExpandCollapseState::Expanded : winrt::ExpandCollapseState::Collapsed;
 
-        winrt::ExpandCollapseState oldState = (newState == winrt::ExpandCollapseState::Expanded) ?
-            winrt::ExpandCollapseState::Collapsed :
-            winrt::ExpandCollapseState::Expanded;
+		winrt::ExpandCollapseState oldState = (newState == winrt::ExpandCollapseState::Expanded) ? winrt::ExpandCollapseState::Collapsed : winrt::ExpandCollapseState::Expanded;
 
-        RaisePropertyChangedEvent(winrt::ExpandCollapsePatternIdentifiers::ExpandCollapseStateProperty(), winrt::box_value(oldState), winrt::box_value(newState));
-    }
+		RaisePropertyChangedEvent(winrt::ExpandCollapsePatternIdentifiers::ExpandCollapseStateProperty(), winrt::box_value(oldState), winrt::box_value(newState));
+	}
 }

@@ -20,48 +20,48 @@ import winrt.XamlToolkit.WinUI.Media.Pipelines;
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// An effect that overlays a color layer over the current builder, with a specified intensity
-    /// </summary>
-    struct ShadeEffect : ShadeEffectT<ShadeEffect, implementation::PipelineEffect>
-    {
-        ShadeEffect() = default;
+	/// <summary>
+	/// An effect that overlays a color layer over the current builder, with a specified intensity
+	/// </summary>
+	struct ShadeEffect : ShadeEffectT<ShadeEffect, implementation::PipelineEffect>
+	{
+		ShadeEffect() = default;
 
-        /// <summary>
-        /// Gets or sets the color to use
-        /// </summary>
-        wil::single_threaded_rw_property<winrt::Windows::UI::Color> Color;
+		/// <summary>
+		/// Gets or sets the color to use
+		/// </summary>
+		wil::single_threaded_rw_property<winrt::Windows::UI::Color> Color;
 
-        /// <summary>
-        /// Gets or sets the intensity of the color layer (default to 0.5, should be in the [0, 1] range)
-        /// </summary>
+		/// <summary>
+		/// Gets or sets the intensity of the color layer (default to 0.5, should be in the [0, 1] range)
+		/// </summary>
 		double Intensity() const noexcept
-        {
-            return _intensity;
-        }
+		{
+			return _intensity;
+		}
 
-        /// <summary>
-        /// Gets or sets the intensity of the color layer (default to 0.5, should be in the [0, 1] range)
-        /// </summary>
-        void Intensity(double value)
-        {
-            _intensity = std::clamp(value, 0.0, 1.0);
-        }
+		/// <summary>
+		/// Gets or sets the intensity of the color layer (default to 0.5, should be in the [0, 1] range)
+		/// </summary>
+		void Intensity(double value)
+		{
+			_intensity = std::clamp(value, 0.0, 1.0);
+		}
 
-        /// <inheritdoc/>
-        Pipelines::PipelineBuilder AppendToBuilder(Pipelines::PipelineBuilder const& builder) override
-        {
-            return builder.Shade(Color(), static_cast<float>(Intensity()));
-        }
+		/// <inheritdoc/>
+		Pipelines::PipelineBuilder AppendToBuilder(Pipelines::PipelineBuilder const& builder) override
+		{
+			return builder.Shade(Color(), static_cast<float>(Intensity()));
+		}
 
-    private:
-        double _intensity{ 0.0 };
-    };
+	private:
+		double _intensity{ 0.0 };
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct ShadeEffect : ShadeEffectT<ShadeEffect, implementation::ShadeEffect>
-    {
-    };
+	struct ShadeEffect : ShadeEffectT<ShadeEffect, implementation::ShadeEffect>
+	{
+	};
 }

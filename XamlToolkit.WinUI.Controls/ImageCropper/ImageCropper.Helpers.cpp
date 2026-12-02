@@ -34,8 +34,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		const auto right = std::min<uint32_t>(static_cast<uint32_t>(std::ceil(croppedRect.X + croppedRect.Width)), pixelWidth);
 		const auto bottom = std::min<uint32_t>(static_cast<uint32_t>(std::ceil(croppedRect.Y + croppedRect.Height)), pixelHeight);
 
-		return winrt::BitmapBounds
-		{
+		return winrt::BitmapBounds{
 			.X = left,
 			.Y = top,
 			.Width = right > left ? right - left : 0,
@@ -201,8 +200,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	bool ImageCropper::IsSafeRect(winrt::Point startPoint, winrt::Point endPoint, winrt::Size minSize)
 	{
 		winrt::Point checkPoint(startPoint.X + minSize.Width, startPoint.Y + minSize.Height);
-		return checkPoint.X - endPoint.X < ThresholdValue
-			&& checkPoint.Y - endPoint.Y < ThresholdValue;
+		return checkPoint.X - endPoint.X < ThresholdValue && checkPoint.Y - endPoint.Y < ThresholdValue;
 	}
 
 	winrt::Rect ImageCropper::GetSafeRect(winrt::Point startPoint, winrt::Point endPoint, winrt::Size minSize, ThumbPosition position)

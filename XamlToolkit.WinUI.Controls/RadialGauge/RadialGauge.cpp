@@ -48,7 +48,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		// TODO: We should just use a WeakEventListener for ThemeChanged here, but ours currently doesn't support it.
 		// See proposal for general helper here: https://github.com/XamlToolkit/dotnet/issues/404
 		ThemeListener.ThemeChanged(_themeChangedToken);
-		
+
 		PointerReleased(_pointerReleasedToken);
 		IsEnabledChanged(_isEnabledChangedToken);
 		Unloaded(_unloadedToken);
@@ -73,7 +73,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		_pointerReleasedToken = PointerReleased({ this, &RadialGauge::RadialGauge_PointerReleased });
 		_themeChangedToken = ThemeListener.ThemeChanged({ get_weak(), &RadialGauge::ThemeListener_ThemeChanged });
-		_isEnabledChangedToken= IsEnabledChanged({ this, &RadialGauge::RadialGauge_IsEnabledChanged });
+		_isEnabledChangedToken = IsEnabledChanged({ this, &RadialGauge::RadialGauge_IsEnabledChanged });
 		_unloadedToken = Unloaded({ this, &RadialGauge::RadialGauge_Unloaded });
 
 		// Apply color scheme.
@@ -118,7 +118,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		if (winrt::AutomationPeer::ListenerExists(winrt::AutomationEvents::LiveRegionChanged))
 		{
 			if (auto peer = winrt::FrameworkElementAutomationPeer::FromElement(*this)
-				.try_as<winrt::XamlToolkit::WinUI::Controls::RadialGaugeAutomationPeer>())
+								.try_as<winrt::XamlToolkit::WinUI::Controls::RadialGaugeAutomationPeer>())
 			{
 				peer.RaiseValueChangedEvent(oldValue, newValue);
 			}
@@ -186,7 +186,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 							seg.SweepDirection(winrt::SweepDirection::Clockwise);
 							seg.IsLargeArc(valueAngle > (180 + normalizedMinAngle));
 							seg.Size(winrt::Size(static_cast<float>(middleOfScale), static_cast<float>(middleOfScale)));
-							seg.Point(radialGauge->ScalePoint(std::min<double>(valueAngle, radialGauge->NormalizedMaxAngle()), middleOfScale));  // On overflow, stop trail at MaxAngle.
+							seg.Point(radialGauge->ScalePoint(std::min<double>(valueAngle, radialGauge->NormalizedMaxAngle()), middleOfScale)); // On overflow, stop trail at MaxAngle.
 
 							pf.Segments().Append(seg);
 							pg.Figures().Append(pf);
@@ -288,7 +288,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 	}
 
-void RadialGauge::OnFaceChanged(winrt::DependencyObject const& d)
+	void RadialGauge::OnFaceChanged(winrt::DependencyObject const& d)
 	{
 		auto control = d.try_as<class_type>();
 		auto radialGauge = winrt::get_self<RadialGauge>(control)->get_strong();

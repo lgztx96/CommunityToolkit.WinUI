@@ -31,6 +31,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	private:
 		event_source event_source;
 		std::optional<winrt::event_token> token;
+
 	public:
 		event_source_registration(const event_source_registration&) = delete;
 		event_source_registration& operator=(const event_source_registration&) = delete;
@@ -38,7 +39,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		event_source_registration& operator=(const event_source_registration&&) = delete;
 
 		event_source_registration(winrt::DependencyObject const& source, winrt::DependencyProperty const& property)
-			: event_source(source, property) { }
+			: event_source(source, property) {}
 
 		void subscribe(winrt::EventHandler<double> const& handler)
 		{
@@ -149,13 +150,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		/// Corresponds to WPF's Decorator.Child
 		/// property.
 		/// </remarks>
-		winrt::FrameworkElement Child() const 
-		{ 
-			return GetValue(ChildProperty()).try_as<winrt::FrameworkElement>(); 
+		winrt::FrameworkElement Child() const
+		{
+			return GetValue(ChildProperty()).try_as<winrt::FrameworkElement>();
 		}
 
-		void Child(winrt::IInspectable const& value) 
-		{ 
+		void Child(winrt::IInspectable const& value)
+		{
 			SetValue(ChildProperty(), value);
 		}
 

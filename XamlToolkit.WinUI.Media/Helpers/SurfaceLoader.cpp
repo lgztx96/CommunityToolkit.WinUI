@@ -56,7 +56,7 @@ namespace winrt::XamlToolkit::WinUI::Media::Helpers
 	}
 
 	void SurfaceLoader::CompositionDevice_RenderingDeviceReplaced(
-		[[maybe_unused]] winrt::CompositionGraphicsDevice const& sender, 
+		[[maybe_unused]] winrt::CompositionGraphicsDevice const& sender,
 		[[maybe_unused]] winrt::RenderingDeviceReplacedEventArgs const& args)
 	{
 		InitializeDevices();
@@ -125,8 +125,8 @@ namespace winrt::XamlToolkit::WinUI::Media::Helpers
 			auto ds = winrt::CanvasComposition::CreateDrawingSession(surface);
 			ds.Clear(winrt::Windows::UI::Color{ 0, 0, 0, 0 });
 			ds.DrawImage(bitmap,
-				winrt::Rect{ 0, 0, sizeTarget.Width, sizeTarget.Height },
-				winrt::Rect{ 0, 0, sizeSource.Width, sizeSource.Height });
+						 winrt::Rect{ 0, 0, sizeTarget.Width, sizeTarget.Height },
+						 winrt::Rect{ 0, 0, sizeSource.Width, sizeSource.Height });
 		}
 
 		co_return surface;
@@ -148,9 +148,9 @@ namespace winrt::XamlToolkit::WinUI::Media::Helpers
 			auto ds = winrt::CanvasComposition::CreateDrawingSession(surface);
 			ds.Clear(bgColor);
 			ds.DrawText(text,
-				winrt::Rect{ 0, 0, sizeTarget.Width, sizeTarget.Height },
-				textColor,
-				textFormat);
+						winrt::Rect{ 0, 0, sizeTarget.Width, sizeTarget.Height },
+						textColor,
+						textFormat);
 		}
 
 		return surface;
@@ -162,13 +162,12 @@ namespace winrt::XamlToolkit::WinUI::Media::Helpers
 		winrt::Uri const& uri,
 		Media::DpiMode dpiMode)
 	{
-		float dpi = static_cast<float>(GetSystemDpiForProcess(GetCurrentProcess())); 
+		float dpi = static_cast<float>(GetSystemDpiForProcess(GetCurrentProcess()));
 
 		// Load the bitmap with the appropriate settings
 		winrt::CanvasBitmap bitmap{ nullptr };
 
-		auto loadBitmap = [&](std::optional<float> targetDpi) ->
-			winrt::IAsyncOperation<winrt::CanvasBitmap>
+		auto loadBitmap = [&](std::optional<float> targetDpi) -> winrt::IAsyncOperation<winrt::CanvasBitmap>
 		{
 			if (uri.SchemeName() == L"file")
 			{
@@ -238,8 +237,8 @@ namespace winrt::XamlToolkit::WinUI::Media::Helpers
 
 			drawingSession.Clear(winrt::Windows::UI::Color{ 0, 0, 0, 0 });
 			drawingSession.DrawImage(bitmap,
-				winrt::Rect{ 0, 0, size.Width, size.Height },
-				winrt::Rect{ 0, 0, size.Width, size.Height });
+									 winrt::Rect{ 0, 0, size.Width, size.Height },
+									 winrt::Rect{ 0, 0, size.Width, size.Height });
 		}
 
 		// Setup the effect brush to use

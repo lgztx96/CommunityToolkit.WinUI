@@ -715,9 +715,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::Expressions
 		/// <returns>Matrix4x4Node.</returns>
 
 		static Matrix4x4Node Matrix4x4(ScalarNode channel11, ScalarNode channel12, ScalarNode channel13, ScalarNode channel14,
-			ScalarNode channel21, ScalarNode channel22, ScalarNode channel23, ScalarNode channel24,
-			ScalarNode channel31, ScalarNode channel32, ScalarNode channel33, ScalarNode channel34,
-			ScalarNode channel41, ScalarNode channel42, ScalarNode channel43, ScalarNode channel44);
+									   ScalarNode channel21, ScalarNode channel22, ScalarNode channel23, ScalarNode channel24,
+									   ScalarNode channel31, ScalarNode channel32, ScalarNode channel33, ScalarNode channel34,
+									   ScalarNode channel41, ScalarNode channel42, ScalarNode channel43, ScalarNode channel44);
 
 		/// <summary>
 		/// Creates a 4x4 matrix from a 3x2 matrix.
@@ -888,28 +888,29 @@ namespace winrt::XamlToolkit::WinUI::Animations::Expressions
 		/// <param name="nodeType">Type of the node.</param>
 		/// <param name="expressionFunctionParams">The expression function parameters.</param>
 		/// <returns>T.</returns>
-        template<typename T>
-        static T Function(ExpressionNodeType nodeType, std::initializer_list<std::reference_wrapper<ExpressionNode const>> expressionFunctionParams)
-            requires std::is_base_of_v<ExpressionNode, T>
-        {
-            T newNode = ExpressionNode::CreateExpressionNode<T>();
-            newNode.NodeType = nodeType;
+		template<typename T>
+		static T Function(ExpressionNodeType nodeType, std::initializer_list<std::reference_wrapper<ExpressionNode const>> expressionFunctionParams)
+			requires std::is_base_of_v<ExpressionNode, T>
+		{
+			T newNode = ExpressionNode::CreateExpressionNode<T>();
+			newNode.NodeType = nodeType;
 
-            for (const auto& param : expressionFunctionParams)
-            {
-                newNode.AddChild(param.get());
-            }
+			for (const auto& param : expressionFunctionParams)
+			{
+				newNode.AddChild(param.get());
+			}
 
-            return newNode;
-        }
+			return newNode;
+		}
 
-        template<typename T, typename... TArgs>
-        static T Function(ExpressionNodeType nodeType, TArgs const&... expressionFunctionParams)
-            requires std::is_base_of_v<ExpressionNode, T> && (std::is_base_of_v<ExpressionNode, TArgs> && ...)
-        {
-            return Function<T>(nodeType, { std::cref(static_cast<ExpressionNode const&>(expressionFunctionParams))... });
-        }
-		public:
+		template<typename T, typename... TArgs>
+		static T Function(ExpressionNodeType nodeType, TArgs const&... expressionFunctionParams)
+			requires std::is_base_of_v<ExpressionNode, T> && (std::is_base_of_v<ExpressionNode, TArgs> && ...)
+		{
+			return Function<T>(nodeType, { std::cref(static_cast<ExpressionNode const&>(expressionFunctionParams))... });
+		}
+
+	public:
 		/// <summary>
 		/// Struct ExpressionNodeInfo
 		/// </summary>
@@ -944,84 +945,84 @@ namespace winrt::XamlToolkit::WinUI::Animations::Expressions
 		/// The expression node information
 		/// </summary>
 	private:
-		static const inline std::map<ExpressionNodeType, ExpressionNodeInfo> _expressionNodeInfo =
-		{
-			{ ExpressionNodeType::ConstantValue,            ExpressionNodeInfo(OperationType::Constant,      std::nullopt) },
-			{ ExpressionNodeType::ConstantParameter,        ExpressionNodeInfo(OperationType::Constant,      std::nullopt) },
-			{ ExpressionNodeType::CurrentValueProperty,     ExpressionNodeInfo(OperationType::Reference,     std::nullopt) },
-			{ ExpressionNodeType::Reference,                ExpressionNodeInfo(OperationType::Reference,     std::nullopt) },
-			{ ExpressionNodeType::ReferenceProperty,        ExpressionNodeInfo(OperationType::Reference,     std::nullopt) },
-			{ ExpressionNodeType::StartingValueProperty,    ExpressionNodeInfo(OperationType::Reference,     std::nullopt) },
-			{ ExpressionNodeType::TargetReference,          ExpressionNodeInfo(OperationType::Reference,     std::nullopt) },
-			{ ExpressionNodeType::Conditional,              ExpressionNodeInfo(OperationType::Conditional,   std::nullopt) },
-			{ ExpressionNodeType::Swizzle,                  ExpressionNodeInfo(OperationType::Swizzle,       std::nullopt) },
-			{ ExpressionNodeType::Add,                      ExpressionNodeInfo(OperationType::Operator,      L"+") },
-			{ ExpressionNodeType::And,                      ExpressionNodeInfo(OperationType::Operator,      L"&&") },
-			{ ExpressionNodeType::Divide,                   ExpressionNodeInfo(OperationType::Operator,      L"/") },
-			{ ExpressionNodeType::Equals,                   ExpressionNodeInfo(OperationType::Operator,      L"==") },
-			{ ExpressionNodeType::GreaterThan,              ExpressionNodeInfo(OperationType::Operator,      L">") },
-			{ ExpressionNodeType::GreaterThanEquals,        ExpressionNodeInfo(OperationType::Operator,      L">=") },
-			{ ExpressionNodeType::LessThan,                 ExpressionNodeInfo(OperationType::Operator,      L"<") },
-			{ ExpressionNodeType::LessThanEquals,           ExpressionNodeInfo(OperationType::Operator,      L"<=") },
-			{ ExpressionNodeType::Multiply,                 ExpressionNodeInfo(OperationType::Operator,      L"*") },
-			{ ExpressionNodeType::Not,                      ExpressionNodeInfo(OperationType::UnaryOperator, L"!") },
-			{ ExpressionNodeType::NotEquals,                ExpressionNodeInfo(OperationType::Operator,      L"!=") },
-			{ ExpressionNodeType::Or,                       ExpressionNodeInfo(OperationType::Operator,      L"||") },
-			{ ExpressionNodeType::Subtract,                 ExpressionNodeInfo(OperationType::Operator,      L"-") },
-			{ ExpressionNodeType::Absolute,                 ExpressionNodeInfo(OperationType::Function,      L"abs") },
-			{ ExpressionNodeType::Acos,                     ExpressionNodeInfo(OperationType::Function,      L"acos") },
-			{ ExpressionNodeType::Asin,                     ExpressionNodeInfo(OperationType::Function,      L"asin") },
-			{ ExpressionNodeType::Atan,                     ExpressionNodeInfo(OperationType::Function,      L"atan") },
-			{ ExpressionNodeType::Cos,                      ExpressionNodeInfo(OperationType::Function,      L"cos") },
-			{ ExpressionNodeType::Ceil,                     ExpressionNodeInfo(OperationType::Function,      L"ceil") },
-			{ ExpressionNodeType::Clamp,                    ExpressionNodeInfo(OperationType::Function,      L"clamp") },
-			{ ExpressionNodeType::ColorHsl,                 ExpressionNodeInfo(OperationType::Function,      L"colorhsl") },
-			{ ExpressionNodeType::ColorRgb,                 ExpressionNodeInfo(OperationType::Function,      L"colorrgb") },
-			{ ExpressionNodeType::ColorLerp,                ExpressionNodeInfo(OperationType::Function,      L"colorlerp") },
-			{ ExpressionNodeType::ColorLerpHsl,             ExpressionNodeInfo(OperationType::Function,      L"colorlerphsl") },
-			{ ExpressionNodeType::ColorLerpRgb,             ExpressionNodeInfo(OperationType::Function,      L"colorlerprgb") },
-			{ ExpressionNodeType::Concatenate,              ExpressionNodeInfo(OperationType::Function,      L"concatenate") },
-			{ ExpressionNodeType::Distance,                 ExpressionNodeInfo(OperationType::Function,      L"distance") },
-			{ ExpressionNodeType::DistanceSquared,          ExpressionNodeInfo(OperationType::Function,      L"distancesquared") },
-			{ ExpressionNodeType::Floor,                    ExpressionNodeInfo(OperationType::Function,      L"floor") },
-			{ ExpressionNodeType::Inverse,                  ExpressionNodeInfo(OperationType::Function,      L"inverse") },
-			{ ExpressionNodeType::Length,                   ExpressionNodeInfo(OperationType::Function,      L"length") },
-			{ ExpressionNodeType::LengthSquared,            ExpressionNodeInfo(OperationType::Function,      L"lengthsquared") },
-			{ ExpressionNodeType::Lerp,                     ExpressionNodeInfo(OperationType::Function,      L"lerp") },
-			{ ExpressionNodeType::Ln,                       ExpressionNodeInfo(OperationType::Function,      L"ln") },
-			{ ExpressionNodeType::Log10,                    ExpressionNodeInfo(OperationType::Function,      L"log10") },
-			{ ExpressionNodeType::Max,                      ExpressionNodeInfo(OperationType::Function,      L"max") },
-			{ ExpressionNodeType::Matrix3x2FromRotation,    ExpressionNodeInfo(OperationType::Function,      L"matrix3x2.createrotation") },
-			{ ExpressionNodeType::Matrix3x2FromScale,       ExpressionNodeInfo(OperationType::Function,      L"matrix3x2.createscale") },
-			{ ExpressionNodeType::Matrix3x2FromSkew,        ExpressionNodeInfo(OperationType::Function,      L"matrix3x2.createskew") },
-			{ ExpressionNodeType::Matrix3x2FromTranslation, ExpressionNodeInfo(OperationType::Function,      L"matrix3x2.createtranslation") },
-			{ ExpressionNodeType::Matrix3x2,                ExpressionNodeInfo(OperationType::Function,      L"matrix3x2") },
-			{ ExpressionNodeType::Matrix4x4FromAxisAngle,   ExpressionNodeInfo(OperationType::Function,      L"matrix4x4.createfromaxisangle") },
-			{ ExpressionNodeType::Matrix4x4FromScale,       ExpressionNodeInfo(OperationType::Function,      L"matrix4x4.createscale") },
-			{ ExpressionNodeType::Matrix4x4FromTranslation, ExpressionNodeInfo(OperationType::Function,      L"matrix4x4.createtranslation") },
-			{ ExpressionNodeType::Matrix4x4,                ExpressionNodeInfo(OperationType::Function,      L"matrix4x4") },
-			{ ExpressionNodeType::Min,                      ExpressionNodeInfo(OperationType::Function,      L"min") },
-			{ ExpressionNodeType::Modulus,                  ExpressionNodeInfo(OperationType::Function,      L"mod") },
-			{ ExpressionNodeType::Negate,                   ExpressionNodeInfo(OperationType::Function,      L"-") },
-			{ ExpressionNodeType::Normalize,                ExpressionNodeInfo(OperationType::Function,      L"normalize") },
-			{ ExpressionNodeType::Pow,                      ExpressionNodeInfo(OperationType::Function,      L"pow") },
-			{ ExpressionNodeType::QuaternionFromAxisAngle,  ExpressionNodeInfo(OperationType::Function,      L"quaternion.createfromaxisangle") },
-			{ ExpressionNodeType::Quaternion,               ExpressionNodeInfo(OperationType::Function,      L"quaternion") },
-			{ ExpressionNodeType::Round,                    ExpressionNodeInfo(OperationType::Function,      L"round") },
-			{ ExpressionNodeType::Scale,                    ExpressionNodeInfo(OperationType::Function,      L"scale") },
-			{ ExpressionNodeType::Sin,                      ExpressionNodeInfo(OperationType::Function,      L"sin") },
-			{ ExpressionNodeType::Slerp,                    ExpressionNodeInfo(OperationType::Function,      L"slerp") },
-			{ ExpressionNodeType::Sqrt,                     ExpressionNodeInfo(OperationType::Function,      L"sqrt") },
-			{ ExpressionNodeType::Square,                   ExpressionNodeInfo(OperationType::Function,      L"square") },
-			{ ExpressionNodeType::Tan,                      ExpressionNodeInfo(OperationType::Function,      L"tan") },
-			{ ExpressionNodeType::ToDegrees,                ExpressionNodeInfo(OperationType::Function,      L"todegrees") },
-			{ ExpressionNodeType::ToRadians,                ExpressionNodeInfo(OperationType::Function,      L"toradians") },
-			{ ExpressionNodeType::Transform,                ExpressionNodeInfo(OperationType::Function,      L"transform") },
-			{ ExpressionNodeType::Vector2,                  ExpressionNodeInfo(OperationType::Function,      L"vector2") },
-			{ ExpressionNodeType::Vector3,                  ExpressionNodeInfo(OperationType::Function,      L"vector3") },
-			{ ExpressionNodeType::Vector4,                  ExpressionNodeInfo(OperationType::Function,      L"vector4") },
+		static const inline std::map<ExpressionNodeType, ExpressionNodeInfo> _expressionNodeInfo = {
+			{ ExpressionNodeType::ConstantValue, ExpressionNodeInfo(OperationType::Constant, std::nullopt) },
+			{ ExpressionNodeType::ConstantParameter, ExpressionNodeInfo(OperationType::Constant, std::nullopt) },
+			{ ExpressionNodeType::CurrentValueProperty, ExpressionNodeInfo(OperationType::Reference, std::nullopt) },
+			{ ExpressionNodeType::Reference, ExpressionNodeInfo(OperationType::Reference, std::nullopt) },
+			{ ExpressionNodeType::ReferenceProperty, ExpressionNodeInfo(OperationType::Reference, std::nullopt) },
+			{ ExpressionNodeType::StartingValueProperty, ExpressionNodeInfo(OperationType::Reference, std::nullopt) },
+			{ ExpressionNodeType::TargetReference, ExpressionNodeInfo(OperationType::Reference, std::nullopt) },
+			{ ExpressionNodeType::Conditional, ExpressionNodeInfo(OperationType::Conditional, std::nullopt) },
+			{ ExpressionNodeType::Swizzle, ExpressionNodeInfo(OperationType::Swizzle, std::nullopt) },
+			{ ExpressionNodeType::Add, ExpressionNodeInfo(OperationType::Operator, L"+") },
+			{ ExpressionNodeType::And, ExpressionNodeInfo(OperationType::Operator, L"&&") },
+			{ ExpressionNodeType::Divide, ExpressionNodeInfo(OperationType::Operator, L"/") },
+			{ ExpressionNodeType::Equals, ExpressionNodeInfo(OperationType::Operator, L"==") },
+			{ ExpressionNodeType::GreaterThan, ExpressionNodeInfo(OperationType::Operator, L">") },
+			{ ExpressionNodeType::GreaterThanEquals, ExpressionNodeInfo(OperationType::Operator, L">=") },
+			{ ExpressionNodeType::LessThan, ExpressionNodeInfo(OperationType::Operator, L"<") },
+			{ ExpressionNodeType::LessThanEquals, ExpressionNodeInfo(OperationType::Operator, L"<=") },
+			{ ExpressionNodeType::Multiply, ExpressionNodeInfo(OperationType::Operator, L"*") },
+			{ ExpressionNodeType::Not, ExpressionNodeInfo(OperationType::UnaryOperator, L"!") },
+			{ ExpressionNodeType::NotEquals, ExpressionNodeInfo(OperationType::Operator, L"!=") },
+			{ ExpressionNodeType::Or, ExpressionNodeInfo(OperationType::Operator, L"||") },
+			{ ExpressionNodeType::Subtract, ExpressionNodeInfo(OperationType::Operator, L"-") },
+			{ ExpressionNodeType::Absolute, ExpressionNodeInfo(OperationType::Function, L"abs") },
+			{ ExpressionNodeType::Acos, ExpressionNodeInfo(OperationType::Function, L"acos") },
+			{ ExpressionNodeType::Asin, ExpressionNodeInfo(OperationType::Function, L"asin") },
+			{ ExpressionNodeType::Atan, ExpressionNodeInfo(OperationType::Function, L"atan") },
+			{ ExpressionNodeType::Cos, ExpressionNodeInfo(OperationType::Function, L"cos") },
+			{ ExpressionNodeType::Ceil, ExpressionNodeInfo(OperationType::Function, L"ceil") },
+			{ ExpressionNodeType::Clamp, ExpressionNodeInfo(OperationType::Function, L"clamp") },
+			{ ExpressionNodeType::ColorHsl, ExpressionNodeInfo(OperationType::Function, L"colorhsl") },
+			{ ExpressionNodeType::ColorRgb, ExpressionNodeInfo(OperationType::Function, L"colorrgb") },
+			{ ExpressionNodeType::ColorLerp, ExpressionNodeInfo(OperationType::Function, L"colorlerp") },
+			{ ExpressionNodeType::ColorLerpHsl, ExpressionNodeInfo(OperationType::Function, L"colorlerphsl") },
+			{ ExpressionNodeType::ColorLerpRgb, ExpressionNodeInfo(OperationType::Function, L"colorlerprgb") },
+			{ ExpressionNodeType::Concatenate, ExpressionNodeInfo(OperationType::Function, L"concatenate") },
+			{ ExpressionNodeType::Distance, ExpressionNodeInfo(OperationType::Function, L"distance") },
+			{ ExpressionNodeType::DistanceSquared, ExpressionNodeInfo(OperationType::Function, L"distancesquared") },
+			{ ExpressionNodeType::Floor, ExpressionNodeInfo(OperationType::Function, L"floor") },
+			{ ExpressionNodeType::Inverse, ExpressionNodeInfo(OperationType::Function, L"inverse") },
+			{ ExpressionNodeType::Length, ExpressionNodeInfo(OperationType::Function, L"length") },
+			{ ExpressionNodeType::LengthSquared, ExpressionNodeInfo(OperationType::Function, L"lengthsquared") },
+			{ ExpressionNodeType::Lerp, ExpressionNodeInfo(OperationType::Function, L"lerp") },
+			{ ExpressionNodeType::Ln, ExpressionNodeInfo(OperationType::Function, L"ln") },
+			{ ExpressionNodeType::Log10, ExpressionNodeInfo(OperationType::Function, L"log10") },
+			{ ExpressionNodeType::Max, ExpressionNodeInfo(OperationType::Function, L"max") },
+			{ ExpressionNodeType::Matrix3x2FromRotation, ExpressionNodeInfo(OperationType::Function, L"matrix3x2.createrotation") },
+			{ ExpressionNodeType::Matrix3x2FromScale, ExpressionNodeInfo(OperationType::Function, L"matrix3x2.createscale") },
+			{ ExpressionNodeType::Matrix3x2FromSkew, ExpressionNodeInfo(OperationType::Function, L"matrix3x2.createskew") },
+			{ ExpressionNodeType::Matrix3x2FromTranslation, ExpressionNodeInfo(OperationType::Function, L"matrix3x2.createtranslation") },
+			{ ExpressionNodeType::Matrix3x2, ExpressionNodeInfo(OperationType::Function, L"matrix3x2") },
+			{ ExpressionNodeType::Matrix4x4FromAxisAngle, ExpressionNodeInfo(OperationType::Function, L"matrix4x4.createfromaxisangle") },
+			{ ExpressionNodeType::Matrix4x4FromScale, ExpressionNodeInfo(OperationType::Function, L"matrix4x4.createscale") },
+			{ ExpressionNodeType::Matrix4x4FromTranslation, ExpressionNodeInfo(OperationType::Function, L"matrix4x4.createtranslation") },
+			{ ExpressionNodeType::Matrix4x4, ExpressionNodeInfo(OperationType::Function, L"matrix4x4") },
+			{ ExpressionNodeType::Min, ExpressionNodeInfo(OperationType::Function, L"min") },
+			{ ExpressionNodeType::Modulus, ExpressionNodeInfo(OperationType::Function, L"mod") },
+			{ ExpressionNodeType::Negate, ExpressionNodeInfo(OperationType::Function, L"-") },
+			{ ExpressionNodeType::Normalize, ExpressionNodeInfo(OperationType::Function, L"normalize") },
+			{ ExpressionNodeType::Pow, ExpressionNodeInfo(OperationType::Function, L"pow") },
+			{ ExpressionNodeType::QuaternionFromAxisAngle, ExpressionNodeInfo(OperationType::Function, L"quaternion.createfromaxisangle") },
+			{ ExpressionNodeType::Quaternion, ExpressionNodeInfo(OperationType::Function, L"quaternion") },
+			{ ExpressionNodeType::Round, ExpressionNodeInfo(OperationType::Function, L"round") },
+			{ ExpressionNodeType::Scale, ExpressionNodeInfo(OperationType::Function, L"scale") },
+			{ ExpressionNodeType::Sin, ExpressionNodeInfo(OperationType::Function, L"sin") },
+			{ ExpressionNodeType::Slerp, ExpressionNodeInfo(OperationType::Function, L"slerp") },
+			{ ExpressionNodeType::Sqrt, ExpressionNodeInfo(OperationType::Function, L"sqrt") },
+			{ ExpressionNodeType::Square, ExpressionNodeInfo(OperationType::Function, L"square") },
+			{ ExpressionNodeType::Tan, ExpressionNodeInfo(OperationType::Function, L"tan") },
+			{ ExpressionNodeType::ToDegrees, ExpressionNodeInfo(OperationType::Function, L"todegrees") },
+			{ ExpressionNodeType::ToRadians, ExpressionNodeInfo(OperationType::Function, L"toradians") },
+			{ ExpressionNodeType::Transform, ExpressionNodeInfo(OperationType::Function, L"transform") },
+			{ ExpressionNodeType::Vector2, ExpressionNodeInfo(OperationType::Function, L"vector2") },
+			{ ExpressionNodeType::Vector3, ExpressionNodeInfo(OperationType::Function, L"vector3") },
+			{ ExpressionNodeType::Vector4, ExpressionNodeInfo(OperationType::Function, L"vector4") },
 		};
-		public:
+
+	public:
 		/// <summary>
 		/// Gets the type of the node information from.
 		/// </summary>

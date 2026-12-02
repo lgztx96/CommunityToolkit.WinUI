@@ -11,47 +11,47 @@
 
 namespace winrt
 {
-    using namespace Windows::Foundation;
-    using namespace Microsoft::UI::Xaml;
+	using namespace Windows::Foundation;
+	using namespace Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-    struct AdornerDecorator : AdornerDecoratorT<AdornerDecorator>
-    {
-        winrt::UIElement Child() const
-        {
-            return GetValue(ChildProperty()).try_as<winrt::UIElement>();
-        }
+	struct AdornerDecorator : AdornerDecoratorT<AdornerDecorator>
+	{
+		winrt::UIElement Child() const
+		{
+			return GetValue(ChildProperty()).try_as<winrt::UIElement>();
+		}
 
-        void Child(winrt::UIElement const& value)
-        {
-            SetValue(ChildProperty(), value);
-        }
+		void Child(winrt::UIElement const& value)
+		{
+			SetValue(ChildProperty(), value);
+		}
 
-        static inline const wil::single_threaded_property<winrt::DependencyProperty> ChildProperty =
-            winrt::DependencyProperty::Register(
-                L"Child",
-                winrt::xaml_typename<winrt::UIElement>(),
-                winrt::xaml_typename<class_type>(),
-                winrt::PropertyMetadata{ nullptr });
+		static inline const wil::single_threaded_property<winrt::DependencyProperty> ChildProperty =
+			winrt::DependencyProperty::Register(
+				L"Child",
+				winrt::xaml_typename<winrt::UIElement>(),
+				winrt::xaml_typename<class_type>(),
+				winrt::PropertyMetadata{ nullptr });
 
-        wil::single_threaded_rw_property<winrt::XamlToolkit::Labs::WinUI::AdornerLayer> AdornerLayer;
+		wil::single_threaded_rw_property<winrt::XamlToolkit::Labs::WinUI::AdornerLayer> AdornerLayer;
 
-        AdornerDecorator();
+		AdornerDecorator();
 
-        ~AdornerDecorator();
+		~AdornerDecorator();
 
-        void OnApplyTemplate();
+		void OnApplyTemplate();
 
-    private:
-        static constexpr std::wstring_view PartAdornerLayer = L"AdornerLayer";
-    };
+	private:
+		static constexpr std::wstring_view PartAdornerLayer = L"AdornerLayer";
+	};
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
-    struct AdornerDecorator : AdornerDecoratorT<AdornerDecorator, implementation::AdornerDecorator>
-    {
-    };
+	struct AdornerDecorator : AdornerDecoratorT<AdornerDecorator, implementation::AdornerDecorator>
+	{
+	};
 }

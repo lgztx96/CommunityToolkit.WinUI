@@ -186,37 +186,37 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> AutoPlayProperty =
 			winrt::DependencyProperty::Register(
-				L"AutoPlay", 
-				winrt::xaml_typename<bool>(), 
-				winrt::xaml_typename<class_type>(), 
+				L"AutoPlay",
+				winrt::xaml_typename<bool>(),
+				winrt::xaml_typename<class_type>(),
 				winrt::PropertyMetadata(winrt::box_value(false)));
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> SpeedProperty =
 			winrt::DependencyProperty::Register(
-				L"Speed", 
-				winrt::xaml_typename<double>(), 
-				winrt::xaml_typename<class_type>(), 
+				L"Speed",
+				winrt::xaml_typename<double>(),
+				winrt::xaml_typename<class_type>(),
 				winrt::PropertyMetadata(winrt::box_value(32.0), &Marquee::PropertyChanged));
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> RepeatBehaviorProperty =
 			winrt::DependencyProperty::Register(
-				L"RepeatBehavior", 
-				winrt::xaml_typename<winrt::RepeatBehavior>(), 
-				winrt::xaml_typename<class_type>(), 
+				L"RepeatBehavior",
+				winrt::xaml_typename<winrt::RepeatBehavior>(),
+				winrt::xaml_typename<class_type>(),
 				winrt::PropertyMetadata(winrt::box_value(winrt::RepeatBehaviorHelper::FromCount(1)), &Marquee::PropertyChanged));
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> BehaviorProperty =
 			winrt::DependencyProperty::Register(
 				L"Behavior",
-				winrt::xaml_typename<MarqueeBehavior>(), 
-				winrt::xaml_typename<class_type>(), 
+				winrt::xaml_typename<MarqueeBehavior>(),
+				winrt::xaml_typename<class_type>(),
 				winrt::PropertyMetadata(winrt::box_value(MarqueeBehavior::Ticker), &Marquee::BehaviorPropertyChanged));
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> DirectionProperty =
 			winrt::DependencyProperty::Register(
-				L"Direction", 
-				winrt::xaml_typename<MarqueeDirection>(), 
-				winrt::xaml_typename<class_type>(), 
+				L"Direction",
+				winrt::xaml_typename<MarqueeDirection>(),
+				winrt::xaml_typename<class_type>(),
 				winrt::PropertyMetadata(winrt::box_value(MarqueeDirection::Left), &Marquee::DirectionPropertyChanged));
 
 		static winrt::fire_and_forget final_release(std::unique_ptr<Marquee> self);

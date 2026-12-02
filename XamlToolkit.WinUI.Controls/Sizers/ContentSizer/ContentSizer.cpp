@@ -47,9 +47,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		if (const auto targetControl = TargetControl())
 		{
 			_currentSize =
-				Orientation() == winrt::Orientation::Vertical ?
-				targetControl.ActualWidth() :
-				targetControl.ActualHeight();
+				Orientation() == winrt::Orientation::Vertical ? targetControl.ActualWidth() : targetControl.ActualHeight();
 		}
 	}
 

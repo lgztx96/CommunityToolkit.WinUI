@@ -20,28 +20,28 @@ import winrt.XamlToolkit.WinUI.Media.Pipelines;
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// A backdrop effect that can sample from a specified source
-    /// </summary>
-    struct BackdropSourceExtension : BackdropSourceExtensionT<BackdropSourceExtension>
-    {
-        BackdropSourceExtension() = default;
+	/// <summary>
+	/// A backdrop effect that can sample from a specified source
+	/// </summary>
+	struct BackdropSourceExtension : BackdropSourceExtensionT<BackdropSourceExtension>
+	{
+		BackdropSourceExtension() = default;
 
-        winrt::Windows::Foundation::IInspectable ProvideValue() const
-        {
-            return Pipelines::PipelineBuilder::FromBackdrop();
-        }
+		winrt::Windows::Foundation::IInspectable ProvideValue() const
+		{
+			return Pipelines::PipelineBuilder::FromBackdrop();
+		}
 
-        winrt::Windows::Foundation::IInspectable ProvideValue([[maybe_unused]] winrt::Microsoft::UI::Xaml::IXamlServiceProvider const& provider) const
-        {
-            return ProvideValue();
-        }
-    };
+		winrt::Windows::Foundation::IInspectable ProvideValue([[maybe_unused]] winrt::Microsoft::UI::Xaml::IXamlServiceProvider const& provider) const
+		{
+			return ProvideValue();
+		}
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct BackdropSourceExtension : BackdropSourceExtensionT<BackdropSourceExtension, implementation::BackdropSourceExtension>
-    {
-    };
+	struct BackdropSourceExtension : BackdropSourceExtensionT<BackdropSourceExtension, implementation::BackdropSourceExtension>
+	{
+	};
 }

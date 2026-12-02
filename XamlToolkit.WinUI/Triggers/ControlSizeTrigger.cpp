@@ -120,9 +120,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		const auto height = targetElement.ActualHeight();
 
 		bool activate = MinWidth() <= width &&
-			width < MaxWidth() &&
-			MinHeight() <= height &&
-			height < MaxHeight();
+						width < MaxWidth() &&
+						MinHeight() <= height &&
+						height < MaxHeight();
 
 		IsActive = activate;
 		SetActive(activate);

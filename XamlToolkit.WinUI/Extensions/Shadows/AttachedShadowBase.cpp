@@ -78,14 +78,16 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		return nullptr;
 	}
 
-	bool AttachedShadowBase::SupportsOnSizeChangedEvent() const noexcept { return false; }
+	bool AttachedShadowBase::SupportsOnSizeChangedEvent() const noexcept
+	{
+		return false;
+	}
 
 	void AttachedShadowBase::OnSizeChanged(
 		[[maybe_unused]] winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context,
 		[[maybe_unused]] winrt::Size newSize,
 		[[maybe_unused]] winrt::Size previousSize)
 	{
-
 	}
 
 	void AttachedShadowBase::OnElementContextInitialized(winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context)

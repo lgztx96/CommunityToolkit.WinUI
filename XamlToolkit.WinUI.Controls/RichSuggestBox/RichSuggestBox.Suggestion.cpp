@@ -15,8 +15,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::hstring query;
 		std::shared_ptr<RichSuggestQuery> currentQuery = _currentQuery;
 		auto queryFound = range == nullptr
-			? TryExtractQueryFromSelection(prefix, query, range)
-			: TryExtractQueryFromRange(range, prefix, query);
+							  ? TryExtractQueryFromSelection(prefix, query, range)
+							  : TryExtractQueryFromRange(range, prefix, query);
 
 		if (queryFound &&
 			prefix == (currentQuery ? currentQuery->Prefix : L"") &&
@@ -53,7 +53,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				{
 					_suggestionRequested(*this, *eventArgs);
 					auto action{ eventArgs->wait_for_deferrals() };
-					cancellationToken.register_callback([action]() { action.Cancel(); });
+					cancellationToken.register_callback([action]()
+					{ action.Cancel(); });
 					co_await action;
 				}
 				catch (...)
@@ -253,8 +254,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			if (IsElementOnScreen(_suggestionsContainer, 0.0, downOffset) &&
 				(IsElementInsideWindow(_suggestionsContainer, 0.0, downOffset) ||
-					!IsElementInsideWindow(_suggestionsContainer, 0.0, upOffset) ||
-					!IsElementOnScreen(_suggestionsContainer, 0.0, upOffset)))
+				 !IsElementInsideWindow(_suggestionsContainer, 0.0, upOffset) ||
+				 !IsElementOnScreen(_suggestionsContainer, 0.0, upOffset)))
 			{
 				_suggestionPopup.VerticalOffset(downOffset);
 				_popupOpenDown = true;

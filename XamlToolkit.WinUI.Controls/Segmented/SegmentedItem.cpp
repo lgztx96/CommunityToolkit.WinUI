@@ -17,14 +17,20 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::xaml_typename<winrt::IconElement>(),
 			winrt::xaml_typename<class_type>(),
 			winrt::PropertyMetadata(nullptr, [](auto& d, auto& e)
-			{
-				auto self = winrt::get_self<SegmentedItem>(d.template as<class_type>());
-				self->OnIconPropertyChanged(winrt::unbox_value<winrt::IconElement>(e.OldValue()), winrt::unbox_value<winrt::IconElement>(e.NewValue()));
-			}));
+	{
+		auto self = winrt::get_self<SegmentedItem>(d.template as<class_type>());
+		self->OnIconPropertyChanged(winrt::unbox_value<winrt::IconElement>(e.OldValue()), winrt::unbox_value<winrt::IconElement>(e.NewValue()));
+	}));
 
-	winrt::IconElement SegmentedItem::Icon() const { return winrt::unbox_value<winrt::IconElement>(GetValue(IconProperty())); }
+	winrt::IconElement SegmentedItem::Icon() const
+	{
+		return winrt::unbox_value<winrt::IconElement>(GetValue(IconProperty()));
+	}
 
-	void SegmentedItem::Icon(winrt::IconElement const& value) { SetValue(IconProperty(), value); }
+	void SegmentedItem::Icon(winrt::IconElement const& value)
+	{
+		SetValue(IconProperty(), value);
+	}
 
 	SegmentedItem::SegmentedItem()
 	{

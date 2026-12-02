@@ -11,38 +11,38 @@
 
 namespace winrt
 {
-    using namespace Windows::Foundation;
-    using namespace Microsoft::UI::Xaml;
+	using namespace Windows::Foundation;
+	using namespace Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-    struct IsEqualStateTrigger : IsEqualStateTriggerT<IsEqualStateTrigger>
-    {
-        IsEqualStateTrigger() = default;
+	struct IsEqualStateTrigger : IsEqualStateTriggerT<IsEqualStateTrigger>
+	{
+		IsEqualStateTrigger() = default;
 
-        void UpdateTrigger();
+		void UpdateTrigger();
 
-        winrt::IInspectable Value() const { return GetValue(ValueProperty()); }
-        void Value(winrt::IInspectable const& value) const { SetValue(ValueProperty(), value); }
+		winrt::IInspectable Value() const { return GetValue(ValueProperty()); }
+		void Value(winrt::IInspectable const& value) const { SetValue(ValueProperty(), value); }
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> ValueProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> ValueProperty;
 
-        winrt::IInspectable To() const { return GetValue(ToProperty()); }
-        void To(winrt::IInspectable const& value) const { SetValue(ToProperty(), value); }
+		winrt::IInspectable To() const { return GetValue(ToProperty()); }
+		void To(winrt::IInspectable const& value) const { SetValue(ToProperty(), value); }
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> ToProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> ToProperty;
 
-        static bool AreValuesEqual(winrt::IInspectable const& value1, winrt::IInspectable const& value2, bool convertType);
+		static bool AreValuesEqual(winrt::IInspectable const& value1, winrt::IInspectable const& value2, bool convertType);
 
-    private:
-        static void OnValuePropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
-    };
+	private:
+		static void OnValuePropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
-    struct IsEqualStateTrigger : IsEqualStateTriggerT<IsEqualStateTrigger, implementation::IsEqualStateTrigger>
-    {
-    };
+	struct IsEqualStateTrigger : IsEqualStateTriggerT<IsEqualStateTrigger, implementation::IsEqualStateTrigger>
+	{
+	};
 }

@@ -7,14 +7,14 @@
 
 namespace winrt
 {
-    using namespace Microsoft::UI::Xaml;
+	using namespace Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Interactivity
 {
-    struct IVisualTreeHelper
-    {
-        virtual ~IVisualTreeHelper() = default;
-        virtual winrt::DependencyObject GetParent(winrt::DependencyObject const& reference) const = 0;
-    };
+	struct IVisualTreeHelper
+	{
+		virtual ~IVisualTreeHelper() = default;
+		virtual winrt::DependencyObject GetParent(winrt::DependencyObject const& reference) const = 0;
+	};
 }

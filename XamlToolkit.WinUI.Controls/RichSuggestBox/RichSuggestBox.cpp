@@ -51,10 +51,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				return;
 			}
 
-			auto keysToDelete = _tokens
-				| std::views::filter([](const auto& pair) { return !pair.second.Active(); })
-				| std::views::transform([](const auto& pair) { return pair.first; })
-				| std::ranges::to<std::vector>();
+			auto keysToDelete = _tokens | std::views::filter([](const auto& pair)
+			{ return !pair.second.Active(); }) |
+								std::views::transform([](const auto& pair)
+			{ return pair.first; }) |
+								std::ranges::to<std::vector>();
 			for (const auto& key : keysToDelete)
 			{
 				_tokens.erase(key);
@@ -165,12 +166,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			_editBoxSizeChangedToken = _richEditBox.SizeChanged({ this, &RichSuggestBox::RichEditBox_SizeChanged });
 			_editBoxTextChangingToken = _richEditBox.TextChanging({ this, &RichSuggestBox::RichEditBox_TextChanging });
-			_editBoxTextChangedToken = _richEditBox.TextChanged({ this,&RichSuggestBox::RichEditBox_TextChanged });
-			_editBoxTextCompositionStartedToken = _richEditBox.TextCompositionStarted({ this,&RichSuggestBox::RichEditBox_TextCompositionStarted });
-			_editBoxTextCompositionChangedToken = _richEditBox.TextCompositionChanged({ this,&RichSuggestBox::RichEditBox_TextCompositionChanged });
-			_editBoxTextCompositionEndedToken = _richEditBox.TextCompositionEnded({ this,&RichSuggestBox::RichEditBox_TextCompositionEnded });
-			_editBoxSelectionChangingToken = _richEditBox.SelectionChanging({ this,&RichSuggestBox::RichEditBox_SelectionChanging });
-			_editBoxSelectionChangedToken = _richEditBox.SelectionChanged({ this,&RichSuggestBox::RichEditBox_SelectionChanged });
+			_editBoxTextChangedToken = _richEditBox.TextChanged({ this, &RichSuggestBox::RichEditBox_TextChanged });
+			_editBoxTextCompositionStartedToken = _richEditBox.TextCompositionStarted({ this, &RichSuggestBox::RichEditBox_TextCompositionStarted });
+			_editBoxTextCompositionChangedToken = _richEditBox.TextCompositionChanged({ this, &RichSuggestBox::RichEditBox_TextCompositionChanged });
+			_editBoxTextCompositionEndedToken = _richEditBox.TextCompositionEnded({ this, &RichSuggestBox::RichEditBox_TextCompositionEnded });
+			_editBoxSelectionChangingToken = _richEditBox.SelectionChanging({ this, &RichSuggestBox::RichEditBox_SelectionChanging });
+			_editBoxSelectionChangedToken = _richEditBox.SelectionChanged({ this, &RichSuggestBox::RichEditBox_SelectionChanged });
 			_editBoxPasteToken = _richEditBox.Paste({ this, &RichSuggestBox::RichEditBox_Paste });
 			_editBoxPreviewKeyDownToken = _richEditBox.PreviewKeyDown({ this, &RichSuggestBox::RichEditBox_PreviewKeyDown });
 			_richEditBox.AddHandler(winrt::UIElement::PointerMovedEvent(), _pointerMovedHandler, true);
@@ -182,7 +183,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			_listItemClickToken = _suggestionsList.ItemClick({ this, &RichSuggestBox::SuggestionsList_ItemClick });
 			_listSizeChangedToken = _suggestionsList.SizeChanged({ this, &RichSuggestBox::SuggestionsList_SizeChanged });
-			_listGotFocusToken = _suggestionsList.GotFocus({ this,  &RichSuggestBox::SuggestionList_GotFocus });
+			_listGotFocusToken = _suggestionsList.GotFocus({ this, &RichSuggestBox::SuggestionList_GotFocus });
 		}
 	}
 
@@ -390,7 +391,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		{
 			std::unique_lock<std::recursive_mutex> lock(_tokensLock);
-			CreateSingleEdit([this]() { ValidateTokensInDocument(); });
+			CreateSingleEdit([this]()
+			{ ValidateTokensInDocument(); });
 		}
 	}
 
@@ -476,14 +478,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 		}
 
-		auto toBeAdded = _tokens
-			| std::views::values
-			| std::views::filter([&](const auto& token)
-			{
-				uint32_t index;
-				return token.Active() && !_visibleTokens.IndexOf(token, index);
-			})
-			| std::ranges::to<std::vector>();
+		auto toBeAdded = _tokens | std::views::values | std::views::filter([&](const auto& token)
+		{
+			uint32_t index;
+			return token.Active() && !_visibleTokens.IndexOf(token, index);
+		}) | std::ranges::to<std::vector>();
 
 		for (const auto& elem : toBeAdded)
 		{

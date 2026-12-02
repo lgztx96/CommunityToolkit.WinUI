@@ -48,7 +48,7 @@ namespace winrt::XamlToolkit::WinUI
 		static constexpr bool IsFloatingPoint(winrt::PropertyType type) noexcept
 		{
 			return type == winrt::PropertyType::Single ||
-				type == winrt::PropertyType::Double;
+				   type == winrt::PropertyType::Double;
 		}
 
 		static constexpr bool IsNumeric(winrt::PropertyType type) noexcept
@@ -66,12 +66,12 @@ namespace winrt::XamlToolkit::WinUI
 			else if constexpr (std::signed_integral<A>)
 			{
 				return a >= 0 &&
-					static_cast<std::make_unsigned_t<A>>(a) == b;
+					   static_cast<std::make_unsigned_t<A>>(a) == b;
 			}
 			else
 			{
 				return b >= 0 &&
-					a == static_cast<std::make_unsigned_t<B>>(b);
+					   a == static_cast<std::make_unsigned_t<B>>(b);
 			}
 		}
 
@@ -90,12 +90,12 @@ namespace winrt::XamlToolkit::WinUI
 				if constexpr (std::signed_integral<I>)
 				{
 					if (f < std::ldexp(
-						F{ 1 },
-						std::numeric_limits<I>::digits) *
-						-1 ||
+								F{ 1 },
+								std::numeric_limits<I>::digits) *
+								-1 ||
 						f >= std::ldexp(
-							F{ 1 },
-							std::numeric_limits<I>::digits))
+								 F{ 1 },
+								 std::numeric_limits<I>::digits))
 					{
 						return false;
 					}
@@ -104,8 +104,8 @@ namespace winrt::XamlToolkit::WinUI
 				{
 					if (f < F{ 0 } ||
 						f >= std::ldexp(
-							F{ 1 },
-							std::numeric_limits<I>::digits))
+								 F{ 1 },
+								 std::numeric_limits<I>::digits))
 					{
 						return false;
 					}
@@ -334,7 +334,7 @@ namespace winrt::XamlToolkit::WinUI
 					result);
 
 			return ec == std::errc{} &&
-				ptr == buffer.data() + value.size();
+				   ptr == buffer.data() + value.size();
 		}
 
 		template<std::integral T>
@@ -375,130 +375,130 @@ namespace winrt::XamlToolkit::WinUI
 			}
 
 			auto text = lt == winrt::PropertyType::String
-				? left.GetString()
-				: right.GetString();
+							? left.GetString()
+							: right.GetString();
 
 			auto compare =
 				[&](winrt::PropertyType type,
 					winrt::IPropertyValue const& value)
 				-> std::optional<bool>
+			{
+				switch (type)
 				{
-					switch (type)
-					{
-					case winrt::PropertyType::Boolean:
-					{
-						bool v;
+				case winrt::PropertyType::Boolean:
+				{
+					bool v;
 
-						if (!TryParseBoolean(text, v))
-							return std::nullopt;
-
-						return v == value.GetBoolean();
-					}
-
-					case winrt::PropertyType::UInt8:
-					{
-						uint8_t v;
-
-						if (!TryParseInteger(text, v))
-							return std::nullopt;
-
-						return v == value.GetUInt8();
-					}
-
-					case winrt::PropertyType::Int16:
-					{
-						int16_t v;
-
-						if (!TryParseInteger(text, v))
-							return std::nullopt;
-
-						return v == value.GetInt16();
-					}
-
-					case winrt::PropertyType::UInt16:
-					{
-						uint16_t v;
-
-						if (!TryParseInteger(text, v))
-							return std::nullopt;
-
-						return v == value.GetUInt16();
-					}
-
-					case winrt::PropertyType::Int32:
-					{
-						int32_t v;
-
-						if (!TryParseInteger(text, v))
-							return std::nullopt;
-
-						return v == value.GetInt32();
-					}
-
-					case winrt::PropertyType::UInt32:
-					{
-						uint32_t v;
-
-						if (!TryParseInteger(text, v))
-							return std::nullopt;
-
-						return v == value.GetUInt32();
-					}
-
-					case winrt::PropertyType::Int64:
-					{
-						int64_t v;
-
-						if (!TryParseInteger(text, v))
-							return std::nullopt;
-
-						return v == value.GetInt64();
-					}
-
-					case winrt::PropertyType::UInt64:
-					{
-						uint64_t v;
-
-						if (!TryParseInteger(text, v))
-							return std::nullopt;
-
-						return v == value.GetUInt64();
-					}
-
-					case winrt::PropertyType::Single:
-					{
-						float v;
-
-						if (!TryParseFloat(text, v))
-							return std::nullopt;
-
-						return v == value.GetSingle();
-					}
-
-					case winrt::PropertyType::Double:
-					{
-						double v;
-
-						if (!TryParseFloat(text, v))
-							return std::nullopt;
-
-						return v == value.GetDouble();
-					}
-
-					case winrt::PropertyType::Guid:
-					{
-						winrt::guid v;
-
-						if (!TryParseGuid(text, v))
-							return std::nullopt;
-
-						return v == value.GetGuid();
-					}
-
-					default:
+					if (!TryParseBoolean(text, v))
 						return std::nullopt;
-					}
-				};
+
+					return v == value.GetBoolean();
+				}
+
+				case winrt::PropertyType::UInt8:
+				{
+					uint8_t v;
+
+					if (!TryParseInteger(text, v))
+						return std::nullopt;
+
+					return v == value.GetUInt8();
+				}
+
+				case winrt::PropertyType::Int16:
+				{
+					int16_t v;
+
+					if (!TryParseInteger(text, v))
+						return std::nullopt;
+
+					return v == value.GetInt16();
+				}
+
+				case winrt::PropertyType::UInt16:
+				{
+					uint16_t v;
+
+					if (!TryParseInteger(text, v))
+						return std::nullopt;
+
+					return v == value.GetUInt16();
+				}
+
+				case winrt::PropertyType::Int32:
+				{
+					int32_t v;
+
+					if (!TryParseInteger(text, v))
+						return std::nullopt;
+
+					return v == value.GetInt32();
+				}
+
+				case winrt::PropertyType::UInt32:
+				{
+					uint32_t v;
+
+					if (!TryParseInteger(text, v))
+						return std::nullopt;
+
+					return v == value.GetUInt32();
+				}
+
+				case winrt::PropertyType::Int64:
+				{
+					int64_t v;
+
+					if (!TryParseInteger(text, v))
+						return std::nullopt;
+
+					return v == value.GetInt64();
+				}
+
+				case winrt::PropertyType::UInt64:
+				{
+					uint64_t v;
+
+					if (!TryParseInteger(text, v))
+						return std::nullopt;
+
+					return v == value.GetUInt64();
+				}
+
+				case winrt::PropertyType::Single:
+				{
+					float v;
+
+					if (!TryParseFloat(text, v))
+						return std::nullopt;
+
+					return v == value.GetSingle();
+				}
+
+				case winrt::PropertyType::Double:
+				{
+					double v;
+
+					if (!TryParseFloat(text, v))
+						return std::nullopt;
+
+					return v == value.GetDouble();
+				}
+
+				case winrt::PropertyType::Guid:
+				{
+					winrt::guid v;
+
+					if (!TryParseGuid(text, v))
+						return std::nullopt;
+
+					return v == value.GetGuid();
+				}
+
+				default:
+					return std::nullopt;
+				}
+			};
 
 			if (lt == winrt::PropertyType::String)
 			{
@@ -661,11 +661,11 @@ namespace winrt::XamlToolkit::WinUI
 				if (left.IsNumericScalar() && right.IsNumericScalar())
 				{
 					return winrt::get_class_name(left) ==
-						winrt::get_class_name(right) &&
-						left.GetUInt32() == right.GetUInt32();
+							   winrt::get_class_name(right) &&
+						   left.GetUInt32() == right.GetUInt32();
 				}
 			}
-			[[fallthrough]];
+				[[fallthrough]];
 
 			default:
 				throw winrt::hresult_not_implemented();
@@ -744,11 +744,11 @@ namespace winrt::XamlToolkit::WinUI
 			}
 
 			if (auto result =
-				TryStringConvertibleEquals(
-					leftPv,
-					lt,
-					rightPv,
-					rt))
+					TryStringConvertibleEquals(
+						leftPv,
+						lt,
+						rightPv,
+						rt))
 			{
 				return *result;
 			}
@@ -763,8 +763,7 @@ namespace winrt::XamlToolkit::WinUI
 				return false;
 			}
 
-			static const std::flat_map<std::wstring_view, winrt::PropertyType> type_map
-			{
+			static const std::flat_map<std::wstring_view, winrt::PropertyType> type_map{
 				{ winrt::name_of<bool>(), winrt::PropertyType::Boolean },
 				{ winrt::name_of<int32_t>(), winrt::PropertyType::Int32 },
 				{ winrt::name_of<uint32_t>(), winrt::PropertyType::UInt32 },

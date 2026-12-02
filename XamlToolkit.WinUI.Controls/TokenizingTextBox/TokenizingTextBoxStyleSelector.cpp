@@ -7,13 +7,13 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-    winrt::Style TokenizingTextBoxStyleSelector::SelectStyleCore(winrt::IInspectable const& item, [[maybe_unused]] winrt::DependencyObject const& container)
-    {
-        if (item.try_as<ITokenStringContainer>())
-        {
-            return TextStyle;
-        }
+	winrt::Style TokenizingTextBoxStyleSelector::SelectStyleCore(winrt::IInspectable const& item, [[maybe_unused]] winrt::DependencyObject const& container)
+	{
+		if (item.try_as<ITokenStringContainer>())
+		{
+			return TextStyle;
+		}
 
-        return TokenStyle;
-    }
+		return TokenStyle;
+	}
 }

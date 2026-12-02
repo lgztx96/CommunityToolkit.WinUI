@@ -11,42 +11,42 @@
 
 namespace winrt
 {
-    using namespace Microsoft::UI::Xaml;
-    using namespace Windows::Foundation;
+	using namespace Microsoft::UI::Xaml;
+	using namespace Windows::Foundation;
 }
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 {
-    /// <summary>
-    /// The InvokeActionsActivity is an Activity which allows bridging to performing any behavior based IAction within the schedule.
-    /// </summary>
-    struct InvokeActionsActivity : InvokeActionsActivityT<InvokeActionsActivity>
-    {
-        InvokeActionsActivity();
+	/// <summary>
+	/// The InvokeActionsActivity is an Activity which allows bridging to performing any behavior based IAction within the schedule.
+	/// </summary>
+	struct InvokeActionsActivity : InvokeActionsActivityT<InvokeActionsActivity>
+	{
+		InvokeActionsActivity();
 
-        ~InvokeActionsActivity();
+		~InvokeActionsActivity();
 
-        /// <summary>
-        /// Identifies the Actions dependency property.
-        /// </summary>
-        static const wil::single_threaded_property<winrt::DependencyProperty> ActionsProperty;
+		/// <summary>
+		/// Identifies the Actions dependency property.
+		/// </summary>
+		static const wil::single_threaded_property<winrt::DependencyProperty> ActionsProperty;
 
-        /// <summary>
-        /// Gets the collection of actions associated with the behavior. This is a dependency property.
-        /// </summary>
-        winrt::XamlToolkit::WinUI::Interactivity::ActionCollection Actions();
+		/// <summary>
+		/// Gets the collection of actions associated with the behavior. This is a dependency property.
+		/// </summary>
+		winrt::XamlToolkit::WinUI::Interactivity::ActionCollection Actions();
 
-        /// <summary>
-        /// Invokes the activity asynchronously.
-        /// </summary>
-        /// <param name="element">The element.</param>
-        winrt::Windows::Foundation::IAsyncAction InvokeAsync(winrt::UIElement element);
-    };
+		/// <summary>
+		/// Invokes the activity asynchronously.
+		/// </summary>
+		/// <param name="element">The element.</param>
+		winrt::Windows::Foundation::IAsyncAction InvokeAsync(winrt::UIElement element);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::factory_implementation
 {
-    struct InvokeActionsActivity : InvokeActionsActivityT<InvokeActionsActivity, implementation::InvokeActionsActivity>
-    {
-    };
+	struct InvokeActionsActivity : InvokeActionsActivityT<InvokeActionsActivity, implementation::InvokeActionsActivity>
+	{
+	};
 }

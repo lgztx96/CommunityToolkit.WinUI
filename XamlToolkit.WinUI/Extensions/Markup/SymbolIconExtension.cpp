@@ -8,7 +8,7 @@
 namespace winrt::XamlToolkit::WinUI::implementation
 {
 	winrt::IInspectable SymbolIconExtension::ProvideValue() const
-    {
+	{
 		const auto fontSize = FontSize();
 		const auto foreground = Foreground();
 
@@ -30,8 +30,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			fontIcon.Foreground(foreground);
 		}
 
-        return fontIcon;
-    }
+		return fontIcon;
+	}
 
 	winrt::IInspectable SymbolIconExtension::ProvideValue([[maybe_unused]] winrt::IXamlServiceProvider const& provider)
 	{

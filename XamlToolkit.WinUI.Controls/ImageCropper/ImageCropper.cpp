@@ -511,10 +511,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 
 		// Reject regions that are not contained in the original picture
-		if (winrt::RectHelper::GetLeft(rect) < winrt::RectHelper::GetLeft(_restrictedCropRect)
-			|| winrt::RectHelper::GetTop(rect) < winrt::RectHelper::GetTop(_restrictedCropRect)
-			|| winrt::RectHelper::GetRight(rect) > winrt::RectHelper::GetRight(_restrictedCropRect)
-			|| winrt::RectHelper::GetBottom(rect) > winrt::RectHelper::GetBottom(_restrictedCropRect))
+		if (winrt::RectHelper::GetLeft(rect) < winrt::RectHelper::GetLeft(_restrictedCropRect) || winrt::RectHelper::GetTop(rect) < winrt::RectHelper::GetTop(_restrictedCropRect) || winrt::RectHelper::GetRight(rect) > winrt::RectHelper::GetRight(_restrictedCropRect) || winrt::RectHelper::GetBottom(rect) > winrt::RectHelper::GetBottom(_restrictedCropRect))
 		{
 			return false;
 		}

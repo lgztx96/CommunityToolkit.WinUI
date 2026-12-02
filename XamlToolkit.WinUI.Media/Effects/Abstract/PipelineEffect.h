@@ -17,39 +17,39 @@ import winrt.XamlToolkit.WinUI.Media.Pipelines;
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// A base pipeline effect.
-    /// </summary>
-    struct PipelineEffect : PipelineEffectT<PipelineEffect>
-    {
-        PipelineEffect() = default;
+	/// <summary>
+	/// A base pipeline effect.
+	/// </summary>
+	struct PipelineEffect : PipelineEffectT<PipelineEffect>
+	{
+		PipelineEffect() = default;
 
-        /// <summary>
-        /// Gets the current CompositionBrush instance, if one is in use.
-        /// </summary>
-        wil::single_threaded_rw_property<winrt::Microsoft::UI::Composition::CompositionBrush> Brush{ nullptr };
+		/// <summary>
+		/// Gets the current CompositionBrush instance, if one is in use.
+		/// </summary>
+		wil::single_threaded_rw_property<winrt::Microsoft::UI::Composition::CompositionBrush> Brush{ nullptr };
 
-        /// <summary>
-        /// Gets or sets a value indicating whether the effect can be animated.
-        /// </summary>
-        wil::single_threaded_rw_property<bool> IsAnimatable;
+		/// <summary>
+		/// Gets or sets a value indicating whether the effect can be animated.
+		/// </summary>
+		wil::single_threaded_rw_property<bool> IsAnimatable;
 
-        /// <inheritdoc/>
-        virtual Pipelines::PipelineBuilder AppendToBuilder(Pipelines::PipelineBuilder const& builder)
-        {
-            return builder;
-        }
+		/// <inheritdoc/>
+		virtual Pipelines::PipelineBuilder AppendToBuilder(Pipelines::PipelineBuilder const& builder)
+		{
+			return builder;
+		}
 
-        virtual void NotifyCompositionBrushInUse(winrt::Microsoft::UI::Composition::CompositionBrush const& brush)
-        {
-            Brush = brush;
-        }
-    };
+		virtual void NotifyCompositionBrushInUse(winrt::Microsoft::UI::Composition::CompositionBrush const& brush)
+		{
+			Brush = brush;
+		}
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct PipelineEffect : PipelineEffectT<PipelineEffect, implementation::PipelineEffect>
-    {
-    };
+	struct PipelineEffect : PipelineEffectT<PipelineEffect, implementation::PipelineEffect>
+	{
+	};
 }

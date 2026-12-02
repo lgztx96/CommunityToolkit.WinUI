@@ -13,46 +13,46 @@
 
 namespace winrt
 {
-    using namespace Microsoft::UI::Xaml;
-    using namespace Microsoft::UI::Xaml::Media;
+	using namespace Microsoft::UI::Xaml;
+	using namespace Microsoft::UI::Xaml::Media;
 	using namespace Microsoft::UI::Composition;
-    using namespace Windows::Foundation::Numerics;
+	using namespace Windows::Foundation::Numerics;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-    struct OpacityMaskView : OpacityMaskViewT<OpacityMaskView>
-    {
-        OpacityMaskView();
+	struct OpacityMaskView : OpacityMaskViewT<OpacityMaskView>
+	{
+		OpacityMaskView();
 
-        ~OpacityMaskView();
+		~OpacityMaskView();
 
-        winrt::UIElement OpacityMask() const;
+		winrt::UIElement OpacityMask() const;
 
-        void OpacityMask(winrt::UIElement const& value);
+		void OpacityMask(winrt::UIElement const& value);
 
-        static void OnOpacityMaskChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
+		static void OnOpacityMaskChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> OpacityMaskProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> OpacityMaskProperty;
 
-        void OnApplyTemplate();
+		void OnApplyTemplate();
 
-    private:
-        static constexpr std::wstring_view ContentPresenterTemplateName = L"PART_ContentPresenter";
-        static constexpr std::wstring_view MaskContainerTemplateName = L"PART_MaskContainer";
-        static constexpr std::wstring_view RootGridTemplateName = L"PART_RootGrid";
+	private:
+		static constexpr std::wstring_view ContentPresenterTemplateName = L"PART_ContentPresenter";
+		static constexpr std::wstring_view MaskContainerTemplateName = L"PART_MaskContainer";
+		static constexpr std::wstring_view RootGridTemplateName = L"PART_RootGrid";
 
-        winrt::Compositor _compositor{ nullptr };
-        winrt::CompositionBrush _mask{ nullptr };
-        winrt::CompositionMaskBrush _maskBrush{ nullptr };
+		winrt::Compositor _compositor{ nullptr };
+		winrt::CompositionBrush _mask{ nullptr };
+		winrt::CompositionMaskBrush _maskBrush{ nullptr };
 
-        static winrt::CompositionBrush GetVisualBrush(winrt::UIElement const& element);
-    };
+		static winrt::CompositionBrush GetVisualBrush(winrt::UIElement const& element);
+	};
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
-    struct OpacityMaskView : OpacityMaskViewT<OpacityMaskView, implementation::OpacityMaskView>
-    {
-    };
+	struct OpacityMaskView : OpacityMaskViewT<OpacityMaskView, implementation::OpacityMaskView>
+	{
+	};
 }

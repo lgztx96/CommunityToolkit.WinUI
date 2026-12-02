@@ -10,8 +10,7 @@ import winrt.Microsoft.UI.Xaml.Automation.Peers;
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct SegmentedAutomationPeer :
-		public winrt::Microsoft::UI::Xaml::Automation::Peers::ListViewBaseAutomationPeerT<SegmentedAutomationPeer>
+	struct SegmentedAutomationPeer : public winrt::Microsoft::UI::Xaml::Automation::Peers::ListViewBaseAutomationPeerT<SegmentedAutomationPeer>
 	{
 		SegmentedAutomationPeer(winrt::XamlToolkit::WinUI::Controls::Segmented const& owner)
 			: winrt::Microsoft::UI::Xaml::Automation::Peers::ListViewBaseAutomationPeerT<SegmentedAutomationPeer>(owner)

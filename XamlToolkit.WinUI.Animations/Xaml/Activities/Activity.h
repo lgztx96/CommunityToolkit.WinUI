@@ -11,27 +11,29 @@
 
 namespace winrt
 {
-    using namespace Windows::Foundation;
-    using namespace Microsoft::UI::Xaml;
+	using namespace Windows::Foundation;
+	using namespace Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-    struct Activity : ActivityT<Activity>
-    {
-    public:
-        Activity() = default;
+	struct Activity : ActivityT<Activity>
+	{
+	public:
+		Activity() = default;
 
-        winrt::IReference<winrt::TimeSpan> Delay() const;
-        void Delay(winrt::IReference<winrt::TimeSpan> const& value);
+		winrt::IReference<winrt::TimeSpan> Delay() const;
+		void Delay(winrt::IReference<winrt::TimeSpan> const& value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> DelayProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> DelayProperty;
 
-        virtual winrt::IAsyncAction InvokeAsync(winrt::UIElement element);
-    };
+		virtual winrt::IAsyncAction InvokeAsync(winrt::UIElement element);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
-    struct Activity : ActivityT<Activity, implementation::Activity> {};
+	struct Activity : ActivityT<Activity, implementation::Activity>
+	{
+	};
 }

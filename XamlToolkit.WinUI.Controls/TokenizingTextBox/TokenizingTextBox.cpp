@@ -25,17 +25,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	bool TokenizingTextBox::IsShiftPressed()
 	{
 		const auto shiftState = winrt::InputKeyboardSource::GetKeyStateForCurrentThread(winrt::VirtualKey::Shift);
-		return (static_cast<uint32_t>(shiftState) 
-			& static_cast<uint32_t>(winrt::CoreVirtualKeyStates::Down))
-			== static_cast<uint32_t>(winrt::CoreVirtualKeyStates::Down);
+		return (static_cast<uint32_t>(shiftState) & static_cast<uint32_t>(winrt::CoreVirtualKeyStates::Down)) == static_cast<uint32_t>(winrt::CoreVirtualKeyStates::Down);
 	}
 
 	bool TokenizingTextBox::IsControlPressed()
 	{
 		const auto ctrlState = winrt::InputKeyboardSource::GetKeyStateForCurrentThread(winrt::VirtualKey::Control);
-		return (static_cast<uint32_t>(ctrlState) 
-			& static_cast<uint32_t>(winrt::CoreVirtualKeyStates::Down))
-			== static_cast<uint32_t>(winrt::CoreVirtualKeyStates::Down);
+		return (static_cast<uint32_t>(ctrlState) & static_cast<uint32_t>(winrt::CoreVirtualKeyStates::Down)) == static_cast<uint32_t>(winrt::CoreVirtualKeyStates::Down);
 	}
 
 	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::AutoSuggestBoxStyleProperty =
@@ -226,13 +222,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		switch (key)
 		{
-			case winrt::VirtualKey::Escape:
-			{
-				// Clear any selection and place the focus back into the text box
-				DeselectAllTokensAndText();
-				FocusPrimaryAutoSuggestBox();
-				break;
-			}
+		case winrt::VirtualKey::Escape:
+		{
+			// Clear any selection and place the focus back into the text box
+			DeselectAllTokensAndText();
+			FocusPrimaryAutoSuggestBox();
+			break;
+		}
 		}
 	}
 
@@ -247,7 +243,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			if (itemCount > 0)
 			{
 				if (auto container = ContainerFromIndex(itemCount - 1)
-					.try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
+										 .try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
 				{
 					container.Focus(winrt::FocusState::Programmatic);
 				}
@@ -312,7 +308,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		winrt::MenuFlyoutItem selectAllMenuItem;
 		selectAllMenuItem.Text(L"Select all");
-		selectAllMenuItem.Click({ get_weak(), [this](auto&, auto&) { SelectAllTokensAndText(); } });
+		selectAllMenuItem.Click({ get_weak(), [this](auto&, auto&)
+		{ SelectAllTokensAndText(); } });
 
 		winrt::MenuFlyout menuFlyout;
 		menuFlyout.Items().Append(selectAllMenuItem);
@@ -343,8 +340,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	winrt::IAsyncAction TokenizingTextBox::TokenizingTextBox_CharacterReceived(winrt::UIElement const& sender, winrt::CharacterReceivedRoutedEventArgs const& args)
 	{
 		auto container = ContainerFromItem(_currentTextEdit).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>();
-		if (container == nullptr) 
-		{ 
+		if (container == nullptr)
+		{
 			co_return;
 		}
 
@@ -423,16 +420,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				if (auto textToken = _innerItemsSource.GetAt(_innerItemsSource.Size() - 1).try_as<ITokenStringContainer>())
 				{
 					if (auto last = ContainerFromIndex(Items().Size() - 1)
-						.try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>()) // Should be our last text box
+										.try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>()) // Should be our last text box
 					{
 						auto lastSelf = winrt::get_self<TokenizingTextBoxItem>(last)->get_strong();
 						std::wstring text{ lastSelf->_autoSuggestTextBox.Text() };
 						auto selectionStart = lastSelf->_autoSuggestTextBox.SelectionStart();
 						auto position = selectionStart > static_cast<int>(text.size()) ? text.size() : selectionStart;
 						textToken.Text(
-							text.substr(0, position) 
-							+ static_cast<wchar_t>(character)
-							+ text.substr(position));
+							text.substr(0, position) + static_cast<wchar_t>(character) + text.substr(position));
 
 						lastSelf->_autoSuggestTextBox.SelectionStart(static_cast<int>(position) + 1); // Set position to after our new character inserted
 
@@ -455,7 +450,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 	}
 
-	winrt::DependencyObject TokenizingTextBox::GetContainerForItemOverride() const { return winrt::make<TokenizingTextBoxItem>(); }
+	winrt::DependencyObject TokenizingTextBox::GetContainerForItemOverride() const
+	{
+		return winrt::make<TokenizingTextBoxItem>();
+	}
 
 	bool TokenizingTextBox::IsItemItsOwnContainerOverride(winrt::IInspectable const& item)
 	{
@@ -508,7 +506,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 			winrt::MenuFlyoutItem selectAllMenuItem;
 			selectAllMenuItem.Text(L"Select all");
-			selectAllMenuItem.Click({ get_weak(), [this](auto&, auto&) { SelectAllTokensAndText(); } });
+			selectAllMenuItem.Click({ get_weak(), [this](auto&, auto&)
+			{ SelectAllTokensAndText(); } });
 			menuItems.Append(selectAllMenuItem);
 
 			itemSelf->ContextFlyout(menuFlyout);
@@ -549,8 +548,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		// Keep track of our currently focused textbox
 		if (auto ttbi = sender.try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
 		{
-			if (auto text = ttbi.Content().try_as<ITokenStringContainer>(); 
-				text && IsNullOrWhiteSpace(text.Text()) && text != _lastTextEdit) 
+			if (auto text = ttbi.Content().try_as<ITokenStringContainer>();
+				text && IsNullOrWhiteSpace(text.Text()) && text != _lastTextEdit)
 			{
 				// We're leaving an inner textbox that's blank, so we'll remove it
 				_innerItemsSource.RemoveItem(text);
@@ -590,8 +589,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	winrt::IAsyncAction TokenizingTextBox::AddTokenAsync(winrt::IInspectable data, std::optional<bool> atEnd)
 	{
 		const auto maximumTokens = MaximumTokens();
-		if (ReadLocalValue(MaximumTokensProperty()) != winrt::DependencyProperty::UnsetValue() 
-			&& (maximumTokens <= 0 || maximumTokens <= static_cast<int>(_innerItemsSource.ItemsSource().Size())))
+		if (ReadLocalValue(MaximumTokensProperty()) != winrt::DependencyProperty::UnsetValue() && (maximumTokens <= 0 || maximumTokens <= static_cast<int>(_innerItemsSource.ItemsSource().Size())))
 		{
 			// No tokens for you
 			co_return;
@@ -668,7 +666,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			data = ItemFromContainer(item);
 		}
 
-		if (_tokenItemRemoving) 
+		if (_tokenItemRemoving)
 		{
 			auto tirea = winrt::make_self<TokenItemRemovingEventArgs>(data, item);
 
@@ -709,7 +707,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			// DirectUI::CompositionTarget::add_Rendering can fail with RPC_E_WRONG_THREAD if called while the Xaml Core is being shutdown,
 			// and there is evidence from Watson that such calls are made in real apps (see Bug 13554197).
 			// Since the core is being shutdown, we no longer care about whatever work we wanted to defer to CT.Rendering, so ignore this error.
-			if (e.to_abi() != RPC_E_WRONG_THREAD) { throw; }
+			if (e.to_abi() != RPC_E_WRONG_THREAD)
+			{
+				throw;
+			}
 		}
 	}
 
@@ -761,7 +762,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void TokenizingTextBox::OnMaximumTokensChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		if (auto ttb = d.try_as<class_type>(); 
+		if (auto ttb = d.try_as<class_type>();
 			ttb && ttb.ReadLocalValue(MaximumTokensProperty) != winrt::DependencyProperty::UnsetValue())
 		{
 			if (auto newMaxTokens = e.NewValue().try_as<int>())
@@ -819,7 +820,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::event_token TokenizingTextBox::TokenItemAdding(
 		TypedEventHandler<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox,
-		winrt::XamlToolkit::WinUI::Controls::TokenItemAddingEventArgs> const& handler)
+						  winrt::XamlToolkit::WinUI::Controls::TokenItemAddingEventArgs> const& handler)
 	{
 		return _tokenItemAdding.add(handler);
 	}
@@ -831,7 +832,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::event_token TokenizingTextBox::TokenItemRemoving(
 		TypedEventHandler<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox,
-		winrt::XamlToolkit::WinUI::Controls::TokenItemRemovingEventArgs> const& handler)
+						  winrt::XamlToolkit::WinUI::Controls::TokenItemRemovingEventArgs> const& handler)
 	{
 		return _tokenItemRemoving.add(handler);
 	}

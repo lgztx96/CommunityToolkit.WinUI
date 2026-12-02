@@ -33,10 +33,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::PropertyMetadata(winrt::box_value(0)));
 
 	GridSplitter::GridSplitter()
-		: _currentSize(0)
-		, _siblingSize(0)
-		, _resizeDirection(GridResizeDirection::Auto)
-		, _resizeBehavior(GridResizeBehavior::BasedOnAlignment)
+		: _currentSize(0), _siblingSize(0), _resizeDirection(GridResizeDirection::Auto), _resizeBehavior(GridResizeBehavior::BasedOnAlignment)
 	{
 		DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
 		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
@@ -49,15 +46,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void GridSplitter::OnResizeDirectionPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		if (const auto splitter = d.try_as<Controls::GridSplitter>()) 
+		if (const auto splitter = d.try_as<Controls::GridSplitter>())
 		{
-			if (const auto direction = e.NewValue().try_as<GridResizeDirection>(); 
-				direction && *direction != GridResizeDirection::Auto) {
+			if (const auto direction = e.NewValue().try_as<GridResizeDirection>();
+				direction && *direction != GridResizeDirection::Auto)
+			{
 				// Update base classes property based on specific polyfill for GridSplitter
 				splitter.Orientation(
-					direction == GridResizeDirection::Rows ?
-					winrt::Orientation::Horizontal :
-					winrt::Orientation::Vertical);
+					direction == GridResizeDirection::Rows ? winrt::Orientation::Horizontal : winrt::Orientation::Vertical);
 			}
 		}
 	}
@@ -302,16 +298,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void GridSplitter::OnLoaded([[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
 		_resizeDirection = GetResizeDirection();
-		Orientation(_resizeDirection == GridResizeDirection::Rows ?
-			winrt::Orientation::Horizontal : winrt::Orientation::Vertical);
+		Orientation(_resizeDirection == GridResizeDirection::Rows ? winrt::Orientation::Horizontal : winrt::Orientation::Vertical);
 		_resizeBehavior = GetResizeBehavior();
 	}
 
 	void GridSplitter::OnDragStarting()
 	{
 		_resizeDirection = GetResizeDirection();
-		Orientation(_resizeDirection == GridResizeDirection::Rows ?
-			winrt::Orientation::Horizontal : winrt::Orientation::Vertical);
+		Orientation(_resizeDirection == GridResizeDirection::Rows ? winrt::Orientation::Horizontal : winrt::Orientation::Vertical);
 		_resizeBehavior = GetResizeBehavior();
 
 		// Record starting points

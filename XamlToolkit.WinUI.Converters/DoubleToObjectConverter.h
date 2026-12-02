@@ -92,6 +92,5 @@ namespace winrt::XamlToolkit::WinUI::Converters::factory_implementation
 {
 	struct DoubleToObjectConverter : DoubleToObjectConverterT<DoubleToObjectConverter, implementation::DoubleToObjectConverter>
 	{
-
 	};
 }

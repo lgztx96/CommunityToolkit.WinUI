@@ -18,30 +18,29 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-    const wil::single_threaded_property<winrt::DependencyProperty> InvokeActionsActivity::ActionsProperty =
-        winrt::DependencyProperty::Register(
-            L"Actions",
-            winrt::xaml_typename<winrt::XamlToolkit::WinUI::Interactivity::ActionCollection>(),
-            winrt::xaml_typename<class_type>(),
-            winrt::PropertyMetadata(nullptr));
+	const wil::single_threaded_property<winrt::DependencyProperty> InvokeActionsActivity::ActionsProperty =
+		winrt::DependencyProperty::Register(
+			L"Actions",
+			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Interactivity::ActionCollection>(),
+			winrt::xaml_typename<class_type>(),
+			winrt::PropertyMetadata(nullptr));
 
-    winrt::XamlToolkit::WinUI::Interactivity::ActionCollection InvokeActionsActivity::Actions()
-    {
-        auto actionCollection = GetValue(ActionsProperty()).try_as<winrt::XamlToolkit::WinUI::Interactivity::ActionCollection>();
-        if (actionCollection == nullptr)
-        {
-            actionCollection = winrt::XamlToolkit::WinUI::Interactivity::ActionCollection();
-            SetValue(ActionsProperty(), actionCollection);
-        }
+	winrt::XamlToolkit::WinUI::Interactivity::ActionCollection InvokeActionsActivity::Actions()
+	{
+		auto actionCollection = GetValue(ActionsProperty()).try_as<winrt::XamlToolkit::WinUI::Interactivity::ActionCollection>();
+		if (actionCollection == nullptr)
+		{
+			actionCollection = winrt::XamlToolkit::WinUI::Interactivity::ActionCollection();
+			SetValue(ActionsProperty(), actionCollection);
+		}
 
-        return actionCollection;
-    }
+		return actionCollection;
+	}
 
-    winrt::IAsyncAction InvokeActionsActivity::InvokeAsync(winrt::UIElement element)
-    {
-        auto strongThis = get_strong();
+	winrt::IAsyncAction InvokeActionsActivity::InvokeAsync(winrt::UIElement element)
+	{
+		auto strongThis = get_strong();
 		co_await base_type::InvokeAsync(element);
-        winrt::XamlToolkit::WinUI::Interactivity::Interaction::ExecuteActions(element, Actions(), nullptr);
-    }
+		winrt::XamlToolkit::WinUI::Interactivity::Interaction::ExecuteActions(element, Actions(), nullptr);
+	}
 }
-

@@ -12,26 +12,26 @@
 namespace winrt
 {
 	using namespace Windows::Foundation;
-    using namespace Microsoft::UI::Xaml;
+	using namespace Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-    struct TokenizingTextBoxStyleSelector : TokenizingTextBoxStyleSelectorT<TokenizingTextBoxStyleSelector>
-    {
-        TokenizingTextBoxStyleSelector() = default;
+	struct TokenizingTextBoxStyleSelector : TokenizingTextBoxStyleSelectorT<TokenizingTextBoxStyleSelector>
+	{
+		TokenizingTextBoxStyleSelector() = default;
 
-        wil::single_threaded_rw_property<winrt::Style> TokenStyle;
+		wil::single_threaded_rw_property<winrt::Style> TokenStyle;
 
-        wil::single_threaded_rw_property<winrt::Style> TextStyle;
+		wil::single_threaded_rw_property<winrt::Style> TextStyle;
 
-        winrt::Style SelectStyleCore(winrt::IInspectable const& item, winrt::DependencyObject const& container);
-    };
+		winrt::Style SelectStyleCore(winrt::IInspectable const& item, winrt::DependencyObject const& container);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
-    struct TokenizingTextBoxStyleSelector : TokenizingTextBoxStyleSelectorT<TokenizingTextBoxStyleSelector, implementation::TokenizingTextBoxStyleSelector>
-    {
-    };
+	struct TokenizingTextBoxStyleSelector : TokenizingTextBoxStyleSelectorT<TokenizingTextBoxStyleSelector, implementation::TokenizingTextBoxStyleSelector>
+	{
+	};
 }

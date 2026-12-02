@@ -218,7 +218,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 					e.RegisterUpdateCallback(static_cast<uint32_t>(elementCacheRecord->Phases()[0]), { this, &IncrementalUpdater::OnContainerContentChangingCallback });
 				}
 
-				// set the DataContext manually since we inhibit default operation by setting e.Handled=true	
+				// set the DataContext manually since we inhibit default operation by setting e.Handled=true
 				contentTemplateRoot.as<winrt::FrameworkElement>().DataContext(e.Item());
 			}
 			else
@@ -281,7 +281,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		while (ancestor)
 		{
 			winrt::DependencyObject parent = winrt::VisualTreeHelper::GetParent(ancestor);
-			
+
 			if (const auto item = parent.try_as<winrt::SelectorItem>())
 			{
 				return item.ContentTemplateRoot();
@@ -315,7 +315,8 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 				elementCacheRecord = new ElementCacheRecord();
 				_elementCache.emplace(contentTemplateRoot, elementCacheRecord);
 			}
-			else {
+			else
+			{
 				elementCacheRecord = iter->second.get();
 			}
 
@@ -371,8 +372,8 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 				const auto it = std::lower_bound(phases.begin(), phases.end(), phase);
 
 				const int phaseIndex = (it != phases.end() && *it == phase)
-					? static_cast<int>(std::distance(phases.begin(), it))
-					: -1;
+										   ? static_cast<int>(std::distance(phases.begin(), it))
+										   : -1;
 
 				if (phaseIndex >= 0)
 				{

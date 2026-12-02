@@ -9,8 +9,8 @@
 #include <wil/cppwinrt_authoring.h>
 #endif
 
-namespace winrt 
-{ 
+namespace winrt
+{
 	using namespace Windows::Foundation;
 	using namespace Microsoft::UI::Xaml;
 }

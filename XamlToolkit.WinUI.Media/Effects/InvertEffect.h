@@ -15,24 +15,24 @@ import winrt.XamlToolkit.WinUI.Media.Pipelines;
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// An color inversion effect
-    /// </summary>
-    /// <remarks>This effect maps to the Win2D InvertEffect effect</remarks>
-    struct InvertEffect : InvertEffectT<InvertEffect, implementation::PipelineEffect>
-    {
-        InvertEffect() = default;
+	/// <summary>
+	/// An color inversion effect
+	/// </summary>
+	/// <remarks>This effect maps to the Win2D InvertEffect effect</remarks>
+	struct InvertEffect : InvertEffectT<InvertEffect, implementation::PipelineEffect>
+	{
+		InvertEffect() = default;
 
-        Pipelines::PipelineBuilder AppendToBuilder(Pipelines::PipelineBuilder const& builder) override
-        {
-            return builder.Invert();
-        }
-    };
+		Pipelines::PipelineBuilder AppendToBuilder(Pipelines::PipelineBuilder const& builder) override
+		{
+			return builder.Invert();
+		}
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct InvertEffect : InvertEffectT<InvertEffect, implementation::InvertEffect>
-    {
-    };
+	struct InvertEffect : InvertEffectT<InvertEffect, implementation::InvertEffect>
+	{
+	};
 }

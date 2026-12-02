@@ -15,10 +15,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	}
 
 	winrt::IInspectable SwitchConverter::Convert(
-		winrt::IInspectable const& value, 
-		[[maybe_unused]] winrt::TypeName const& targetType, 
-		[[maybe_unused]] winrt::IInspectable const& parameter, 
-		[[maybe_unused]] winrt::hstring const& language) const {
+		winrt::IInspectable const& value,
+		[[maybe_unused]] winrt::TypeName const& targetType,
+		[[maybe_unused]] winrt::IInspectable const& parameter,
+		[[maybe_unused]] winrt::hstring const& language) const
+	{
 
 		if (auto result = SwitchHelpers::EvaluateCases(SwitchCases(), value))
 		{
@@ -29,9 +30,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	}
 
 	winrt::IInspectable SwitchConverter::ConvertBack(
-		[[maybe_unused]] winrt::IInspectable const& value, 
-		[[maybe_unused]] winrt::TypeName const& targetType, 
-		[[maybe_unused]] winrt::IInspectable const& parameter, 
+		[[maybe_unused]] winrt::IInspectable const& value,
+		[[maybe_unused]] winrt::TypeName const& targetType,
+		[[maybe_unused]] winrt::IInspectable const& parameter,
 		[[maybe_unused]] winrt::hstring const& language)
 	{
 		throw winrt::hresult_not_implemented();

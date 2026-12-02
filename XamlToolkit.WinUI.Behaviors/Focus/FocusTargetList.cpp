@@ -8,13 +8,13 @@
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 {
-    FocusTargetList::FocusTargetList()
-    {
-        XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
-    }
+	FocusTargetList::FocusTargetList()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
-    FocusTargetList::~FocusTargetList()
-    {
-        XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
-    }
+	FocusTargetList::~FocusTargetList()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

@@ -189,8 +189,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		_frameSourceGroupButton.Visibility(
 			IsFrameSourceGroupButtonAvailable() && IsFrameSourceGroupButtonVisible()
-			? winrt::Visibility::Visible
-			: winrt::Visibility::Collapsed);
+				? winrt::Visibility::Visible
+				: winrt::Visibility::Collapsed);
 	}
 
 	void CameraPreview::Stop()

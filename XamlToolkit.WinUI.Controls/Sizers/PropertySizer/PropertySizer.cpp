@@ -85,7 +85,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(BindingProperty(), winrt::box_value(Minimum()));
 		}
 		else if (ReadLocalValue(MaximumProperty) != winrt::DependencyProperty::UnsetValue() &&
-			newSize > Maximum())
+				 newSize > Maximum())
 		{
 			SetValue(BindingProperty(), winrt::box_value(Maximum()));
 		}

@@ -19,61 +19,61 @@ import winrt.Microsoft.UI.Composition;
 
 namespace winrt
 {
-    using namespace winrt::Microsoft::UI::Xaml;
-    using namespace winrt::Microsoft::UI::Composition;
-    using namespace winrt::Microsoft::UI::Xaml::Media;
+	using namespace winrt::Microsoft::UI::Xaml;
+	using namespace winrt::Microsoft::UI::Composition;
+	using namespace winrt::Microsoft::UI::Xaml::Media;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// Brush which blends a <see cref="BitmapImage"/> to the Backdrop in a given mode.
-    /// </summary>
-    struct ImageBlendBrush : ImageBlendBrushT<ImageBlendBrush>
-    {
-        ImageBlendBrush() = default;
+	/// <summary>
+	/// Brush which blends a <see cref="BitmapImage"/> to the Backdrop in a given mode.
+	/// </summary>
+	struct ImageBlendBrush : ImageBlendBrushT<ImageBlendBrush>
+	{
+		ImageBlendBrush() = default;
 
-        winrt::ImageSource Source() const;
-        void Source(winrt::ImageSource const& value);
+		winrt::ImageSource Source() const;
+		void Source(winrt::ImageSource const& value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> SourceProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> SourceProperty;
 
-        winrt::Stretch Stretch() const;
-        void Stretch(winrt::Stretch value);
+		winrt::Stretch Stretch() const;
+		void Stretch(winrt::Stretch value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> StretchProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> StretchProperty;
 
-        winrt::XamlToolkit::WinUI::Media::ImageBlendMode Mode() const;
-        void Mode(winrt::XamlToolkit::WinUI::Media::ImageBlendMode value);
+		winrt::XamlToolkit::WinUI::Media::ImageBlendMode Mode() const;
+		void Mode(winrt::XamlToolkit::WinUI::Media::ImageBlendMode value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> ModeProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> ModeProperty;
 
-        void OnConnected();
-        void OnDisconnected();
+		void OnConnected();
+		void OnDisconnected();
 
-    private:
-        winrt::LoadedImageSurface _surface{ nullptr };
-        winrt::Microsoft::UI::Composition::CompositionSurfaceBrush _surfaceBrush{ nullptr };
+	private:
+		winrt::LoadedImageSurface _surface{ nullptr };
+		winrt::Microsoft::UI::Composition::CompositionSurfaceBrush _surfaceBrush{ nullptr };
 
-        static void OnSourceChanged(
-            winrt::DependencyObject const& d,
-            winrt::DependencyPropertyChangedEventArgs const& e);
+		static void OnSourceChanged(
+			winrt::DependencyObject const& d,
+			winrt::DependencyPropertyChangedEventArgs const& e);
 
-        static void OnStretchChanged(
-            winrt::DependencyObject const& d,
-            winrt::DependencyPropertyChangedEventArgs const& e);
+		static void OnStretchChanged(
+			winrt::DependencyObject const& d,
+			winrt::DependencyPropertyChangedEventArgs const& e);
 
-        static void OnModeChanged(
-            winrt::DependencyObject const& d,
-            winrt::DependencyPropertyChangedEventArgs const& e);
+		static void OnModeChanged(
+			winrt::DependencyObject const& d,
+			winrt::DependencyPropertyChangedEventArgs const& e);
 
-        static winrt::CompositionStretch CompositionStretchFromStretch(winrt::Stretch value);
-    };
+		static winrt::CompositionStretch CompositionStretchFromStretch(winrt::Stretch value);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct ImageBlendBrush : ImageBlendBrushT<ImageBlendBrush, implementation::ImageBlendBrush>
-    {
-    };
+	struct ImageBlendBrush : ImageBlendBrushT<ImageBlendBrush, implementation::ImageBlendBrush>
+	{
+	};
 }

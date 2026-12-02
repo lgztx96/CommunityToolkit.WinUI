@@ -8,7 +8,7 @@
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct TargetControlResizedEventArgs : winrt::implements<TargetControlResizedEventArgs, ITargetControlResizedEventArgs> 
+	struct TargetControlResizedEventArgs : winrt::implements<TargetControlResizedEventArgs, ITargetControlResizedEventArgs>
 	{
 		wil::single_threaded_property<double> NewLeft;
 		wil::single_threaded_property<double> NewTop;

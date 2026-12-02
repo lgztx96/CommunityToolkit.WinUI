@@ -18,25 +18,25 @@ import winrt.XamlToolkit.WinUI.Media.Pipelines;
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// A simple class that can be used to quickly create XAML brushes from arbitrary <see cref="PipelineBuilder"/> pipelines
-    /// </summary>
-    struct XamlCompositionBrush : XamlCompositionBrushT<XamlCompositionBrush, XamlCompositionEffectBrushBase>
-    {
-        XamlCompositionBrush() = default;
-        XamlCompositionBrush(Pipelines::PipelineBuilder const& pipeline);
+	/// <summary>
+	/// A simple class that can be used to quickly create XAML brushes from arbitrary <see cref="PipelineBuilder"/> pipelines
+	/// </summary>
+	struct XamlCompositionBrush : XamlCompositionBrushT<XamlCompositionBrush, XamlCompositionEffectBrushBase>
+	{
+		XamlCompositionBrush() = default;
+		XamlCompositionBrush(Pipelines::PipelineBuilder const& pipeline);
 
-        wil::single_threaded_property<Pipelines::PipelineBuilder> Pipeline;
+		wil::single_threaded_property<Pipelines::PipelineBuilder> Pipeline;
 
-        Pipelines::PipelineBuilder OnPipelineRequested() override;
+		Pipelines::PipelineBuilder OnPipelineRequested() override;
 
-        winrt::XamlToolkit::WinUI::Media::XamlCompositionBrush Clone();
-    };
+		winrt::XamlToolkit::WinUI::Media::XamlCompositionBrush Clone();
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct XamlCompositionBrush : XamlCompositionBrushT<XamlCompositionBrush, implementation::XamlCompositionBrush>
-    {
-    };
+	struct XamlCompositionBrush : XamlCompositionBrushT<XamlCompositionBrush, implementation::XamlCompositionBrush>
+	{
+	};
 }

@@ -41,7 +41,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		static constexpr std::wstring_view TokenViewScrollViewerName = L"ScrollViewer";
 		static constexpr std::wstring_view TokenViewScrollBackButtonName = L"ScrollBackButton";
 		static constexpr std::wstring_view TokenViewScrollForwardButtonName = L"ScrollForwardButton";
-		
+
 		TokenView();
 
 		~TokenView();

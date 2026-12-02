@@ -138,8 +138,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::Size ToSize(winrt::Orientation orientation)
 			{
 				return orientation == winrt::Orientation::Horizontal
-					? winrt::Size(static_cast<float>(U), static_cast<float>(V))
-					: winrt::Size(static_cast<float>(V), static_cast<float>(U));
+						   ? winrt::Size(static_cast<float>(U), static_cast<float>(V))
+						   : winrt::Size(static_cast<float>(V), static_cast<float>(U));
 			}
 		};
 
@@ -153,21 +153,19 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			{
 				if (orientation == winrt::Orientation::Vertical)
 				{
-					return winrt::Rect
-					{ 
-						static_cast<float>(Position.V), 
-						static_cast<float>(Position.U), 
-						static_cast<float>(Size.V), 
+					return winrt::Rect{
+						static_cast<float>(Position.V),
+						static_cast<float>(Position.U),
+						static_cast<float>(Size.V),
 						static_cast<float>(Size.U)
 					};
 				}
 				else if (orientation == winrt::Orientation::Horizontal)
 				{
-					return winrt::Rect
-					{ 
-						static_cast<float>(Position.U), 
+					return winrt::Rect{
+						static_cast<float>(Position.U),
 						static_cast<float>(Position.V),
-						static_cast<float>(Size.U), 
+						static_cast<float>(Size.U),
 						static_cast<float>(Size.V)
 					};
 				}
@@ -183,7 +181,6 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			Row() = default;
 			Row(std::vector<UvRect> const& childrenRects, UvMeasure size) : ChildrenRects(childrenRects), Size(size)
 			{
-
 			}
 
 			std::vector<UvRect> ChildrenRects;

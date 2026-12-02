@@ -8,18 +8,18 @@
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 {
-    struct CompositionTargetHelper
-    {
-        CompositionTargetHelper() = delete;
+	struct CompositionTargetHelper
+	{
+		CompositionTargetHelper() = delete;
 
-        static winrt::Windows::Foundation::IAsyncOperation<bool>
-            ExecuteAfterCompositionRenderingAsync(CompositionRenderingCallback callback);
-    };
+		static winrt::Windows::Foundation::IAsyncOperation<bool>
+		ExecuteAfterCompositionRenderingAsync(CompositionRenderingCallback callback);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Helpers::factory_implementation
 {
-    struct CompositionTargetHelper : CompositionTargetHelperT<CompositionTargetHelper, implementation::CompositionTargetHelper>
-    {
-    };
+	struct CompositionTargetHelper : CompositionTargetHelperT<CompositionTargetHelper, implementation::CompositionTargetHelper>
+	{
+	};
 }

@@ -14,72 +14,72 @@
 
 namespace winrt
 {
-    using namespace Windows::Foundation;
-    using namespace Microsoft::UI::Xaml;
+	using namespace Windows::Foundation;
+	using namespace Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-    struct ControlSizeTrigger : ControlSizeTriggerT<ControlSizeTrigger>
-    {
-        ControlSizeTrigger() = default;
+	struct ControlSizeTrigger : ControlSizeTriggerT<ControlSizeTrigger>
+	{
+		ControlSizeTrigger() = default;
 
-        static winrt::fire_and_forget final_release(std::unique_ptr<ControlSizeTrigger> self);
+		static winrt::fire_and_forget final_release(std::unique_ptr<ControlSizeTrigger> self);
 
-        bool CanTrigger() const { return winrt::unbox_value<bool>(GetValue(CanTriggerProperty())); }
-        void CanTrigger(bool value) const { SetValue(CanTriggerProperty(), winrt::box_value(value)); }
+		bool CanTrigger() const { return winrt::unbox_value<bool>(GetValue(CanTriggerProperty())); }
+		void CanTrigger(bool value) const { SetValue(CanTriggerProperty(), winrt::box_value(value)); }
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> CanTriggerProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> CanTriggerProperty;
 
-        double MaxWidth() const { return winrt::unbox_value<double>(GetValue(MaxWidthProperty())); }
-        void MaxWidth(double value) const { SetValue(MaxWidthProperty(), winrt::box_value(value)); }
+		double MaxWidth() const { return winrt::unbox_value<double>(GetValue(MaxWidthProperty())); }
+		void MaxWidth(double value) const { SetValue(MaxWidthProperty(), winrt::box_value(value)); }
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> MaxWidthProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> MaxWidthProperty;
 
-        double MinWidth() const { return winrt::unbox_value<double>(GetValue(MinWidthProperty())); }
-        void MinWidth(double value) const { SetValue(MinWidthProperty(), winrt::box_value(value)); }
+		double MinWidth() const { return winrt::unbox_value<double>(GetValue(MinWidthProperty())); }
+		void MinWidth(double value) const { SetValue(MinWidthProperty(), winrt::box_value(value)); }
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> MinWidthProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> MinWidthProperty;
 
-        double MaxHeight() const { return winrt::unbox_value<double>(GetValue(MaxHeightProperty())); }
-        void MaxHeight(double value) const { SetValue(MaxHeightProperty(), winrt::box_value(value)); }
+		double MaxHeight() const { return winrt::unbox_value<double>(GetValue(MaxHeightProperty())); }
+		void MaxHeight(double value) const { SetValue(MaxHeightProperty(), winrt::box_value(value)); }
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> MaxHeightProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> MaxHeightProperty;
 
-        double MinHeight() const { return winrt::unbox_value<double>(GetValue(MinHeightProperty())); }
-        void MinHeight(double value) const { SetValue(MinHeightProperty(), winrt::box_value(value)); }
+		double MinHeight() const { return winrt::unbox_value<double>(GetValue(MinHeightProperty())); }
+		void MinHeight(double value) const { SetValue(MinHeightProperty(), winrt::box_value(value)); }
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> MinHeightProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> MinHeightProperty;
 
-        winrt::FrameworkElement TargetElement() const { return winrt::unbox_value<winrt::FrameworkElement>(GetValue(TargetElementProperty())); }
-        void TargetElement(winrt::FrameworkElement const& value) const { SetValue(TargetElementProperty(), winrt::box_value(value)); }
+		winrt::FrameworkElement TargetElement() const { return winrt::unbox_value<winrt::FrameworkElement>(GetValue(TargetElementProperty())); }
+		void TargetElement(winrt::FrameworkElement const& value) const { SetValue(TargetElementProperty(), winrt::box_value(value)); }
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> TargetElementProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> TargetElementProperty;
 
-        wil::single_threaded_property<bool> IsActive;
+		wil::single_threaded_property<bool> IsActive;
 
-        // Handle event to get current values
-        void OnTargetElementSizeChanged(winrt::IInspectable const& sender, winrt::SizeChangedEventArgs const& e);
+		// Handle event to get current values
+		void OnTargetElementSizeChanged(winrt::IInspectable const& sender, winrt::SizeChangedEventArgs const& e);
 
-        void UpdateTargetElement(winrt::FrameworkElement const& oldValue, winrt::FrameworkElement const& newValue);
+		void UpdateTargetElement(winrt::FrameworkElement const& oldValue, winrt::FrameworkElement const& newValue);
 
-        // Logic to evaluate and apply trigger value
-        void UpdateTrigger();
+		// Logic to evaluate and apply trigger value
+		void UpdateTrigger();
 
-    private:
-        static void OnTargetElementPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
+	private:
+		static void OnTargetElementPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-        static void OnValuePropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const&);
+		static void OnValuePropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const&);
 
-        winrt::event_token _sizeChangedToken;
+		winrt::event_token _sizeChangedToken;
 
 		winrt::weak_ref<winrt::FrameworkElement> _targetElement;
-    };
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
-    struct ControlSizeTrigger : ControlSizeTriggerT<ControlSizeTrigger, implementation::ControlSizeTrigger>
-    {
-    };
+	struct ControlSizeTrigger : ControlSizeTriggerT<ControlSizeTrigger, implementation::ControlSizeTrigger>
+	{
+	};
 }

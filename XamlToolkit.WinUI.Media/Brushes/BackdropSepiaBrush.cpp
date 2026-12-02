@@ -11,52 +11,52 @@
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    const wil::single_threaded_property<winrt::DependencyProperty> BackdropSepiaBrush::IntensityProperty =
-        winrt::DependencyProperty::Register(
-            L"Intensity",
-            winrt::xaml_typename<double>(),
-            winrt::xaml_typename<class_type>(),
-            winrt::PropertyMetadata{ winrt::box_value(0.5), &BackdropSepiaBrush::OnIntensityChanged });
+	const wil::single_threaded_property<winrt::DependencyProperty> BackdropSepiaBrush::IntensityProperty =
+		winrt::DependencyProperty::Register(
+			L"Intensity",
+			winrt::xaml_typename<double>(),
+			winrt::xaml_typename<class_type>(),
+			winrt::PropertyMetadata{ winrt::box_value(0.5), &BackdropSepiaBrush::OnIntensityChanged });
 
-    double BackdropSepiaBrush::Intensity() const
-    {
-        return winrt::unbox_value<double>(GetValue(IntensityProperty()));
-    }
+	double BackdropSepiaBrush::Intensity() const
+	{
+		return winrt::unbox_value<double>(GetValue(IntensityProperty()));
+	}
 
-    void BackdropSepiaBrush::Intensity(double value)
-    {
-        SetValue(IntensityProperty(), winrt::box_value(value));
-    }
+	void BackdropSepiaBrush::Intensity(double value)
+	{
+		SetValue(IntensityProperty(), winrt::box_value(value));
+	}
 
-    void BackdropSepiaBrush::OnIntensityChanged(
-        winrt::DependencyObject const& d,
-        winrt::DependencyPropertyChangedEventArgs const& e)
-    {
-        auto brush = d.as<winrt::XamlToolkit::WinUI::Media::BackdropSepiaBrush>();
+	void BackdropSepiaBrush::OnIntensityChanged(
+		winrt::DependencyObject const& d,
+		winrt::DependencyPropertyChangedEventArgs const& e)
+	{
+		auto brush = d.as<winrt::XamlToolkit::WinUI::Media::BackdropSepiaBrush>();
 		auto self = winrt::get_self<BackdropSepiaBrush>(brush);
-        // Clamp Value as per docs http://microsoft.github.io/Win2D/html/T_Microsoft_Graphics_Canvas_Effects_SepiaEffect.htm
-        auto value = winrt::unbox_value<double>(e.NewValue());
-        if (value > 1.0)
-        {
-            self->Intensity(1.0);
-        }
-        else if (value < 0.0)
-        {
-            self->Intensity(0.0);
-        }
+		// Clamp Value as per docs http://microsoft.github.io/Win2D/html/T_Microsoft_Graphics_Canvas_Effects_SepiaEffect.htm
+		auto value = winrt::unbox_value<double>(e.NewValue());
+		if (value > 1.0)
+		{
+			self->Intensity(1.0);
+		}
+		else if (value < 0.0)
+		{
+			self->Intensity(0.0);
+		}
 
-        if (auto target = self->CompositionBrush())
-        {
-            if (self->_setter)
-            {
-                self->_setter(target, static_cast<float>(self->Intensity()));
-            }
-        }
-    }
+		if (auto target = self->CompositionBrush())
+		{
+			if (self->_setter)
+			{
+				self->_setter(target, static_cast<float>(self->Intensity()));
+			}
+		}
+	}
 
-    Pipelines::PipelineBuilder BackdropSepiaBrush::OnPipelineRequested()
-    {
-        auto builder = Pipelines::PipelineBuilderImpl::FromBackdrop();
-        return winrt::make<Pipelines::implementation::PipelineBuilder>(builder.Sepia(static_cast<float>(Intensity()), _setter));
-    }
+	Pipelines::PipelineBuilder BackdropSepiaBrush::OnPipelineRequested()
+	{
+		auto builder = Pipelines::PipelineBuilderImpl::FromBackdrop();
+		return winrt::make<Pipelines::implementation::PipelineBuilder>(builder.Sepia(static_cast<float>(Intensity()), _setter));
+	}
 }

@@ -7,18 +7,18 @@
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-    /// <summary>
-    /// An interface representing a XAML model for a custom keyframe.
-    /// </summary>
-    /// <typeparam name="T">The type of values for the current keyframe.</typeparam>
-    template<typename T>
-    class IKeyFrame
-    {
-        /// <summary>
-        /// Appends the current keyframe to a target <see cref="INormalizedKeyFrameAnimationBuilder{T}"/> instance.
-        /// </summary>
-        /// <param name="builder">The target <see cref="INormalizedKeyFrameAnimationBuilder{T}"/> instance to add the keyframe to.</param>
-        /// <returns>The same <see cref="INormalizedKeyFrameAnimationBuilder{T}"/> instance as <paramref name="builder"/>.</returns>
-       virtual INormalizedKeyFrameAnimationBuilder<T>& AppendToBuilder(INormalizedKeyFrameAnimationBuilder<T>& builder) = 0;
-    };
+	/// <summary>
+	/// An interface representing a XAML model for a custom keyframe.
+	/// </summary>
+	/// <typeparam name="T">The type of values for the current keyframe.</typeparam>
+	template<typename T>
+	class IKeyFrame
+	{
+		/// <summary>
+		/// Appends the current keyframe to a target <see cref="INormalizedKeyFrameAnimationBuilder{T}"/> instance.
+		/// </summary>
+		/// <param name="builder">The target <see cref="INormalizedKeyFrameAnimationBuilder{T}"/> instance to add the keyframe to.</param>
+		/// <returns>The same <see cref="INormalizedKeyFrameAnimationBuilder{T}"/> instance as <paramref name="builder"/>.</returns>
+		virtual INormalizedKeyFrameAnimationBuilder<T>& AppendToBuilder(INormalizedKeyFrameAnimationBuilder<T>& builder) = 0;
+	};
 }

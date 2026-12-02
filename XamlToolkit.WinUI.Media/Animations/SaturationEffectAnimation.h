@@ -22,44 +22,44 @@ import winrt.Microsoft.UI.Xaml.Media.Animation;
 
 namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 {
-    struct SaturationEffectAnimationTraits
-    {
+	struct SaturationEffectAnimationTraits
+	{
 		using effect_type = SaturationEffect;
-        using class_type = winrt::XamlToolkit::WinUI::Media::Animations::SaturationEffectAnimation;
-        using public_value_type = winrt::Windows::Foundation::IReference<double>;
-        using parsed_value_type = double;
-        using keyframe_type = winrt::XamlToolkit::WinUI::Animations::ScalarKeyFrame;
-        static std::optional<parsed_value_type> Parse(public_value_type const& value)
-        {
-            return value;
-        }
-    };
+		using class_type = winrt::XamlToolkit::WinUI::Media::Animations::SaturationEffectAnimation;
+		using public_value_type = winrt::Windows::Foundation::IReference<double>;
+		using parsed_value_type = double;
+		using keyframe_type = winrt::XamlToolkit::WinUI::Animations::ScalarKeyFrame;
+		static std::optional<parsed_value_type> Parse(public_value_type const& value)
+		{
+			return value;
+		}
+	};
 
-    struct SaturationEffectAnimation : SaturationEffectAnimationT<SaturationEffectAnimation, ITimeline>, EffectAnimationBase<SaturationEffectAnimationTraits>
-    {
-        SaturationEffectAnimation() = default;
+	struct SaturationEffectAnimation : SaturationEffectAnimationT<SaturationEffectAnimation, ITimeline>, EffectAnimationBase<SaturationEffectAnimationTraits>
+	{
+		SaturationEffectAnimation() = default;
 
-        AnimationBuilder& AppendToBuilder(
-            AnimationBuilder& builder,
-            std::optional<winrt::Windows::Foundation::TimeSpan> delay,
-            std::optional<winrt::Windows::Foundation::TimeSpan> duration,
-            std::optional<winrt::XamlToolkit::WinUI::Animations::EasingType> easingType,
-            std::optional<winrt::Microsoft::UI::Xaml::Media::Animation::EasingMode> easingMode) override
-        {
-            return EffectAnimationBase<SaturationEffectAnimationTraits>::AppendToBuilder(builder, delay, duration, easingType, easingMode);
-        }
+		AnimationBuilder& AppendToBuilder(
+			AnimationBuilder& builder,
+			std::optional<winrt::Windows::Foundation::TimeSpan> delay,
+			std::optional<winrt::Windows::Foundation::TimeSpan> duration,
+			std::optional<winrt::XamlToolkit::WinUI::Animations::EasingType> easingType,
+			std::optional<winrt::Microsoft::UI::Xaml::Media::Animation::EasingMode> easingMode) override
+		{
+			return EffectAnimationBase<SaturationEffectAnimationTraits>::AppendToBuilder(builder, delay, duration, easingType, easingMode);
+		}
 
-        winrt::hstring ExplicitTarget() const override
-        {
+		winrt::hstring ExplicitTarget() const override
+		{
 			auto targetImpl = winrt::get_self<winrt::XamlToolkit::WinUI::Media::implementation::SaturationEffect>(Target());
-            return targetImpl->Id();
-        }
-    };
+			return targetImpl->Id();
+		}
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::Animations::factory_implementation
 {
-    struct SaturationEffectAnimation : SaturationEffectAnimationT<SaturationEffectAnimation, implementation::SaturationEffectAnimation>
-    {
-    };
+	struct SaturationEffectAnimation : SaturationEffectAnimationT<SaturationEffectAnimation, implementation::SaturationEffectAnimation>
+	{
+	};
 }
