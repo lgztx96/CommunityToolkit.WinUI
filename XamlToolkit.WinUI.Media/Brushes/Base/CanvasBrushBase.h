@@ -21,10 +21,10 @@ import winrt.Microsoft.UI.Composition;
 
 namespace winrt
 {
-	using namespace winrt::Windows::Foundation;
-	using namespace winrt::Windows::Foundation::Numerics;
-	using namespace winrt::Microsoft::UI::Composition;
-	using namespace winrt::Microsoft::Graphics::Canvas;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::Graphics::Canvas;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation

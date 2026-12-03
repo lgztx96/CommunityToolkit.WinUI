@@ -14,15 +14,15 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Media;
-	using namespace Microsoft::UI::Xaml::Shapes;
-	using namespace Windows::Foundation::Numerics;
-	using namespace XamlToolkit::WinUI::Helpers;
-	using namespace Microsoft::UI::Xaml::Automation;
-	using namespace Microsoft::UI::Xaml::Automation::Peers;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Microsoft::UI::Xaml::Shapes;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::XamlToolkit::WinUI::Helpers;
+	using namespace ::winrt::Microsoft::UI::Xaml::Automation;
+	using namespace ::winrt::Microsoft::UI::Xaml::Automation::Peers;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

@@ -6,9 +6,9 @@
 
 namespace winrt
 {
-	using namespace XamlToolkit::WinUI;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Windows::System;
+	using namespace ::winrt::XamlToolkit::WinUI;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::System;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation

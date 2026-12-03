@@ -14,11 +14,11 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace winrt::Windows::Foundation::Numerics;
-	using namespace Windows::Storage::Streams;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Media::Imaging;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::Windows::Storage::Streams;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media::Imaging;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation

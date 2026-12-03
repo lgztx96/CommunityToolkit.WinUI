@@ -19,9 +19,9 @@ import winrt.XamlToolkit.WinUI.Helpers;
 
 namespace winrt
 {
-	using namespace Windows::Storage::Streams;
-	using namespace Microsoft::UI::Xaml::Media::Imaging;
-	using namespace XamlToolkit::WinUI::Helpers;
+	using namespace ::winrt::Windows::Storage::Streams;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media::Imaging;
+	using namespace ::winrt::XamlToolkit::WinUI::Helpers;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls

@@ -13,7 +13,7 @@ import winrt.XamlToolkit.WinUI;
 
 namespace winrt
 {
-	using namespace Windows::UI;
+	using namespace ::winrt::Windows::UI;
 }
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation

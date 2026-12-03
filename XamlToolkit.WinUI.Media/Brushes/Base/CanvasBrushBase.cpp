@@ -11,9 +11,9 @@
 
 namespace winrt
 {
-	using namespace winrt::Microsoft::UI::Xaml::Media;
-	using namespace Microsoft::Graphics::Canvas::UI::Composition;
-	using namespace Microsoft::Graphics::DirectX;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Microsoft::Graphics::Canvas::UI::Composition;
+	using namespace ::winrt::Microsoft::Graphics::DirectX;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation

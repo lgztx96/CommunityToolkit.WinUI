@@ -12,11 +12,11 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::Foundation::Collections;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Automation;
-	using namespace Microsoft::UI::Xaml::Automation::Peers;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Automation;
+	using namespace ::winrt::Microsoft::UI::Xaml::Automation::Peers;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

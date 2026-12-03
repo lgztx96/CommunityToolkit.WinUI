@@ -4,7 +4,7 @@
 
 namespace winrt
 {
-	using namespace Windows::System;
+	using namespace ::winrt::Windows::System;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation

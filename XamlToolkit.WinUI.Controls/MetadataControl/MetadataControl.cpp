@@ -14,10 +14,10 @@
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml::Documents;
-	using namespace Microsoft::UI::Xaml::Automation;
-	using namespace Microsoft::UI::Xaml::Automation::Peers;
-	using namespace Microsoft::UI::Xaml::Interop;
+	using namespace ::winrt::Microsoft::UI::Xaml::Documents;
+	using namespace ::winrt::Microsoft::UI::Xaml::Automation;
+	using namespace ::winrt::Microsoft::UI::Xaml::Automation::Peers;
+	using namespace ::winrt::Microsoft::UI::Xaml::Interop;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

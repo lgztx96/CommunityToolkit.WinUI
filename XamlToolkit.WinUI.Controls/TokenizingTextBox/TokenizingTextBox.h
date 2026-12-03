@@ -24,17 +24,17 @@
 
 namespace winrt
 {
-	using namespace Windows::System;
-	using namespace Windows::Foundation;
-	using namespace Windows::ApplicationModel::DataTransfer;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Input;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Automation;
-	using namespace Microsoft::UI::Xaml::Automation::Peers;
-	using namespace Windows::UI::Core;
-	using namespace Microsoft::UI::Input;
-	using namespace Microsoft::UI::Dispatching;
+	using namespace ::winrt::Windows::System;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::ApplicationModel::DataTransfer;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Input;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Automation;
+	using namespace ::winrt::Microsoft::UI::Xaml::Automation::Peers;
+	using namespace ::winrt::Windows::UI::Core;
+	using namespace ::winrt::Microsoft::UI::Input;
+	using namespace ::winrt::Microsoft::UI::Dispatching;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

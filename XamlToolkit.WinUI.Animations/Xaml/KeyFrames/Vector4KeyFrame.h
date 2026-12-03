@@ -6,8 +6,8 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation::Numerics;
-	using namespace Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation

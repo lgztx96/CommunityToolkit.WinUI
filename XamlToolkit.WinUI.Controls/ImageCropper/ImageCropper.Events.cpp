@@ -8,13 +8,13 @@
 
 namespace winrt
 {
-	using namespace Windows::System;
-	using namespace Windows::Foundation;
-	using namespace Windows::UI::Core;
-	using namespace Microsoft::UI::Input;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Input;
-	using namespace XamlToolkit::WinUI::Controls;
+	using namespace ::winrt::Windows::System;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::UI::Core;
+	using namespace ::winrt::Microsoft::UI::Input;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Input;
+	using namespace ::winrt::XamlToolkit::WinUI::Controls;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

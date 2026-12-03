@@ -26,16 +26,16 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::Foundation::Collections;
-	using namespace Windows::ApplicationModel::DataTransfer;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Input;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Media;
-	using namespace Microsoft::UI::Xaml::Controls::Primitives;
-	using namespace Microsoft::UI::Text;
-	using namespace Microsoft::UI::Input;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Windows::ApplicationModel::DataTransfer;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Input;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls::Primitives;
+	using namespace ::winrt::Microsoft::UI::Text;
+	using namespace ::winrt::Microsoft::UI::Input;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

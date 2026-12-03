@@ -15,11 +15,11 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Controls::Primitives;
-	using namespace Microsoft::UI::Xaml::Input;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls::Primitives;
+	using namespace ::winrt::Microsoft::UI::Xaml::Input;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

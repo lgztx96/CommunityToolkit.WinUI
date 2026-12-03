@@ -8,8 +8,8 @@
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
 }
 
 namespace winrt::XamlToolkit::WinUI::Behaviors

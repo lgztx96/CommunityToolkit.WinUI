@@ -7,9 +7,9 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::Foundation::Collections;
-	using namespace Windows::Networking::Connectivity;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Windows::Networking::Connectivity;
 }
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation

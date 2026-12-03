@@ -15,11 +15,11 @@
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Data;
-	using namespace Microsoft::UI::Xaml::Markup;
-	using namespace Windows::Foundation;
-	using namespace Windows::UI::Xaml::Interop;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Data;
+	using namespace ::winrt::Microsoft::UI::Xaml::Markup;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::UI::Xaml::Interop;
 }
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation

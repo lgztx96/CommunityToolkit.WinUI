@@ -11,7 +11,7 @@
 
 namespace winrt
 {
-	using namespace winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::UI::Composition;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation

@@ -7,8 +7,8 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation::Collections;
-	using namespace Windows::UI;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Windows::UI;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation

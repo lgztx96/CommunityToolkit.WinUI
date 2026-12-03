@@ -19,13 +19,13 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Dispatching;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Input;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Shapes;
-	using namespace Microsoft::UI::Xaml::Controls::Primitives;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Dispatching;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Input;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Shapes;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls::Primitives;
 	using DispatcherQueueTimer = Microsoft::UI::Dispatching::DispatcherQueueTimer;
 	using DispatcherQueue = Microsoft::UI::Dispatching::DispatcherQueue;
 }

@@ -24,9 +24,9 @@ import winrt.XamlToolkit.WinUI.Media.Pipelines;
 
 namespace winrt
 {
-	using namespace winrt::Windows::Foundation::Collections;
-	using namespace winrt::Microsoft::UI::Composition;
-	using namespace winrt::Microsoft::Graphics::Canvas::Effects;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::Graphics::Canvas::Effects;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation

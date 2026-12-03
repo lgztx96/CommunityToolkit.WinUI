@@ -15,12 +15,12 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::Storage;
-	using namespace Windows::Storage::Streams;
-	using namespace Windows::Graphics::Imaging;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Media::Imaging;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Storage;
+	using namespace ::winrt::Windows::Storage::Streams;
+	using namespace ::winrt::Windows::Graphics::Imaging;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media::Imaging;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation

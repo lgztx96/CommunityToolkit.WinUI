@@ -7,11 +7,11 @@
 
 namespace winrt
 {
-	using namespace Windows::UI;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Media;
-	using namespace XamlToolkit::WinUI;
-	using namespace XamlToolkit::WinUI::Helpers;
+	using namespace ::winrt::Windows::UI;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::XamlToolkit::WinUI;
+	using namespace ::winrt::XamlToolkit::WinUI::Helpers;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

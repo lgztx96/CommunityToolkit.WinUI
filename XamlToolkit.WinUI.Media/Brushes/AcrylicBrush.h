@@ -19,10 +19,10 @@ import winrt.Microsoft.UI.Composition;
 
 namespace winrt
 {
-	using namespace winrt::Windows::UI;
-	using namespace winrt::Windows::Foundation;
-	using namespace winrt::Microsoft::UI::Xaml;
-	using namespace winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Windows::UI;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Composition;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation

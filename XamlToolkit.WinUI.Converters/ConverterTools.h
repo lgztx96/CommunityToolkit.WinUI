@@ -11,9 +11,9 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::UI::Xaml::Interop;
-	using namespace Microsoft::UI::Xaml::Markup;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::UI::Xaml::Interop;
+	using namespace ::winrt::Microsoft::UI::Xaml::Markup;
 }
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation

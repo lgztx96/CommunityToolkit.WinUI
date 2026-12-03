@@ -7,10 +7,10 @@
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Composition;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Media;
-	using namespace Windows::Foundation::Numerics;
+	using namespace ::winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Windows::Foundation::Numerics;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations

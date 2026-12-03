@@ -10,8 +10,8 @@
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml::Media::Animation;
-	using namespace Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media::Animation;
+	using namespace ::winrt::Microsoft::UI::Composition;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation

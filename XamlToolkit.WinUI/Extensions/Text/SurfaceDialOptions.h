@@ -9,8 +9,8 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::UI::Input;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::UI::Input;
 }
 
 namespace winrt::XamlToolkit::WinUI::implementation

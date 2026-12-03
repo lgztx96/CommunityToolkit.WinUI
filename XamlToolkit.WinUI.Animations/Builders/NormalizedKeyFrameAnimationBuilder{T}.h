@@ -20,9 +20,9 @@ import winrt.XamlToolkit.WinUI.Animations;
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Composition;
-	using namespace XamlToolkit::WinUI::Animations;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::XamlToolkit::WinUI::Animations;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations

@@ -13,9 +13,9 @@
 
 namespace winrt
 {
-	using namespace winrt::Windows::Graphics::Effects;
-	using namespace winrt::Microsoft::UI::Xaml;
-	using namespace winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Windows::Graphics::Effects;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::Pipelines

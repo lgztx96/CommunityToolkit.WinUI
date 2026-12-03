@@ -14,11 +14,11 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Composition;
-	using namespace Microsoft::UI::Xaml::Hosting;
-	using namespace Microsoft::UI::Xaml::Shapes;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::UI::Xaml::Hosting;
+	using namespace ::winrt::Microsoft::UI::Xaml::Shapes;
 }
 
 namespace winrt::XamlToolkit::WinUI::implementation

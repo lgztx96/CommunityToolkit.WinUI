@@ -11,8 +11,8 @@
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml;
-	using namespace Windows::ApplicationModel;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::ApplicationModel;
 }
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation

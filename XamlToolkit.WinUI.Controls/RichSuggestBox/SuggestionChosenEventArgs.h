@@ -11,8 +11,8 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Text;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Text;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

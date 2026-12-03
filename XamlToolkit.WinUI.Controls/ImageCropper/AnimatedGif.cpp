@@ -14,8 +14,8 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::Storage::Streams;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Storage::Streams;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

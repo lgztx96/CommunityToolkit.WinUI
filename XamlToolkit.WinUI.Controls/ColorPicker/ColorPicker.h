@@ -30,17 +30,17 @@ import winrt.XamlToolkit.WinUI.Controls.Primitives;
 
 namespace winrt
 {
-	using namespace Windows::UI;
-	using namespace Windows::Foundation;
-	using namespace Windows::Foundation::Collections;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Input;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Controls::Primitives;
-	using namespace XamlToolkit::WinUI;
-	using namespace XamlToolkit::WinUI::Helpers;
-	using namespace XamlToolkit::WinUI::Controls;
-	using namespace XamlToolkit::WinUI::Controls::Primitives;
+	using namespace ::winrt::Windows::UI;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Input;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls::Primitives;
+	using namespace ::winrt::XamlToolkit::WinUI;
+	using namespace ::winrt::XamlToolkit::WinUI::Helpers;
+	using namespace ::winrt::XamlToolkit::WinUI::Controls;
+	using namespace ::winrt::XamlToolkit::WinUI::Controls::Primitives;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

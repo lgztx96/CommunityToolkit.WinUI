@@ -18,8 +18,8 @@ import winrt.Microsoft.UI.Xaml;
 
 namespace winrt
 {
-	using namespace winrt::Microsoft::UI::Xaml;
-	using namespace winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation

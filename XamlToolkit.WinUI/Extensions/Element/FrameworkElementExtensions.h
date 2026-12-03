@@ -10,9 +10,9 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Windows::UI::Xaml::Interop;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::UI::Xaml::Interop;
 }
 
 namespace winrt::XamlToolkit::WinUI::implementation

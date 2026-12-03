@@ -9,8 +9,8 @@
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Controls::Primitives;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls::Primitives;
 }
 
 namespace winrt::XamlToolkit::WinUI::implementation

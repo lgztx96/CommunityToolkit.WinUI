@@ -28,8 +28,8 @@ import winrt.Microsoft.UI.Composition.Interactions;
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Composition;
-	using namespace Microsoft::UI::Composition::Interactions;
+	using namespace ::winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::UI::Composition::Interactions;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations::Expressions

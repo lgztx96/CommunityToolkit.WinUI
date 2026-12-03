@@ -7,7 +7,7 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation::Metadata;
+	using namespace ::winrt::Windows::Foundation::Metadata;
 }
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation

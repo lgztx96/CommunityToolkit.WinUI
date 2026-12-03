@@ -19,9 +19,9 @@ import winrt.Microsoft.Graphics.Canvas.Effects;
 
 namespace winrt
 {
-	using namespace winrt::Windows::Foundation;
-	using namespace winrt::Microsoft::UI::Xaml::Media::Imaging;
-	using namespace winrt::Microsoft::Graphics::Canvas::Effects;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media::Imaging;
+	using namespace ::winrt::Microsoft::Graphics::Canvas::Effects;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation

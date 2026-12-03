@@ -11,8 +11,8 @@
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml;
-	using namespace Windows::UI::ViewManagement;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::UI::ViewManagement;
 }
 
 namespace winrt::XamlToolkit::WinUI::implementation

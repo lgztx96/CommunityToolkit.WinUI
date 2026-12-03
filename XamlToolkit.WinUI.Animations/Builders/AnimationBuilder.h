@@ -33,12 +33,12 @@ import winrt.Microsoft.UI.Xaml.Media.Animation;
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::Foundation::Numerics;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Composition;
-	using namespace Microsoft::UI::Xaml::Media::Animation;
-	using namespace Microsoft::UI::Xaml::Hosting;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media::Animation;
+	using namespace ::winrt::Microsoft::UI::Xaml::Hosting;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations

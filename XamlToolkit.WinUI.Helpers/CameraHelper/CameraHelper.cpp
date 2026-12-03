@@ -8,9 +8,9 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation::Numerics;
-	using namespace Windows::Devices::Enumeration;
-	using namespace Windows::Media::MediaProperties;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::Windows::Devices::Enumeration;
+	using namespace ::winrt::Windows::Media::MediaProperties;
 }
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation

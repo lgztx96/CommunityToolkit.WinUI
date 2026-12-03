@@ -7,7 +7,7 @@
 
 namespace winrt
 {
-	using namespace Windows::ApplicationModel;
+	using namespace ::winrt::Windows::ApplicationModel;
 }
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation

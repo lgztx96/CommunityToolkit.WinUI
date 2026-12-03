@@ -26,18 +26,18 @@ import winrt.Microsoft.Graphics.Canvas.Geometry;
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::Storage;
-	using namespace Windows::Storage::Streams;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Shapes;
-	using namespace Microsoft::UI::Xaml::Media;
-	using namespace Microsoft::UI::Xaml::Media::Imaging;
-	using namespace Microsoft::UI::Xaml::Media::Animation;
-	using namespace XamlToolkit::WinUI::Controls;
-	using namespace Microsoft::Graphics::Canvas;
-	using namespace Microsoft::Graphics::Canvas::Geometry;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Storage;
+	using namespace ::winrt::Windows::Storage::Streams;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Shapes;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media::Imaging;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media::Animation;
+	using namespace ::winrt::XamlToolkit::WinUI::Controls;
+	using namespace ::winrt::Microsoft::Graphics::Canvas;
+	using namespace ::winrt::Microsoft::Graphics::Canvas::Geometry;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

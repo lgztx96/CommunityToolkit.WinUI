@@ -20,10 +20,10 @@
 
 namespace winrt
 {
-	using namespace Windows::UI;
-	using namespace Windows::Foundation;
-	using namespace Windows::Foundation::Numerics;
-	using namespace Microsoft::UI::Composition;
+	using namespace ::winrt::Windows::UI;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::Microsoft::UI::Composition;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations::Expressions

@@ -13,10 +13,10 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::UI::ViewManagement;
-	using namespace Microsoft::UI::Dispatching;
-	using namespace Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::UI::ViewManagement;
+	using namespace ::winrt::Microsoft::UI::Dispatching;
+	using namespace ::winrt::Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation

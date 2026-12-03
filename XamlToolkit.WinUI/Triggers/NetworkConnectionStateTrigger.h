@@ -12,10 +12,10 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Dispatching;
-	using namespace Windows::Networking::Connectivity;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Dispatching;
+	using namespace ::winrt::Windows::Networking::Connectivity;
 }
 
 namespace winrt::XamlToolkit::WinUI::implementation

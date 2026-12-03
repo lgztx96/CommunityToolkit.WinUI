@@ -15,10 +15,10 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::Foundation::Collections;
-	using namespace Windows::Media::Capture;
-	using namespace Windows::Media::Capture::Frames;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Windows::Media::Capture;
+	using namespace ::winrt::Windows::Media::Capture::Frames;
 }
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation

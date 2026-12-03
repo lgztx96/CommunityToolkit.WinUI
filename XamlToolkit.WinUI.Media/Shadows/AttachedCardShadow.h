@@ -23,14 +23,14 @@ import winrt.XamlToolkit.WinUI.Media;
 
 namespace winrt
 {
-	using namespace winrt::Windows::Foundation;
-	using namespace winrt::Microsoft::UI::Composition;
-	using namespace winrt::Microsoft::UI::Xaml;
-	using namespace winrt::Microsoft::UI::Xaml::Hosting;
-	using namespace winrt::Microsoft::Graphics::Canvas::Geometry;
-	using namespace winrt::Windows::Foundation::Numerics;
-	using namespace winrt::XamlToolkit::WinUI;
-	using namespace winrt::XamlToolkit::WinUI::Media;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Hosting;
+	using namespace ::winrt::Microsoft::Graphics::Canvas::Geometry;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::XamlToolkit::WinUI;
+	using namespace ::winrt::XamlToolkit::WinUI::Media;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation

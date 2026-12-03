@@ -13,10 +13,10 @@
 
 namespace winrt
 {
-	using namespace winrt::Windows::Foundation::Collections;
-	using namespace winrt::Microsoft::UI::Composition;
-	using namespace winrt::Microsoft::UI::Xaml;
-	using namespace winrt::Microsoft::UI::Xaml::Hosting;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Hosting;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation

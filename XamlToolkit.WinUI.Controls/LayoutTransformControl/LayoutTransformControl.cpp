@@ -13,8 +13,8 @@
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml;
-	using namespace XamlToolkit::WinUI;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::XamlToolkit::WinUI;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

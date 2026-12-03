@@ -16,7 +16,7 @@ import winrt.Microsoft.UI.Xaml;
 
 namespace winrt
 {
-	using namespace winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation

@@ -10,7 +10,7 @@ import winrt.Microsoft.UI.Xaml.Media.Animation;
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml::Media::Animation;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media::Animation;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations

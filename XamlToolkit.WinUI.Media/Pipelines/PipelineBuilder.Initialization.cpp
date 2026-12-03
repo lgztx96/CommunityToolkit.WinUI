@@ -12,8 +12,8 @@
 
 namespace winrt
 {
-	using namespace winrt::Microsoft::UI::Xaml::Media;
-	using namespace winrt::XamlToolkit::WinUI::Media::Helpers;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::XamlToolkit::WinUI::Media::Helpers;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::Pipelines

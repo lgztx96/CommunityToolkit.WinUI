@@ -15,12 +15,12 @@ import winrt.Microsoft.Graphics.Canvas.Geometry;
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml;
-	using namespace Windows::Foundation::Numerics;
-	using namespace Microsoft::Graphics::Canvas;
-	using namespace Microsoft::Graphics::Canvas::Effects;
-	using namespace Microsoft::Graphics::Canvas::Geometry;
-	using namespace Windows::Graphics::Imaging;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::Microsoft::Graphics::Canvas;
+	using namespace ::winrt::Microsoft::Graphics::Canvas::Effects;
+	using namespace ::winrt::Microsoft::Graphics::Canvas::Geometry;
+	using namespace ::winrt::Windows::Graphics::Imaging;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

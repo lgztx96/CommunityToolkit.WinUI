@@ -9,7 +9,7 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation;
 }
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation

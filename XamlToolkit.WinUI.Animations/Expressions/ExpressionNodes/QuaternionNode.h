@@ -10,8 +10,8 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation::Numerics;
-	using namespace XamlToolkit::WinUI::Animations;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::XamlToolkit::WinUI::Animations;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations::Expressions
