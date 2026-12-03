@@ -48,8 +48,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 	void Adorner::AdornedElement(winrt::UIElement const& value)
 	{
-		auto oldvalue = _adornedElement;
-		_adornedElement = value;
+		auto oldvalue = std::exchange(_adornedElement, value);
 		OnAdornedElementChanged(oldvalue, value);
 	}
 
