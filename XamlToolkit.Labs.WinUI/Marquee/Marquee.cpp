@@ -455,7 +455,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			return;
 		}
 
-		auto self = winrt::get_self<Marquee>(control)->get_strong();
+		auto self = winrt::get_self<Marquee>(control);
 		auto oldDirection = e.OldValue().try_as<MarqueeDirection>();
 		auto newDirection = e.NewValue().try_as<MarqueeDirection>();
 		bool oldAxisX = oldDirection == MarqueeDirection::Left || oldDirection == MarqueeDirection::Right;

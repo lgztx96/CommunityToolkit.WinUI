@@ -27,7 +27,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 	{
 		if (auto obj = d.try_as<class_type>())
 		{
-			auto shadow = winrt::get_self<AttachedDropShadow>(obj)->get_strong();
+			auto shadow = winrt::get_self<AttachedDropShadow>(obj);
 			if (auto element = e.OldValue().try_as<winrt::FrameworkElement>())
 			{
 				winrt::ElementCompositionPreview::SetElementChildVisual(element, nullptr);
@@ -86,7 +86,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 				{
 					if (auto shadow = shadowWeak.get())
 					{
-						auto shadowSelf = winrt::get_self<AttachedDropShadow>(shadow)->get_strong();
+						auto shadowSelf = winrt::get_self<AttachedDropShadow>(shadow);
 						shadowSelf->CastToElement_SizeChanged(s, e);
 					}
 				});
@@ -114,7 +114,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	void AttachedDropShadow::OnElementContextUninitialized(winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context)
 	{
-		auto constSelf = winrt::get_self<AttachedShadowElementContext>(context)->get_strong();
+		auto contextSelf = winrt::get_self<AttachedShadowElementContext>(context);
 
 		const auto spriteVisual = context.SpriteVisual();
 		if (_container
@@ -131,12 +131,12 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		if (const auto element = context.Element())
 		{
-			element.LayoutUpdated(constSelf->_layoutUpdatedToken);
+			element.LayoutUpdated(contextSelf->_layoutUpdatedToken);
 
-			if (constSelf->VisibilityToken().has_value())
+			if (contextSelf->VisibilityToken().has_value())
 			{
-				element.UnregisterPropertyChangedCallback(winrt::UIElement::VisibilityProperty(), constSelf->VisibilityToken.value());
-				constSelf->VisibilityToken(std::nullopt);
+				element.UnregisterPropertyChangedCallback(winrt::UIElement::VisibilityProperty(), contextSelf->VisibilityToken.value());
+				contextSelf->VisibilityToken(std::nullopt);
 			}
 		}
 
@@ -157,17 +157,17 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		if (const auto element = context.Element())
 		{
-			auto constSelf = winrt::get_self<AttachedShadowElementContext>(context)->get_strong();
+			auto contextSelf = winrt::get_self<AttachedShadowElementContext>(context);
 			// Handles size changing and other elements around it updating.
-			constSelf->_layoutUpdatedToken = element.LayoutUpdated({ get_weak(), &AttachedDropShadow::Element_LayoutUpdated });
+			contextSelf->_layoutUpdatedToken = element.LayoutUpdated({ get_weak(), &AttachedDropShadow::Element_LayoutUpdated });
 
-			if (auto visibilityToken = constSelf->VisibilityToken())
+			if (auto visibilityToken = contextSelf->VisibilityToken())
 			{
 				element.UnregisterPropertyChangedCallback(winrt::UIElement::VisibilityProperty(), visibilityToken.value());
-				constSelf->VisibilityToken(std::nullopt);
+				contextSelf->VisibilityToken(std::nullopt);
 			}
 
-			constSelf->VisibilityToken(element.RegisterPropertyChangedCallback(winrt::UIElement::VisibilityProperty(), { get_weak(), &AttachedDropShadow::Element_VisibilityChanged }));
+			contextSelf->VisibilityToken(element.RegisterPropertyChangedCallback(winrt::UIElement::VisibilityProperty(), { get_weak(), &AttachedDropShadow::Element_VisibilityChanged }));
 		}
 	}
 

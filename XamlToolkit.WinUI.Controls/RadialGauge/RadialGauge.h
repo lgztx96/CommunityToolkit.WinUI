@@ -187,7 +187,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				winrt::PropertyMetadata{ winrt::box_value(L"{:.0f}"), [](auto& s, auto&)
 		{
 			auto radialGauge = s.template try_as<class_type>();
-			auto self = winrt::get_self<RadialGauge>(radialGauge)->get_strong();
+			auto self = winrt::get_self<RadialGauge>(radialGauge);
 			self->OnValueChanged(s);
 		} });
 

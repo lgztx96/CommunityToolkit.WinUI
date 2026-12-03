@@ -90,7 +90,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		if (auto sizerBase = d.try_as<class_type>())
 		{
-			auto gripper = winrt::get_self<SizerBase>(sizerBase)->get_strong();
+			auto gripper = winrt::get_self<SizerBase>(sizerBase);
 			const auto orientation = gripper->Orientation();
 			winrt::VisualStateManager::GoToState(sizerBase, orientation == winrt::Orientation::Vertical ? VerticalState : HorizontalState, true);
 

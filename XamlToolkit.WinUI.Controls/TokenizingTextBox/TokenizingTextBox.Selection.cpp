@@ -64,7 +64,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					// jump in come cases
 					if (items.GetAt(index).try_as<ITokenStringContainer>() && !IsShiftPressed())
 					{
-						auto self = winrt::get_self<TokenizingTextBoxItem>(newItem)->get_strong();
+						auto self = winrt::get_self<TokenizingTextBoxItem>(newItem);
 						self->_autoSuggestTextBox.SelectionLength(0);
 						self->_autoSuggestTextBox.SelectionStart(direction == MoveDirection::Next
 																	 ? 0
@@ -151,7 +151,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					// grab any selected text
 					if (auto pretoken = ContainerFromItem(item).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
 					{
-						auto self = winrt::get_self<TokenizingTextBoxItem>(pretoken)->get_strong();
+						auto self = winrt::get_self<TokenizingTextBoxItem>(pretoken);
 						self->_autoSuggestTextBox.SelectionStart(0);
 						self->_autoSuggestTextBox.SelectionLength(self->_autoSuggestTextBox.Text().size());
 					}
@@ -182,7 +182,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				{
 					if (container != ignoreItem)
 					{
-						auto self = winrt::get_self<TokenizingTextBoxItem>(container)->get_strong();
+						auto self = winrt::get_self<TokenizingTextBoxItem>(container);
 						self->_autoSuggestTextBox.SelectionLength(0);
 					}
 				}
@@ -267,7 +267,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			const auto selectedItem = selectedItems.GetAt(0);
 			if (auto container = ContainerFromItem(selectedItem).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
 			{
-				auto self = winrt::get_self<TokenizingTextBoxItem>(container)->get_strong();
+				auto self = winrt::get_self<TokenizingTextBoxItem>(container);
 				if (IndexFromContainer(container) != static_cast<int>(Items().Size()) - 1)
 				{
 					// if its a text box, remove any selected text, and if its then empty remove the container, unless its focused
@@ -353,7 +353,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				// grab any selected text
 				if (auto pretoken = ContainerFromItem(item).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
 				{
-					auto self = winrt::get_self<TokenizingTextBoxItem>(pretoken)->get_strong();
+					auto self = winrt::get_self<TokenizingTextBoxItem>(pretoken);
 					if (self->_autoSuggestTextBox)
 					{
 						winrt::hstring text = self->_autoSuggestTextBox.Text();

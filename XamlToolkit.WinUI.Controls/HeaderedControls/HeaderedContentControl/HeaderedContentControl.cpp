@@ -31,13 +31,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void HeaderedContentControl::OnOrientationChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto control = winrt::get_self<HeaderedContentControl>(d.as<class_type>())->get_strong();
+		auto control = winrt::get_self<HeaderedContentControl>(d.as<class_type>());
 		control->SetOrientation();
 	}
 
 	void HeaderedContentControl::OnHeaderChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto control = winrt::get_self<HeaderedContentControl>(d.as<class_type>())->get_strong();
+		auto control = winrt::get_self<HeaderedContentControl>(d.as<class_type>());
 		control->SetHeaderVisibility();
 		control->OnHeaderChanged(e.OldValue(), e.NewValue());
 	}

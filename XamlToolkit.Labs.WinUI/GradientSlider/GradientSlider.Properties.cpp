@@ -48,7 +48,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (!control)
 			return;
 
-		auto self = winrt::get_self<GradientSlider>(control)->get_strong();
+		auto self = winrt::get_self<GradientSlider>(control);
 
 		if (!self->_containerCanvas)
 			return;

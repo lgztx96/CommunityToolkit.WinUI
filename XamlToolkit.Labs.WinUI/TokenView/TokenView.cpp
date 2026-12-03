@@ -16,13 +16,10 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::TokenView>(),
 			winrt::PropertyMetadata(winrt::box_value(false), [](auto& d, auto& e)
 	{
-		if (auto tokenView = d.template try_as<winrt::XamlToolkit::Labs::WinUI::TokenView>())
-		{
-			auto self = winrt::get_self<TokenView>(tokenView)->get_strong();
-			auto oldValue = winrt::unbox_value<bool>(e.OldValue());
-			auto newValue = winrt::unbox_value<bool>(e.NewValue());
-			self->OnIsWrappedPropertyChanged(oldValue, newValue);
-		}
+		auto self = winrt::get_self<TokenView>(d.template try_as<class_type>());
+		auto oldValue = winrt::unbox_value<bool>(e.OldValue());
+		auto newValue = winrt::unbox_value<bool>(e.NewValue());
+		self->OnIsWrappedPropertyChanged(oldValue, newValue);
 	}));
 
 	const wil::single_threaded_property<winrt::DependencyProperty> TokenView::CanRemoveTokensProperty =
@@ -32,13 +29,10 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::TokenView>(),
 			winrt::PropertyMetadata(winrt::box_value(false), [](auto& d, auto& e)
 	{
-		if (auto tokenView = d.template try_as<winrt::XamlToolkit::Labs::WinUI::TokenView>())
-		{
-			auto self = winrt::get_self<TokenView>(tokenView)->get_strong();
-			auto oldValue = winrt::unbox_value<bool>(e.OldValue());
-			auto newValue = winrt::unbox_value<bool>(e.NewValue());
-			self->OnCanRemoveTokensPropertyChanged(oldValue, newValue);
-		}
+		auto self = winrt::get_self<TokenView>(d.template try_as<class_type>());
+		auto oldValue = winrt::unbox_value<bool>(e.OldValue());
+		auto newValue = winrt::unbox_value<bool>(e.NewValue());
+		self->OnCanRemoveTokensPropertyChanged(oldValue, newValue);
 	}));
 
 	TokenView::TokenView()

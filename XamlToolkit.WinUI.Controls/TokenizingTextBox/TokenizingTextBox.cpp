@@ -345,7 +345,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			co_return;
 		}
 
-		auto self = winrt::get_self<TokenizingTextBoxItem>(container)->get_strong();
+		auto self = winrt::get_self<TokenizingTextBoxItem>(container);
 		auto character = args.Character();
 		if (!(GetFocusedElement() == self->_autoSuggestTextBox || ::iswcntrl(character)))
 		{
@@ -363,7 +363,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					{
 						if (auto lastContainer = ContainerFromItem(_lastTextEdit).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
 						{
-							auto lastSelf = winrt::get_self<TokenizingTextBoxItem>(lastContainer)->get_strong();
+							auto lastSelf = winrt::get_self<TokenizingTextBoxItem>(lastContainer);
 							lastSelf->UseCharacterAsUser(true); // Make sure we trigger a refresh of suggested items.
 
 							_lastTextEdit.Text(winrt::hstring{ reinterpret_cast<const wchar_t*>(&character), 1 });
@@ -388,14 +388,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 						{
 							if (auto newContainer = ContainerFromIndex(index).try_as<Controls::TokenizingTextBoxItem>()) // Should be our last text box
 							{
-								auto newSelf = winrt::get_self<TokenizingTextBoxItem>(newContainer)->get_strong();
+								auto newSelf = winrt::get_self<TokenizingTextBoxItem>(newContainer);
 								newSelf->UseCharacterAsUser(true); // Make sure we trigger a refresh of suggested items.
 								auto waitForLoadToken = std::make_shared<winrt::event_token>();
 								auto WaitForLoad = [newContainerWeak(winrt::make_weak(newContainer)), waitForLoadToken]([[maybe_unused]] winrt::IInspectable const& s, [[maybe_unused]] winrt::RoutedEventArgs const& eargs)
 								{
 									if (auto container = newContainerWeak.get())
 									{
-										auto self = winrt::get_self<TokenizingTextBoxItem>(container)->get_strong();
+										auto self = winrt::get_self<TokenizingTextBoxItem>(container);
 										if (self->_autoSuggestTextBox)
 										{
 											self->_autoSuggestTextBox.SelectionStart(1); // Set position to after our new character inserted
@@ -422,7 +422,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					if (auto last = ContainerFromIndex(Items().Size() - 1)
 										.try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>()) // Should be our last text box
 					{
-						auto lastSelf = winrt::get_self<TokenizingTextBoxItem>(last)->get_strong();
+						auto lastSelf = winrt::get_self<TokenizingTextBoxItem>(last);
 						std::wstring text{ lastSelf->_autoSuggestTextBox.Text() };
 						auto selectionStart = lastSelf->_autoSuggestTextBox.SelectionStart();
 						auto position = selectionStart > static_cast<int>(text.size()) ? text.size() : selectionStart;
@@ -638,7 +638,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		// Focus back to our end box as Outlook does.
 		if (auto last = ContainerFromItem(_lastTextEdit).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
 		{
-			auto self = winrt::get_self<TokenizingTextBoxItem>(last)->get_strong();
+			auto self = winrt::get_self<TokenizingTextBoxItem>(last);
 			self->_autoSuggestTextBox.Focus(winrt::FocusState::Keyboard);
 		}
 
@@ -743,7 +743,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		if (auto control = d.try_as<class_type>())
 		{
-			auto ttb = winrt::get_self<TokenizingTextBox>(control)->get_strong();
+			auto ttb = winrt::get_self<TokenizingTextBox>(control);
 
 			if (auto newValue = e.NewValue().try_as<winrt::hstring>())
 			{
@@ -752,7 +752,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					ttb->_currentTextEdit.Text(*newValue);
 					if (auto item = ttb->ContainerFromItem(ttb->_currentTextEdit).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
 					{
-						auto itemSelf = winrt::get_self<TokenizingTextBoxItem>(item)->get_strong();
+						auto itemSelf = winrt::get_self<TokenizingTextBoxItem>(item);
 						itemSelf->UpdateText(ttb->_currentTextEdit.Text());
 					}
 				}
@@ -767,7 +767,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			if (auto newMaxTokens = e.NewValue().try_as<int>())
 			{
-				auto ttbSelf = winrt::get_self<TokenizingTextBox>(ttb)->get_strong();
+				auto ttbSelf = winrt::get_self<TokenizingTextBox>(ttb);
 				const auto itemsSource = ttbSelf->_innerItemsSource.ItemsSource();
 				int tokenCount = static_cast<int>(itemsSource.Size());
 				if (tokenCount > 0 && tokenCount > newMaxTokens.value())

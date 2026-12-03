@@ -21,7 +21,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			winrt::PropertyMetadata(winrt::box_value(winrt::XamlToolkit::WinUI::Helpers::ColorHelper::ToHsv(winrt::Microsoft::UI::Colors::Transparent())),
 									[](auto& s, auto& e)
 	{
-		auto self = winrt::get_self<ColorPreviewer>(s.template as<class_type>())->get_strong();
+		auto self = winrt::get_self<ColorPreviewer>(s.template as<class_type>());
 		self->OnDependencyPropertyChanged(s, e);
 	}));
 
@@ -33,7 +33,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			winrt::PropertyMetadata(winrt::box_value(true),
 									[](auto& s, auto& e)
 	{
-		auto self = winrt::get_self<ColorPreviewer>(s.template as<class_type>())->get_strong();
+		auto self = winrt::get_self<ColorPreviewer>(s.template as<class_type>());
 		self->OnDependencyPropertyChanged(s, e);
 	}));
 

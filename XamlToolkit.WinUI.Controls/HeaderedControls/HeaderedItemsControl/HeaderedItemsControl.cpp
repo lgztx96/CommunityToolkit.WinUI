@@ -25,13 +25,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void HeaderedItemsControl::OnFooterChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto control = winrt::get_self<HeaderedItemsControl>(d.as<class_type>())->get_strong();
+		auto control = winrt::get_self<HeaderedItemsControl>(d.as<class_type>());
 		control->OnFooterChanged(e.OldValue(), e.NewValue());
 	}
 
 	void HeaderedItemsControl::OnHeaderChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto control = winrt::get_self<HeaderedItemsControl>(d.as<class_type>())->get_strong();
+		auto control = winrt::get_self<HeaderedItemsControl>(d.as<class_type>());
 		control->OnHeaderChanged(e.OldValue(), e.NewValue());
 	}
 }

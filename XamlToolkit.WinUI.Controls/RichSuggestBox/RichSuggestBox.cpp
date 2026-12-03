@@ -189,25 +189,25 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void RichSuggestBox::OnHeaderChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>())->get_strong();
+		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>());
 		view->ConditionallyLoadElement(e.NewValue(), PartHeaderContentPresenter);
 	}
 
 	void RichSuggestBox::OnDescriptionChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>())->get_strong();
+		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>());
 		view->ConditionallyLoadElement(e.NewValue(), PartDescriptionPresenter);
 	}
 
 	void RichSuggestBox::OnSuggestionPopupPlacementChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>())->get_strong();
+		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>());
 		view->UpdatePopupWidth();
 	}
 
 	void RichSuggestBox::OnPrefixesChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>())->get_strong();
+		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>());
 
 		auto newValue = winrt::unbox_value<winrt::hstring>(e.NewValue());
 		auto prefixes = EnforcePrefixesRequirements(newValue);

@@ -135,7 +135,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (thumbIt == _stopThumbs.end())
 			return;
 
-		auto& thumb = thumbIt->second;
+		const auto& thumb = thumbIt->second;
 
 		if (auto callbackIt = _stopCallbacks.find(stop); callbackIt != _stopCallbacks.end())
 		{

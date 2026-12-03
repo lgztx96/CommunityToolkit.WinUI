@@ -2,6 +2,7 @@
 #include "winrt_module_imports.h"
 #ifdef __INTELLISENSE__
 #include <cmath>
+#include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
 #endif
 #include "UIColorSource.h"
 #if __has_include("UIColorSource.g.cpp")
@@ -48,7 +49,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		// Rerender the UIElement to a bitmap of about sampleCount pixels
 		// Note: RenderTargetBitmap is not supported with Uno Platform.
 		winrt::RenderTargetBitmap bitmap;
-		co_await bitmap.RenderAsync(source, (int)sampleSize.x, (int)sampleSize.y);
+		co_await bitmap.RenderAsync(source, static_cast<int>(sampleSize.x), static_cast<int>(sampleSize.y));
 
 		// Create a stream from the bitmap
 		auto pixels = co_await bitmap.GetPixelsAsync();

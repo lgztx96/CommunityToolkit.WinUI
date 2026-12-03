@@ -89,7 +89,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 	void OpacityMaskView::OnOpacityMaskChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto self = winrt::get_self<OpacityMaskView>(d.as<class_type>())->get_strong();
+		auto self = winrt::get_self<OpacityMaskView>(d.as<class_type>());
 		if (const auto& maskBrush = self->_maskBrush)
 		{
 			winrt::UIElement opacityMask = e.NewValue().try_as<winrt::UIElement>();

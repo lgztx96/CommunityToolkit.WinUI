@@ -107,7 +107,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		static void OnSourceChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 		{
-			auto target = winrt::get_self<ImageCropper>(d.as<class_type>())->get_strong();
+			auto target = winrt::get_self<ImageCropper>(d.as<class_type>());
 
 			target->UnhookSourceEvents();
 			target->SetSourceImage(nullptr, winrt::Size(0, 0));
@@ -131,7 +131,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		static void OnAspectRatioChanged(
 			winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 		{
-			auto target = winrt::get_self<ImageCropper>(d.as<class_type>())->get_strong();
+			auto target = winrt::get_self<ImageCropper>(d.as<class_type>());
 
 			if (target->TryUpdateAspectRatio())
 			{
@@ -146,7 +146,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		static void OnCropShapeChanged(
 			winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 		{
-			auto target = winrt::get_self<ImageCropper>(d.as<class_type>())->get_strong();
+			auto target = winrt::get_self<ImageCropper>(d.as<class_type>());
 			target->UpdateCropShape();
 			target->UpdateThumbsVisibility();
 
@@ -164,7 +164,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		static void OnThumbPlacementChanged(
 			winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 		{
-			auto target = winrt::get_self<ImageCropper>(d.as<class_type>())->get_strong();
+			auto target = winrt::get_self<ImageCropper>(d.as<class_type>());
 			target->UpdateThumbsVisibility();
 		}
 

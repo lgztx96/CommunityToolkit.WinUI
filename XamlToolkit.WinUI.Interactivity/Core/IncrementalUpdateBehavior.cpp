@@ -44,7 +44,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 
 	void IncrementalUpdateBehavior::OnPhaseChanged(winrt::DependencyObject const& sender, winrt::DependencyPropertyChangedEventArgs const& args)
 	{
-		const auto behavior = winrt::get_self<IncrementalUpdateBehavior>(sender.as<class_type>())->get_strong();
+		const auto behavior = winrt::get_self<IncrementalUpdateBehavior>(sender.as<class_type>());
 
 		winrt::com_ptr<IncrementalUpdater> incrementalUpdater = behavior->FindUpdater();
 		winrt::FrameworkElement frameworkElement = behavior->AssociatedObject();

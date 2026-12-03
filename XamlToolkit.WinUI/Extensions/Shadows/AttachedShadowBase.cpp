@@ -11,7 +11,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 	{
 		if (auto shadow = sender.try_as<class_type>())
 		{
-			auto ref = winrt::get_self<AttachedShadowBase>(shadow)->get_strong();
+			auto ref = winrt::get_self<AttachedShadowBase>(shadow);
 			ref->CallPropertyChangedForEachElement(args.Property(), args.OldValue(), args.NewValue());
 		}
 	}

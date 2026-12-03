@@ -78,9 +78,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (!d.try_as<winrt::SolidColorBrush>())
 		{
 			// Subscribe to updates from the source Foreground
-			d.RegisterPropertyChangedCallback(dp, [=](auto&& sender, auto&& prop)
+			d.RegisterPropertyChangedCallback(dp, [](auto&& sender, auto&& prop)
 			{
-				OnOriginalChangedFromSource(d, sender, prop);
+				OnOriginalChangedFromSource(sender, sender, prop);
 			});
 		}
 
@@ -101,9 +101,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (oldBrush) oldBrush.UnregisterPropertyChangedCallback(winrt::SolidColorBrush::ColorProperty(), oldCallback);
 
 		// Subscribe to updates from the source SolidColorBrush
-		auto callback = brush.RegisterPropertyChangedCallback(winrt::SolidColorBrush::ColorProperty(), [=](auto&& sender, auto&& prop)
+		winrt::weak_ref<winrt::DependencyObject> weakObj{ d };
+		auto callback = brush.RegisterPropertyChangedCallback(winrt::SolidColorBrush::ColorProperty(), [weakObj](auto&& sender, auto&& prop)
 		{
-			OnOriginalChangedFromSource(d, sender, prop);
+			if (auto obj = weakObj.get())
+			{
+				OnOriginalChangedFromSource(obj, sender, prop);
+			}
 		});
 
 		// Track the callback so we don't double subscribe and can unsubscribe if needed

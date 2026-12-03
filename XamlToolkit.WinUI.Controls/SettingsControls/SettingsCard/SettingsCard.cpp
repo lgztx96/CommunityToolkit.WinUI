@@ -15,7 +15,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
 			winrt::PropertyMetadata(nullptr, [](auto&& d, auto&& e)
 	{
-		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>())->get_strong();
+		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
 		self->OnHeaderPropertyChanged(e.OldValue().template as<winrt::IInspectable>(), e.NewValue().template as<winrt::IInspectable>());
 	}));
 
@@ -26,7 +26,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
 			winrt::PropertyMetadata(nullptr, [](auto&& d, auto&& e)
 	{
-		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>())->get_strong();
+		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
 		self->OnDescriptionPropertyChanged(e.OldValue().template as<winrt::IInspectable>(), e.NewValue().template as<winrt::IInspectable>());
 	}));
 
@@ -37,7 +37,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
 			winrt::PropertyMetadata(nullptr, [](auto&& d, auto&& e)
 	{
-		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>())->get_strong();
+		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
 		self->OnHeaderIconPropertyChanged(e.OldValue().template as<winrt::IconElement>(), e.NewValue().template as<winrt::IconElement>());
 	}));
 
@@ -62,7 +62,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
 			winrt::PropertyMetadata(winrt::box_value(false), [](auto&& d, auto&& e)
 	{
-		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>())->get_strong();
+		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
 		self->OnIsClickEnabledPropertyChanged(e.OldValue().template as<bool>(), e.NewValue().template as<bool>());
 	}));
 
@@ -80,7 +80,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
 			winrt::PropertyMetadata(winrt::box_value(true), [](auto&& d, auto&& e)
 	{
-		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>())->get_strong();
+		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
 		self->OnIsActionIconVisiblePropertyChanged(e.OldValue().template as<bool>(), e.NewValue().template as<bool>());
 	}));
 

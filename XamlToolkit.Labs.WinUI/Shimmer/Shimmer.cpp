@@ -208,7 +208,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	{
 		if (auto control = s.try_as<class_type>())
 		{
-			auto self = winrt::get_self<Shimmer>(control)->get_strong();
+			auto self = winrt::get_self<Shimmer>(control);
 			if (self->IsActive())
 			{
 				self->StopAnimation();

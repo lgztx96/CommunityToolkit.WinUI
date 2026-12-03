@@ -196,7 +196,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			return;
 		}
 
-		auto self = winrt::get_self<ConstrainedBox>(panel)->get_strong();
+		auto self = winrt::get_self<ConstrainedBox>(panel);
 		if (!self->_propertyUpdating)
 		{
 			self->_propertyUpdating = true;

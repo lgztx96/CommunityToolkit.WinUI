@@ -128,7 +128,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void RadialGauge::OnValueChanged(winrt::DependencyObject const& d)
 	{
 		auto control = d.try_as<class_type>();
-		auto radialGauge = winrt::get_self<RadialGauge>(control)->get_strong();
+		auto radialGauge = winrt::get_self<RadialGauge>(control);
 
 		auto value = radialGauge->Value();
 		if (!std::isnan(value))
@@ -219,7 +219,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void RadialGauge::OnInteractivityChanged(winrt::DependencyObject const& d)
 	{
 		auto control = d.try_as<class_type>();
-		auto radialGauge = winrt::get_self<RadialGauge>(control)->get_strong();
+		auto radialGauge = winrt::get_self<RadialGauge>(control);
 
 		if (radialGauge->IsInteractive())
 		{
@@ -238,7 +238,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void RadialGauge::OnScaleChanged(winrt::DependencyObject const& d)
 	{
 		auto control = d.try_as<class_type>();
-		auto radialGauge = winrt::get_self<RadialGauge>(control)->get_strong();
+		auto radialGauge = winrt::get_self<RadialGauge>(control);
 
 		radialGauge->UpdateNormalizedAngles();
 
@@ -291,7 +291,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void RadialGauge::OnFaceChanged(winrt::DependencyObject const& d)
 	{
 		auto control = d.try_as<class_type>();
-		auto radialGauge = winrt::get_self<RadialGauge>(control)->get_strong();
+		auto radialGauge = winrt::get_self<RadialGauge>(control);
 
 		auto container = radialGauge->GetTemplateChild(ContainerPartName).try_as<winrt::Grid>();
 
@@ -439,7 +439,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void RadialGauge::OnUnitChanged(winrt::DependencyObject const& d)
 	{
 		auto control = d.try_as<class_type>();
-		auto radialGauge = winrt::get_self<RadialGauge>(control)->get_strong();
+		auto radialGauge = winrt::get_self<RadialGauge>(control);
 
 		if (auto unitTextBlock = radialGauge->GetTemplateChild(UnitTextPartName).try_as<winrt::TextBlock>())
 		{

@@ -41,13 +41,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void ImageCropperThumb::OnXChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto target = winrt::get_self<ImageCropperThumb>(d.as<class_type>())->get_strong();
+		auto target = winrt::get_self<ImageCropperThumb>(d.as<class_type>());
 		target->UpdatePosition();
 	}
 
 	void ImageCropperThumb::OnYChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto target = winrt::get_self<ImageCropperThumb>(d.as<class_type>())->get_strong();
+		auto target = winrt::get_self<ImageCropperThumb>(d.as<class_type>());
 		target->UpdatePosition();
 	}
 

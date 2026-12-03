@@ -103,7 +103,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	{
 		if (auto newValue = e.NewValue().try_as<winrt::XamlToolkit::Labs::WinUI::DoubleVector>())
 		{
-			auto vector = winrt::get_self<DoubleVector>(newValue)->get_strong();
+			auto vector = winrt::get_self<DoubleVector>(newValue);
 			std::ranges::sort(vector->get_container());
 		}
 	}

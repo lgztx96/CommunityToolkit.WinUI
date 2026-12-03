@@ -58,7 +58,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>(),
 			winrt::PropertyMetadata(winrt::box_value(false), [](auto& d, auto& e)
 	{
-		auto self = winrt::get_self<SettingsExpander>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>())->get_strong();
+		auto self = winrt::get_self<SettingsExpander>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>());
 		self->OnIsExpandedPropertyChanged(
 			winrt::unbox_value<bool>(e.OldValue()), winrt::unbox_value<bool>(e.NewValue()));
 	}));
@@ -150,9 +150,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void SettingsExpander::OnItemsConnectedPropertyChanged(winrt::DependencyObject const& dependencyObject, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& args)
 	{
-		if (auto expander = dependencyObject.try_as<class_type>(); expander)
+		if (auto expander = dependencyObject.try_as<class_type>())
 		{
-			auto impl = winrt::get_self<SettingsExpander>(expander)->get_strong();
+			auto impl = winrt::get_self<SettingsExpander>(expander);
 			if (impl->_itemsRepeater)
 			{
 				auto datasource = expander.ItemsSource();

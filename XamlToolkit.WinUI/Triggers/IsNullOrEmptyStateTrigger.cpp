@@ -21,7 +21,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	void IsNullOrEmptyStateTrigger::OnValuePropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto impl = winrt::get_self<IsNullOrEmptyStateTrigger>(d.as<class_type>())->get_strong();
+		auto impl = winrt::get_self<IsNullOrEmptyStateTrigger>(d.as<class_type>());
 
 		if (const auto oldValue = e.OldValue())
 		{

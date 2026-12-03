@@ -73,13 +73,13 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	void ControlSizeTrigger::OnTargetElementPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto self = winrt::get_self<ControlSizeTrigger>(d.as<class_type>())->get_strong();
+		auto self = winrt::get_self<ControlSizeTrigger>(d.as<class_type>());
 		self->UpdateTargetElement(e.OldValue().as<winrt::FrameworkElement>(), e.NewValue().as<winrt::FrameworkElement>());
 	}
 
 	void ControlSizeTrigger::OnValuePropertyChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto self = winrt::get_self<ControlSizeTrigger>(d.as<class_type>())->get_strong();
+		auto self = winrt::get_self<ControlSizeTrigger>(d.as<class_type>());
 		self->UpdateTrigger();
 	}
 

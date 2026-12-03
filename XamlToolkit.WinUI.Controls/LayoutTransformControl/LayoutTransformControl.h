@@ -140,7 +140,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		/// <param name="e">Information about the event.</param>
 		static void ChildChanged(winrt::DependencyObject const& o, winrt::DependencyPropertyChangedEventArgs const& e)
 		{
-			auto self = winrt::get_self<LayoutTransformControl>(o.as<class_type>())->get_strong();
+			auto self = winrt::get_self<LayoutTransformControl>(o.as<class_type>());
 			self->OnChildChanged(e.NewValue().try_as<winrt::FrameworkElement>());
 		}
 		/// <summary>
@@ -172,7 +172,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		/// <param name="e">Information about the event.</param>
 		static void TransformChanged(winrt::DependencyObject const& o, winrt::DependencyPropertyChangedEventArgs const& e)
 		{
-			auto self = winrt::get_self<LayoutTransformControl>(o.as<class_type>())->get_strong();
+			auto self = winrt::get_self<LayoutTransformControl>(o.as<class_type>());
 			self->OnTransformChanged(e.OldValue().try_as<winrt::Transform>(), e.NewValue().try_as<winrt::Transform>());
 		}
 		/// <summary>
