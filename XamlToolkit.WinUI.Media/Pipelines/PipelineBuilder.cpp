@@ -100,9 +100,11 @@ namespace winrt::XamlToolkit::WinUI::Media::Pipelines
 
 	winrt::IAsyncOperation<winrt::CompositionBrush> PipelineBuilderImpl::BuildAsync()
 	{
+		std::shared_ptr<State> state = _state;
+
 		auto compositor = winrt::CompositionTarget::GetCompositorForCurrentThread();
 
-		const auto& effectSource = co_await _state->_sourceProducer();
+		const auto& effectSource = co_await state->_sourceProducer();
 		auto effect = effectSource.try_as<winrt::IGraphicsEffect>();
 
 		// Validate the pipeline
@@ -112,9 +114,9 @@ namespace winrt::XamlToolkit::WinUI::Media::Pipelines
 		}
 
 		winrt::CompositionEffectFactory factory{ nullptr };
-		if (!_state->_animationProperties.empty())
+		if (!state->_animationProperties.empty())
 		{
-			factory = compositor.CreateEffectFactory(effect, _state->_animationProperties);
+			factory = compositor.CreateEffectFactory(effect, state->_animationProperties);
 		}
 		else
 		{
@@ -123,7 +125,7 @@ namespace winrt::XamlToolkit::WinUI::Media::Pipelines
 
 		// Create the effect brush and apply parameters
 		auto effectBrush = factory.CreateBrush();
-		for (const auto& [key, valueProducer] : _state->_lazyParameters)
+		for (const auto& [key, valueProducer] : state->_lazyParameters)
 		{
 			const auto& brush = co_await valueProducer();
 			effectBrush.SetSourceParameter(key, brush);

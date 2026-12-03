@@ -11,6 +11,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	winrt::IAsyncAction RichSuggestBox::RequestSuggestionsAsync(winrt::ITextRange& range)
 	{
+		auto strongThis = get_strong();
+
 		winrt::hstring prefix;
 		winrt::hstring query;
 		std::shared_ptr<RichSuggestQuery> currentQuery = _currentQuery;

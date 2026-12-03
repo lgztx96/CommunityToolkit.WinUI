@@ -258,6 +258,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::IAsyncOperation<bool> TokenizingTextBox::OnTokenizingTextBoxPreviewKeyDown(winrt::VirtualKey key)
 	{
+		auto strongThis = get_strong();
+
 		// Global handlers on control regardless if focused on item or in textbox.
 		switch (key)
 		{
@@ -339,6 +341,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::IAsyncAction TokenizingTextBox::TokenizingTextBox_CharacterReceived(winrt::UIElement const& sender, winrt::CharacterReceivedRoutedEventArgs const& args)
 	{
+		auto strongThis = get_strong();
+		auto dispatcherQueue = DispatcherQueue();
+
 		auto container = ContainerFromItem(_currentTextEdit).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>();
 		if (container == nullptr)
 		{
@@ -352,23 +357,27 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			auto selectedItems = SelectedItems();
 			if (selectedItems.Size() > 0)
 			{
-				uint32_t index;
-				_innerItemsSource.IndexOf(selectedItems.GetAt(0), index);
+				uint32_t index = 0;
+				if (!_innerItemsSource.IndexOf(selectedItems.GetAt(0), index))
+				{
+					co_return;
+				}
+
 				co_await RemoveAllSelectedTokens();
 
-				std::ignore = this->DispatcherQueue().TryEnqueue(Microsoft::UI::Dispatching::DispatcherQueuePriority::Normal, [=]()
+				std::ignore = dispatcherQueue.TryEnqueue(Microsoft::UI::Dispatching::DispatcherQueuePriority::Normal, [strongThis, dispatcherQueue, character, index]()
 				{
 					// If we're before the last textbox and it's empty, redirect focus to that one instead
-					if (index == _innerItemsSource.Size() - 1 && IsNullOrWhiteSpace(_lastTextEdit.Text()))
+					if (index == strongThis->_innerItemsSource.Size() - 1 && IsNullOrWhiteSpace(strongThis->_lastTextEdit.Text()))
 					{
-						if (auto lastContainer = ContainerFromItem(_lastTextEdit).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
+						if (auto lastContainer = strongThis->ContainerFromItem(strongThis->_lastTextEdit).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
 						{
 							auto lastSelf = winrt::get_self<TokenizingTextBoxItem>(lastContainer);
 							lastSelf->UseCharacterAsUser(true); // Make sure we trigger a refresh of suggested items.
 
-							_lastTextEdit.Text(winrt::hstring{ reinterpret_cast<const wchar_t*>(&character), 1 });
+							strongThis->_lastTextEdit.Text(winrt::hstring{ reinterpret_cast<const wchar_t*>(&character), 1 });
 
-							UpdateCurrentTextEdit(_lastTextEdit);
+							strongThis->UpdateCurrentTextEdit(strongThis->_lastTextEdit);
 
 							lastSelf->_autoSuggestTextBox.SelectionStart(1); // Set position to after our new character inserted
 
@@ -380,13 +389,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 						//// Otherwise, create a new textbox for this text.
 						auto container = winrt::make<PretokenStringContainer>(false);
 						container.Text((::iswspace(character) ? L"" : winrt::hstring{ character }));
-						UpdateCurrentTextEdit(container); // Trim so that 'space' isn't inserted and can be used to insert a new box.
+						strongThis->UpdateCurrentTextEdit(container); // Trim so that 'space' isn't inserted and can be used to insert a new box.
 
-						_innerItemsSource.InsertAt(index, _currentTextEdit);
+						strongThis->_innerItemsSource.InsertAt(index, strongThis->_currentTextEdit);
 
-						std::ignore = DispatcherQueue().TryEnqueue(winrt::Microsoft::UI::Dispatching::DispatcherQueuePriority::Normal, [=]()
+						std::ignore = dispatcherQueue.TryEnqueue(winrt::Microsoft::UI::Dispatching::DispatcherQueuePriority::Normal, [strongThis, index]()
 						{
-							if (auto newContainer = ContainerFromIndex(index).try_as<Controls::TokenizingTextBoxItem>()) // Should be our last text box
+							if (auto newContainer = strongThis->ContainerFromIndex(index).try_as<Controls::TokenizingTextBoxItem>()) // Should be our last text box
 							{
 								auto newSelf = winrt::get_self<TokenizingTextBoxItem>(newContainer);
 								newSelf->UseCharacterAsUser(true); // Make sure we trigger a refresh of suggested items.
@@ -568,6 +577,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::IAsyncAction TokenizingTextBox::ClearAsync()
 	{
+		auto strongThis = get_strong();
+
 		while (_innerItemsSource.Size() > 1)
 		{
 			auto item = _innerItemsSource.GetAt(0);
@@ -588,6 +599,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::IAsyncAction TokenizingTextBox::AddTokenAsync(winrt::IInspectable data, std::optional<bool> atEnd)
 	{
+		auto strongThis = get_strong();
+
 		const auto maximumTokens = MaximumTokens();
 		if (ReadLocalValue(MaximumTokensProperty()) != winrt::DependencyProperty::UnsetValue() && (maximumTokens <= 0 || maximumTokens <= static_cast<int>(_innerItemsSource.ItemsSource().Size())))
 		{
@@ -661,6 +674,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::IAsyncOperation<bool> TokenizingTextBox::RemoveTokenAsync(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& item, winrt::IInspectable data)
 	{
+		auto strongThis = get_strong();
+
 		if (data == nullptr)
 		{
 			data = ItemFromContainer(item);

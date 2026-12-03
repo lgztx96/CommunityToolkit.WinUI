@@ -104,6 +104,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::IAsyncAction CameraPreview::InitializeAsync()
 	{
+		auto strongThis = get_strong();
+
 		auto result = co_await CameraHelper.InitializeAndStartCaptureAsync();
 		if (result != CameraHelperResult::Success)
 		{

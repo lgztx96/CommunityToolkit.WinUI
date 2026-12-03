@@ -226,6 +226,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::IAsyncAction TokenizingTextBox::TokenizingTextBoxItem_ClearAllAction(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& sender, winrt::RoutedEventArgs const& args)
 	{
+		auto strongThis = get_strong();
+
 		// find the first item selected
 		int newSelectedIndex = -1;
 		if (const auto selectedRanges = SelectedRanges(); selectedRanges.Size() > 0)
@@ -256,6 +258,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::IAsyncAction TokenizingTextBox::RemoveAllSelectedTokens()
 	{
+		auto strongThis = get_strong();
+
 		while (true)
 		{
 			const auto selectedItems = SelectedItems();
