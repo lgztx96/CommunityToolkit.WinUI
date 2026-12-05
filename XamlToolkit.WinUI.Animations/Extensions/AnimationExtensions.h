@@ -17,9 +17,9 @@
 
 namespace winrt
 {
-    using namespace Windows::Foundation;
-    using namespace Windows::Foundation::Numerics;
-	using namespace Microsoft::UI::Xaml::Media::Animation;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media::Animation;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations
@@ -67,60 +67,59 @@ namespace winrt::XamlToolkit::WinUI::Animations
 			}
 		};
 
-		static inline const std::unordered_map<EasingKey, EasingValue, EasingKeyHash> EasingMaps =
-		{
+		static inline const std::unordered_map<EasingKey, EasingValue, EasingKeyHash> EasingMaps = {
 			// The default/inout combination is missing, as in this case we just skip creating
 			// an easing function entirely, and rely on the composition APIs using the implicit
 			// easing automatically. This is a bit more efficient, and results in the same
 			// visual behavior anyway, as that's the standard combination for animations.
 			// Default
-			{ {EasingType::Default, winrt::EasingMode::EaseOut}, {{0.1f, 0.9f}, {0.2f, 1.0f}} },
-			{ {EasingType::Default, winrt::EasingMode::EaseIn},  {{0.7f, 0.0f}, {1.0f, 0.5f}} },
+			{ { EasingType::Default, winrt::EasingMode::EaseOut }, { { 0.1f, 0.9f }, { 0.2f, 1.0f } } },
+			{ { EasingType::Default, winrt::EasingMode::EaseIn }, { { 0.7f, 0.0f }, { 1.0f, 0.5f } } },
 
 			// Cubic
-			{ {EasingType::Cubic, winrt::EasingMode::EaseOut},   {{0.215f, 0.61f}, {0.355f, 1.f}} },
-			{ {EasingType::Cubic, winrt::EasingMode::EaseIn},    {{0.55f, 0.055f}, {0.675f, 0.19f}} },
-			{ {EasingType::Cubic, winrt::EasingMode::EaseInOut}, {{0.645f, 0.045f}, {0.355f, 1.f}} },
+			{ { EasingType::Cubic, winrt::EasingMode::EaseOut }, { { 0.215f, 0.61f }, { 0.355f, 1.f } } },
+			{ { EasingType::Cubic, winrt::EasingMode::EaseIn }, { { 0.55f, 0.055f }, { 0.675f, 0.19f } } },
+			{ { EasingType::Cubic, winrt::EasingMode::EaseInOut }, { { 0.645f, 0.045f }, { 0.355f, 1.f } } },
 
 			// Back
-			{ {EasingType::Back, winrt::EasingMode::EaseOut},    {{0.175f, 0.885f}, {0.32f, 1.275f}} },
-			{ {EasingType::Back, winrt::EasingMode::EaseIn},     {{0.6f, -0.28f}, {0.735f, 0.045f}} },
-			{ {EasingType::Back, winrt::EasingMode::EaseInOut},  {{0.68f, -0.55f}, {0.265f, 1.55f}} },
+			{ { EasingType::Back, winrt::EasingMode::EaseOut }, { { 0.175f, 0.885f }, { 0.32f, 1.275f } } },
+			{ { EasingType::Back, winrt::EasingMode::EaseIn }, { { 0.6f, -0.28f }, { 0.735f, 0.045f } } },
+			{ { EasingType::Back, winrt::EasingMode::EaseInOut }, { { 0.68f, -0.55f }, { 0.265f, 1.55f } } },
 
 			// Bounce
-			{ {EasingType::Bounce, winrt::EasingMode::EaseOut},  {{0.58f, 1.93f}, {0.08f, 0.36f}} },
-			{ {EasingType::Bounce, winrt::EasingMode::EaseIn},   {{0.93f, 0.7f}, {0.4f, -0.93f}} },
-			{ {EasingType::Bounce, winrt::EasingMode::EaseInOut},{{0.65f, -0.85f}, {0.35f, 1.85f}} },
+			{ { EasingType::Bounce, winrt::EasingMode::EaseOut }, { { 0.58f, 1.93f }, { 0.08f, 0.36f } } },
+			{ { EasingType::Bounce, winrt::EasingMode::EaseIn }, { { 0.93f, 0.7f }, { 0.4f, -0.93f } } },
+			{ { EasingType::Bounce, winrt::EasingMode::EaseInOut }, { { 0.65f, -0.85f }, { 0.35f, 1.85f } } },
 
 			// Elastic
-			{ {EasingType::Elastic, winrt::EasingMode::EaseOut}, {{0.37f, 2.68f}, {0.f, 0.22f}} },
-			{ {EasingType::Elastic, winrt::EasingMode::EaseIn},  {{1.f, 0.78f}, {0.63f, -1.68f}} },
-			{ {EasingType::Elastic, winrt::EasingMode::EaseInOut},{{0.9f, -1.2f}, {0.1f, 2.2f}} },
+			{ { EasingType::Elastic, winrt::EasingMode::EaseOut }, { { 0.37f, 2.68f }, { 0.f, 0.22f } } },
+			{ { EasingType::Elastic, winrt::EasingMode::EaseIn }, { { 1.f, 0.78f }, { 0.63f, -1.68f } } },
+			{ { EasingType::Elastic, winrt::EasingMode::EaseInOut }, { { 0.9f, -1.2f }, { 0.1f, 2.2f } } },
 
 			// Circle
-			{ {EasingType::Circle, winrt::EasingMode::EaseOut},  {{0.075f, 0.82f}, {0.165f, 1.f}} },
-			{ {EasingType::Circle, winrt::EasingMode::EaseIn},   {{0.6f, 0.04f}, {0.98f, 0.335f}} },
-			{ {EasingType::Circle, winrt::EasingMode::EaseInOut},{{0.785f, 0.135f}, {0.15f, 0.86f}} },
+			{ { EasingType::Circle, winrt::EasingMode::EaseOut }, { { 0.075f, 0.82f }, { 0.165f, 1.f } } },
+			{ { EasingType::Circle, winrt::EasingMode::EaseIn }, { { 0.6f, 0.04f }, { 0.98f, 0.335f } } },
+			{ { EasingType::Circle, winrt::EasingMode::EaseInOut }, { { 0.785f, 0.135f }, { 0.15f, 0.86f } } },
 
 			// Quadratic
-			{ {EasingType::Quadratic, winrt::EasingMode::EaseOut},{{0.25f, 0.46f}, {0.45f, 0.94f}} },
-			{ {EasingType::Quadratic, winrt::EasingMode::EaseIn}, {{0.55f, 0.085f}, {0.68f, 0.53f}} },
-			{ {EasingType::Quadratic, winrt::EasingMode::EaseInOut},{{0.445f, 0.03f}, {0.515f, 0.955f}} },
+			{ { EasingType::Quadratic, winrt::EasingMode::EaseOut }, { { 0.25f, 0.46f }, { 0.45f, 0.94f } } },
+			{ { EasingType::Quadratic, winrt::EasingMode::EaseIn }, { { 0.55f, 0.085f }, { 0.68f, 0.53f } } },
+			{ { EasingType::Quadratic, winrt::EasingMode::EaseInOut }, { { 0.445f, 0.03f }, { 0.515f, 0.955f } } },
 
 			// Quartic
-			{ {EasingType::Quartic, winrt::EasingMode::EaseOut}, {{0.165f, 0.84f}, {0.44f, 1.f}} },
-			{ {EasingType::Quartic, winrt::EasingMode::EaseIn},  {{0.895f, 0.03f}, {0.685f, 0.22f}} },
-			{ {EasingType::Quartic, winrt::EasingMode::EaseInOut},{{0.77f, 0.f}, {0.175f, 1.f}} },
+			{ { EasingType::Quartic, winrt::EasingMode::EaseOut }, { { 0.165f, 0.84f }, { 0.44f, 1.f } } },
+			{ { EasingType::Quartic, winrt::EasingMode::EaseIn }, { { 0.895f, 0.03f }, { 0.685f, 0.22f } } },
+			{ { EasingType::Quartic, winrt::EasingMode::EaseInOut }, { { 0.77f, 0.f }, { 0.175f, 1.f } } },
 
 			// Quintic
-			{ {EasingType::Quintic, winrt::EasingMode::EaseOut}, {{0.23f, 1.f}, {0.32f, 1.f}} },
-			{ {EasingType::Quintic, winrt::EasingMode::EaseIn},  {{0.755f, 0.05f}, {0.855f, 0.06f}} },
-			{ {EasingType::Quintic, winrt::EasingMode::EaseInOut},{{0.86f, 0.f}, {0.07f, 1.f}} },
+			{ { EasingType::Quintic, winrt::EasingMode::EaseOut }, { { 0.23f, 1.f }, { 0.32f, 1.f } } },
+			{ { EasingType::Quintic, winrt::EasingMode::EaseIn }, { { 0.755f, 0.05f }, { 0.855f, 0.06f } } },
+			{ { EasingType::Quintic, winrt::EasingMode::EaseInOut }, { { 0.86f, 0.f }, { 0.07f, 1.f } } },
 
 			// Sine
-			{ {EasingType::Sine, winrt::EasingMode::EaseOut},    {{0.39f, 0.575f}, {0.565f, 1.f}} },
-			{ {EasingType::Sine, winrt::EasingMode::EaseIn},     {{0.47f, 0.f}, {0.745f, 0.715f}} },
-			{ {EasingType::Sine, winrt::EasingMode::EaseInOut},  {{0.445f, 0.05f}, {0.55f, 0.95f}} },
+			{ { EasingType::Sine, winrt::EasingMode::EaseOut }, { { 0.39f, 0.575f }, { 0.565f, 1.f } } },
+			{ { EasingType::Sine, winrt::EasingMode::EaseIn }, { { 0.47f, 0.f }, { 0.745f, 0.715f } } },
+			{ { EasingType::Sine, winrt::EasingMode::EaseInOut }, { { 0.445f, 0.05f }, { 0.55f, 0.95f } } },
 		};
 
 		/// <summary>
@@ -166,8 +165,8 @@ namespace winrt::XamlToolkit::WinUI::Animations
 
 			auto comma1 = str.find(L',');
 			auto comma2 = comma1 != std::wstring_view::npos
-				? str.find(L',', comma1 + 1)
-				: std::wstring_view::npos;
+							  ? str.find(L',', comma1 + 1)
+							  : std::wstring_view::npos;
 
 			if (comma1 != std::wstring_view::npos && comma2 != std::wstring_view::npos)
 			{
@@ -204,11 +203,11 @@ namespace winrt::XamlToolkit::WinUI::Animations
 
 			auto comma1 = str.find(L',');
 			auto comma2 = comma1 != std::wstring_view::npos
-				? str.find(L',', comma1 + 1)
-				: std::wstring_view::npos;
+							  ? str.find(L',', comma1 + 1)
+							  : std::wstring_view::npos;
 			auto comma3 = comma2 != std::wstring_view::npos
-				? str.find(L',', comma2 + 1)
-				: std::wstring_view::npos;
+							  ? str.find(L',', comma2 + 1)
+							  : std::wstring_view::npos;
 
 			if (comma3 != std::wstring_view::npos)
 			{
@@ -253,11 +252,11 @@ namespace winrt::XamlToolkit::WinUI::Animations
 
 			auto comma1 = str.find(L',');
 			auto comma2 = comma1 != std::wstring_view::npos
-				? str.find(L',', comma1 + 1)
-				: std::wstring_view::npos;
+							  ? str.find(L',', comma1 + 1)
+							  : std::wstring_view::npos;
 			auto comma3 = comma2 != std::wstring_view::npos
-				? str.find(L',', comma2 + 1)
-				: std::wstring_view::npos;
+							  ? str.find(L',', comma2 + 1)
+							  : std::wstring_view::npos;
 
 			if (comma3 != std::wstring_view::npos)
 			{
@@ -295,7 +294,7 @@ namespace winrt::XamlToolkit::WinUI::Animations
 			/// <summary>
 			/// Animatable properties for the composition layer.
 			/// </summary>
-		    struct Composition
+			struct Composition
 			{
 				/// <summary>
 				/// Gets the path for a <see cref="Visual.AnchorPoint"/> axis.

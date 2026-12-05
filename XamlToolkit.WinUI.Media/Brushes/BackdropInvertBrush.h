@@ -9,20 +9,20 @@
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// The <see cref="BackdropInvertBrush"/> is a <see cref="Brush"/> which inverts whatever is behind it in the application.
-    /// </summary>
-    struct BackdropInvertBrush : BackdropInvertBrushT<BackdropInvertBrush, XamlCompositionEffectBrushBase>
-    {
-        BackdropInvertBrush() = default;
+	/// <summary>
+	/// The <see cref="BackdropInvertBrush"/> is a <see cref="Brush"/> which inverts whatever is behind it in the application.
+	/// </summary>
+	struct BackdropInvertBrush : BackdropInvertBrushT<BackdropInvertBrush, XamlCompositionEffectBrushBase>
+	{
+		BackdropInvertBrush() = default;
 
-        Pipelines::PipelineBuilder OnPipelineRequested() override;
-    };
+		Pipelines::PipelineBuilder OnPipelineRequested() override;
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct BackdropInvertBrush : BackdropInvertBrushT<BackdropInvertBrush, implementation::BackdropInvertBrush>
-    {
-    };
+	struct BackdropInvertBrush : BackdropInvertBrushT<BackdropInvertBrush, implementation::BackdropInvertBrush>
+	{
+	};
 }

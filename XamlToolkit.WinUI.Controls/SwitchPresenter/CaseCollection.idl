@@ -1,9 +1,15 @@
 ﻿namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// An collection of <see cref="Case"/> to help with XAML interop.
+    /// </summary>
     [webhosthidden]
     [default_interface]
     runtimeclass CaseCollection : Microsoft.UI.Xaml.DependencyObjectCollection
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CaseCollection"/> class.
+        /// </summary>
         CaseCollection();
     }
 }

@@ -20,7 +20,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::XamlToolkit::WinUI::Controls::RichSuggestToken const& token,
 			winrt::Microsoft::UI::Text::ITextRange const& range,
 			winrt::Microsoft::UI::Input::PointerPoint const& point)
-			: Token(token), Range(range), CurrentPoint(point) {
+			: Token(token), Range(range), CurrentPoint(point)
+		{
 		}
 
 		wil::single_threaded_rw_property<winrt::XamlToolkit::WinUI::Controls::RichSuggestToken> Token{ nullptr };

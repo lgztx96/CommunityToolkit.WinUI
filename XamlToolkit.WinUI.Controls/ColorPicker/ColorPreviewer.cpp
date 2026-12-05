@@ -19,11 +19,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			winrt::xaml_typename<winrt::XamlToolkit::WinUI::HsvColor>(),
 			winrt::xaml_typename<class_type>(),
 			winrt::PropertyMetadata(winrt::box_value(winrt::XamlToolkit::WinUI::Helpers::ColorHelper::ToHsv(winrt::Microsoft::UI::Colors::Transparent())),
-			[](auto& s, auto& e)
-			{
-				auto self = winrt::get_self<ColorPreviewer>(s.template as<class_type>())->get_strong();
-				self->OnDependencyPropertyChanged(s, e);
-			}));
+									[](auto& s, auto& e)
+	{
+		auto self = winrt::get_self<ColorPreviewer>(s.template as<class_type>());
+		self->OnDependencyPropertyChanged(s, e);
+	}));
 
 	const wil::single_threaded_property<winrt::DependencyProperty> ColorPreviewer::ShowAccentColorsProperty =
 		winrt::DependencyProperty::Register(
@@ -31,11 +31,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			winrt::xaml_typename<bool>(),
 			winrt::xaml_typename<class_type>(),
 			winrt::PropertyMetadata(winrt::box_value(true),
-			[](auto& s, auto& e)
-			{
-				auto self = winrt::get_self<ColorPreviewer>(s.template as<class_type>())->get_strong();
-				self->OnDependencyPropertyChanged(s, e);
-			}));
+									[](auto& s, auto& e)
+	{
+		auto self = winrt::get_self<ColorPreviewer>(s.template as<class_type>());
+		self->OnDependencyPropertyChanged(s, e);
+	}));
 
 	ColorPreviewer::ColorPreviewer()
 	{
@@ -70,27 +70,27 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 		if (connected && !eventsConnected)
 		{
 			// Add all events
-			if (CheckeredBackgroundBorder) 
+			if (CheckeredBackgroundBorder)
 			{
 				checkeredLoadedToken = CheckeredBackgroundBorder.Loaded({ this, &ColorPreviewer::CheckeredBackgroundBorder_Loaded });
 			}
 
-			if (N1PreviewBorder) 
+			if (N1PreviewBorder)
 			{
 				n1PointerPressedToken = N1PreviewBorder.PointerPressed({ this, &ColorPreviewer::PreviewBorder_PointerPressed });
 			}
 
-			if (N2PreviewBorder) 
+			if (N2PreviewBorder)
 			{
-				n2PointerPressedToken = N2PreviewBorder.PointerPressed({ this,&ColorPreviewer::PreviewBorder_PointerPressed });
+				n2PointerPressedToken = N2PreviewBorder.PointerPressed({ this, &ColorPreviewer::PreviewBorder_PointerPressed });
 			}
 
-			if (P1PreviewBorder) 
+			if (P1PreviewBorder)
 			{
-				p1PointerPressedToken = P1PreviewBorder.PointerPressed({ this,&ColorPreviewer::PreviewBorder_PointerPressed });
+				p1PointerPressedToken = P1PreviewBorder.PointerPressed({ this, &ColorPreviewer::PreviewBorder_PointerPressed });
 			}
 
-			if (P2PreviewBorder) 
+			if (P2PreviewBorder)
 			{
 				p2PointerPressedToken = P2PreviewBorder.PointerPressed({ this, &ColorPreviewer::PreviewBorder_PointerPressed });
 			}
@@ -100,12 +100,27 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 		else if (!connected && eventsConnected)
 		{
 			// Remove all events
-			if (CheckeredBackgroundBorder) { CheckeredBackgroundBorder.Loaded(checkeredLoadedToken); }
+			if (CheckeredBackgroundBorder)
+			{
+				CheckeredBackgroundBorder.Loaded(checkeredLoadedToken);
+			}
 
-			if (N1PreviewBorder) { N1PreviewBorder.PointerPressed(n1PointerPressedToken); }
-			if (N2PreviewBorder) { N2PreviewBorder.PointerPressed(n2PointerPressedToken); }
-			if (P1PreviewBorder) { P1PreviewBorder.PointerPressed(p1PointerPressedToken); }
-			if (P2PreviewBorder) { P2PreviewBorder.PointerPressed(p2PointerPressedToken); }
+			if (N1PreviewBorder)
+			{
+				N1PreviewBorder.PointerPressed(n1PointerPressedToken);
+			}
+			if (N2PreviewBorder)
+			{
+				N2PreviewBorder.PointerPressed(n2PointerPressedToken);
+			}
+			if (P1PreviewBorder)
+			{
+				P1PreviewBorder.PointerPressed(p1PointerPressedToken);
+			}
+			if (P2PreviewBorder)
+			{
+				P2PreviewBorder.PointerPressed(p2PointerPressedToken);
+			}
 
 			eventsConnected = false;
 		}
@@ -173,7 +188,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 					accentStep = std::stoi({ tag->data(), tag->size() });
 				}
 			}
-			catch (...) {}
+			catch (...)
+			{
+			}
 
 			auto newHsvColor = winrt::XamlToolkit::WinUI::Controls::AccentColorConverter::GetAccent(hsvColor, accentStep);
 			OnColorChangeRequested(newHsvColor);

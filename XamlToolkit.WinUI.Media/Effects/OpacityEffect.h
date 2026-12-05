@@ -55,5 +55,6 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct OpacityEffect : OpacityEffectT<OpacityEffect, implementation::OpacityEffect>
-	{};
+	{
+	};
 }

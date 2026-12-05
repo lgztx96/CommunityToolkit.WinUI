@@ -80,13 +80,14 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		IsNotNullAndIsInVisualTree(source, L"Source");
 		IsNotNullAndIsInVisualTree(target, L"Target");
 
-		auto clearResolvedElements = wil::scope_exit([this] { ClearResolvedAnimatedElements(); });
+		auto clearResolvedElements = wil::scope_exit([this]
+		{ ClearResolvedAnimatedElements(); });
 
 		if (IsAnimating())
 		{
 			bool currentIsReverse = _currentAnimationGroupController.has_value() &&
-				_currentAnimationGroupController->CurrentDirection.has_value() &&
-				(_currentAnimationGroupController->CurrentDirection == winrt::AnimationDirection::Reverse);
+									_currentAnimationGroupController->CurrentDirection.has_value() &&
+									(_currentAnimationGroupController->CurrentDirection == winrt::AnimationDirection::Reverse);
 			if (currentIsReverse == reversed)
 			{
 				co_return;
@@ -108,7 +109,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		auto token = co_await winrt::get_cancellation_token();
 
-		token.callback([tokenSource = *_currentAnimationCancellationTokenSource] { tokenSource.cancel(); });
+		token.callback([tokenSource = *_currentAnimationCancellationTokenSource]
+		{ tokenSource.cancel(); });
 
 		auto animationCancelToken = _currentAnimationCancellationTokenSource->get_token();
 
@@ -147,10 +149,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				auto sourceCoord = SourceAnimatedElements().CoordinatedElements.find(id);
 				auto targetCoord = TargetAnimatedElements().CoordinatedElements.find(id);
 				auto sourceCoordinated = sourceCoord != SourceAnimatedElements().CoordinatedElements.end()
-					? std::span{ sourceCoord->second } : std::span<winrt::UIElement>{};
+											 ? std::span{ sourceCoord->second }
+											 : std::span<winrt::UIElement>{};
 
 				auto targetCoordinated = targetCoord != TargetAnimatedElements().CoordinatedElements.end()
-					? std::span{ targetCoord->second } : std::span<winrt::UIElement>{};
+											 ? std::span{ targetCoord->second }
+											 : std::span<winrt::UIElement>{};
 
 				BuildConnectedAnimationController(
 					_currentAnimationGroupController.value(),
@@ -192,8 +196,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (_currentAnimationGroupController->LastStopProgress.has_value())
 		{
 			auto startProgress = reversed
-				? (1.f - _currentAnimationGroupController->LastStopProgress.value())
-				: _currentAnimationGroupController->LastStopProgress.value();
+									 ? (1.f - _currentAnimationGroupController->LastStopProgress.value())
+									 : _currentAnimationGroupController->LastStopProgress.value();
 			independentStartTime = winrt::TimeSpan{ std::chrono::milliseconds(static_cast<int64_t>(startProgress * std::chrono::duration_cast<std::chrono::milliseconds>(duration).count())) };
 		}
 
@@ -204,10 +208,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		tasks.push_back(AnimateIndependentElements(sourceIndependent, reversed, token, independentStartTime, indepEasingType, indepEasingMode));
 		tasks.push_back(AnimateIndependentElements(targetIndependent, !reversed, token, independentStartTime, indepEasingType, indepEasingMode));
 		tasks.push_back(reversed
-			? _currentAnimationGroupController->ReverseAsync(token, InverseEasingFunctionWhenReversing(), duration)
-			: _currentAnimationGroupController->StartAsync(token, duration));
+							? _currentAnimationGroupController->ReverseAsync(token, InverseEasingFunctionWhenReversing(), duration)
+							: _currentAnimationGroupController->StartAsync(token, duration));
 
-		for (const auto& t : tasks) co_await t;
+		for (const auto& t : tasks)
+			co_await t;
 	}
 
 	void TransitionHelper::BuildConnectedAnimationController(
@@ -223,13 +228,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	{
 		auto sourceElement = source.try_as<winrt::FrameworkElement>();
 		auto sourceActualSize = sourceElement
-			? winrt::float2{ static_cast<float>(sourceElement.ActualWidth()), static_cast<float>(sourceElement.ActualHeight()) }
-		: source.ActualSize();
+									? winrt::float2{ static_cast<float>(sourceElement.ActualWidth()), static_cast<float>(sourceElement.ActualHeight()) }
+									: source.ActualSize();
 
 		auto targetElement = target.try_as<winrt::FrameworkElement>();
 		auto targetActualSize = targetElement
-			? winrt::float2{ static_cast<float>(targetElement.ActualWidth()), static_cast<float>(targetElement.ActualHeight()) }
-		: target.ActualSize();
+									? winrt::float2{ static_cast<float>(targetElement.ActualWidth()), static_cast<float>(targetElement.ActualHeight()) }
+									: target.ActualSize();
 
 		auto normalizedCenter = config.NormalizedCenterPoint();
 		auto sourceCenterPoint = winrt::float2{ sourceActualSize.x * normalizedCenter.X, sourceActualSize.y * normalizedCenter.Y };
@@ -254,32 +259,27 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		{
 			switch (config.ScaleMode())
 			{
-				case ScaleMode::None: return { nullptr, nullptr, winrt::float2::one() };
-				case ScaleMode::Scale: return AnimateScale(sourceActualSize, targetActualSize, duration, easingType, easingMode);
-				case ScaleMode::ScaleX: return AnimateScaleX(sourceActualSize, targetActualSize, duration, easingType, easingMode);
-				case ScaleMode::ScaleY: return AnimateScaleY(sourceActualSize, targetActualSize, duration, easingType, easingMode);
-				case ScaleMode::Custom:
-				{
-					auto [s, t, sc] = AnimateScaleWithScaleCalculator(source, target, config.CustomScalingCalculator(), duration, easingType, easingMode);
-					return { std::move(s), std::move(t), sc };
-				}
-				default: return { nullptr, nullptr, winrt::float2::one() };
+			case ScaleMode::None:
+				return { nullptr, nullptr, winrt::float2::one() };
+			case ScaleMode::Scale:
+				return AnimateScale(sourceActualSize, targetActualSize, duration, easingType, easingMode);
+			case ScaleMode::ScaleX:
+				return AnimateScaleX(sourceActualSize, targetActualSize, duration, easingType, easingMode);
+			case ScaleMode::ScaleY:
+				return AnimateScaleY(sourceActualSize, targetActualSize, duration, easingType, easingMode);
+			case ScaleMode::Custom:
+			{
+				auto [s, t, sc] = AnimateScaleWithScaleCalculator(source, target, config.CustomScalingCalculator(), duration, easingType, easingMode);
+				return { std::move(s), std::move(t), sc };
+			}
+			default:
+				return { nullptr, nullptr, winrt::float2::one() };
 			}
 		}();
 
 		auto opacityKeyReference = config.OpacityTransitionProgressKey();
 		auto opacityKey = opacityKeyReference ? opacityKeyReference.Value() : DefaultOpacityTransitionProgressKey();
 		auto [sourceOpacityFactory, targetOpacityFactory] = AnimateOpacity(duration, opacityKey);
-
-		controller.AddAnimationGroupFor(source,
-			std::move(sourceTranslationFactory),
-			std::move(sourceScaleFactory),
-			std::move(sourceOpacityFactory));
-
-		controller.AddAnimationGroupFor(target,
-			std::move(targetTranslationFactory),
-			std::move(targetScaleFactory),
-			std::move(targetOpacityFactory));
 
 		if (!sourceCoordinated.empty() && targetRoot)
 		{
@@ -290,8 +290,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			{
 				auto frameworkElement = element.try_as<winrt::FrameworkElement>();
 				auto coordinatedSize = frameworkElement
-					? winrt::float2{ static_cast<float>(frameworkElement.ActualWidth()), static_cast<float>(frameworkElement.ActualHeight()) }
-				: element.ActualSize();
+										   ? winrt::float2{ static_cast<float>(frameworkElement.ActualWidth()), static_cast<float>(frameworkElement.ActualHeight()) }
+										   : element.ActualSize();
 				auto coordinatedCenterPoint = winrt::float2{ coordinatedSize.x * normalizedCenter.X, coordinatedSize.y * normalizedCenter.Y };
 				winrt::ElementCompositionPreview::SetIsTranslationEnabled(element, true);
 				auto visual = winrt::ElementCompositionPreview::GetElementVisual(element);
@@ -302,9 +302,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				auto sourceOpacityCopy = std::make_unique<KeyFrameAnimationFactory<float>>(*static_cast<KeyFrameAnimationFactory<float>*>(sourceOpacityFactory.get()));
 
 				controller.AddAnimationGroupFor(element,
-					std::move(sourceTranslationCopy),
-					std::move(sourceScaleCopy),
-					std::move(sourceOpacityCopy));
+												std::move(sourceTranslationCopy),
+												std::move(sourceScaleCopy),
+												std::move(sourceOpacityCopy));
 
 				auto initialLocation = element.TransformToVisual(sourceRoot).TransformPoint({});
 				auto clipResult = GetTargetClip(
@@ -332,8 +332,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			{
 				auto frameworkElement = element.try_as<winrt::FrameworkElement>();
 				auto coordinatedSize = frameworkElement
-					? winrt::float2{ static_cast<float>(frameworkElement.ActualWidth()), static_cast<float>(frameworkElement.ActualHeight()) }
-				: element.ActualSize();
+										   ? winrt::float2{ static_cast<float>(frameworkElement.ActualWidth()), static_cast<float>(frameworkElement.ActualHeight()) }
+										   : element.ActualSize();
 				auto coordinatedCenterPoint = winrt::float2{ coordinatedSize.x * normalizedCenter.X, coordinatedSize.y * normalizedCenter.Y };
 				winrt::ElementCompositionPreview::SetIsTranslationEnabled(element, true);
 				auto visual = winrt::ElementCompositionPreview::GetElementVisual(element);
@@ -344,9 +344,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				auto targetOpacityCopy = std::make_unique<KeyFrameAnimationFactory<float>>(*static_cast<KeyFrameAnimationFactory<float>*>(targetOpacityFactory.get()));
 
 				controller.AddAnimationGroupFor(element,
-					std::move(targetTranslationCopy),
-					std::move(targetScaleCopy),
-					std::move(targetOpacityCopy));
+												std::move(targetTranslationCopy),
+												std::move(targetScaleCopy),
+												std::move(targetOpacityCopy));
 
 				auto initialLocation = element.TransformToVisual(targetRoot).TransformPoint({});
 				auto clipResult = GetTargetClip(
@@ -383,6 +383,16 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				}
 			}
 		}
+
+		controller.AddAnimationGroupFor(source,
+										std::move(sourceTranslationFactory),
+										std::move(sourceScaleFactory),
+										std::move(sourceOpacityFactory));
+
+		controller.AddAnimationGroupFor(target,
+										std::move(targetTranslationFactory),
+										std::move(targetScaleFactory),
+										std::move(targetOpacityFactory));
 	}
 
 	winrt::IAsyncAction TransitionHelper::AnimateIndependentElements(
@@ -426,11 +436,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				if (std::abs(t.X) > AlmostZero || std::abs(t.Y) > AlmostZero)
 				{
 					controller.AddAnimationFor(item, std::make_unique<KeyFrameAnimationFactory<winrt::float2>>(
-						Translation(translationTo, ef, startTime.has_value() ? std::optional<winrt::float2>{} : translationFrom, useDelay, duration)));
+														 Translation(translationTo, ef, startTime.has_value() ? std::optional<winrt::float2>{} : translationFrom, useDelay, duration)));
 				}
 
 				controller.AddAnimationFor(item, std::make_unique<KeyFrameAnimationFactory<float>>(
-					Opacity(opacityTo, ef, startTime.has_value() ? std::optional<float>{} : opacityFrom, useDelay, duration)));
+													 Opacity(opacityTo, ef, startTime.has_value() ? std::optional<float>{} : opacityFrom, useDelay, duration)));
 			}
 
 			if (isShow)
@@ -455,8 +465,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		auto translation = winrt::float2{ point.X, point.Y } - sourceCenterPoint + targetCenterPoint;
 		auto easingFactory = GetEasingFunctionFactory(easingType, easingMode);
 
-		return
-		{
+		return {
 			std::make_unique<KeyFrameAnimationFactory<winrt::float2>>(Translation(translation, easingFactory, winrt::float2::zero(), std::nullopt, duration)),
 			std::make_unique<KeyFrameAnimationFactory<winrt::float2>>(Translation(winrt::float2::zero(), easingFactory, -translation, std::nullopt, duration)),
 			translation
@@ -524,8 +533,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		winrt::EasingMode easingMode) const
 	{
 		auto easingFactory = GetEasingFunctionFactory(easingType, easingMode);
-		return
-		{
+		return {
 			std::make_unique<KeyFrameAnimationFactory<winrt::float2>>(Scale(targetScale, easingFactory, winrt::float2::one(), std::nullopt, duration)),
 			std::make_unique<KeyFrameAnimationFactory<winrt::float2>>(Scale(winrt::float2::one(), easingFactory, GetInverseScale(targetScale), std::nullopt, duration))
 		};
@@ -556,8 +564,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		reversedTargetKeyFrames[GetOpacityTransitionStartKey(reversedKey)] = { 0.f, std::nullopt };
 		reversedTargetKeyFrames[GetOpacityTransitionEndKey(reversedKey)] = { 1.f, GetEasingFunctionFactory(winrt::XamlToolkit::WinUI::Animations::EasingType::Cubic, winrt::EasingMode::EaseOut, true) };
 
-		return
-		{
+		return {
 			std::make_unique<KeyFrameAnimationFactory<float>>(Opacity(0.f, std::nullopt, 1.f, std::nullopt, duration, sourceKeyFrames, reversedSourceKeyFrames)),
 			std::make_unique<KeyFrameAnimationFactory<float>>(Opacity(1.f, std::nullopt, 0.f, std::nullopt, duration, targetKeyFrames, reversedTargetKeyFrames))
 		};
@@ -581,8 +588,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			-targetCenterPoint, targetActualSize, targetCenterPoint, GetInverseScale(sourceTargetScale), winrt::float2::zero(),
 			winrt::Rect{ -sourceCenterPoint.x, -sourceCenterPoint.y, sourceActualSize.x, sourceActualSize.y });
 
-		return
-		{
+		return {
 			sourceToClip.has_value() ? std::optional{ Clip(sourceToClip.value(), easingFactory, std::nullopt, std::nullopt, duration) } : std::nullopt,
 			targetFromClip.has_value() ? std::optional{ Clip(winrt::float4{}, easingFactory, targetFromClip.value(), std::nullopt, duration) } : std::nullopt
 		};

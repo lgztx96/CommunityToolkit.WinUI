@@ -14,15 +14,15 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Media;
-	using namespace Microsoft::UI::Xaml::Shapes;
-	using namespace Windows::Foundation::Numerics;
-	using namespace XamlToolkit::WinUI::Helpers;
-	using namespace Microsoft::UI::Xaml::Automation;
-	using namespace Microsoft::UI::Xaml::Automation::Peers;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Microsoft::UI::Xaml::Shapes;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::XamlToolkit::WinUI::Helpers;
+	using namespace ::winrt::Microsoft::UI::Xaml::Automation;
+	using namespace ::winrt::Microsoft::UI::Xaml::Automation::Peers;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -48,7 +48,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		// TODO: We should just use a WeakEventListener for ThemeChanged here, but ours currently doesn't support it.
 		// See proposal for general helper here: https://github.com/XamlToolkit/dotnet/issues/404
 		ThemeListener.ThemeChanged(_themeChangedToken);
-		
+
 		PointerReleased(_pointerReleasedToken);
 		IsEnabledChanged(_isEnabledChangedToken);
 		Unloaded(_unloadedToken);
@@ -73,7 +73,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		_pointerReleasedToken = PointerReleased({ this, &RadialGauge::RadialGauge_PointerReleased });
 		_themeChangedToken = ThemeListener.ThemeChanged({ get_weak(), &RadialGauge::ThemeListener_ThemeChanged });
-		_isEnabledChangedToken= IsEnabledChanged({ this, &RadialGauge::RadialGauge_IsEnabledChanged });
+		_isEnabledChangedToken = IsEnabledChanged({ this, &RadialGauge::RadialGauge_IsEnabledChanged });
 		_unloadedToken = Unloaded({ this, &RadialGauge::RadialGauge_Unloaded });
 
 		// Apply color scheme.
@@ -118,7 +118,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		if (winrt::AutomationPeer::ListenerExists(winrt::AutomationEvents::LiveRegionChanged))
 		{
 			if (auto peer = winrt::FrameworkElementAutomationPeer::FromElement(*this)
-				.try_as<winrt::XamlToolkit::WinUI::Controls::RadialGaugeAutomationPeer>())
+								.try_as<winrt::XamlToolkit::WinUI::Controls::RadialGaugeAutomationPeer>())
 			{
 				peer.RaiseValueChangedEvent(oldValue, newValue);
 			}
@@ -128,42 +128,50 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void RadialGauge::OnValueChanged(winrt::DependencyObject const& d)
 	{
 		auto control = d.try_as<class_type>();
-		auto radialGauge = winrt::get_self<RadialGauge>(control)->get_strong();
+		auto radialGauge = winrt::get_self<RadialGauge>(control);
 
-		if (!std::isnan(radialGauge->Value()))
+		auto value = radialGauge->Value();
+		if (!std::isnan(value))
 		{
-			if (radialGauge->StepSize() != 0)
+			const auto stepSize = radialGauge->StepSize();
+			if (stepSize != 0)
 			{
-				radialGauge->Value(radialGauge->RoundToMultiple(radialGauge->Value(), radialGauge->StepSize()));
+				value = radialGauge->RoundToMultiple(value, stepSize);
+				radialGauge->Value(value);
 			}
 
-			auto middleOfScale = 100 - radialGauge->ScalePadding() - (radialGauge->ScaleWidth() / 2);
+			const auto scalePadding = radialGauge->ScalePadding();
+			const auto scaleWidth = radialGauge->ScaleWidth();
+			auto middleOfScale = 100 - scalePadding - (scaleWidth / 2);
 			if (middleOfScale >= 0)
 			{
 				auto valueText = radialGauge->GetTemplateChild(ValueTextPartName).try_as<winrt::TextBlock>();
-				radialGauge->ValueAngle(radialGauge->ValueToAngle(radialGauge->Value()));
+				const auto valueAngle = radialGauge->ValueToAngle(value);
+				radialGauge->ValueAngle(valueAngle);
 
 				// Needle
 				if (radialGauge->_needle)
 				{
-					radialGauge->_needle.RotationAngleInDegrees(static_cast<float>(radialGauge->ValueAngle()));
+					radialGauge->_needle.RotationAngleInDegrees(static_cast<float>(valueAngle));
 				}
 
 				// Trail
 				auto trail = radialGauge->GetTemplateChild(TrailPartName).try_as<winrt::Path>();
 				if (trail)
 				{
-					if (radialGauge->ValueAngle() > radialGauge->NormalizedMinAngle())
+					const auto normalizedMinAngle = radialGauge->NormalizedMinAngle();
+					if (valueAngle > normalizedMinAngle)
 					{
 						trail.Visibility(winrt::Visibility::Visible);
 
-						if (radialGauge->ValueAngle() - radialGauge->NormalizedMinAngle() == 360)
+						if (valueAngle - normalizedMinAngle == 360)
 						{
 							// Draw full circle.
 							winrt::EllipseGeometry eg;
 							eg.Center(Point(100, 100));
-							eg.RadiusX(100 - radialGauge->ScalePadding() - (radialGauge->ScaleWidth() / 2));
-							eg.RadiusY(eg.RadiusX());
+							const auto radius = 100 - scalePadding - (scaleWidth / 2);
+							eg.RadiusX(radius);
+							eg.RadiusY(radius);
 							trail.Data(eg);
 						}
 						else
@@ -172,13 +180,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 							winrt::PathGeometry pg;
 							winrt::PathFigure pf;
 							pf.IsClosed(false);
-							pf.StartPoint(radialGauge->ScalePoint(radialGauge->NormalizedMinAngle(), middleOfScale));
+							pf.StartPoint(radialGauge->ScalePoint(normalizedMinAngle, middleOfScale));
 
 							winrt::ArcSegment seg;
 							seg.SweepDirection(winrt::SweepDirection::Clockwise);
-							seg.IsLargeArc(radialGauge->ValueAngle() > (180 + radialGauge->NormalizedMinAngle()));
+							seg.IsLargeArc(valueAngle > (180 + normalizedMinAngle));
 							seg.Size(winrt::Size(static_cast<float>(middleOfScale), static_cast<float>(middleOfScale)));
-							seg.Point(radialGauge->ScalePoint(std::min<double>(radialGauge->ValueAngle(), radialGauge->NormalizedMaxAngle()), middleOfScale));  // On overflow, stop trail at MaxAngle.
+							seg.Point(radialGauge->ScalePoint(std::min<double>(valueAngle, radialGauge->NormalizedMaxAngle()), middleOfScale)); // On overflow, stop trail at MaxAngle.
 
 							pf.Segments().Append(seg);
 							pg.Figures().Append(pf);
@@ -194,12 +202,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				// Value Text
 				if (valueText)
 				{
-					double value = radialGauge->Value();
 					auto args = std::make_wformat_args(value);
 					auto text = std::vformat(std::wstring_view(radialGauge->ValueStringFormat()), args);
 					valueText.Text(text);
 				}
-				winrt::ToolTipService::SetToolTip(control, winrt::box_value(radialGauge->Value()));
+				winrt::ToolTipService::SetToolTip(control, winrt::box_value(value));
 			}
 		}
 	}
@@ -212,7 +219,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void RadialGauge::OnInteractivityChanged(winrt::DependencyObject const& d)
 	{
 		auto control = d.try_as<class_type>();
-		auto radialGauge = winrt::get_self<RadialGauge>(control)->get_strong();
+		auto radialGauge = winrt::get_self<RadialGauge>(control);
 
 		if (radialGauge->IsInteractive())
 		{
@@ -231,20 +238,26 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void RadialGauge::OnScaleChanged(winrt::DependencyObject const& d)
 	{
 		auto control = d.try_as<class_type>();
-		auto radialGauge = winrt::get_self<RadialGauge>(control)->get_strong();
+		auto radialGauge = winrt::get_self<RadialGauge>(control);
 
 		radialGauge->UpdateNormalizedAngles();
 
 		if (auto scale = radialGauge->GetTemplateChild(ScalePartName).try_as<winrt::Path>())
 		{
-			if (radialGauge->NormalizedMaxAngle() - radialGauge->NormalizedMinAngle() == 360)
+			const auto normalizedMinAngle = radialGauge->NormalizedMinAngle();
+			const auto normalizedMaxAngle = radialGauge->NormalizedMaxAngle();
+			const auto scalePadding = radialGauge->ScalePadding();
+			const auto scaleWidth = radialGauge->ScaleWidth();
+
+			if (normalizedMaxAngle - normalizedMinAngle == 360)
 			{
 				// Draw full circle.
 				winrt::EllipseGeometry eg;
 				eg.Center(Point(100, 100));
-				eg.RadiusX(100 - radialGauge->ScalePadding() - (radialGauge->ScaleWidth() / 2));
+				const auto radius = 100 - scalePadding - (scaleWidth / 2);
+				eg.RadiusX(radius);
 
-				eg.RadiusY(eg.RadiusX());
+				eg.RadiusY(radius);
 				scale.Data(eg);
 			}
 			else
@@ -254,14 +267,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				winrt::PathFigure pf;
 				pf.IsClosed(false);
 
-				auto middleOfScale = 100 - radialGauge->ScalePadding() - (radialGauge->ScaleWidth() / 2);
-				pf.StartPoint(radialGauge->ScalePoint(radialGauge->NormalizedMinAngle(), middleOfScale));
+				auto middleOfScale = 100 - scalePadding - (scaleWidth / 2);
+				pf.StartPoint(radialGauge->ScalePoint(normalizedMinAngle, middleOfScale));
 				winrt::ArcSegment seg;
 
 				seg.SweepDirection(winrt::SweepDirection::Clockwise);
-				seg.IsLargeArc(radialGauge->NormalizedMaxAngle() > (radialGauge->NormalizedMinAngle() + 180));
+				seg.IsLargeArc(normalizedMaxAngle > (normalizedMinAngle + 180));
 				seg.Size(winrt::Size(static_cast<float>(middleOfScale), static_cast<float>(middleOfScale)));
-				seg.Point(radialGauge->ScalePoint(radialGauge->NormalizedMaxAngle(), middleOfScale));
+				seg.Point(radialGauge->ScalePoint(normalizedMaxAngle, middleOfScale));
 
 				pf.Segments().Append(seg);
 				pg.Figures().Append(pf);
@@ -278,7 +291,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void RadialGauge::OnFaceChanged(winrt::DependencyObject const& d)
 	{
 		auto control = d.try_as<class_type>();
-		auto radialGauge = winrt::get_self<RadialGauge>(control)->get_strong();
+		auto radialGauge = winrt::get_self<RadialGauge>(control);
 
 		auto container = radialGauge->GetTemplateChild(ContainerPartName).try_as<winrt::Grid>();
 
@@ -295,72 +308,96 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		radialGauge->_root = root;
 		//
 
-		radialGauge->_root.Children().RemoveAll();
-		radialGauge->_compositor = radialGauge->_root.Compositor();
+		const auto rootChildren = radialGauge->_root.Children();
+		rootChildren.RemoveAll();
+		radialGauge->_compositor = compositor;
 
-		if (radialGauge->TickSpacing() > 0)
+		const auto gaugeHeight = static_cast<float>(radialGauge->Height());
+		const auto gaugeWidth = static_cast<float>(radialGauge->Width());
+		const auto tickSpacing = radialGauge->TickSpacing();
+
+		if (tickSpacing > 0)
 		{
+			const auto minimum = radialGauge->Minimum();
+			const auto maximum = radialGauge->Maximum();
+			const auto tickBrush = radialGauge->TickBrush();
+
 			// Ticks.
+			const auto tickWidth = static_cast<float>(radialGauge->TickWidth());
+			const auto tickLength = static_cast<float>(radialGauge->TickLength());
+			const auto tickCornerRadius = static_cast<float>(radialGauge->TickCornerRadius());
+			const auto tickPadding = static_cast<float>(radialGauge->TickPadding());
+
 			auto tick = radialGauge->_compositor.CreateShapeVisual();
-			tick.Size(winrt::float2((float)(radialGauge->Height()), (float)(radialGauge->Width())));
+			tick.Size(winrt::float2(gaugeHeight, gaugeWidth));
 			tick.BorderMode(winrt::CompositionBorderMode::Soft);
-			tick.Opacity((float)radialGauge->TickBrush().Opacity());
+			tick.Opacity((float)tickBrush.Opacity());
 
 			auto roundedTickRectangle = radialGauge->_compositor.CreateRoundedRectangleGeometry();
-			roundedTickRectangle.Size(winrt::float2((float)radialGauge->TickWidth(), (float)radialGauge->TickLength()));
-			roundedTickRectangle.CornerRadius(winrt::float2((float)radialGauge->TickCornerRadius(), (float)radialGauge->TickCornerRadius()));
+			roundedTickRectangle.Size(winrt::float2(tickWidth, tickLength));
+			roundedTickRectangle.CornerRadius(winrt::float2(tickCornerRadius, tickCornerRadius));
 
-			for (double i = radialGauge->Minimum(); i <= radialGauge->Maximum(); i += radialGauge->TickSpacing())
+			for (double i = minimum; i <= maximum; i += tickSpacing)
 			{
 				auto tickSpriteShape = radialGauge->_compositor.CreateSpriteShape(roundedTickRectangle);
-				tickSpriteShape.FillBrush(radialGauge->_compositor.CreateColorBrush(radialGauge->TickBrush().Color()));
-				tickSpriteShape.Offset(winrt::float2(100 - ((float)radialGauge->TickWidth() / 2), (float)radialGauge->TickPadding()));
-				tickSpriteShape.CenterPoint(winrt::float2((float)radialGauge->TickWidth() / 2, 100 - (float)radialGauge->TickPadding()));
+				tickSpriteShape.FillBrush(radialGauge->_compositor.CreateColorBrush(tickBrush.Color()));
+				tickSpriteShape.Offset(winrt::float2(100 - (tickWidth / 2), tickPadding));
+				tickSpriteShape.CenterPoint(winrt::float2(tickWidth / 2, 100 - tickPadding));
 				tickSpriteShape.RotationAngleInDegrees((float)radialGauge->ValueToAngle(i));
 				tick.Shapes().Append(tickSpriteShape);
 			}
 
-			radialGauge->_root.Children().InsertAtTop(tick);
+			rootChildren.InsertAtTop(tick);
 
 			// Scale Ticks.
+			const auto scaleTickBrush = radialGauge->ScaleTickBrush();
+			const auto scaleTickWidth = static_cast<float>(radialGauge->ScaleTickWidth());
+			const auto scaleTickLength = static_cast<float>(radialGauge->ScaleTickLength());
+			const auto scaleTickCornerRadius = static_cast<float>(radialGauge->ScaleTickCornerRadius());
+			const auto scalePadding = static_cast<float>(radialGauge->ScalePadding());
+
 			auto scaleTick = radialGauge->_compositor.CreateShapeVisual();
-			scaleTick.Size(winrt::float2((float)(radialGauge->Height()), (float)(radialGauge->Width())));
+			scaleTick.Size(winrt::float2(gaugeHeight, gaugeWidth));
 			scaleTick.BorderMode(winrt::CompositionBorderMode::Soft);
-			scaleTick.Opacity((float)radialGauge->ScaleTickBrush().Opacity());
+			scaleTick.Opacity(static_cast<float>(scaleTickBrush.Opacity()));
 
 			auto roundedScaleTickRectangle = radialGauge->_compositor.CreateRoundedRectangleGeometry();
-			roundedScaleTickRectangle.Size(winrt::float2((float)radialGauge->ScaleTickWidth(), (float)radialGauge->ScaleTickLength()));
-			roundedScaleTickRectangle.CornerRadius(winrt::float2((float)radialGauge->ScaleTickCornerRadius(), (float)radialGauge->ScaleTickCornerRadius()));
+			roundedScaleTickRectangle.Size(winrt::float2(scaleTickWidth, scaleTickLength));
+			roundedScaleTickRectangle.CornerRadius(winrt::float2(scaleTickCornerRadius, scaleTickCornerRadius));
 
-			for (double i = radialGauge->Minimum(); i <= radialGauge->Maximum(); i += radialGauge->TickSpacing())
+			for (double i = minimum; i <= maximum; i += tickSpacing)
 			{
 				auto scaleTickSpriteShape = radialGauge->_compositor.CreateSpriteShape(roundedScaleTickRectangle);
-				scaleTickSpriteShape.FillBrush(radialGauge->_compositor.CreateColorBrush(radialGauge->ScaleTickBrush().Color()));
-				scaleTickSpriteShape.Offset(winrt::float2(100 - ((float)radialGauge->ScaleTickWidth() / 2), (float)radialGauge->ScalePadding()));
-				scaleTickSpriteShape.CenterPoint(winrt::float2((float)radialGauge->ScaleTickWidth() / 2, 100 - (float)radialGauge->ScalePadding()));
-				scaleTickSpriteShape.RotationAngleInDegrees((float)radialGauge->ValueToAngle(i));
+				scaleTickSpriteShape.FillBrush(radialGauge->_compositor.CreateColorBrush(scaleTickBrush.Color()));
+				scaleTickSpriteShape.Offset(winrt::float2(100 - (scaleTickWidth / 2), scalePadding));
+				scaleTickSpriteShape.CenterPoint(winrt::float2(scaleTickWidth / 2, 100 - scalePadding));
+				scaleTickSpriteShape.RotationAngleInDegrees(static_cast<float>(radialGauge->ValueToAngle(i)));
 				scaleTick.Shapes().Append(scaleTickSpriteShape);
 			}
-			radialGauge->_root.Children().InsertAtTop(scaleTick);
+			rootChildren.InsertAtTop(scaleTick);
 		}
 
 		// Needle.
+		const auto needleBrush = radialGauge->NeedleBrush();
+		const auto needleWidth = static_cast<float>(radialGauge->NeedleWidth());
+		const auto needleLength = static_cast<float>(radialGauge->NeedleLength());
+
 		auto shapeVisual = radialGauge->_compositor.CreateShapeVisual();
-		shapeVisual.Size(winrt::float2((float)radialGauge->Height(), (float)radialGauge->Width()));
+		shapeVisual.Size(winrt::float2(gaugeHeight, gaugeWidth));
 		shapeVisual.BorderMode(winrt::CompositionBorderMode::Soft);
-		shapeVisual.Opacity((float)radialGauge->NeedleBrush().Opacity());
+		shapeVisual.Opacity(static_cast<float>(needleBrush.Opacity()));
 		auto roundedNeedleRectangle = radialGauge->_compositor.CreateRoundedRectangleGeometry();
-		roundedNeedleRectangle.Size(winrt::float2((float)radialGauge->NeedleWidth(), (float)radialGauge->NeedleLength()));
-		roundedNeedleRectangle.CornerRadius(winrt::float2((float)radialGauge->NeedleWidth() / 2, (float)radialGauge->NeedleWidth() / 2));
+		roundedNeedleRectangle.Size(winrt::float2(needleWidth, needleLength));
+		roundedNeedleRectangle.CornerRadius(winrt::float2(needleWidth / 2, needleWidth / 2));
 		radialGauge->_needle = radialGauge->_compositor.CreateSpriteShape(roundedNeedleRectangle);
-		radialGauge->_needle.FillBrush(radialGauge->_compositor.CreateColorBrush(radialGauge->NeedleBrush().Color()));
-		radialGauge->_needle.CenterPoint(winrt::float2((float)radialGauge->NeedleWidth() / 2, (float)radialGauge->NeedleLength()));
-		radialGauge->_needle.Offset(winrt::float2(100 - ((float)radialGauge->NeedleWidth() / 2), 100 - (float)radialGauge->NeedleLength()));
-		radialGauge->_needle.StrokeThickness((float)radialGauge->NeedleBorderThickness());
+		radialGauge->_needle.FillBrush(radialGauge->_compositor.CreateColorBrush(needleBrush.Color()));
+		radialGauge->_needle.CenterPoint(winrt::float2(needleWidth / 2, needleLength));
+		radialGauge->_needle.Offset(winrt::float2(100 - (needleWidth / 2), 100 - needleLength));
+		radialGauge->_needle.StrokeThickness(static_cast<float>(radialGauge->NeedleBorderThickness()));
 		radialGauge->_needle.StrokeBrush(radialGauge->_compositor.CreateColorBrush(radialGauge->NeedleBorderBrush().Color()));
 		shapeVisual.Shapes().Append(radialGauge->_needle);
 
-		radialGauge->_root.Children().InsertAtTop(shapeVisual);
+		rootChildren.InsertAtTop(shapeVisual);
 
 		OnValueChanged(control);
 	}
@@ -402,7 +439,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void RadialGauge::OnUnitChanged(winrt::DependencyObject const& d)
 	{
 		auto control = d.try_as<class_type>();
-		auto radialGauge = winrt::get_self<RadialGauge>(control)->get_strong();
+		auto radialGauge = winrt::get_self<RadialGauge>(control);
 
 		if (auto unitTextBlock = radialGauge->GetTemplateChild(UnitTextPartName).try_as<winrt::TextBlock>())
 		{

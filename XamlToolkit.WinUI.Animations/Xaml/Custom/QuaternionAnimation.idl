@@ -11,6 +11,7 @@ namespace XamlToolkit.WinUI.Animations
     [contentproperty("KeyFrames")]
     runtimeclass QuaternionAnimation : Animation
     {
+        /// <summary>Initializes a new instance of the QuaternionAnimation class.</summary>
         QuaternionAnimation();
 
         /// <summary>
@@ -24,6 +25,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         String To;
 
+		/// <summary>Identifies the To dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
 
@@ -32,6 +34,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         String From;
 
+		/// <summary>Identifies the From dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty FromProperty{ get; };
 
@@ -50,6 +53,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Windows.Foundation.Collections.IVector<QuaternionKeyFrame> KeyFrames;
 
+		/// <summary>Identifies the KeyFrames dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty KeyFramesProperty{ get; };
     }

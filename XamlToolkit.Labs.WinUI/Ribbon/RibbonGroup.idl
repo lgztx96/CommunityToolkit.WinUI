@@ -1,19 +1,36 @@
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A basic group displayed in a <see cref="Ribbon"/> control.
+    /// It adds a <see cref="Label"/> to the wrapped <see cref="Content"/>.
+    /// </summary>
     [webhosthidden]
     [contentproperty("Content")]
     unsealed runtimeclass RibbonGroup : Microsoft.UI.Xaml.Controls.Control
     {
+        /// <summary>Initializes a new instance of the RibbonGroup class.</summary>
         RibbonGroup();
 
+        /// <summary>
+        /// The DP to store the <see cref="Content"/> property value.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ContentProperty{ get; };
 
+        /// <summary>
+        /// The content of the group.
+        /// </summary>
         Microsoft.UI.Xaml.UIElement Content;
 
+	    /// <summary>
+	    /// The DP to store the <see cref="Label"/> property value.
+	    /// </summary>
 	    [noexcept]
 	    static Microsoft.UI.Xaml.DependencyProperty LabelProperty{ get; };
 
+        /// <summary>
+        /// The label of the group.
+        /// </summary>
         String Label;
     }
 }

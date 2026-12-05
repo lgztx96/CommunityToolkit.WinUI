@@ -1,5 +1,8 @@
 ﻿namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Thumb position enumeration.
+    /// </summary>
     enum ThumbPosition
     {
         Top,
@@ -12,17 +15,39 @@
         LowerRight
     };
 
+    /// <summary>
+    /// The <see cref="ImageCropperThumb"/> control is used for <see cref="ImageCropper"/>.
+    /// </summary>
     [webhosthidden]
     runtimeclass ImageCropperThumb : Microsoft.UI.Xaml.Controls.Control
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ImageCropperThumb"/> class.
+        /// </summary>
         ImageCropperThumb();
+
+        /// <summary>
+        /// Gets or sets the X coordinate of the ImageCropperThumb.
+        /// </summary>
         Double X;
+
+        /// <summary>
+        /// Gets or sets the Y coordinate of the ImageCropperThumb.
+        /// </summary>
         Double Y;
+
+        /// <summary>Gets or sets the value of the Position property.</summary>
         ThumbPosition Position;
 
+        /// <summary>
+        /// Identifies the <see cref="X"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty XProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="Y"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty YProperty{ get; };
     }

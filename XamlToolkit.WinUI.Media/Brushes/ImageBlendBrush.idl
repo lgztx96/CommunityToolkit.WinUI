@@ -23,6 +23,9 @@ namespace XamlToolkit.WinUI.Media
         /// </summary>
         Microsoft.UI.Xaml.Media.ImageSource Source;
 
+        /// <summary>
+        /// Identifies the <see cref="Source"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SourceProperty{ get; };
 
@@ -31,6 +34,10 @@ namespace XamlToolkit.WinUI.Media
         /// </summary>
         Microsoft.UI.Xaml.Media.Stretch Stretch;
 
+        /// <summary>
+        /// Identifies the <see cref="Stretch"/> dependency property.
+        /// Requires 16299 or higher for modes other than None.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty StretchProperty{ get; };
 
@@ -39,6 +46,9 @@ namespace XamlToolkit.WinUI.Media
         /// </summary>
         ImageBlendMode Mode;
 
+        /// <summary>
+        /// Identifies the <see cref="Mode"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ModeProperty{ get; };
     };

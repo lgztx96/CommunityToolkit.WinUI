@@ -16,10 +16,10 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -31,6 +31,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	private:
 		event_source event_source;
 		std::optional<winrt::event_token> token;
+
 	public:
 		event_source_registration(const event_source_registration&) = delete;
 		event_source_registration& operator=(const event_source_registration&) = delete;
@@ -38,7 +39,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		event_source_registration& operator=(const event_source_registration&&) = delete;
 
 		event_source_registration(winrt::DependencyObject const& source, winrt::DependencyProperty const& property)
-			: event_source(source, property) { }
+			: event_source(source, property) {}
 
 		void subscribe(winrt::EventHandler<double> const& handler)
 		{
@@ -139,7 +140,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		/// <param name="e">Information about the event.</param>
 		static void ChildChanged(winrt::DependencyObject const& o, winrt::DependencyPropertyChangedEventArgs const& e)
 		{
-			auto self = winrt::get_self<LayoutTransformControl>(o.as<class_type>())->get_strong();
+			auto self = winrt::get_self<LayoutTransformControl>(o.as<class_type>());
 			self->OnChildChanged(e.NewValue().try_as<winrt::FrameworkElement>());
 		}
 		/// <summary>
@@ -149,13 +150,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		/// Corresponds to WPF's Decorator.Child
 		/// property.
 		/// </remarks>
-		winrt::FrameworkElement Child() const 
-		{ 
-			return GetValue(ChildProperty()).try_as<winrt::FrameworkElement>(); 
+		winrt::FrameworkElement Child() const
+		{
+			return GetValue(ChildProperty()).try_as<winrt::FrameworkElement>();
 		}
 
-		void Child(winrt::IInspectable const& value) 
-		{ 
+		void Child(winrt::IInspectable const& value)
+		{
 			SetValue(ChildProperty(), value);
 		}
 
@@ -171,7 +172,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		/// <param name="e">Information about the event.</param>
 		static void TransformChanged(winrt::DependencyObject const& o, winrt::DependencyPropertyChangedEventArgs const& e)
 		{
-			auto self = winrt::get_self<LayoutTransformControl>(o.as<class_type>())->get_strong();
+			auto self = winrt::get_self<LayoutTransformControl>(o.as<class_type>());
 			self->OnTransformChanged(e.OldValue().try_as<winrt::Transform>(), e.NewValue().try_as<winrt::Transform>());
 		}
 		/// <summary>

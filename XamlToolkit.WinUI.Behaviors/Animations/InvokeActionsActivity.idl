@@ -1,14 +1,24 @@
 namespace XamlToolkit.WinUI.Behaviors
 {
+    /// <summary>
+    /// The <see cref="InvokeActionsActivity"/> is an <see cref="Activity"/> which allows bridging to performing any behavior based <see cref="IAction"/> within the schedule.
+    /// </summary>
     [webhosthidden]
     [contentproperty("Actions")]
 	runtimeclass InvokeActionsActivity : XamlToolkit.WinUI.Animations.Activity, XamlToolkit.WinUI.Animations.IActivity
     {
+        /// <summary>Initializes a new instance of the InvokeActionsActivity class.</summary>
         InvokeActionsActivity();
 
+        /// <summary>
+        /// Identifies the <seealso cref="Actions"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ActionsProperty{ get; };
 
+        /// <summary>
+        /// Gets the collection of actions associated with the behavior. This is a dependency property.
+        /// </summary>
         XamlToolkit.WinUI.Interactivity.ActionCollection Actions{ get; };
     }
 }

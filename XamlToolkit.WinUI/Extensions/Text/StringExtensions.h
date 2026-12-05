@@ -8,7 +8,7 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation::Numerics;
+	using namespace ::winrt::Windows::Foundation::Numerics;
 }
 
 namespace winrt::XamlToolkit::WinUI

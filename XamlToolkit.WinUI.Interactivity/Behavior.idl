@@ -2,13 +2,29 @@ import "IBehavior.idl";
 
 namespace XamlToolkit.WinUI.Interactivity
 {
+	/// <summary>
+	/// A base class for behaviors, implementing the basic plumbing of IBehavior
+	/// </summary>
 	[webhosthidden]
 	unsealed runtimeclass Behavior : Microsoft.UI.Xaml.DependencyObject, [default] IBehavior
     {
+        /// <summary>Initializes a new instance of the Behavior class.</summary>
         Behavior();
 
+        /// <summary>
+        /// Called after the behavior is attached to the <see cref="XamlToolkit.WinUI.Interactivity.Behavior.AssociatedObject"/>.
+        /// </summary>
+        /// <remarks>
+        /// Override this to hook up functionality to the <see cref="XamlToolkit.WinUI.Interactivity.Behavior.AssociatedObject"/>
+        /// </remarks>
         overridable void OnAttached();
 
+        /// <summary>
+        /// Called when the behavior is being detached from its <see cref="XamlToolkit.WinUI.Interactivity.Behavior.AssociatedObject"/>.
+        /// </summary>
+        /// <remarks>
+        /// Override this to unhook functionality from the <see cref="XamlToolkit.WinUI.Interactivity.Behavior.AssociatedObject"/>
+        /// </remarks>
         overridable void OnDetaching();
     }
 }

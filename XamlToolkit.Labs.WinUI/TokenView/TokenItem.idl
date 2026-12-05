@@ -5,18 +5,35 @@ namespace XamlToolkit.Labs.WinUI
     [webhosthidden]
     unsealed runtimeclass TokenItem : Microsoft.UI.Xaml.Controls.ListViewItem
     {
+        /// <summary>Initializes a new instance of the TokenItem class.</summary>
         TokenItem();
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the tab can be closed by the user with the close button.
+        /// </summary>
         Boolean IsRemoveable;
 
+        /// <summary>
+        /// Identifies the <see cref="IsRemoveable"/> dependency property.
+        /// </summary>
+        /// <returns>The identifier for the <see cref="IsRemoveable"/> dependency property.</returns>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsRemoveableProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the icon.
+        /// </summary>
         Microsoft.UI.Xaml.Controls.IconElement Icon;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="Icon"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IconProperty{ get; };
 
+        /// <summary>
+        /// Fired when the Tab's close button is clicked.
+        /// </summary>
         event Windows.Foundation.EventHandler<TokenItemRemovingEventArgs> Removing;
 
         overridable void OnIconPropertyChanged(Microsoft.UI.Xaml.Controls.IconElement oldValue, Microsoft.UI.Xaml.Controls.IconElement newValue);

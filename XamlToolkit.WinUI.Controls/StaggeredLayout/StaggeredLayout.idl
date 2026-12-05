@@ -1,30 +1,75 @@
 ﻿namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Defines constants that specify how items are sized to fill the available space in a <see cref="StaggeredLayout"/>.
+    /// </summary>
     enum StaggeredLayoutItemsStretch
     {
+        /// <summary>
+        /// The items' width is determined by the <see cref="StaggeredLayout.DesiredColumnWidth"/>.
+        /// </summary>
         None,
+
+        /// <summary>
+        /// The items' width is determined by the parent's width. The minimum width is determined by the <see cref="StaggeredLayout.DesiredColumnWidth"/>.
+        /// </summary>
         Fill
     };
 
+    /// <summary>
+    /// Arranges child elements into a staggered grid pattern where items are added to the column that has used least amount of space.
+    /// </summary>
     [webhosthidden]
     runtimeclass StaggeredLayout : Microsoft.UI.Xaml.Controls.VirtualizingLayout
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StaggeredLayout"/> class.
+        /// </summary>
         StaggeredLayout();
 
+        /// <summary>
+        /// Gets or sets the desired width for each column.
+        /// </summary>
         StaggeredLayoutItemsStretch ItemsStretch;
+
+        /// <summary>
+        /// Gets or sets the desired width for each column.
+        /// </summary>
         Double DesiredColumnWidth;
+
+        /// <summary>
+        /// Gets or sets the spacing between columns of items.
+        /// </summary>
         Double ColumnSpacing;
+
+        /// <summary>
+        /// Gets or sets the spacing between rows of items.
+        /// </summary>
         Double RowSpacing;
 
+        /// <summary>
+        /// Identifies the <see cref="DesiredColumnWidth"/> dependency property.
+        /// </summary>
+        /// <returns>The identifier for the <see cref="DesiredColumnWidth"/> dependency property.</returns>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty DesiredColumnWidthProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="ColumnSpacing"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ColumnSpacingProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="RowSpacing"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty RowSpacingProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="ItemsStretch"/> dependency property.
+        /// </summary>
+        /// <returns>The identifier for the <see cref="DesiredColumnWidth"/> dependency property.</returns>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ItemsStretchProperty{ get; };
     }

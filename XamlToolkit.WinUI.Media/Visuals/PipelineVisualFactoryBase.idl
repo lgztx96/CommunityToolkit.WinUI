@@ -18,6 +18,10 @@ namespace XamlToolkit.WinUI.Media
         /// </summary>
         PipelineVisualFactoryBase();
 
+        /// <summary>
+        /// A method that builds and returns the <see cref="PipelineBuilder"/> pipeline to use in the current instance.
+        /// </summary>
+        /// <returns>A <see cref="PipelineBuilder"/> instance to create the <see cref="Visual"/> to display.</returns>
         overridable XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder OnPipelineRequested();
     };
 }

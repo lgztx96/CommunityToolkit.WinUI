@@ -1,0 +1,1631 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <assembly>
+        <name>XamlToolkit.WinUI.Animations.Interop</name>
+    </assembly>
+    <members>
+        <member name="T:XamlToolkit.WinUI.Animations.Connected">
+            <summary>
+            A helper class that allows Connected Animations to be enabled through XAML.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Connected.GetKey(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Get the connected animation key associated with the <see cref="DependencyObject"/>
+            </summary>
+            <param name="obj">The <see cref="DependencyObject"/></param>
+            <returns>the connected animation key</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Connected.SetKey(Microsoft.UI.Xaml.DependencyObject,System.String)">
+            <summary>
+            Sets the connected animation key associated with the <see cref="DependencyObject"/>
+            </summary>
+            <param name="obj">The <see cref="DependencyObject"/></param>
+            <param name="value">The key to set</param>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Connected.KeyProperty">
+            <summary>
+            Identifies the Connected.Key XAML attached property
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Connected.GetAnchorElement(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Gets the <see cref="UIElement"/> that is the anchor for the coordinated connected animation
+            </summary>
+            <param name="obj">The <see cref="UIElement"/></param>
+            <returns>The anchor <see cref="UIElement"/></returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Connected.SetAnchorElement(Microsoft.UI.Xaml.DependencyObject,Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Sets the <see cref="UIElement"/> that is the anchor for the coordinated connected animation
+            </summary>
+            <param name="obj">The <see cref="UIElement"/> that will follow the anchor element</param>
+            <param name="value">The <see cref="UIElement"/> that should be followed</param>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Connected.AnchorElementProperty">
+            <summary>
+            Identifies the Connected.AnchorElement XAML attached property
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Connected.GetListItemKey(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Gets the connected animation key associated with the ListViewBase item being animated
+            </summary>
+            <param name="obj">The <see cref="ListViewBase"/></param>
+            <returns>The connected animation key</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Connected.SetListItemKey(Microsoft.UI.Xaml.DependencyObject,System.String)">
+            <summary>
+            Sets the connected animation key for the <see cref="ListViewBase"/> item being animated
+            </summary>
+            <param name="obj">The <see cref="ListViewBase"/></param>
+            <param name="value">The connected animation key</param>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Connected.ListItemKeyProperty">
+            <summary>
+            Identifies the Connected.ListItemKey XAML attached property
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Connected.GetListItemElementName(Microsoft.UI.Xaml.DependencyObject)">
+            <summary>
+            Gets the name of the element in the <see cref="DataTemplate"/> that is animated
+            </summary>
+            <param name="obj">The <see cref="ListViewBase"/></param>
+            <returns>The name of the element being animated</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Connected.SetListItemElementName(Microsoft.UI.Xaml.DependencyObject,System.String)">
+            <summary>
+            Sets the name of the element in the <see cref="DataTemplate"/> that is animated
+            </summary>
+            <param name="obj">The <see cref="ListViewBase"/></param>
+            <param name="value">The name of the element to animate</param>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Connected.ListItemElementNameProperty">
+            <summary>
+            Identifies the Connected.ListItemElementName XAML attached property
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Connected.RegisterElementForConnectedAnimation(Microsoft.UI.Xaml.Controls.Page,System.String,Microsoft.UI.Xaml.UIElement,System.Collections.Generic.IEnumerable{Microsoft.UI.Xaml.UIElement})">
+            <summary>
+            Registers an <see cref="UIElement"/> with the ConnectedAnimations service to run automatically on page navigation
+            </summary>
+            <param name="page">The parent page of the element</param>
+            <param name="key">The key of the element (same key will need to be used on another page)</param>
+            <param name="element">The element to animate</param>
+            <param name="anchors">Any other elements to animate alongside the element</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Connected.UnregisterElementForConnectedAnimation(Microsoft.UI.Xaml.Controls.Page,System.String)">
+            <summary>
+            Unregisters an <see cref="UIElement"/> from the ConnectedAnimations service
+            </summary>
+            <param name="page">The parent page of the element</param>
+            <param name="key">The key used to register the element</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Connected.AttachAnchorElementForConnectedAnimation(Microsoft.UI.Xaml.Controls.Page,Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Add an anchor element to animate alongside the main element
+            </summary>
+            <param name="page">the parent page of the elements</param>
+            <param name="element">the main element that will be animating</param>
+            <param name="anchor">the element that will animate alongside the main element</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Connected.RemoveAnchoredElementForConnectedAnimation(Microsoft.UI.Xaml.Controls.Page,Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Remove an anchor element from animating alongside the main element
+            </summary>
+            <param name="page">the parent page of the elements</param>
+            <param name="element">the main element that will be animating</param>
+            <param name="anchor">the element that should not animate alongside the main element</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Connected.RegisterListItemForConnectedAnimation(Microsoft.UI.Xaml.Controls.Page,Microsoft.UI.Xaml.Controls.ListViewBase,System.String,System.String)">
+            <summary>
+            Registers an element (part of a DataTemplate in a list control)
+            with the ConnectedAnimations service to run automatically on page navigation
+            </summary>
+            <param name="page">The parent page of the list control</param>
+            <param name="listViewBase">The list control (such as ListView or GridView)</param>
+            <param name="key">The key of the element (same key will need to be used on another page)</param>
+            <param name="elementName">The name of the element in the DataTemplate that should be animated</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Connected.UnregisterListItemForConnectedAnimation(Microsoft.UI.Xaml.Controls.Page,Microsoft.UI.Xaml.Controls.ListViewBase,System.String)">
+            <summary>
+            Unregisters an element (part of a DataTemplate in a list control) from the ConnectedAnimations service
+            </summary>
+            <param name="page">The parent page of the list control</param>
+            <param name="listViewBase">The list control (such as ListView or GridView)</param>
+            <param name="key">The key used to register the element</param>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.Explicit">
+            <summary>
+            Attached properties to support explicitly triggered animations for UIElement instances.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Explicit.GetAnimations(Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Gets the value of the AnimationsProperty property.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Explicit.SetAnimations(Microsoft.UI.Xaml.UIElement,XamlToolkit.WinUI.Animations.AnimationDictionary)">
+            <summary>
+            Sets the value of the AnimationsProperty property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Explicit.AnimationsProperty">
+            <summary>
+            Identifies the AnimationsProperty dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.Implicit">
+            <summary>
+            Attached properties to support implicitly triggered animations for UIElement instances.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Implicit.GetShowAnimations(Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Gets the value of the ShowAnimationsProperty property.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Implicit.SetShowAnimations(Microsoft.UI.Xaml.UIElement,XamlToolkit.WinUI.Animations.ImplicitAnimationSet)">
+            <summary>
+            Sets the value of the ShowAnimationsProperty property.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Implicit.GetHideAnimations(Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Gets the value of the HideAnimationsProperty property.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Implicit.SetHideAnimations(Microsoft.UI.Xaml.UIElement,XamlToolkit.WinUI.Animations.ImplicitAnimationSet)">
+            <summary>
+            Sets the value of the HideAnimationsProperty property.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Implicit.GetAnimations(Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Gets the value of the AnimationsProperty property.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Implicit.SetAnimations(Microsoft.UI.Xaml.UIElement,XamlToolkit.WinUI.Animations.ImplicitAnimationSet)">
+            <summary>
+            Sets the value of the AnimationsProperty property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Implicit.ShowAnimationsProperty">
+            <summary>
+            Identifies the ShowAnimationsProperty dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Implicit.HideAnimationsProperty">
+            <summary>
+            Identifies the HideAnimationsProperty dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Implicit.AnimationsProperty">
+            <summary>
+            Identifies the AnimationsProperty dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.ItemsReorderAnimation">
+            <summary>
+            Provides the ability to assign a reorder animation to a ListViewBase.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.ItemsReorderAnimation.GetDuration(Microsoft.UI.Xaml.Controls.ListViewBase)">
+            <summary>
+            Gets the duration of the reorder animation.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.ItemsReorderAnimation.SetDuration(Microsoft.UI.Xaml.Controls.ListViewBase,System.TimeSpan)">
+            <summary>
+            Sets the duration of the reorder animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ItemsReorderAnimation.DurationProperty">
+            <summary>
+            Identifies the DurationProperty dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.RepeatOptionHelper">
+            <summary>
+            Helper functions for RepeatOption.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.RepeatOptionHelper.Once">
+            <summary>
+            Gets a RepeatOption value representing a single iteration.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.RepeatOptionHelper.Forever">
+            <summary>
+            Gets a RepeatOption value indicating an animation that repeats forever.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.RepeatOptionHelper.Count(System.Int32)">
+            <summary>
+            Creates a RepeatOption value with the specified number of iterations.
+            </summary>
+            <param name="count">
+            Number of iterations. Must be greater than or equal to zero.
+            </param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.RepeatOptionHelper.ToRepeatBehavior(XamlToolkit.WinUI.Animations.RepeatOption)">
+            <summary>
+            Gets a RepeatBehavior value corresponding to the specified RepeatOption value.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.RepeatOptionHelper.ToBehaviorAndCount(XamlToolkit.WinUI.Animations.RepeatOption,Microsoft.UI.Composition.AnimationIterationBehavior@,System.Int32@)">
+            <summary>
+            Gets the AnimationIterationBehavior and count values matching the current RepeatOption value.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.RepeatOptionHelper.CreateFromString(System.String)">
+            <summary>
+            Parses a <see cref="RepeatOption"/> value from a <see cref="string"/>.
+            The allowed values are either non-negative integers, or "Forever".
+            </summary>
+            <param name="text">The input text to parse.</param>
+            <returns>The parsed <see cref="RepeatOption"/> value.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.Animation">
+            <summary>
+            A base model representing an animation that can be used in XAML.
+            Note: ITimeline is implemented as a C++ interface, not a WinRT interface.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Animation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="Animation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Animation.Delay">
+            <summary>
+            Gets or sets the optional initial delay for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Animation.DelayProperty">
+            <summary>
+            Identifies the <seealso cref="Delay"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Animation.Duration">
+            <summary>
+            Gets or sets the animation duration.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Animation.DurationProperty">
+            <summary>
+            Identifies the <seealso cref="Duration"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Animation.EasingType">
+            <summary>
+            Gets or sets the optional easing function type for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Animation.EasingTypeProperty">
+            <summary>
+            Identifies the <seealso cref="EasingType"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Animation.EasingMode">
+            <summary>
+            Gets or sets the optional easing function mode for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Animation.EasingModeProperty">
+            <summary>
+            Identifies the <seealso cref="EasingMode"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Animation.Repeat">
+            <summary>
+            Gets or sets the repeat option for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Animation.RepeatProperty">
+            <summary>
+            Identifies the <seealso cref="Repeat"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Animation.DelayBehavior">
+            <summary>
+            Gets or sets the delay behavior for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Animation.DelayBehaviorProperty">
+            <summary>
+            Identifies the <seealso cref="DelayBehavior"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.KeyFrame">
+            <summary>
+            A base model representing a keyframe that can be used in XAML.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.KeyFrame.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="KeyFrame"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.KeyFrame.Key">
+            <summary>
+            Gets or sets the key time for the current keyframe. This is a normalized
+            value in the [0, 1] range, relative to the total animation duration.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.KeyFrame.KeyProperty">
+            <summary>
+            Identifies the <seealso cref="Key"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.KeyFrame.Expression">
+            <summary>
+            Gets or sets the optional expression for the current keyframe.
+            If this is set, Value will be ignored.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.KeyFrame.ExpressionProperty">
+            <summary>
+            Identifies the <seealso cref="Expression"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.KeyFrame.EasingType">
+            <summary>
+            Gets or sets the optional easing function type for the keyframe.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.KeyFrame.EasingTypeProperty">
+            <summary>
+            Identifies the <seealso cref="EasingType"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.KeyFrame.EasingMode">
+            <summary>
+            Gets or sets the optional easing function mode for the keyframe.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.KeyFrame.EasingModeProperty">
+            <summary>
+            Identifies the <seealso cref="EasingMode"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.Activity">
+            <summary>
+            A base activity that can be added to an AnimationSet.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Activity.#ctor">
+            <summary>Initializes a new instance of the Activity class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Activity.Delay">
+            <summary>
+            Gets or sets the <see cref="TimeSpan"/> to wait before running the activity.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Activity.DelayProperty">
+            <summary>
+            Identifies the <seealso cref="Delay"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.StartAnimationActivity">
+            <summary>
+            An activity that starts a specified animation.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.StartAnimationActivity.#ctor">
+            <summary>Initializes a new instance of the StartAnimationActivity class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.StartAnimationActivity.Animation">
+            <summary>
+            Gets or sets the linked <see cref="AnimationSet"/> instance to start.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.StartAnimationActivity.AnimationProperty">
+            <summary>
+            Identifies the <seealso cref="Animation"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.StartAnimationActivity.TargetObject">
+            <summary>
+            Gets or sets the object to start the specified animation on. If not specified, will use the current object the parent animation is running on.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.StartAnimationActivity.TargetObjectProperty">
+            <summary>
+            Identifies the <seealso cref="TargetObject"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.StopAnimationActivity">
+            <summary>
+            An IActivity which stops the provided AnimationSet when invoked.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.StopAnimationActivity.#ctor">
+            <summary>Initializes a new instance of the StopAnimationActivity class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.StopAnimationActivity.Animation">
+            <summary>
+            Gets or sets the linked AnimationSet instance to stop.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.StopAnimationActivity.AnimationProperty">
+            <summary>
+            Identifies the <seealso cref="Animation"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.StopAnimationActivity.TargetObject">
+            <summary>
+            Gets or sets the object to stop the specified animation for.
+            If not specified, will use the current object the parent animation is running on.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.StopAnimationActivity.TargetObjectProperty">
+            <summary>
+            Identifies the <seealso cref="TargetObject"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.AnimationDictionary">
+            <summary>
+            A collection of animations that can be defined from XAML.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.AnimationDictionary.#ctor">
+            <summary>
+            Initializes a new instance of the AnimationDictionary class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.AnimationScope">
+            <summary>
+            A container of ITimeline elements that can be used to conceptually group animations
+            together and to assign shared properties to be applied to all the contained items automatically.
+            Note: ITimeline is implemented as a C++ interface, not a WinRT interface.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.AnimationScope.#ctor">
+            <summary>
+            Initializes a new instance of the AnimationScope class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnimationScope.Delay">
+            <summary>
+            Gets or sets the optional initial delay for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnimationScope.DelayProperty">
+            <summary>
+            Identifies the <seealso cref="Delay"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnimationScope.Duration">
+            <summary>
+            Gets or sets the animation duration.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnimationScope.DurationProperty">
+            <summary>
+            Identifies the <seealso cref="Duration"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnimationScope.EasingType">
+            <summary>
+            Gets or sets the optional easing function type for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnimationScope.EasingTypeProperty">
+            <summary>
+            Identifies the <seealso cref="EasingType"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnimationScope.EasingMode">
+            <summary>
+            Gets or sets the optional easing function mode for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnimationScope.EasingModeProperty">
+            <summary>
+            Identifies the <seealso cref="EasingMode"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.AnimationSet">
+            <summary>
+            A collection of animations that can be grouped together.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.AnimationSet.#ctor">
+            <summary>Initializes a new instance of the AnimationSet class.</summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.AnimationSet.Start">
+            <summary>
+            Starts the animation set.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.AnimationSet.Start(Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Starts the animation set on the specified element.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.AnimationSet.StartAsync">
+            <summary>
+            Starts the animation set asynchronously.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.AnimationSet.StartAsync(Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Starts the animation set asynchronously on the specified element.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.AnimationSet.Stop">
+            <summary>
+            Stops the animation set.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.AnimationSet.Stop(Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Stops the animation set on the specified element.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnimationSet.IsSequential">
+            <summary>
+            Gets or sets whether animations are sequential.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Animations.AnimationSet.Started">
+            <summary>
+            Raised when the animation starts.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Animations.AnimationSet.Completed">
+            <summary>
+            Raised when the animation completes.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.ColorAnimation">
+            <summary>
+            A custom Color animation.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.ColorAnimation.#ctor">
+            <summary>Initializes a new instance of the ColorAnimation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorAnimation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorAnimation.Target">
+            <summary>
+            Gets or sets the target property for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorAnimation.Layer">
+            <summary>
+            Gets or sets the target framework layer for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.QuaternionAnimation">
+            <summary>
+            A custom Quaternion animation.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.QuaternionAnimation.#ctor">
+            <summary>Initializes a new instance of the QuaternionAnimation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.QuaternionAnimation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.QuaternionAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.QuaternionAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.QuaternionAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.QuaternionAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.QuaternionAnimation.Target">
+            <summary>
+            Gets or sets the target property for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.QuaternionAnimation.Layer">
+            <summary>
+            Gets or sets the target framework layer for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.QuaternionAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.QuaternionAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.ScalarAnimation">
+            <summary>
+            A custom scalar animation.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.ScalarAnimation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ScalarAnimation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScalarAnimation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScalarAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScalarAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScalarAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScalarAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScalarAnimation.Target">
+            <summary>
+            Gets or sets the target property for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScalarAnimation.Layer">
+            <summary>
+            Gets or sets the target framework layer for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScalarAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScalarAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.Vector2Animation">
+            <summary>
+            A custom Vector2 animation.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Vector2Animation.#ctor">
+            <summary>Initializes a new instance of the Vector2Animation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector2Animation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector2Animation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector2Animation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector2Animation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector2Animation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector2Animation.Target">
+            <summary>
+            Gets or sets the target property for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector2Animation.Layer">
+            <summary>
+            Gets or sets the target framework layer for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector2Animation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector2Animation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.Vector3Animation">
+            <summary>
+            A custom Vector3 animation.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Vector3Animation.#ctor">
+            <summary>Initializes a new instance of the Vector3Animation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector3Animation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector3Animation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector3Animation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector3Animation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector3Animation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector3Animation.Target">
+            <summary>
+            Gets or sets the target property for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector3Animation.Layer">
+            <summary>
+            Gets or sets the target framework layer for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector3Animation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector3Animation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.Vector4Animation">
+            <summary>
+            A custom Vector4 animation.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Vector4Animation.#ctor">
+            <summary>Initializes a new instance of the Vector4Animation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector4Animation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector4Animation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector4Animation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector4Animation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector4Animation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector4Animation.Target">
+            <summary>
+            Gets or sets the target property for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector4Animation.Layer">
+            <summary>
+            Gets or sets the target framework layer for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector4Animation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector4Animation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.AnchorPointAnimation">
+            <summary>
+            An anchor point animation working on the composition layer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.AnchorPointAnimation.#ctor">
+            <summary>Initializes a new instance of the AnchorPointAnimation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnchorPointAnimation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnchorPointAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnchorPointAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnchorPointAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnchorPointAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnchorPointAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.AnchorPointAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.CenterPointAnimation">
+            <summary>
+            A center point animation working on the composition layer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.CenterPointAnimation.#ctor">
+            <summary>Initializes a new instance of the CenterPointAnimation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.CenterPointAnimation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.CenterPointAnimation.To">
+            <summary>Gets or sets the value of the To property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.CenterPointAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.CenterPointAnimation.From">
+            <summary>Gets or sets the value of the From property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.CenterPointAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.CenterPointAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.CenterPointAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.ClipAnimation">
+            <summary>
+            A clip animation working on the composition layer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.ClipAnimation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ClipAnimation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ClipAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ClipAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ClipAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ClipAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.OffsetAnimation">
+            <summary>
+            An offset animation working on the composition layer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.OffsetAnimation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="OffsetAnimation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetAnimation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.OpacityAnimation">
+            <summary>
+            An opacity animation working on the composition or layer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.OpacityAnimation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="OpacityAnimation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityAnimation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.OrientationAnimation">
+            <summary>
+            An orientation animation working on the composition layer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.OrientationAnimation.#ctor">
+            <summary>Initializes a new instance of the OrientationAnimation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OrientationAnimation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OrientationAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OrientationAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OrientationAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OrientationAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OrientationAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OrientationAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.RotationAnimation">
+            <summary>
+            A rotation animation working on the composition layer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.RotationAnimation.#ctor">
+            <summary>Initializes a new instance of the RotationAnimation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationAnimation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationAnimation.To">
+            <summary>Gets or sets the value of the To property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationAnimation.From">
+            <summary>Gets or sets the value of the From property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.RotationAxisAnimation">
+            <summary>
+            A rotation axis animation working on the composition layer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.RotationAxisAnimation.#ctor">
+            <summary>Initializes a new instance of the RotationAxisAnimation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationAxisAnimation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationAxisAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationAxisAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationAxisAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationAxisAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationAxisAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationAxisAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.RotationInDegreesAnimation">
+            <summary>
+            A rotation in degrees animation working on the composition layer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.RotationInDegreesAnimation.#ctor">
+            <summary>Initializes a new instance of the RotationInDegreesAnimation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationInDegreesAnimation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationInDegreesAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationInDegreesAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationInDegreesAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationInDegreesAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationInDegreesAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.RotationInDegreesAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.ScaleAnimation">
+            <summary>
+            A scale animation working on the composition layer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.ScaleAnimation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ScaleAnimation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScaleAnimation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScaleAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScaleAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScaleAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScaleAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScaleAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScaleAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.SizeAnimation">
+            <summary>
+            A size animation working on the composition layer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.SizeAnimation.#ctor">
+            <summary>Initializes a new instance of the SizeAnimation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.SizeAnimation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.SizeAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.SizeAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.SizeAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.SizeAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.SizeAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.SizeAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.TranslationAnimation">
+            <summary>
+            A translation animation working on the composition layer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.TranslationAnimation.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="TranslationAnimation"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.TranslationAnimation.ImplicitTarget">
+            <summary>
+            Gets or sets the implicit trigger target property name.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.TranslationAnimation.To">
+            <summary>
+            Gets or sets the final value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.TranslationAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.TranslationAnimation.From">
+            <summary>
+            Gets or sets the optional starting value for the animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.TranslationAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.TranslationAnimation.KeyFrames">
+            <summary>
+            Gets or sets the optional keyframe collection for the current animation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.TranslationAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.ImplicitAnimationSet">
+            <summary>
+            A collection of implicit animations that can be assigned to a UIElement and configured to be run automatically.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.ImplicitAnimationSet.#ctor">
+            <summary>
+            Initializes a new instance of the ImplicitAnimationSet class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.ColorKeyFrame">
+            <summary>
+            A KeyFrame type for color animations.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.ColorKeyFrame.#ctor">
+            <summary>Initializes a new instance of the ColorKeyFrame class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorKeyFrame.Value">
+            <summary>
+            Gets or sets the value for the keyframe.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorKeyFrame.ValueProperty">
+            <summary>Identifies the Value dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.QuaternionKeyFrame">
+            <summary>
+            A KeyFrame type for Quaternion animations.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.QuaternionKeyFrame.#ctor">
+            <summary>Initializes a new instance of the QuaternionKeyFrame class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.QuaternionKeyFrame.Value">
+            <summary>
+            Gets or sets the value for the keyframe.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.QuaternionKeyFrame.ValueProperty">
+            <summary>Identifies the Value dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.ScalarKeyFrame">
+            <summary>
+            A scalar keyframe.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.ScalarKeyFrame.#ctor">
+            <summary>Initializes a new instance of the ScalarKeyFrame class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScalarKeyFrame.Value">
+            <summary>Gets or sets the value of the Value property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ScalarKeyFrame.ValueProperty">
+            <summary>Identifies the Value dependency property.</summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.ThicknessKeyFrame.#ctor">
+            <summary>Initializes a new instance of the ThicknessKeyFrame class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ThicknessKeyFrame.Value">
+            <summary>Gets or sets the value of the Value property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ThicknessKeyFrame.ValueProperty">
+            <summary>Identifies the Value dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.Vector2KeyFrame">
+            <summary>
+            A KeyFrame type for Vector2 animations.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Vector2KeyFrame.#ctor">
+            <summary>Initializes a new instance of the Vector2KeyFrame class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector2KeyFrame.Value">
+            <summary>
+            Gets or sets the value for the keyframe.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector2KeyFrame.ValueProperty">
+            <summary>Identifies the Value dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.Vector3KeyFrame">
+            <summary>
+            A vector3 keyframe.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Vector3KeyFrame.#ctor">
+            <summary>Initializes a new instance of the Vector3KeyFrame class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector3KeyFrame.Value">
+            <summary>Gets or sets the value of the Value property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector3KeyFrame.ValueProperty">
+            <summary>Identifies the Value dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.Vector4KeyFrame">
+            <summary>
+            A KeyFrame type for Vector4 animations.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.Vector4KeyFrame.#ctor">
+            <summary>Initializes a new instance of the Vector4KeyFrame class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector4KeyFrame.Value">
+            <summary>
+            Gets or sets the value for the keyframe.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.Vector4KeyFrame.ValueProperty">
+            <summary>Identifies the Value dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.BlurRadiusDropShadowAnimation">
+            <summary>
+            A blur radius animation working on the composition layer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.BlurRadiusDropShadowAnimation.#ctor">
+            <summary>Initializes a new instance of the BlurRadiusDropShadowAnimation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.BlurRadiusDropShadowAnimation.Target">
+            <summary>Gets or sets the value of the Target property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.BlurRadiusDropShadowAnimation.TargetProperty">
+            <summary>Identifies the Target dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.BlurRadiusDropShadowAnimation.To">
+            <summary>Gets or sets the value of the To property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.BlurRadiusDropShadowAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.BlurRadiusDropShadowAnimation.From">
+            <summary>Gets or sets the value of the From property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.BlurRadiusDropShadowAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.BlurRadiusDropShadowAnimation.KeyFrames">
+            <summary>Gets or sets the value of the KeyFrames property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.BlurRadiusDropShadowAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.ColorDropShadowAnimation">
+            <summary>
+            A color animation working on a DropShadow.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.ColorDropShadowAnimation.#ctor">
+            <summary>Initializes a new instance of the ColorDropShadowAnimation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorDropShadowAnimation.Target">
+            <summary>Gets or sets the value of the Target property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorDropShadowAnimation.TargetProperty">
+            <summary>Identifies the Target dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorDropShadowAnimation.To">
+            <summary>Gets or sets the value of the To property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorDropShadowAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorDropShadowAnimation.From">
+            <summary>Gets or sets the value of the From property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorDropShadowAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorDropShadowAnimation.KeyFrames">
+            <summary>Gets or sets the value of the KeyFrames property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.ColorDropShadowAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.OffsetDropShadowAnimation">
+            <summary>
+            An offset animation working on a DropShadow.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.OffsetDropShadowAnimation.#ctor">
+            <summary>Initializes a new instance of the OffsetDropShadowAnimation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetDropShadowAnimation.Target">
+            <summary>Gets or sets the value of the Target property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetDropShadowAnimation.TargetProperty">
+            <summary>Identifies the Target dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetDropShadowAnimation.To">
+            <summary>Gets or sets the value of the To property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetDropShadowAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetDropShadowAnimation.From">
+            <summary>Gets or sets the value of the From property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetDropShadowAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetDropShadowAnimation.KeyFrames">
+            <summary>Gets or sets the value of the KeyFrames property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OffsetDropShadowAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.OpacityDropShadowAnimation">
+            <summary>
+            An opacity animation working on the composition layer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.OpacityDropShadowAnimation.#ctor">
+            <summary>Initializes a new instance of the OpacityDropShadowAnimation class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityDropShadowAnimation.Target">
+            <summary>Gets or sets the value of the Target property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityDropShadowAnimation.TargetProperty">
+            <summary>Identifies the Target dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityDropShadowAnimation.To">
+            <summary>Gets or sets the value of the To property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityDropShadowAnimation.ToProperty">
+            <summary>Identifies the To dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityDropShadowAnimation.From">
+            <summary>Gets or sets the value of the From property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityDropShadowAnimation.FromProperty">
+            <summary>Identifies the From dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityDropShadowAnimation.KeyFrames">
+            <summary>Gets or sets the value of the KeyFrames property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.OpacityDropShadowAnimation.KeyFramesProperty">
+            <summary>Identifies the KeyFrames dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Animations.IAnimationSetOwner.ParentReference">
+            <summary>Gets the value of the ParentReference property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.IActivity">
+            <summary>
+            An interface representing a XAML model for a custom activity or action within an AnimationSet.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Animations.IActivity.InvokeAsync(Microsoft.UI.Xaml.UIElement)">
+            <summary>
+            Invokes the current activity.
+            </summary>
+            <param name="element">The target UIElement to invoke the activity for.</param>
+            <returns>An async action that indicates when the activity has completed its execution.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.EasingType">
+            <summary>
+            Indicates how the animation interpolates between keyframes.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Animations.EasingType.Default">
+            <summary>
+            The default easing type, which is specified in AnimationExtensions.DefaultEasingType.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Animations.EasingType.Linear">
+            <summary>
+            A linear acceleration and deceleration.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Animations.EasingType.Cubic">
+            <summary>
+            An acceleration or deceleration using the formula f(t) = t3.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Animations.EasingType.Back">
+            <summary>
+            An animation that rectracts its motion slightly before it begins to animate in the path indicated.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Animations.EasingType.Bounce">
+            <summary>
+            A bouncing animation.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Animations.EasingType.Elastic">
+            <summary>
+            An animation that resembles a spring oscillating back and forth until it comes to rest.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Animations.EasingType.Circle">
+            <summary>
+            An animation that accelerates or decelerates using a circular function.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Animations.EasingType.Quadratic">
+            <summary>
+            An animation that accelerates or decelerates using the formula f(t) = t^2.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Animations.EasingType.Quartic">
+            <summary>
+            An animation that accelerates or decelerates using the formula f(t) = t^4.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Animations.EasingType.Quintic">
+            <summary>
+            An animation that accelerates or decelerates using the formula f(t) = t^5.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Animations.EasingType.Sine">
+            <summary>
+            An animation that accelerates or decelerates using a sine formula.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.FrameworkLayer">
+            <summary>
+            An enum that indicates the framework layer to target in a specific animation.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Animations.FrameworkLayer.Composition">
+            <summary>
+            Indicates the Composition APIs.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Animations.FrameworkLayer.Xaml">
+            <summary>
+            Indicates the Animation APIs.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Animations.RepeatOption">
+            <summary>
+            A struct representing a repeat option for animations.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Animations.RepeatOption.Value">
+            <summary>
+            The number of iterations for the animation. -1 means forever.
+            </summary>
+        </member>
+    </members>
+</doc>

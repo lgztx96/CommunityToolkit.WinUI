@@ -47,14 +47,14 @@ namespace winrt::XamlToolkit::WinUI::implementation
 				auto weakList = winrt::make_weak(listViewBase);
 				ctx->_itemsVectorChangedRevoker = listViewBase.Items().VectorChanged(
 					winrt::auto_revoke, [weakList](
-						winrt::IObservableVector<winrt::IInspectable> const& items, 
-						winrt::IVectorChangedEventArgs const& args)
+											winrt::IObservableVector<winrt::IInspectable> const& items,
+											winrt::IVectorChangedEventArgs const& args)
+				{
+					if (const auto listViewBase = weakList.get())
 					{
-						if (const auto listViewBase = weakList.get())
-						{
-							ColorItemsVectorChanged(listViewBase, items, args);
-						}
-					});
+						ColorItemsVectorChanged(listViewBase, items, args);
+					}
+				});
 
 				ctx->_unloadedRevoker = listViewBase.Unloaded(winrt::auto_revoke, &ListViewExtensions::OnListViewBaseUnloaded);
 			}
@@ -94,13 +94,14 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	void ListViewExtensions::ItemTemplateContainerContentChanging(winrt::ListViewBase const& sender, winrt::ContainerContentChangingEventArgs const& args)
 	{
+		const auto itemContainer = args.ItemContainer();
 		if (args.ItemIndex() % 2 == 0)
 		{
-			args.ItemContainer().ContentTemplate(GetAlternateItemTemplate(sender));
+			itemContainer.ContentTemplate(GetAlternateItemTemplate(sender));
 		}
 		else
 		{
-			args.ItemContainer().ContentTemplate(sender.ItemTemplate());
+			itemContainer.ContentTemplate(sender.ItemTemplate());
 		}
 	}
 
@@ -131,15 +132,16 @@ namespace winrt::XamlToolkit::WinUI::implementation
 	void ListViewExtensions::ItemContainerStretchDirectionChanging(winrt::ListViewBase const& sender, winrt::ContainerContentChangingEventArgs const& args)
 	{
 		auto stretchDirection = GetItemContainerStretchDirection(sender);
+		const auto itemContainer = args.ItemContainer();
 
 		if (stretchDirection == ItemContainerStretchDirection::Vertical || stretchDirection == ItemContainerStretchDirection::Both)
 		{
-			args.ItemContainer().VerticalContentAlignment(winrt::VerticalAlignment::Stretch);
+			itemContainer.VerticalContentAlignment(winrt::VerticalAlignment::Stretch);
 		}
 
 		if (stretchDirection == ItemContainerStretchDirection::Horizontal || stretchDirection == ItemContainerStretchDirection::Both)
 		{
-			args.ItemContainer().HorizontalContentAlignment(winrt::HorizontalAlignment::Stretch);
+			itemContainer.HorizontalContentAlignment(winrt::HorizontalAlignment::Stretch);
 		}
 	}
 
@@ -153,18 +155,22 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	void ListViewExtensions::ColorItemsVectorChanged(winrt::ListViewBase const& listViewBase, winrt::IObservableVector<winrt::IInspectable> const& sender, winrt::IVectorChangedEventArgs const& args)
 	{
+		const auto index = args.Index();
+		const auto size = sender.Size();
+
 		// If the index is at the end we can ignore
-		if (args.Index() == (sender.Size() - 1))
+		if (index == (size - 1))
 		{
 			return;
 		}
 
 		// Only need to handle Inserted and Removed because we'll handle everything else in the
 		// ColorContainerContentChanging method
-		if ((args.CollectionChange() == winrt::CollectionChange::ItemInserted) || (args.CollectionChange() == winrt::CollectionChange::ItemRemoved))
+		const auto change = args.CollectionChange();
+		if ((change == winrt::CollectionChange::ItemInserted) || (change == winrt::CollectionChange::ItemRemoved))
 		{
-			uint32_t index = args.Index();
-			for (uint32_t i = index; i < sender.Size(); i++)
+			const auto items = listViewBase.Items();
+			for (uint32_t i = index; i < size; i++)
 			{
 				// Get item container or element at index
 				winrt::Control itemContainer{ nullptr };
@@ -173,7 +179,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 				{
 					itemContainer = container;
 				}
-				else if (const auto item = listViewBase.Items().GetAt(i).try_as<winrt::Control>())
+				else if (const auto item = items.GetAt(i).try_as<winrt::Control>())
 				{
 					itemContainer = item;
 				}
@@ -215,8 +221,11 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		switch (list.SelectionMode())
 		{
 		case winrt::ListViewSelectionMode::Single:
-			list.SelectedItem(list.Items().Size() > 0 ? list.Items().GetAt(0) : nullptr);
+		{
+			const auto items = list.Items();
+			list.SelectedItem(items.Size() > 0 ? items.GetAt(0) : nullptr);
 			break;
+		}
 		case winrt::ListViewSelectionMode::Multiple:
 		case winrt::ListViewSelectionMode::Extended:
 			list.SelectRange(winrt::ItemIndexRange(0, list.Items().Size()));
@@ -251,10 +260,11 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		if (const auto listViewBase = sender.try_as<winrt::ListViewBase>())
 		{
 			const auto command = GetCommand(listViewBase);
+			const auto clickedItem = e.ClickedItem();
 
-			if (command && command.CanExecute(e.ClickedItem()))
+			if (command && command.CanExecute(clickedItem))
 			{
-				command.Execute(e.ClickedItem());
+				command.Execute(clickedItem);
 			}
 		}
 	}
@@ -262,17 +272,18 @@ namespace winrt::XamlToolkit::WinUI::implementation
 	winrt::IAsyncAction ListViewExtensions::SmoothScrollIntoViewWithIndexAsync(winrt::ListViewBase listViewBase, int index, ScrollItemPlacement itemPlacement, bool disableAnimation, bool scrollIfVisible, int additionalHorizontalOffset, int additionalVerticalOffset)
 	{
 		const auto items = listViewBase.Items();
-		if (index > (static_cast<int>(items.Size()) - 1))
+		const auto itemCount = static_cast<int>(items.Size());
+		if (index > (itemCount - 1))
 		{
-			index = items.Size() - 1;
+			index = itemCount - 1;
 		}
 
-		if (index < -static_cast<int>(items.Size()))
+		if (index < -itemCount)
 		{
-			index = -static_cast<int>(items.Size());
+			index = -itemCount;
 		}
 
-		index = (index < 0) ? (index + items.Size()) : index;
+		index = (index < 0) ? (index + itemCount) : index;
 
 		bool isVirtualizing = false;
 		double previousXOffset = false, previousYOffset = false;
@@ -295,12 +306,11 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			previousYOffset = scrollViewer.VerticalOffset();
 
 			wil::shared_event completionEvent(wil::EventOptions::ManualReset);
-			winrt::ScrollViewer::ViewChanged_revoker viewChangedRevoker
-			{
+			winrt::ScrollViewer::ViewChanged_revoker viewChangedRevoker{
 				scrollViewer.ViewChanged(winrt::auto_revoke, [completionEvent](auto&...)
-				{
-					completionEvent.SetEvent();
-				}) 
+			{
+				completionEvent.SetEvent();
+			})
 			};
 
 			listViewBase.ScrollIntoView(items.GetAt(index), winrt::ScrollIntoViewAlignment::Leading);
@@ -421,20 +431,22 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		}
 	}
 
-	winrt::IAsyncAction ListViewExtensions::ChangeViewAsync(winrt::ScrollViewer const& scrollViewer, std::optional<double> horizontalOffset, std::optional<double> verticalOffset, std::optional<float> zoomFactor, bool disableAnimation)
+	winrt::IAsyncAction ListViewExtensions::ChangeViewAsync(winrt::ScrollViewer scrollViewer, std::optional<double> horizontalOffset, std::optional<double> verticalOffset, std::optional<float> zoomFactor, bool disableAnimation)
 	{
-		if (horizontalOffset > scrollViewer.ScrollableWidth())
+		const auto scrollableWidth = scrollViewer.ScrollableWidth();
+		if (horizontalOffset > scrollableWidth)
 		{
-			horizontalOffset = scrollViewer.ScrollableWidth();
+			horizontalOffset = scrollableWidth;
 		}
 		else if (horizontalOffset < 0)
 		{
 			horizontalOffset = 0;
 		}
 
-		if (verticalOffset > scrollViewer.ScrollableHeight())
+		const auto scrollableHeight = scrollViewer.ScrollableHeight();
+		if (verticalOffset > scrollableHeight)
 		{
-			verticalOffset = scrollViewer.ScrollableHeight();
+			verticalOffset = scrollableHeight;
 		}
 		else if (verticalOffset < 0)
 		{

@@ -19,138 +19,138 @@
 
 namespace winrt
 {
-    using namespace Microsoft::UI::Xaml;
-    using namespace Microsoft::UI::Xaml::Controls;
-    using namespace Microsoft::UI::Xaml::Controls::Primitives;
-    using namespace Microsoft::UI::Xaml::Media;
-    using namespace Windows::Foundation;
-    using namespace Windows::Foundation::Collections;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls::Primitives;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Collections;
 }
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {
-    struct IncrementalUpdater : winrt::implements<IncrementalUpdater, winrt::IInspectable>
-    {
-    private:
-        class PhasedElementRecord
-        {
-        private:
-            winrt::FrameworkElement _frameworkElement;
-            winrt::IInspectable _localOpacity;
-            winrt::IInspectable _localDataContext;
-            bool _isFrozen;
+	struct IncrementalUpdater : winrt::implements<IncrementalUpdater, winrt::IInspectable>
+	{
+	private:
+		class PhasedElementRecord
+		{
+		private:
+			winrt::FrameworkElement _frameworkElement;
+			winrt::IInspectable _localOpacity;
+			winrt::IInspectable _localDataContext;
+			bool _isFrozen;
 
-        public:
-            PhasedElementRecord(winrt::FrameworkElement const& frameworkElement) : _frameworkElement(frameworkElement), _isFrozen(false) { }
+		public:
+			PhasedElementRecord(winrt::FrameworkElement const& frameworkElement) : _frameworkElement(frameworkElement), _isFrozen(false) {}
 
-            winrt::FrameworkElement FrameworkElement() const noexcept { return _frameworkElement; }
+			winrt::FrameworkElement FrameworkElement() const noexcept { return _frameworkElement; }
 
-            void FreezeAndHide();
+			void FreezeAndHide();
 
-            void ThawAndShow();
-        };
+			void ThawAndShow();
+		};
 
-        class ElementCacheRecord
-        {
-        private:
-            std::vector<int> _phases;
-            std::vector<std::vector<PhasedElementRecord>> _elementsByPhase;
+		class ElementCacheRecord
+		{
+		private:
+			std::vector<int> _phases;
+			std::vector<std::vector<PhasedElementRecord>> _elementsByPhase;
 
-        public:
-            std::vector<int>& Phases() { return _phases; }
+		public:
+			std::vector<int>& Phases() { return _phases; }
 
-            std::vector<std::vector<PhasedElementRecord>>& ElementsByPhase() { return _elementsByPhase; }
-        };
+			std::vector<std::vector<PhasedElementRecord>>& ElementsByPhase() { return _elementsByPhase; }
+		};
 
-    private:
-        void OnContainerContentChanging(winrt::ListViewBase const& sender, winrt::ContainerContentChangingEventArgs const& e);
+	private:
+		void OnContainerContentChanging(winrt::ListViewBase const& sender, winrt::ContainerContentChangingEventArgs const& e);
 
-        void OnContainerContentChangingCallback(winrt::ListViewBase const& sender, winrt::ContainerContentChangingEventArgs const& e);
+		void OnContainerContentChangingCallback(winrt::ListViewBase const& sender, winrt::ContainerContentChangingEventArgs const& e);
 
-        static winrt::UIElement FindContentTemplateRoot(winrt::FrameworkElement const& phaseElement);
+		static winrt::UIElement FindContentTemplateRoot(winrt::FrameworkElement const& phaseElement);
 
-    public:
-        void CachePhaseElement(winrt::FrameworkElement const& phaseElement, int phase);
+	public:
+		void CachePhaseElement(winrt::FrameworkElement const& phaseElement, int phase);
 
-        void UncachePhaseElement(winrt::FrameworkElement const& phaseElement, int phase);
+		void UncachePhaseElement(winrt::FrameworkElement const& phaseElement, int phase);
 
-        void Attach(winrt::DependencyObject const& dependencyObject);
+		void Attach(winrt::DependencyObject const& dependencyObject);
 
-        void Detach();
+		void Detach();
 
-    private:
-        winrt::ListViewBase _associatedListViewBase{ nullptr };
-        std::map<winrt::UIElement, std::unique_ptr<ElementCacheRecord>> _elementCache;
-        winrt::ListViewBase::ContainerContentChanging_revoker _containerContentChangingRevoker;
-    };
+	private:
+		winrt::ListViewBase _associatedListViewBase{ nullptr };
+		std::map<winrt::UIElement, std::unique_ptr<ElementCacheRecord>> _elementCache;
+		winrt::ListViewBase::ContainerContentChanging_revoker _containerContentChangingRevoker;
+	};
 
-    /// <summary>
-    /// A behavior that allows incremental updating of <seealso cref="ListView"/> and <seealso cref="GridView"/> contents to support faster updating.
-    /// By attaching this behavior to elements in the <seealso cref="ItemsControl.ItemTemplate"/> used by these views, some of the updates can be deferred until there is render time available, resulting in a smoother experience.
-    /// </summary>
-    struct IncrementalUpdateBehavior : IncrementalUpdateBehaviorT<IncrementalUpdateBehavior, winrt::XamlToolkit::WinUI::Interactivity::implementation::Behavior>
-    {
-        /// <summary>
-        /// Identifies the <seealso cref="Phase"/> dependency property.
-        /// </summary>
-        static const wil::single_threaded_property<winrt::DependencyProperty> PhaseProperty;
-        /// <summary>
-        /// Identifies the <seealso cref="IncrementalUpdater"/> dependency property.
-        /// </summary>
-        static const wil::single_threaded_property<winrt::DependencyProperty> IncrementalUpdaterProperty;
+	/// <summary>
+	/// A behavior that allows incremental updating of <seealso cref="ListView"/> and <seealso cref="GridView"/> contents to support faster updating.
+	/// By attaching this behavior to elements in the <seealso cref="ItemsControl.ItemTemplate"/> used by these views, some of the updates can be deferred until there is render time available, resulting in a smoother experience.
+	/// </summary>
+	struct IncrementalUpdateBehavior : IncrementalUpdateBehaviorT<IncrementalUpdateBehavior, winrt::XamlToolkit::WinUI::Interactivity::implementation::Behavior>
+	{
+		/// <summary>
+		/// Identifies the <seealso cref="Phase"/> dependency property.
+		/// </summary>
+		static const wil::single_threaded_property<winrt::DependencyProperty> PhaseProperty;
+		/// <summary>
+		/// Identifies the <seealso cref="IncrementalUpdater"/> dependency property.
+		/// </summary>
+		static const wil::single_threaded_property<winrt::DependencyProperty> IncrementalUpdaterProperty;
 
-        /// <summary>
-        /// Gets or sets the relative priority of this incremental update. Lower Phase values are addressed first.
-        /// </summary>
-        int Phase() const;
-        void Phase(int value);
+		/// <summary>
+		/// Gets or sets the relative priority of this incremental update. Lower Phase values are addressed first.
+		/// </summary>
+		int Phase() const;
+		void Phase(int value);
 
-        static void OnPhaseChanged(winrt::DependencyObject const& sender, winrt::DependencyPropertyChangedEventArgs const& args);
+		static void OnPhaseChanged(winrt::DependencyObject const& sender, winrt::DependencyPropertyChangedEventArgs const& args);
 
-        static winrt::com_ptr<IncrementalUpdater> GetIncrementalUpdater(winrt::DependencyObject const& dependencyObject);
+		static winrt::com_ptr<IncrementalUpdater> GetIncrementalUpdater(winrt::DependencyObject const& dependencyObject);
 
-        static void SetIncrementalUpdater(winrt::DependencyObject const& dependencyObject, winrt::com_ptr<IncrementalUpdater> const& value);
+		static void SetIncrementalUpdater(winrt::DependencyObject const& dependencyObject, winrt::com_ptr<IncrementalUpdater> const& value);
 
-        static void OnIncrementalUpdaterChanged(winrt::DependencyObject const& sender, winrt::DependencyPropertyChangedEventArgs const& args);
+		static void OnIncrementalUpdaterChanged(winrt::DependencyObject const& sender, winrt::DependencyPropertyChangedEventArgs const& args);
 
-        void OnAssociatedObjectLoaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
+		void OnAssociatedObjectLoaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 
-        void OnAssociatedObjectUnloaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
+		void OnAssociatedObjectUnloaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 
-        winrt::com_ptr<IncrementalUpdater> FindUpdater();
+		winrt::com_ptr<IncrementalUpdater> FindUpdater();
 
-        /// <summary>
-        /// Gets the object to which this behavior is attached.
-        /// </summary>
-        winrt::FrameworkElement AssociatedObject()
-        {
-            return Behavior::AssociatedObject().try_as<winrt::FrameworkElement>();
-        }
+		/// <summary>
+		/// Gets the object to which this behavior is attached.
+		/// </summary>
+		winrt::FrameworkElement AssociatedObject()
+		{
+			return Behavior::AssociatedObject().try_as<winrt::FrameworkElement>();
+		}
 
-        /// <summary>
-        /// Called after the behavior is attached to the <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>.
-        /// </summary>
-        void OnAttached() override;
+		/// <summary>
+		/// Called after the behavior is attached to the <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>.
+		/// </summary>
+		void OnAttached() override;
 
-        /// <summary>
-        /// Called when the behavior is being detached from its <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>.
-        /// </summary>
-        void OnDetaching() override;
+		/// <summary>
+		/// Called when the behavior is being detached from its <see cref="Microsoft.Xaml.Interactivity.Behavior.AssociatedObject"/>.
+		/// </summary>
+		void OnDetaching() override;
 
-        IncrementalUpdateBehavior();
+		IncrementalUpdateBehavior();
 
-        ~IncrementalUpdateBehavior();
+		~IncrementalUpdateBehavior();
 
-    private:
-        winrt::com_ptr<IncrementalUpdater> _updater = nullptr;
-        winrt::event_token _associatedObjectLoadedToken;
-        winrt::event_token _associatedObjectUnloadedToken;
-    };
+	private:
+		winrt::com_ptr<IncrementalUpdater> _updater = nullptr;
+		winrt::event_token _associatedObjectLoadedToken;
+		winrt::event_token _associatedObjectUnloadedToken;
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
-    struct IncrementalUpdateBehavior : IncrementalUpdateBehaviorT<IncrementalUpdateBehavior, implementation::IncrementalUpdateBehavior>
-    {
-    };
+	struct IncrementalUpdateBehavior : IncrementalUpdateBehaviorT<IncrementalUpdateBehavior, implementation::IncrementalUpdateBehavior>
+	{
+	};
 }

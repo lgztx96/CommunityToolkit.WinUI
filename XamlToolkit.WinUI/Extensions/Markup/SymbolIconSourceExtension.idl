@@ -2,11 +2,18 @@ import "Extensions/Markup/TextIconExtension.idl";
 
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// Custom <see cref="MarkupExtension"/> which can provide symbol-baased <see cref="FontIconSource"/> values.
+    /// </summary>
     [webhosthidden]
     runtimeclass SymbolIconSourceExtension : TextIconExtension
     {
+        /// <summary>Initializes a new instance of the SymbolIconSourceExtension class.</summary>
         SymbolIconSourceExtension();
 
+        /// <summary>
+        /// Gets or sets the <see cref="Symbol"/> value representing the icon to display.
+        /// </summary>
         [noexcept]
         Microsoft.UI.Xaml.Controls.Symbol Symbol;
     }

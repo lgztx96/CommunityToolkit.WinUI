@@ -1,8 +1,12 @@
 ﻿namespace XamlToolkit.WinUI.Converters
 {
+    /// <summary>
+    /// Gets the approximated display name for the color.
+    /// </summary>
     [webhosthidden]
     runtimeclass ColorToDisplayNameConverter : [default] Microsoft.UI.Xaml.Data.IValueConverter
     {
+        /// <summary>Initializes a new instance of the ColorToDisplayNameConverter class.</summary>
         ColorToDisplayNameConverter();
     }
 }

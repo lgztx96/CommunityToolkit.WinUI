@@ -19,9 +19,9 @@ import winrt.XamlToolkit.WinUI.Helpers;
 
 namespace winrt
 {
-	using namespace Windows::Storage::Streams;
-	using namespace Microsoft::UI::Xaml::Media::Imaging;
-	using namespace XamlToolkit::WinUI::Helpers;
+	using namespace ::winrt::Windows::Storage::Streams;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media::Imaging;
+	using namespace ::winrt::XamlToolkit::WinUI::Helpers;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls
@@ -47,7 +47,7 @@ namespace winrt::XamlToolkit::WinUI::Controls
 	{
 		if (width == 0 || height == 0)
 		{
-			co_return{};
+			co_return {};
 		}
 
 		co_await winrt::resume_background();
@@ -112,81 +112,81 @@ namespace winrt::XamlToolkit::WinUI::Controls
 
 			switch (channel)
 			{
-				case ColorChannel::Channel1:
-					if (colorRepresentation == ColorRepresentation::Hsva)
-					{
-						newRgbColor = ColorHelper::FromHsv(
-							std::clamp(channelValue, 0.0, 360.0),
-							baseHsvColor.S,
-							baseHsvColor.V,
-							baseHsvColor.A);
-					}
-					else
-					{
-						newRgbColor = winrt::Microsoft::UI::ColorHelper::FromArgb(
-							baseRgbColor.A,
-							static_cast<uint8_t>(std::clamp(channelValue, 0.0, 255.0)),
-							baseRgbColor.G,
-							baseRgbColor.B);
-					}
-					break;
+			case ColorChannel::Channel1:
+				if (colorRepresentation == ColorRepresentation::Hsva)
+				{
+					newRgbColor = ColorHelper::FromHsv(
+						std::clamp(channelValue, 0.0, 360.0),
+						baseHsvColor.S,
+						baseHsvColor.V,
+						baseHsvColor.A);
+				}
+				else
+				{
+					newRgbColor = winrt::Microsoft::UI::ColorHelper::FromArgb(
+						baseRgbColor.A,
+						static_cast<uint8_t>(std::clamp(channelValue, 0.0, 255.0)),
+						baseRgbColor.G,
+						baseRgbColor.B);
+				}
+				break;
 
-				case ColorChannel::Channel2:
-					if (colorRepresentation == ColorRepresentation::Hsva)
-					{
-						newRgbColor = ColorHelper::FromHsv(
-							baseHsvColor.H,
-							std::clamp(channelValue, 0.0, 1.0),
-							baseHsvColor.V,
-							baseHsvColor.A);
-					}
-					else
-					{
-						newRgbColor = winrt::Microsoft::UI::ColorHelper::FromArgb(
-							baseRgbColor.A,
-							baseRgbColor.R,
-							static_cast<uint8_t>(std::clamp(channelValue, 0.0, 255.0)),
-							baseRgbColor.B);
-					}
-					break;
+			case ColorChannel::Channel2:
+				if (colorRepresentation == ColorRepresentation::Hsva)
+				{
+					newRgbColor = ColorHelper::FromHsv(
+						baseHsvColor.H,
+						std::clamp(channelValue, 0.0, 1.0),
+						baseHsvColor.V,
+						baseHsvColor.A);
+				}
+				else
+				{
+					newRgbColor = winrt::Microsoft::UI::ColorHelper::FromArgb(
+						baseRgbColor.A,
+						baseRgbColor.R,
+						static_cast<uint8_t>(std::clamp(channelValue, 0.0, 255.0)),
+						baseRgbColor.B);
+				}
+				break;
 
-				case ColorChannel::Channel3:
-					if (colorRepresentation == ColorRepresentation::Hsva)
-					{
-						newRgbColor = ColorHelper::FromHsv(
-							baseHsvColor.H,
-							baseHsvColor.S,
-							std::clamp(channelValue, 0.0, 1.0),
-							baseHsvColor.A);
-					}
-					else
-					{
-						newRgbColor = winrt::Microsoft::UI::ColorHelper::FromArgb(
-							baseRgbColor.A,
-							baseRgbColor.R,
-							baseRgbColor.G,
-							static_cast<std::uint8_t>(std::clamp(channelValue, 0.0, 255.0)));
-					}
-					break;
+			case ColorChannel::Channel3:
+				if (colorRepresentation == ColorRepresentation::Hsva)
+				{
+					newRgbColor = ColorHelper::FromHsv(
+						baseHsvColor.H,
+						baseHsvColor.S,
+						std::clamp(channelValue, 0.0, 1.0),
+						baseHsvColor.A);
+				}
+				else
+				{
+					newRgbColor = winrt::Microsoft::UI::ColorHelper::FromArgb(
+						baseRgbColor.A,
+						baseRgbColor.R,
+						baseRgbColor.G,
+						static_cast<std::uint8_t>(std::clamp(channelValue, 0.0, 255.0)));
+				}
+				break;
 
-				case ColorChannel::Alpha:
-					if (colorRepresentation == ColorRepresentation::Hsva)
-					{
-						newRgbColor = ColorHelper::FromHsv(
-							baseHsvColor.H,
-							baseHsvColor.S,
-							baseHsvColor.V,
-							std::clamp(channelValue, 0.0, 1.0));
-					}
-					else
-					{
-						newRgbColor = winrt::Microsoft::UI::ColorHelper::FromArgb(
-							static_cast<std::uint8_t>(std::clamp(channelValue, 0.0, 255.0)),
-							baseRgbColor.R,
-							baseRgbColor.G,
-							baseRgbColor.B);
-					}
-					break;
+			case ColorChannel::Alpha:
+				if (colorRepresentation == ColorRepresentation::Hsva)
+				{
+					newRgbColor = ColorHelper::FromHsv(
+						baseHsvColor.H,
+						baseHsvColor.S,
+						baseHsvColor.V,
+						std::clamp(channelValue, 0.0, 1.0));
+				}
+				else
+				{
+					newRgbColor = winrt::Microsoft::UI::ColorHelper::FromArgb(
+						static_cast<std::uint8_t>(std::clamp(channelValue, 0.0, 255.0)),
+						baseRgbColor.R,
+						baseRgbColor.G,
+						baseRgbColor.B);
+				}
+				break;
 			}
 
 			return newRgbColor;
@@ -196,8 +196,8 @@ namespace winrt::XamlToolkit::WinUI::Controls
 		if (orientation == winrt::Orientation::Horizontal)
 		{
 			channelStep = (colorRepresentation == ColorRepresentation::Hsva)
-				? ((channel == ColorChannel::Channel1) ? 360.0 / width : 1.0 / width)
-				: 255.0 / width;
+							  ? ((channel == ColorChannel::Channel1) ? 360.0 / width : 1.0 / width)
+							  : 255.0 / width;
 
 			for (int y = 0; y < height; y++)
 			{
@@ -225,8 +225,8 @@ namespace winrt::XamlToolkit::WinUI::Controls
 		else
 		{
 			channelStep = (colorRepresentation == ColorRepresentation::Hsva)
-				? ((channel == ColorChannel::Channel1) ? 360.0 / height : 1.0 / height)
-				: 255.0 / height;
+							  ? ((channel == ColorChannel::Channel1) ? 360.0 / height : 1.0 / height)
+							  : 255.0 / height;
 
 			for (int y = 0; y < height; y++)
 			{
@@ -289,7 +289,7 @@ namespace winrt::XamlToolkit::WinUI::Controls
 
 		if (width == 0 || height == 0)
 		{
-			co_return{ nullptr };
+			co_return { nullptr };
 		}
 
 		co_await winrt::resume_background();

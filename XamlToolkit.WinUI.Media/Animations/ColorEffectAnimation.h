@@ -22,44 +22,44 @@ import winrt.Microsoft.UI.Xaml.Media.Animation;
 
 namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 {
-    struct ColorEffectAnimationTraits
-    {
+	struct ColorEffectAnimationTraits
+	{
 		using effect_type = TintEffect;
-        using class_type = winrt::XamlToolkit::WinUI::Media::Animations::ColorEffectAnimation;
-        using public_value_type = winrt::Windows::Foundation::IReference<winrt::Windows::UI::Color>;
-        using parsed_value_type = winrt::Windows::UI::Color;
-        using keyframe_type = winrt::XamlToolkit::WinUI::Animations::ColorKeyFrame;
-        static std::optional<parsed_value_type> Parse(public_value_type const& value)
-        {
-            return value;
-        }
-    };
+		using class_type = winrt::XamlToolkit::WinUI::Media::Animations::ColorEffectAnimation;
+		using public_value_type = winrt::Windows::Foundation::IReference<winrt::Windows::UI::Color>;
+		using parsed_value_type = winrt::Windows::UI::Color;
+		using keyframe_type = winrt::XamlToolkit::WinUI::Animations::ColorKeyFrame;
+		static std::optional<parsed_value_type> Parse(public_value_type const& value)
+		{
+			return value;
+		}
+	};
 
-    struct ColorEffectAnimation : ColorEffectAnimationT<ColorEffectAnimation, ITimeline>, EffectAnimationBase<ColorEffectAnimationTraits>
-    {
-        ColorEffectAnimation() = default;
+	struct ColorEffectAnimation : ColorEffectAnimationT<ColorEffectAnimation, ITimeline>, EffectAnimationBase<ColorEffectAnimationTraits>
+	{
+		ColorEffectAnimation() = default;
 
-        AnimationBuilder& AppendToBuilder(
-            AnimationBuilder& builder,
-            std::optional<winrt::Windows::Foundation::TimeSpan> delay,
-            std::optional<winrt::Windows::Foundation::TimeSpan> duration,
-            std::optional<winrt::XamlToolkit::WinUI::Animations::EasingType> easingType,
-            std::optional<winrt::Microsoft::UI::Xaml::Media::Animation::EasingMode> easingMode) override
-        {
-            return EffectAnimationBase<ColorEffectAnimationTraits>::AppendToBuilder(builder, delay, duration, easingType, easingMode);
-        }
+		AnimationBuilder& AppendToBuilder(
+			AnimationBuilder& builder,
+			std::optional<winrt::Windows::Foundation::TimeSpan> delay,
+			std::optional<winrt::Windows::Foundation::TimeSpan> duration,
+			std::optional<winrt::XamlToolkit::WinUI::Animations::EasingType> easingType,
+			std::optional<winrt::Microsoft::UI::Xaml::Media::Animation::EasingMode> easingMode) override
+		{
+			return EffectAnimationBase<ColorEffectAnimationTraits>::AppendToBuilder(builder, delay, duration, easingType, easingMode);
+		}
 
-        winrt::hstring ExplicitTarget() const override
-        {
-            auto targetImpl = winrt::get_self<winrt::XamlToolkit::WinUI::Media::implementation::TintEffect>(Target());
-            return targetImpl->Id();
-        }
-    };
+		winrt::hstring ExplicitTarget() const override
+		{
+			auto targetImpl = winrt::get_self<winrt::XamlToolkit::WinUI::Media::implementation::TintEffect>(Target());
+			return targetImpl->Id();
+		}
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::Animations::factory_implementation
 {
-    struct ColorEffectAnimation : ColorEffectAnimationT<ColorEffectAnimation, implementation::ColorEffectAnimation>
-    {
-    };
+	struct ColorEffectAnimation : ColorEffectAnimationT<ColorEffectAnimation, implementation::ColorEffectAnimation>
+	{
+	};
 }

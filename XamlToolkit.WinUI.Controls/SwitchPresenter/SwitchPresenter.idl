@@ -3,19 +3,38 @@ import "SwitchPresenter/CaseCollection.idl";
 
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// The <see cref="SwitchPresenter"/> is a <see cref="ContentPresenter"/> which can allow a developer to mimic a <c>switch</c> statement within XAML.
+    /// When provided a set of <see cref="Case"/>s and a <see cref="Value"/>, it will pick the matching <see cref="Case"/> with the corresponding <see cref="Case.Value"/>.
+    /// </summary>
     [webhosthidden]
     [contentproperty("SwitchCases")]
     runtimeclass SwitchPresenter : Microsoft.UI.Xaml.Controls.ContentPresenter
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SwitchPresenter"/> class.
+        /// </summary>
         SwitchPresenter();
 
+        /// <summary>
+        /// Gets the current <see cref="Case"/> which is being displayed.
+        /// </summary>
         Case CurrentCase{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="CurrentCase"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty CurrentCaseProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets a value representing the collection of cases to evaluate.
+        /// </summary>
         CaseCollection SwitchCases;
 
+        /// <summary>
+        /// Identifies the <see cref="SwitchCases"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SwitchCasesProperty{ get; };
 
@@ -24,8 +43,14 @@ namespace XamlToolkit.WinUI.Controls
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TargetTypeProperty{ get; };*/
 
+        /// <summary>
+        /// Gets or sets a value indicating the value to compare all cases against. When this value is bound to and changes, the presenter will automatically evaluate cases and select the new appropriate content from the switch.
+        /// </summary>
         Object Value;
 
+        /// <summary>
+        /// Identifies the <see cref="Value"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
     }

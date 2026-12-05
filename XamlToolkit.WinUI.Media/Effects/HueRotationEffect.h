@@ -27,7 +27,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 		/// <summary>
 		/// Gets or sets the angle to rotate the hue, in radians
 		/// </summary>
-		wil::single_threaded_rw_property<double> Angle { 0.0 };
+		wil::single_threaded_rw_property<double> Angle{ 0.0 };
 
 		wil::single_threaded_rw_property<winrt::hstring> Id;
 
@@ -45,5 +45,6 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct HueRotationEffect : HueRotationEffectT<HueRotationEffect, implementation::HueRotationEffect>
-	{};
+	{
+	};
 }

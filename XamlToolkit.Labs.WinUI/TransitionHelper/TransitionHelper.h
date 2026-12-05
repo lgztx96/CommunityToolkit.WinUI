@@ -150,8 +150,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				std::optional<winrt::TimeSpan> duration, std::optional<EasingFunctionFactory> easingFactory,
 				std::optional<std::unordered_map<float, std::pair<T, std::optional<EasingFunctionFactory>>>> nkf = std::nullopt,
 				std::optional<std::unordered_map<float, std::pair<T, std::optional<EasingFunctionFactory>>>> rnkf = std::nullopt)
-				: Property(std::move(property)), To(to), From(from), Delay(delay), Duration(duration)
-				, EasingFactory(easingFactory), NormalizedKeyFrames(nkf), ReversedNormalizedKeyFrames(rnkf) {}
+				: Property(std::move(property)), To(to), From(from), Delay(delay), Duration(duration), EasingFactory(easingFactory), NormalizedKeyFrames(nkf), ReversedNormalizedKeyFrames(rnkf) {}
 
 			winrt::KeyFrameAnimation GetAnimation(winrt::Compositor const& compositor, bool reversed, bool useReversedKeyframes, bool inverseEasingFunction, winrt::CompositionObject& target) const override;
 		};
@@ -199,8 +198,14 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			winrt::IAsyncAction AnimateAsync(bool reversed, bool useReversedKeyframes, concurrency::cancellation_token token, bool inverseEasingFunction, std::optional<winrt::TimeSpan> duration, std::optional<float> startProgress);
 			winrt::IAsyncAction StartAnimation(winrt::UIElement const& element, bool reversed, bool useReversedKeyframes, bool inverseEasingFunction, std::optional<winrt::TimeSpan> duration, std::optional<float> startProgress, std::vector<std::pair<winrt::CompositionObject, winrt::hstring>>& compositionAnimations);
 
-			struct UIElementHash { size_t operator()(winrt::UIElement const& e) const { return std::hash<void*>{}(winrt::get_abi(e)); } };
-			struct UIElementEq { bool operator()(winrt::UIElement const& a, winrt::UIElement const& b) const { return winrt::get_abi(a) == winrt::get_abi(b); } };
+			struct UIElementHash
+			{
+				size_t operator()(winrt::UIElement const& e) const { return std::hash<void*>{}(winrt::get_abi(e)); }
+			};
+			struct UIElementEq
+			{
+				bool operator()(winrt::UIElement const& a, winrt::UIElement const& b) const { return winrt::get_abi(a) == winrt::get_abi(b); }
+			};
 			std::unordered_map<winrt::UIElement, std::vector<AnimationFactory>, UIElementHash, UIElementEq> _animationFactories;
 			bool _lastInverseEasingFunction = false;
 			bool _lastStartInNormalDirection = true;
@@ -421,5 +426,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
-	struct TransitionHelper : TransitionHelperT<TransitionHelper, implementation::TransitionHelper> {};
+	struct TransitionHelper : TransitionHelperT<TransitionHelper, implementation::TransitionHelper>
+	{
+	};
 }

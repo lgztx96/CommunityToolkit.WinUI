@@ -57,14 +57,15 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox owner = OwningTokenizingTextBox();
 
 		winrt::ItemCollection items = owner.Items();
-		if (items.Size() == 0)
+		const auto itemCount = items.Size();
+		if (itemCount == 0)
 		{
 			return { nullptr };
 		}
 
 		std::vector<winrt::AutomationPeer> peers;
-		peers.reserve(items.Size());
-		for (uint32_t i = 0; i < items.Size(); i++)
+		peers.reserve(itemCount);
+		for (uint32_t i = 0; i < itemCount; i++)
 		{
 			if (auto element = owner.ContainerFromIndex(i).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
 			{

@@ -7,17 +7,17 @@
 
 namespace winrt
 {
-    using namespace Windows::Foundation::Metadata;
-    using namespace Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation::Metadata;
+	using namespace ::winrt::Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls
 {
-    struct ControlHelpers
-    {
-        static bool IsXamlRootAvailable()
-        {
-            return winrt::ApiInformation::IsPropertyPresent(winrt::name_of<winrt::UIElement>(), L"XamlRoot");
-        }
-    };
+	struct ControlHelpers
+	{
+		static bool IsXamlRootAvailable()
+		{
+			return winrt::ApiInformation::IsPropertyPresent(winrt::name_of<winrt::UIElement>(), L"XamlRoot");
+		}
+	};
 }

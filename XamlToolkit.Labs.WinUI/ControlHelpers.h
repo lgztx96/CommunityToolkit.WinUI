@@ -11,8 +11,8 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation::Metadata;
-	using namespace Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation::Metadata;
+	using namespace ::winrt::Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation

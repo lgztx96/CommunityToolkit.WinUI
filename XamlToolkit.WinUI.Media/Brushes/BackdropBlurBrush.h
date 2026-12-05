@@ -16,37 +16,37 @@ import winrt.Microsoft.UI.Xaml;
 
 namespace winrt
 {
-    using namespace winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// The <see cref="BackdropBlurBrush"/> is a <see cref="Brush"/> that blurs whatever is behind it in the application.
-    /// </summary>
-    struct BackdropBlurBrush : BackdropBlurBrushT<BackdropBlurBrush, XamlCompositionEffectBrushBase>
-    {
-        BackdropBlurBrush() = default;
+	/// <summary>
+	/// The <see cref="BackdropBlurBrush"/> is a <see cref="Brush"/> that blurs whatever is behind it in the application.
+	/// </summary>
+	struct BackdropBlurBrush : BackdropBlurBrushT<BackdropBlurBrush, XamlCompositionEffectBrushBase>
+	{
+		BackdropBlurBrush() = default;
 
-        double Amount() const;
-        void Amount(double value);
+		double Amount() const;
+		void Amount(double value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> AmountProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> AmountProperty;
 
-        Pipelines::PipelineBuilder OnPipelineRequested() override;
+		Pipelines::PipelineBuilder OnPipelineRequested() override;
 
-    private:
-        std::function<void(winrt::CompositionBrush const&, float const&)> _amountSetter;
+	private:
+		std::function<void(winrt::CompositionBrush const&, float const&)> _amountSetter;
 
-        static void OnAmountChanged(
-            winrt::DependencyObject const& d,
-            winrt::DependencyPropertyChangedEventArgs const& e);
-    };
+		static void OnAmountChanged(
+			winrt::DependencyObject const& d,
+			winrt::DependencyPropertyChangedEventArgs const& e);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct BackdropBlurBrush : BackdropBlurBrushT<BackdropBlurBrush, implementation::BackdropBlurBrush>
-    {
-    };
+	struct BackdropBlurBrush : BackdropBlurBrushT<BackdropBlurBrush, implementation::BackdropBlurBrush>
+	{
+	};
 }

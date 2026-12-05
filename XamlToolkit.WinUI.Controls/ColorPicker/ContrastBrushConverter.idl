@@ -1,9 +1,13 @@
 ﻿namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Gets a color, either black or white, depending on the brightness of the supplied color.
+    /// </summary>
     [webhosthidden]
     [default_interface]
     runtimeclass ContrastBrushConverter : Microsoft.UI.Xaml.Data.IValueConverter
     {
+        /// <summary>Initializes a new instance of the ContrastBrushConverter class.</summary>
         ContrastBrushConverter();
     }
 }

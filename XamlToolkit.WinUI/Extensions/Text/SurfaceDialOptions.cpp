@@ -7,9 +7,9 @@
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-    winrt::XamlToolkit::WinUI::SurfaceDialOptions SurfaceDialOptions::Default()
-    {
-        static auto instance = winrt::make<implementation::SurfaceDialOptions>();
-        return instance;
-    }
+	winrt::XamlToolkit::WinUI::SurfaceDialOptions SurfaceDialOptions::Default()
+	{
+		static auto instance = winrt::make<implementation::SurfaceDialOptions>();
+		return instance;
+	}
 }

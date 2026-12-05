@@ -14,10 +14,10 @@
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml::Documents;
-	using namespace Microsoft::UI::Xaml::Automation;
-	using namespace Microsoft::UI::Xaml::Automation::Peers;
-	using namespace Microsoft::UI::Xaml::Interop;
+	using namespace ::winrt::Microsoft::UI::Xaml::Documents;
+	using namespace ::winrt::Microsoft::UI::Xaml::Automation;
+	using namespace ::winrt::Microsoft::UI::Xaml::Automation::Peers;
+	using namespace ::winrt::Microsoft::UI::Xaml::Interop;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -91,34 +91,34 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			{
 				self->_vectorChangedToken = newObservableVec.VectorChanged(
 					[weak = winrt::make_weak(control)](auto&&, auto&&)
+				{
+					if (const auto strong = weak.get())
 					{
-						if (const auto strong = weak.get())
-						{
-							winrt::get_self<MetadataControl>(strong)->Update();
-						}
-					});
+						winrt::get_self<MetadataControl>(strong)->Update();
+					}
+				});
 			}
 			else if (const auto newBindableVec = e.NewValue().try_as<winrt::IBindableObservableVector>())
 			{
 				self->_vectorChangedToken = newBindableVec.VectorChanged(
 					[weak = winrt::make_weak(control)](auto&&, auto&&)
+				{
+					if (const auto strong = weak.get())
 					{
-						if (const auto strong = weak.get())
-						{
-							winrt::get_self<MetadataControl>(strong)->Update();
-						}
-					});
+						winrt::get_self<MetadataControl>(strong)->Update();
+					}
+				});
 			}
 			else if (const auto newCollection = e.NewValue().try_as<winrt::INotifyCollectionChanged>())
 			{
 				self->_vectorChangedToken = newCollection.CollectionChanged(
-					[weak = winrt::make_weak(control)](auto&&, auto&&) 
-					{ 
-						if (const auto strong = weak.get())
-						{ 
-							winrt::get_self<MetadataControl>(strong)->Update();
-						}
-					});
+					[weak = winrt::make_weak(control)](auto&&, auto&&)
+				{
+					if (const auto strong = weak.get())
+					{
+						winrt::get_self<MetadataControl>(strong)->Update();
+					}
+				});
 			}
 
 			self->Update();
@@ -135,9 +135,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	}
 
 	void MetadataControl::OnActualThemeChanged(
-		[[maybe_unused]] winrt::FrameworkElement const& sender, 
+		[[maybe_unused]] winrt::FrameworkElement const& sender,
 		[[maybe_unused]] winrt::IInspectable const& args)
-	{ 
+	{
 		Update();
 	}
 
@@ -174,7 +174,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 
 			winrt::Run run;
-			run.Text(unit.Label());
+			const auto unitLabel = unit.Label();
+			run.Text(unitLabel);
 			unitToAppend = run;
 
 			if (unit.Command())
@@ -201,7 +202,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 
 			const auto accessibleLabel = unit.AccessibleLabel();
-			const auto unitAccessibleLabel = !accessibleLabel.empty() ? accessibleLabel : unit.Label();
+			const auto unitAccessibleLabel = !accessibleLabel.empty() ? accessibleLabel : unitLabel;
 			winrt::AutomationProperties::SetName(unitToAppend, unitAccessibleLabel);
 			accessibleString.append(unitAccessibleLabel);
 

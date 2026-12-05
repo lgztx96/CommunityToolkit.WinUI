@@ -79,8 +79,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_columnWidth = availableWidth / numColumns;
 		}
 
-		auto children = Children();
-		if (children.Size() == 0)
+		auto children = wil::to_vector(Children());
+		if (children.empty())
 		{
 			return winrt::Size(0, 0);
 		}
@@ -88,11 +88,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		auto columnHeights = std::make_unique<double[]>(numColumns);
 		auto itemsPerColumn = std::make_unique<double[]>(numColumns);
 		auto columnHeightsSpan = std::span{ columnHeights.get(), static_cast<size_t>(numColumns) };
-		for (int i = 0; i < static_cast<int>(children.Size()); i++)
+		for (const auto& child : children)
 		{
 			auto columnIndex = GetColumnIndex(columnHeightsSpan);
 
-			auto child = children.GetAt(i);
 			child.Measure(Size((static_cast<float>(_columnWidth)), static_cast<float>(availableHeight)));
 			auto elementSize = child.DesiredSize();
 			columnHeights[columnIndex] += elementSize.Height + (itemsPerColumn[columnIndex] > 0 ? RowSpacing() : 0);
@@ -135,13 +134,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		auto columnSpacing = ColumnSpacing();
 		auto rowSpacing = RowSpacing();
-		auto children = Children();
+		auto children = wil::to_vector(Children());
 		auto columnHeightsSpan = std::span{ columnHeights.get(), static_cast<size_t>(numColumns) };
-		for (int i = 0; i < static_cast<int>(children.Size()); i++)
+		for (const auto& child : children)
 		{
 			auto columnIndex = GetColumnIndex(columnHeightsSpan);
 
-			auto child = children.GetAt(i);
 			auto elementSize = child.DesiredSize();
 
 			double elementHeight = elementSize.Height;
@@ -150,9 +148,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			double itemVerticalOffset = columnHeights[columnIndex] + verticalOffset + (rowSpacing * itemsPerColumn[columnIndex]);
 
 			winrt::Rect bounds(
-				static_cast<float>(itemHorizontalOffset), 
-				static_cast<float>(itemVerticalOffset), 
-				static_cast<float>(_columnWidth), 
+				static_cast<float>(itemHorizontalOffset),
+				static_cast<float>(itemVerticalOffset),
+				static_cast<float>(_columnWidth),
 				static_cast<float>(elementHeight));
 
 			child.Arrange(bounds);

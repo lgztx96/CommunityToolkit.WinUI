@@ -15,14 +15,14 @@
 #include <wil/cppwinrt_authoring.h>
 #endif
 
-namespace winrt 
+namespace winrt
 {
-	using namespace Windows::System;
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Input;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Controls::Primitives;
+	using namespace ::winrt::Windows::System;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Input;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls::Primitives;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

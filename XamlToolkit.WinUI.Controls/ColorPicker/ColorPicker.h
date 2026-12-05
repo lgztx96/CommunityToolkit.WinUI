@@ -30,17 +30,17 @@ import winrt.XamlToolkit.WinUI.Controls.Primitives;
 
 namespace winrt
 {
-	using namespace Windows::UI;
-	using namespace Windows::Foundation;
-	using namespace Windows::Foundation::Collections;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Input;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Controls::Primitives;
-	using namespace XamlToolkit::WinUI;
-	using namespace XamlToolkit::WinUI::Helpers;
-	using namespace XamlToolkit::WinUI::Controls;
-	using namespace XamlToolkit::WinUI::Controls::Primitives;
+	using namespace ::winrt::Windows::UI;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Input;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls::Primitives;
+	using namespace ::winrt::XamlToolkit::WinUI;
+	using namespace ::winrt::XamlToolkit::WinUI::Helpers;
+	using namespace ::winrt::XamlToolkit::WinUI::Controls;
+	using namespace ::winrt::XamlToolkit::WinUI::Controls::Primitives;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -236,9 +236,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		 *
 		 ***************************************************************************************/
 
-		 /// <summary>
-		 /// Callback for when the <see cref="Microsoft.UI.Xaml.Controls.ColorPicker.Color"/> dependency property value changes.
-		 /// </summary>
+		/// <summary>
+		/// Callback for when the <see cref="Microsoft.UI.Xaml.Controls.ColorPicker.Color"/> dependency property value changes.
+		/// </summary>
 		void OnColorChanged(winrt::DependencyObject const& d, winrt::DependencyProperty const& e);
 
 		/***************************************************************************************
@@ -247,9 +247,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		 *
 		 ***************************************************************************************/
 
-		 /// <summary>
-		 /// Event handler for when the control has finished loaded.
-		 /// </summary>
+		/// <summary>
+		/// Event handler for when the control has finished loaded.
+		/// </summary>
 		void ColorPickerButton_Loaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 
 		/// <summary>
@@ -346,20 +346,20 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		std::optional<winrt::Color> updatedRgbColor;
 		std::optional<winrt::Microsoft::UI::Dispatching::DispatcherQueueTimer> dispatcherQueueTimer;
 
-		winrt::Segmented         ColorPanelSelector{ nullptr };
-		winrt::SwitchPresenter   ContentContainer{ nullptr };
+		winrt::Segmented ColorPanelSelector{ nullptr };
+		winrt::SwitchPresenter ContentContainer{ nullptr };
 
-		winrt::ColorSpectrum     ColorSpectrumControl{ nullptr };
+		winrt::ColorSpectrum ColorSpectrumControl{ nullptr };
 		winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider ColorSpectrumAlphaSlider{ nullptr };
 		winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider ColorSpectrumThirdDimensionSlider{ nullptr };
-		winrt::TextBox           HexInputTextBox{ nullptr };
-		winrt::ComboBox          ColorModeComboBox{ nullptr };
-		winrt::ListViewBase      PaletteColorsView{ nullptr };
+		winrt::TextBox HexInputTextBox{ nullptr };
+		winrt::ComboBox ColorModeComboBox{ nullptr };
+		winrt::ListViewBase PaletteColorsView{ nullptr };
 
-		winrt::NumberBox         Channel1NumberBox{ nullptr };
-		winrt::NumberBox         Channel2NumberBox{ nullptr };
-		winrt::NumberBox         Channel3NumberBox{ nullptr };
-		winrt::NumberBox         AlphaChannelNumberBox{ nullptr };
+		winrt::NumberBox Channel1NumberBox{ nullptr };
+		winrt::NumberBox Channel2NumberBox{ nullptr };
+		winrt::NumberBox Channel3NumberBox{ nullptr };
+		winrt::NumberBox AlphaChannelNumberBox{ nullptr };
 
 		winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider Channel1Slider{ nullptr };
 		winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider Channel2Slider{ nullptr };

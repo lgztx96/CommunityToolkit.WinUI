@@ -1,40 +1,97 @@
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// A conditional state trigger that functions
+    /// based on the target control's width or height.
+    /// </summary>
     [webhosthidden]
     runtimeclass ControlSizeTrigger : Microsoft.UI.Xaml.StateTriggerBase
     {
+        /// <summary>Initializes a new instance of the ControlSizeTrigger class.</summary>
         ControlSizeTrigger();
 
+        /// <summary>
+        /// Gets or sets a value indicating
+        /// whether this trigger will be active or not.
+        /// </summary>
         Boolean CanTrigger;
 
+        /// <summary>
+        /// Identifies the <see cref="CanTrigger"/> DependencyProperty.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty CanTriggerProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the max width at which to trigger.
+        /// This value is exclusive, meaning this trigger
+        /// could be active if the value is less than MaxWidth.
+        /// </summary>
         Double MaxWidth;
 
+        /// <summary>
+        /// Identifies the <see cref="MaxWidth"/> DependencyProperty.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty MaxWidthProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the min width at which to trigger.
+        /// This value is inclusive, meaning this trigger
+        /// could be active if the value is >= MinWidth.
+        /// </summary>
         Double MinWidth;
 
+        /// <summary>
+        /// Identifies the <see cref="MinWidth"/> DependencyProperty.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty MinWidthProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the max height at which to trigger.
+        /// This value is exclusive, meaning this trigger
+        /// could be active if the value is less than MaxHeight.
+        /// </summary>
         Double MaxHeight;
 
+        /// <summary>
+        /// Identifies the <see cref="MaxHeight"/> DependencyProperty.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty MaxHeightProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the min height at which to trigger.
+        /// This value is inclusive, meaning this trigger
+        /// could be active if the value is >= MinHeight.
+        /// </summary>
         Double MinHeight;
 
+        /// <summary>
+        /// Identifies the <see cref="MinHeight"/> DependencyProperty.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty MinHeightProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the element whose width will observed
+        /// for the trigger.
+        /// </summary>
         Microsoft.UI.Xaml.FrameworkElement TargetElement;
 
+        /// <summary>
+        /// Identifies the <see cref="TargetElement"/> DependencyProperty.
+        /// </summary>
+        /// <remarks>
+        /// Using a DependencyProperty as the backing store for TargetElement. This enables animation, styling, binding, etc.
+        /// </remarks>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TargetElementProperty{ get; };
 
+		/// <summary>
+		/// Gets a value indicating whether the trigger is active.
+		/// </summary>
 		[noexcept]
         Boolean IsActive{ get; };
     }

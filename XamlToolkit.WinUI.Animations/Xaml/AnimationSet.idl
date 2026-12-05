@@ -6,6 +6,7 @@ namespace XamlToolkit.WinUI.Animations
     [exclusiveto(AnimationSet)]
     interface IAnimationSetOwner
     {
+        /// <summary>Gets the value of the ParentReference property.</summary>
         Microsoft.UI.Xaml.UIElement ParentReference{ get; };
     }
 
@@ -15,6 +16,7 @@ namespace XamlToolkit.WinUI.Animations
     [webhosthidden]
     runtimeclass AnimationSet : Microsoft.UI.Xaml.DependencyObjectCollection
     {
+        /// <summary>Initializes a new instance of the AnimationSet class.</summary>
         AnimationSet();
 
         /// <summary>

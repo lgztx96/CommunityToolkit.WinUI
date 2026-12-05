@@ -22,6 +22,9 @@ namespace XamlToolkit.WinUI.Media
         /// </summary>
         Double Intensity;
 
+        /// <summary>
+        /// Identifies the <see cref="Intensity"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IntensityProperty{ get; };
     };

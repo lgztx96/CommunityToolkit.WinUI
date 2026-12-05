@@ -1,87 +1,214 @@
 ﻿namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Crop shape enumeration.
+    /// Default is <see cref="Rectangular"/>
+    /// </summary>
     enum CropShape
     {
+        /// <summary>
+        /// Use rectangular shape to crop image.
+        /// </summary>
         Rectangular,
+
+        /// <summary>
+        /// Use circular shape to crop image.
+        /// </summary>
         Circular
     };
 
+    /// <summary>
+    /// Thumb placement enumeration.
+    /// Default is <see cref="All"/>
+    /// </summary>
     enum ThumbPlacement
     {
+        /// <summary>
+        /// Shows the thumbs in all four corners, top, bottom, left and right.
+        /// </summary>
         All,
+
+        /// <summary>
+        /// Shows the thumbs in all four corners.
+        /// </summary>
         Corners
     };
 
+    /// <summary>
+    /// This denotes the format used when saving a bitmap to a file.
+    /// </summary>
     enum BitmapFileFormat
     {
+        /// <summary>
+        /// Indicates Windows Imaging Component's bitmap encoder.
+        /// </summary>
         Bmp,
+
+        /// <summary>
+        /// Indicates Windows Imaging Component's PNG encoder.
+        /// </summary>
         Png,
+
+        /// <summary>
+        /// Indicates Windows Imaging Component's bitmap JPEG encoder.
+        /// </summary>
         Jpeg,
+
+        /// <summary>
+        /// Indicates Windows Imaging Component's TIFF encoder.
+        /// </summary>
         Tiff,
+
+        /// <summary>
+        /// Indicates Windows Imaging Component's GIF encoder.
+        /// </summary>
         Gif,
+
+        /// <summary>
+        /// Indicates Windows Imaging Component's JPEGXR encoder.
+        /// </summary>
         JpegXR
     };
 
+    /// <summary>
+    /// The <see cref="ImageCropper"/> control allows user to crop image freely.
+    /// </summary>
     [webhosthidden]
     runtimeclass ImageCropper : Microsoft.UI.Xaml.Controls.Control
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ImageCropper"/> class.
+        /// </summary>
         ImageCropper();
 
+        /// <summary>
+        /// Saves the cropped image to a stream with the specified format.
+        /// </summary>
+        /// <param name="stream">The target stream.</param>
+        /// <param name="bitmapFileFormat">the specified format.</param>
+        /// <param name="keepRectangularOutput">Whether to always keep rectangular output.</param>
+        /// <returns>Task</returns>
         Windows.Foundation.IAsyncAction SaveAsync(
             Windows.Storage.Streams.IRandomAccessStream stream,
             BitmapFileFormat bitmapFileFormat,
             Boolean keepRectangularOutput);
 
+        /// <summary>
+        /// Reset the cropped area.
+        /// </summary>
         void Reset();
 
+        /// <summary>
+        /// Tries to set a new value for the cropped region, returns true if it succeeded, false if the region is invalid
+        /// </summary>
+        /// <param name="rect">The new cropped region.</param>
+        /// <returns>bool</returns>
         Boolean TrySetCroppedRegion(Windows.Foundation.Rect rect);
 
+        /// <summary>
+        /// Gets or sets the minimum cropped length(in pixel).
+        /// </summary>
         [noexcept]
         Double MinCroppedPixelLength;
 
+        /// <summary>
+        /// Gets or sets the minimum selectable length.
+        /// </summary>
         [noexcept]
         Double MinSelectedLength;
 
+        /// <summary>
+        /// Gets the current cropped region.
+        /// </summary>
         [noexcept]
         Windows.Foundation.Rect CroppedRegion{ get; };
 
+        /// <summary>
+        ///  Gets or sets the source of the cropped image.
+        /// </summary>
         Windows.Foundation.Uri Source;
 
+        /// <summary>
+        /// Gets or sets the aspect ratio of the cropped image, the default value is null.
+        /// Only works when <see cref="CropShape"/> = <see cref="CropShape.Rectangular"/>.
+        /// </summary>
         Windows.Foundation.IReference<Double> AspectRatio;
 
+        /// <summary>
+        /// Gets or sets the shape to use when cropping.
+        /// </summary>
         CropShape CropShape;
 
+        /// <summary>
+        /// Gets or sets the mask on the cropped image.
+        /// </summary>
         Microsoft.UI.Xaml.Media.Brush Mask;
 
+        /// <summary>
+        /// Gets or sets the overlay on the cropped image.
+        /// </summary>
         Microsoft.UI.Xaml.Media.Brush Overlay;
 
+        /// <summary>
+        /// Gets or sets a value for the style to use for the primary thumbs of the ImageCropper.
+        /// </summary>
         Microsoft.UI.Xaml.Style PrimaryThumbStyle;
 
+        /// <summary>
+        /// Gets or sets a value for the style to use for the secondary thumbs of the ImageCropper.
+        /// </summary>
         Microsoft.UI.Xaml.Style SecondaryThumbStyle;
 
+        /// <summary>
+        /// Gets or sets a value for thumb placement.
+        /// </summary>
         ThumbPlacement ThumbPlacement;
 
+		/// <summary>
+		/// Identifies the <see cref="AspectRatio"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty AspectRatioProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="Source"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SourceProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="CropShape"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty CropShapeProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="Mask"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty MaskProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="Overlay"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty OverlayProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="PrimaryThumbStyle"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty PrimaryThumbStyleProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="SecondaryThumbStyle"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SecondaryThumbStyleProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="ThumbPlacement"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ThumbPlacementProperty{ get; };
     }

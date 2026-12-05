@@ -10,9 +10,9 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::UI::Xaml::Interop;
-	using namespace Microsoft::UI::Xaml::Markup;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::UI::Xaml::Interop;
+	using namespace ::winrt::Microsoft::UI::Xaml::Markup;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls
@@ -21,18 +21,18 @@ namespace winrt::XamlToolkit::WinUI::Controls
 	{
 		static Case EvaluateCases(CaseCollection const& switchCases, winrt::IInspectable const& value, std::optional<winrt::TypeName> const& targetType = std::nullopt)
 		{
-			if (switchCases == nullptr || 
+			if (switchCases == nullptr ||
 				switchCases.Size() == 0)
 			{
 				// If we have no cases, then we can't match anything.
 				return nullptr;
 			}
 
-			Case xdefault { nullptr };
-			Case newcase { nullptr };
+			Case xdefault{ nullptr };
+			Case newcase{ nullptr };
 
-			auto collection = switchCases
-				| std::views::transform([](auto&& item) { return item.template as<Case>(); });
+			auto collection = switchCases | std::views::transform([](auto&& item)
+			{ return item.template as<Case>(); });
 
 			for (const Case& xcase : collection)
 			{
@@ -60,7 +60,7 @@ namespace winrt::XamlToolkit::WinUI::Controls
 		}
 
 		static bool CompareValues(winrt::IInspectable const& compare, winrt::IInspectable const& value,
-			[[maybe_unused]] std::optional<winrt::TypeName> const& targetType = std::nullopt)
+								  [[maybe_unused]] std::optional<winrt::TypeName> const& targetType = std::nullopt)
 		{
 			return EqualsHelper::ConvertibleEquals(compare, value);
 		}

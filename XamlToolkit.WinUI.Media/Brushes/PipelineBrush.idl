@@ -31,6 +31,9 @@ namespace XamlToolkit.WinUI.Media
         /// </summary>
         Windows.Foundation.Collections.IVector<IPipelineEffect> Effects;
 
+        /// <summary>
+        /// Identifies the <seealso cref="Effects"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty EffectsProperty{ get; };
     };

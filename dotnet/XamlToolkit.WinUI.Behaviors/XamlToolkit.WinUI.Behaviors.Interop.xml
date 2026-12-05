@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <assembly>
+        <name>XamlToolkit.WinUI.Behaviors.Interop</name>
+    </assembly>
+    <members>
+        <member name="T:XamlToolkit.WinUI.Behaviors.NavigateToUriAction">
+            <summary>
+            NavigateToUriAction represents an action that allows navigate to a specified URL defined in XAML, similar to a Hyperlink and HyperlinkButton.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.NavigateToUriAction.#ctor">
+            <summary>Initializes a new instance of the NavigateToUriAction class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.NavigateToUriAction.NavigateUri">
+            <summary>
+            Gets or sets the Uniform Resource Identifier (URI) to navigate to when the object is clicked.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.NavigateToUriAction.NavigateUriProperty">
+            <summary>
+            Identifies the <seealso cref="NavigateUri"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.AnimationCompletedTriggerBehavior">
+            <summary>
+            A custom Trigger that fires whenever a linked AnimationSet completes.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.AnimationCompletedTriggerBehavior.#ctor">
+            <summary>Initializes a new instance of the AnimationCompletedTriggerBehavior class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.AnimationStartedTriggerBehavior">
+            <summary>
+            A custom Trigger that fires whenever a linked AnimationSet starts.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.AnimationStartedTriggerBehavior.#ctor">
+            <summary>Initializes a new instance of the AnimationStartedTriggerBehavior class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.InvokeActionsActivity">
+            <summary>
+            The <see cref="InvokeActionsActivity"/> is an <see cref="Activity"/> which allows bridging to performing any behavior based <see cref="IAction"/> within the schedule.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.InvokeActionsActivity.#ctor">
+            <summary>Initializes a new instance of the InvokeActionsActivity class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.InvokeActionsActivity.ActionsProperty">
+            <summary>
+            Identifies the <seealso cref="Actions"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.InvokeActionsActivity.Actions">
+            <summary>
+            Gets the collection of actions associated with the behavior. This is a dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.StartAnimationAction">
+            <summary>
+            An IAction implementation that can trigger a target AnimationSet instance.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.StartAnimationAction.#ctor">
+            <summary>Initializes a new instance of the StartAnimationAction class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.StartAnimationAction.Animation">
+            <summary>
+            Gets or sets the linked AnimationSet instance to invoke.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.StartAnimationAction.AnimationProperty">
+            <summary>
+            Identifies the <seealso cref="Animation"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.StartAnimationAction.TargetObject">
+            <summary>
+            Gets or sets the object to start the specified animation on. If not specified, will use the current object the parent animation is running on.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.StartAnimationAction.TargetObjectProperty">
+            <summary>
+            Identifies the <seealso cref="TargetObject"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.StopAnimationAction">
+            <summary>
+            An IAction implementation that can stop a target AnimationSet instance.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.StopAnimationAction.#ctor">
+            <summary>Initializes a new instance of the StopAnimationAction class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.StopAnimationAction.Animation">
+            <summary>
+            Gets or sets the linked AnimationSet instance to stop.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.StopAnimationAction.AnimationProperty">
+            <summary>
+            Identifies the <seealso cref="Animation"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.FocusBehavior">
+            <summary>
+            This behavior sets the focus on the first control of Targets which accepts it.
+            The focus will be set following the Targets order. The first control being ready
+            and accepting the focus will receive it.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.FocusBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="FocusBehavior"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.FocusBehavior.Targets">
+            <summary>
+            Gets or sets the ordered list of controls which should receive the focus when the associated object is loaded.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.FocusBehavior.TargetsProperty">
+            <summary>
+            The DP to store the <see cref="Targets"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.FocusBehavior.FocusEngagementTimeout">
+            <summary>
+            Gets or sets the timeout before the FocusBehavior stops trying to set the focus to a control with a higher priority.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.FocusBehavior.FocusEngagementTimeoutProperty">
+            <summary>
+            The DP to store the <see cref="FocusEngagementTimeout"/> property value.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.FocusTarget">
+            <summary>
+            A target for the FocusBehavior.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.FocusTarget.#ctor">
+            <summary>Initializes a new instance of the FocusTarget class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.FocusTarget.Control">
+            <summary>
+            Gets or sets the control that will receive the focus.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.FocusTarget.ControlProperty">
+            <summary>
+            The DP to store the <see cref="Control"/> property value.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Behaviors.FocusTarget.ControlChanged">
+            <summary>
+            Raised when Control property changed.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.FocusTargetList">
+            <summary>
+            A collection of FocusTarget.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.FocusTargetList.#ctor">
+            <summary>Initializes a new instance of the FocusTargetList class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.FadeHeaderBehavior">
+            <summary>
+            Performs an fade animation on a ListView or GridView Header using composition.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.FadeHeaderBehavior.#ctor">
+            <summary>Initializes a new instance of the FadeHeaderBehavior class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.QuickReturnHeaderBehavior">
+            <summary>
+            Performs an animation on a ListView or GridView Header to make it quick return using composition.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.QuickReturnHeaderBehavior.#ctor">
+            <summary>Initializes a new instance of the QuickReturnHeaderBehavior class.</summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.QuickReturnHeaderBehavior.Show">
+            <summary>
+            Show the header
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.StickyHeaderBehavior">
+            <summary>
+            Performs an animation on a ListView or GridView Header to make it 'sticky' and remain in view using composition.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.StickyHeaderBehavior.#ctor">
+            <summary>Initializes a new instance of the StickyHeaderBehavior class.</summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.StickyHeaderBehavior.Show">
+            <summary>
+            Show the header
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.KeyDownTriggerBehavior">
+            <summary>
+            A behavior that listens to PreviewKeyDown on the associated
+            FrameworkElement and executes its actions when the specified key and
+            optional modifier keys are pressed. Supports capturing handled events.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.KeyDownTriggerBehavior.#ctor">
+            <summary>Initializes a new instance of the KeyDownTriggerBehavior class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.KeyDownTriggerBehavior.Key">
+            <summary>
+            Gets or sets the key that triggers the behavior.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.KeyDownTriggerBehavior.Modifiers">
+            <summary>
+            Gets or sets the modifier keys that must be pressed together with Key.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.KeyDownTriggerBehavior.ModifiersEnabled">
+            <summary>
+            Gets or sets a value indicating whether the behavior should evaluate
+            the current modifier key state when matching the Key.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.KeyDownTriggerBehavior.HandledEventsToo">
+            <summary>
+            Gets or sets a value indicating whether the behavior should receive
+            PreviewKeyDown events even if they were already handled.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.KeyDownTriggerBehavior.KeyProperty">
+            <summary>
+            Identifies the <see cref="Key"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.KeyDownTriggerBehavior.ModifiersProperty">
+            <summary>
+            Identifies the <see cref="Modifiers"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.KeyDownTriggerBehavior.ModifiersEnabledProperty">
+            <summary>
+            Identifies the <see cref="ModifiersEnabled"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.KeyDownTriggerBehavior.HandledEventsTooProperty">
+            <summary>
+            Identifies the <see cref="HandledEventsToo"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.Notification">
+            <summary>
+            The content of a notification to display in StackedNotificationsBehavior.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.Notification.#ctor">
+            <summary>Initializes a new instance of the Notification class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.Title">
+            <summary>
+            Gets or sets the notification title.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.TitleProperty">
+            <summary>Identifies the Title dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.Message">
+            <summary>
+            Gets or sets the notification message.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.MessageProperty">
+            <summary>Identifies the Message dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.Duration">
+            <summary>
+            Gets or sets the duration of the notification.
+            Set to null for persistent notification (default).
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.DurationProperty">
+            <summary>Identifies the Duration dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.Severity">
+            <summary>
+            Gets or sets the type of the InfoBar.Severity.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.SeverityProperty">
+            <summary>Identifies the Severity dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.IsIconVisible">
+            <summary>
+            Gets or sets a value indicating whether the icon is visible or not.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.IsIconVisibleProperty">
+            <summary>Identifies the IsIconVisible dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.IconSource">
+            <summary>
+            Gets or sets a value for an IconSource.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.IconSourceProperty">
+            <summary>Identifies the IconSource dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.Content">
+            <summary>
+            Gets or sets the XAML Content.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.ContentProperty">
+            <summary>Identifies the Content dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.ContentTemplate">
+            <summary>
+            Gets or sets the data template for the Content.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.ContentTemplateProperty">
+            <summary>Identifies the ContentTemplate dependency property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.ActionButton">
+            <summary>
+            Gets or sets the action button of the InfoBar.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.Notification.ActionButtonProperty">
+            <summary>Identifies the ActionButton dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.StackedNotificationsBehavior">
+            <summary>
+            A behavior to add the stacked notification support to InfoBar.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.StackedNotificationsBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="StackedNotificationsBehavior"/> class.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.StackedNotificationsBehavior.Show(System.String,System.Int32,System.String)">
+            <summary>
+            Show notification using text as the Message of the notification.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.StackedNotificationsBehavior.Show(System.Object,System.Int32,System.String,System.String)">
+            <summary>
+            Show notification using object or UIElement as the Content of the notification.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.StackedNotificationsBehavior.Show(XamlToolkit.WinUI.Behaviors.Notification)">
+            <summary>
+            Show the specified notification.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.StackedNotificationsBehavior.Remove(XamlToolkit.WinUI.Behaviors.Notification)">
+            <summary>
+            Remove the notification.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.StackedNotificationsBehavior.Clear">
+            <summary>
+            Clears all notifications and closes any open notification.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.AutoSelectBehavior">
+            <summary>
+            This behavior automatically selects the entire content of the associated TextBox when it is loaded.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.AutoSelectBehavior.#ctor">
+            <summary>Initializes a new instance of the AutoSelectBehavior class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Behaviors.ViewportBehavior">
+            <summary>
+            A class for listening to an element enter or exit the ScrollViewer viewport
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Behaviors.ViewportBehavior.#ctor">
+            <summary>Initializes a new instance of the ViewportBehavior class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.ViewportBehavior.IsInViewport">
+            <summary>
+            Gets a value indicating whether associated element is in the ScrollViewer viewport
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.ViewportBehavior.IsInViewportProperty">
+            <summary>
+            The IsInViewport value of the associated element
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.ViewportBehavior.IsFullyInViewport">
+            <summary>
+            Gets a value indicating whether associated element is fully in the ScrollViewer viewport
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.ViewportBehavior.IsFullyInViewportProperty">
+            <summary>
+            The IsFullyInViewport value of the associated element
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.ViewportBehavior.IsAlwaysOn">
+            <summary>
+            Gets or sets a value indicating whether this behavior will remain attached after the associated element enters the viewport.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Behaviors.ViewportBehavior.IsAlwaysOnProperty">
+            <summary>
+            The IsAlwaysOn value of the associated element
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Behaviors.ViewportBehavior.EnteringViewport">
+            <summary>
+            Associated element enter the ScrollViewer viewport event
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Behaviors.ViewportBehavior.ExitingViewport">
+            <summary>
+            Associated element exit the ScrollViewer viewport event
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Behaviors.ViewportBehavior.EnteredViewport">
+            <summary>
+            Associated element fully enter the ScrollViewer viewport event
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Behaviors.ViewportBehavior.ExitedViewport">
+            <summary>
+            Associated element fully exit the ScrollViewer viewport event
+            </summary>
+        </member>
+    </members>
+</doc>

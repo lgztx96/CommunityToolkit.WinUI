@@ -10,6 +10,7 @@ namespace XamlToolkit.WinUI.Converters
     [webhosthidden]
     runtimeclass FileSizeToFriendlyStringConverter : [default] Microsoft.UI.Xaml.Data.IValueConverter
     {
+        /// <summary>Initializes a new instance of the FileSizeToFriendlyStringConverter class.</summary>
         FileSizeToFriendlyStringConverter();
     }
 }

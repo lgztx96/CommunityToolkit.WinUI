@@ -22,30 +22,30 @@ import winrt.Microsoft.UI.Xaml.Hosting;
 
 namespace winrt
 {
-    using namespace winrt::Windows::Foundation;
-    using namespace winrt::Windows::Foundation::Numerics;
-    using namespace winrt::Microsoft::UI::Xaml;
-    using namespace winrt::Microsoft::UI::Composition;
-    using namespace winrt::Microsoft::UI::Xaml::Hosting;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::UI::Xaml::Hosting;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    struct UIElementExtensions
-    {
-        static winrt::fire_and_forget OnVisualFactoryPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
+	struct UIElementExtensions
+	{
+		static winrt::fire_and_forget OnVisualFactoryPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-        static AttachedVisualFactoryBase GetVisualFactory(winrt::UIElement const& element);
+		static AttachedVisualFactoryBase GetVisualFactory(winrt::UIElement const& element);
 
-        static void SetVisualFactory(winrt::UIElement const& element, AttachedVisualFactoryBase const& value);
+		static void SetVisualFactory(winrt::UIElement const& element, AttachedVisualFactoryBase const& value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> VisualFactoryProperty;
-    };
+		static const wil::single_threaded_property<winrt::DependencyProperty> VisualFactoryProperty;
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct UIElementExtensions : UIElementExtensionsT<UIElementExtensions, implementation::UIElementExtensions>
-    {
-    };
+	struct UIElementExtensions : UIElementExtensionsT<UIElementExtensions, implementation::UIElementExtensions>
+	{
+	};
 }

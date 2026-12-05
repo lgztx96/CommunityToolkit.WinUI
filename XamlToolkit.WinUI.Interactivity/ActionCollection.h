@@ -10,36 +10,36 @@
 
 namespace winrt
 {
-    using namespace Microsoft::UI::Xaml;
-    using namespace Windows::Foundation::Collections;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation::Collections;
 }
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {
-    /// <summary>
-    /// Represents a collection of IActions.
-    /// </summary>
-    struct ActionCollection : ActionCollectionT<ActionCollection>
-    {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ActionCollection"/> class.
-        /// </summary>
-        ActionCollection();
+	/// <summary>
+	/// Represents a collection of IActions.
+	/// </summary>
+	struct ActionCollection : ActionCollectionT<ActionCollection>
+	{
+		/// <summary>
+		/// Initializes a new instance of the <see cref="ActionCollection"/> class.
+		/// </summary>
+		ActionCollection();
 
-        ~ActionCollection();
+		~ActionCollection();
 
-    private:
-        void OnVectorChanged(
-            winrt::IObservableVector<winrt::DependencyObject> const& sender,
-            winrt::IVectorChangedEventArgs const& eventArgs);
+	private:
+		void OnVectorChanged(
+			winrt::IObservableVector<winrt::DependencyObject> const& sender,
+			winrt::IVectorChangedEventArgs const& eventArgs);
 
-        static void VerifyType(winrt::DependencyObject const& item);
-    };
+		static void VerifyType(winrt::DependencyObject const& item);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
-    struct ActionCollection : ActionCollectionT<ActionCollection, implementation::ActionCollection>
-    {
-    };
+	struct ActionCollection : ActionCollectionT<ActionCollection, implementation::ActionCollection>
+	{
+	};
 }

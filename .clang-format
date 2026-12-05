@@ -1,0 +1,32 @@
+---
+Language: Cpp
+BasedOnStyle: Microsoft
+Standard: Latest
+
+# Match the existing codebase style.
+UseTab: Always
+IndentWidth: 4
+TabWidth: 4
+AccessModifierOffset: -4
+NamespaceIndentation: All
+IndentCaseLabels: false
+BreakBeforeBraces: Allman
+LambdaBodyIndentation: OuterScope
+PointerAlignment: Left
+SpaceAfterTemplateKeyword: false
+Cpp11BracedListStyle: false
+BreakConstructorInitializers: BeforeColon
+
+# Keep the long, template-heavy lines and comments as authored.
+ColumnLimit: 0
+ReflowComments: false
+SortIncludes: Never
+IncludeBlocks: Preserve
+FixNamespaceComments: false
+MaxEmptyLinesToKeep: 1
+
+# Preserve the compact constructs already used in the code.
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never

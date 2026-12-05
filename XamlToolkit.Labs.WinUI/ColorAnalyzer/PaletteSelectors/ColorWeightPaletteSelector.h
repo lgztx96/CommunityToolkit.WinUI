@@ -14,38 +14,38 @@
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-    struct ColorWeightPaletteSelector : ColorWeightPaletteSelectorT<ColorWeightPaletteSelector, implementation::ColorPaletteSelector>
-    {
-        ColorWeightPaletteSelector() = default;
+	struct ColorWeightPaletteSelector : ColorWeightPaletteSelectorT<ColorWeightPaletteSelector, implementation::ColorPaletteSelector>
+	{
+		ColorWeightPaletteSelector() = default;
 
-        void SelectColors(winrt::Windows::Foundation::Collections::IIterable<PaletteColor> const& palette) override
-        {
-            // Order by weight and ensure we have at least MinColorCount colors
-            std::vector<PaletteColor> temp(palette.begin(), palette.end());
+		void SelectColors(winrt::Windows::Foundation::Collections::IIterable<PaletteColor> const& palette) override
+		{
+			// Order by weight and ensure we have at least MinColorCount colors
+			std::vector<PaletteColor> temp(palette.begin(), palette.end());
 
-            std::sort(temp.begin(), temp.end(), [](const auto& a, const auto& b)
-            {
-                return a.Weight > b.Weight;
-            });
+			std::sort(temp.begin(), temp.end(), [](const auto& a, const auto& b)
+			{
+				return a.Weight > b.Weight;
+			});
 
-            std::vector<winrt::Windows::UI::Color> colors;
-            for (const auto& item : temp)
-            {
-                colors.push_back(item.Color);
-            }
+			std::vector<winrt::Windows::UI::Color> colors;
+			for (const auto& item : temp)
+			{
+				colors.push_back(item.Color);
+			}
 
-            auto result = single_threaded_vector<winrt::Windows::UI::Color>(std::move(colors));
+			auto result = single_threaded_vector<winrt::Windows::UI::Color>(std::move(colors));
 
-            ColorPaletteSelectorExtensions::EnsureMinColorCount(result, MinColorCount());
+			ColorPaletteSelectorExtensions::EnsureMinColorCount(result, MinColorCount());
 
-            SelectedColors(result);
-        }
-    };
+			SelectedColors(result);
+		}
+	};
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
-    struct ColorWeightPaletteSelector : ColorWeightPaletteSelectorT<ColorWeightPaletteSelector, implementation::ColorWeightPaletteSelector>
-    {
-    };
+	struct ColorWeightPaletteSelector : ColorWeightPaletteSelectorT<ColorWeightPaletteSelector, implementation::ColorWeightPaletteSelector>
+	{
+	};
 }

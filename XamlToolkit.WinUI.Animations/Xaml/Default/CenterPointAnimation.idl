@@ -10,6 +10,7 @@ namespace XamlToolkit.WinUI.Animations
     [contentproperty("KeyFrames")]
     runtimeclass CenterPointAnimation : Animation
     {
+        /// <summary>Initializes a new instance of the CenterPointAnimation class.</summary>
         CenterPointAnimation();
 
         /// <summary>
@@ -18,13 +19,17 @@ namespace XamlToolkit.WinUI.Animations
         [noexcept]
         String ImplicitTarget; 
 
+        /// <summary>Gets or sets the value of the To property.</summary>
         String To;
 
+		/// <summary>Identifies the To dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
 
+        /// <summary>Gets or sets the value of the From property.</summary>
         String From;
 
+		/// <summary>Identifies the From dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty FromProperty{ get; };
 
@@ -33,6 +38,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Windows.Foundation.Collections.IVector<Vector3KeyFrame> KeyFrames;
 
+		/// <summary>Identifies the KeyFrames dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty KeyFramesProperty{ get; };
     }

@@ -13,34 +13,34 @@ import winrt.XamlToolkit.WinUI;
 
 namespace winrt
 {
-    using namespace Windows::UI;
+	using namespace ::winrt::Windows::UI;
 }
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 {
-    struct ColorHelper
-    {
-        static winrt::Color ToColor(winrt::hstring const& colorString);
+	struct ColorHelper
+	{
+		static winrt::Color ToColor(winrt::hstring const& colorString);
 
-        static winrt::Color ToColor(std::string_view colorString);
+		static winrt::Color ToColor(std::string_view colorString);
 
-        static winrt::hstring ToHex(winrt::Color const& color);
+		static winrt::hstring ToHex(winrt::Color const& color);
 
-        static int ToInt(winrt::Color const& color) noexcept;
+		static int ToInt(winrt::Color const& color) noexcept;
 
-        static HslColor ToHsl(winrt::Color const& color) noexcept;
+		static HslColor ToHsl(winrt::Color const& color) noexcept;
 
-        static HsvColor ToHsv(winrt::Color const& color) noexcept;
+		static HsvColor ToHsv(winrt::Color const& color) noexcept;
 
-        static winrt::Color FromHsl(double hue, double saturation, double lightness, double alpha = 1.0);
+		static winrt::Color FromHsl(double hue, double saturation, double lightness, double alpha = 1.0);
 
-        static winrt::Color FromHsv(double hue, double saturation, double value, double alpha = 1.0);
-    };
+		static winrt::Color FromHsv(double hue, double saturation, double value, double alpha = 1.0);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Helpers::factory_implementation
 {
-    struct ColorHelper : ColorHelperT<ColorHelper, implementation::ColorHelper>
-    {
-    };
+	struct ColorHelper : ColorHelperT<ColorHelper, implementation::ColorHelper>
+	{
+	};
 }

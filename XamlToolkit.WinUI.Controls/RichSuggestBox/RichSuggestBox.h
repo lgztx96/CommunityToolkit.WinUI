@@ -26,16 +26,16 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::Foundation::Collections;
-	using namespace Windows::ApplicationModel::DataTransfer;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Input;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Media;
-	using namespace Microsoft::UI::Xaml::Controls::Primitives;
-	using namespace Microsoft::UI::Text;
-	using namespace Microsoft::UI::Input;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Windows::ApplicationModel::DataTransfer;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Input;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls::Primitives;
+	using namespace ::winrt::Microsoft::UI::Text;
+	using namespace ::winrt::Microsoft::UI::Input;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -217,7 +217,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				L"PopupCornerRadius",
 				winrt::xaml_typename<winrt::CornerRadius>(),
 				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(winrt::Microsoft::UI::Xaml::CornerRadius{ 0, 0, 0, 0}) });
+				winrt::PropertyMetadata{ winrt::box_value(winrt::Microsoft::UI::Xaml::CornerRadius{ 0, 0, 0, 0 }) });
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> PopupHeaderProperty =
 			winrt::DependencyProperty::Register(
@@ -420,7 +420,6 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 #pragma endregion
 
 	private:
-
 		void OnCornerRadiusChanged(winrt::DependencyObject const& sender, winrt::DependencyProperty const& dp);
 
 		void OnLoaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);

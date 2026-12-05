@@ -11,12 +11,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	winrt::IAsyncAction RichSuggestBox::RequestSuggestionsAsync(winrt::ITextRange& range)
 	{
+		auto strongThis = get_strong();
+
 		winrt::hstring prefix;
 		winrt::hstring query;
 		std::shared_ptr<RichSuggestQuery> currentQuery = _currentQuery;
 		auto queryFound = range == nullptr
-			? TryExtractQueryFromSelection(prefix, query, range)
-			: TryExtractQueryFromRange(range, prefix, query);
+							  ? TryExtractQueryFromSelection(prefix, query, range)
+							  : TryExtractQueryFromRange(range, prefix, query);
 
 		if (queryFound &&
 			prefix == (currentQuery ? currentQuery->Prefix : L"") &&
@@ -53,7 +55,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				{
 					_suggestionRequested(*this, *eventArgs);
 					auto action{ eventArgs->wait_for_deferrals() };
-					cancellationToken.register_callback([action]() { action.Cancel(); });
+					cancellationToken.register_callback([action]()
+					{ action.Cancel(); });
 					co_await action;
 				}
 				catch (...)
@@ -65,7 +68,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			if (!eventArgs->Cancel() && !cancellationToken.is_canceled())
 			{
 				_suggestionChoice = 0;
-				ShowSuggestionsPopup(_suggestionsList ? _suggestionsList.Items() && _suggestionsList.Items().Size() > 0 : false);
+				bool hasItems = false;
+				if (_suggestionsList)
+				{
+					const auto items = _suggestionsList.Items();
+					hasItems = items && items.Size() > 0;
+				}
+				ShowSuggestionsPopup(hasItems);
 			}
 		}
 		else
@@ -223,11 +232,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 		else
 		{
-			double editBoxWidth = _richEditBox.ActualWidth() - padding.Left - padding.Right;
+			double editBoxActualWidth = _richEditBox.ActualWidth();
+			double editBoxWidth = editBoxActualWidth - padding.Left - padding.Right;
 			if (_suggestionPopup.HorizontalOffset() == 0 && editBoxWidth > 0)
 			{
 				auto normalizedX = selectionRect.X / editBoxWidth;
-				_suggestionPopup.HorizontalOffset((_richEditBox.ActualWidth() - _suggestionsContainer.ActualWidth()) * normalizedX);
+				_suggestionPopup.HorizontalOffset((editBoxActualWidth - _suggestionsContainer.ActualWidth()) * normalizedX);
 			}
 		}
 
@@ -246,8 +256,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			if (IsElementOnScreen(_suggestionsContainer, 0.0, downOffset) &&
 				(IsElementInsideWindow(_suggestionsContainer, 0.0, downOffset) ||
-					!IsElementInsideWindow(_suggestionsContainer, 0.0, upOffset) ||
-					!IsElementOnScreen(_suggestionsContainer, 0.0, upOffset)))
+				 !IsElementInsideWindow(_suggestionsContainer, 0.0, upOffset) ||
+				 !IsElementOnScreen(_suggestionsContainer, 0.0, upOffset)))
 			{
 				_suggestionPopup.VerticalOffset(downOffset);
 				_popupOpenDown = true;

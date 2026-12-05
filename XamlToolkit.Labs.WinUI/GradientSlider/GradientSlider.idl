@@ -1,24 +1,61 @@
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A slider for gradient color input.
+    /// </summary>
     [webhosthidden]
     runtimeclass GradientSlider : Microsoft.UI.Xaml.Controls.Control
     {
+        /// <summary>
+        /// Creates a new instance of the <see cref="GradientSlider"/> class.
+        /// </summary>
         GradientSlider();
 
+        /// <summary>
+        /// Gets or sets the <see cref="GradientStopCollection"/> being modified by the <see cref="GradientSlider"/>.
+        /// </summary>
         Microsoft.UI.Xaml.Media.GradientStopCollection GradientStops;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="GradientStops"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty GradientStopsProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets whether or not the user can add new stops.
+        /// </summary>
         Boolean IsAddStopsEnabled;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="GradientStops"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsAddStopsEnabledProperty{ get; };
 
+        /// <summary>
+        /// Event raised when a thumb starts being dragged.
+        /// </summary>
         event Microsoft.UI.Xaml.Controls.Primitives.DragStartedEventHandler ThumbDragStarted;
+
+        /// <summary>
+        /// Event raised when a thumb ends being dragged.
+        /// </summary>
         event Microsoft.UI.Xaml.Controls.Primitives.DragCompletedEventHandler ThumbDragCompleted;
+
+        /// <summary>
+        /// Event raised when the gradient's value changes.
+        /// </summary>
         event Windows.Foundation.EventHandler<Object> ValueChanged;
 
+        /// <summary>
+        /// Explicitly reloads the thumbs for the current <see cref="GradientStopCollection"/>.
+        /// </summary>
+        /// <remarks>
+        /// This method must be used if a <see cref="GradientStop"/> is added or removed from the collection externally.
+        /// It need not be used when a <see cref="GradientStop.Color"/> or <see cref="GradientStop.Offset"/> is modified, as those changes are automatically observed.
+        /// See <see href="https://github.com/CommunityToolkit/Labs-Windows/issues/796"/> for more details.
+        /// </remarks>
         void Refresh();
     }
 }

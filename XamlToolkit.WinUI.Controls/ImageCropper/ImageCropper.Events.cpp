@@ -8,13 +8,13 @@
 
 namespace winrt
 {
-	using namespace Windows::System;
-	using namespace Windows::Foundation;
-	using namespace Windows::UI::Core;
-	using namespace Microsoft::UI::Input;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Input;
-	using namespace XamlToolkit::WinUI::Controls;
+	using namespace ::winrt::Windows::System;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::UI::Core;
+	using namespace ::winrt::Microsoft::UI::Input;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Input;
+	using namespace ::winrt::XamlToolkit::WinUI::Controls;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -146,20 +146,25 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void ImageCropper::ImageCropperThumb_ManipulationDelta(winrt::IInspectable const& sender, winrt::ManipulationDeltaRoutedEventArgs const& e)
 	{
 		auto imageCropperThumb = sender.as<Controls::ImageCropperThumb>();
-		auto currentPointerX = imageCropperThumb.X() + e.Position().X + e.Delta().Translation.X - (imageCropperThumb.ActualWidth() / 2);
-		auto currentPointerY = imageCropperThumb.Y() + e.Position().Y + e.Delta().Translation.Y - (imageCropperThumb.ActualHeight() / 2);
+		const auto position = e.Position();
+		const auto delta = e.Delta();
+		const auto thumbX = imageCropperThumb.X();
+		const auto thumbY = imageCropperThumb.Y();
+		auto currentPointerX = thumbX + position.X + delta.Translation.X - (imageCropperThumb.ActualWidth() / 2);
+		auto currentPointerY = thumbY + position.Y + delta.Translation.Y - (imageCropperThumb.ActualHeight() / 2);
 		auto currentPointerPosition = winrt::Point(static_cast<float>(currentPointerX), static_cast<float>(currentPointerY));
 		auto safePosition = GetSafePoint(_restrictedSelectRect, currentPointerPosition);
-		auto safeX = safePosition.X - imageCropperThumb.X();
-		auto safeY = safePosition.Y - imageCropperThumb.Y();
+		auto safeX = safePosition.X - thumbX;
+		auto safeY = safePosition.Y - thumbY;
 		auto safeDiffPoint = winrt::Point(static_cast<float>(safeX), static_cast<float>(safeY));
 		UpdateCroppedRect(imageCropperThumb.Position(), safeDiffPoint);
 	}
 
 	void ImageCropper::SourceImage_ManipulationDelta([[maybe_unused]] winrt::IInspectable const& sender, winrt::ManipulationDeltaRoutedEventArgs const& e)
 	{
-		auto offsetX = -e.Delta().Translation.X;
-		auto offsetY = -e.Delta().Translation.Y;
+		const auto delta = e.Delta();
+		auto offsetX = -delta.Translation.X;
+		auto offsetY = -delta.Translation.Y;
 		if (offsetX > 0)
 		{
 			offsetX = std::min<float>(offsetX, _restrictedSelectRect.X + _restrictedSelectRect.Width - _endX);

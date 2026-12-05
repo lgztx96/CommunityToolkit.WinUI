@@ -15,51 +15,51 @@
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
-    winrt::IInspectable StringFormatConverter::Convert(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
-    {
-        if (!value)
-        {
-            return nullptr;
-        }
+	winrt::IInspectable StringFormatConverter::Convert(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
+	{
+		if (!value)
+		{
+			return nullptr;
+		}
 
-        // Retrieve the format string and use it to format the value.
-        const auto formatString = parameter.try_as<winrt::hstring>();
+		// Retrieve the format string and use it to format the value.
+		const auto formatString = parameter.try_as<winrt::hstring>();
 
-        if (!formatString || formatString->empty())
-        {
-            // If the format string is null or empty, simply call ToString()
-            // on the value.
-            return value;
-        }
+		if (!formatString || formatString->empty())
+		{
+			// If the format string is null or empty, simply call ToString()
+			// on the value.
+			return value;
+		}
 
-        const auto formatValue = ConverterTools::TryConvertToFormatValue(value);
+		const auto formatValue = ConverterTools::TryConvertToFormatValue(value);
 
-        try
-        {
-            return std::visit([&](auto const& formatValue) -> winrt::IInspectable
-            {
-                using T = std::decay_t<decltype(formatValue)>;
+		try
+		{
+			return std::visit([&](const auto& formatValue) -> winrt::IInspectable
+			{
+				using T = std::decay_t<decltype(formatValue)>;
 
-                if constexpr (std::is_same_v<T, std::monostate>)
-                {
-                    return value;
-                }
-                else
-                {
-                    std::wstring_view formatView(*formatString);
-                    auto formatted = std::vformat(formatView, std::make_wformat_args(formatValue));
-                    return winrt::box_value(winrt::hstring(formatted));
-                }
-            }, formatValue);
-        }
-        catch (...)
-        {
-            return value;
-        }
-    }
+				if constexpr (std::is_same_v<T, std::monostate>)
+				{
+					return value;
+				}
+				else
+				{
+					std::wstring_view formatView(*formatString);
+					auto formatted = std::vformat(formatView, std::make_wformat_args(formatValue));
+					return winrt::box_value(winrt::hstring(formatted));
+				}
+			}, formatValue);
+		}
+		catch (...)
+		{
+			return value;
+		}
+	}
 
-    winrt::IInspectable StringFormatConverter::ConvertBack([[maybe_unused]] winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
-    {
-        throw hresult_not_implemented();
-    }
+	winrt::IInspectable StringFormatConverter::ConvertBack([[maybe_unused]] winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
+	{
+		throw hresult_not_implemented();
+	}
 }

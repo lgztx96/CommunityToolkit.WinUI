@@ -200,14 +200,7 @@ This module ports the original C# WinUI XamlBehaviors implementation to C++/WinR
 
 ## Build Steps
 
-- Requires **Visual Studio 2026** or later for compilation.  
-- To build `XamlToolkit.Labs.WinUI`, you need to install **tree-sitter** via vcpkg:
-
-```powershell
-vcpkg install tree-sitter:x64-windows-static
-```
-Markdown parsing uses **md4c** (<https://github.com/mity/md4c>).  
-Since vcpkg does not support configuring UTF-16 character set for md4c, the project directly includes the md4c source code.
+- Requires **Visual Studio 2026** or later for compilation.
 
 ## Usage
 

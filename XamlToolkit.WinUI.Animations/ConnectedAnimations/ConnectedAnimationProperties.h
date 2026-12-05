@@ -9,18 +9,18 @@
 
 namespace winrt::XamlToolkit::WinUI::Animations
 {
-    /// <summary>
-    /// Internal class for connected animation properties.
-    /// </summary>
-    struct ConnectedAnimationProperties
-    {
-        winrt::hstring Key;
-        winrt::Microsoft::UI::Xaml::UIElement Element{ nullptr };
-        std::vector<ConnectedAnimationListProperty> ListAnimProperties;
+	/// <summary>
+	/// Internal class for connected animation properties.
+	/// </summary>
+	struct ConnectedAnimationProperties
+	{
+		winrt::hstring Key;
+		winrt::Microsoft::UI::Xaml::UIElement Element{ nullptr };
+		std::vector<ConnectedAnimationListProperty> ListAnimProperties;
 
-        bool IsListAnimation() const noexcept
-        {
-            return !ListAnimProperties.empty();
-        }
-    };
+		bool IsListAnimation() const noexcept
+		{
+			return !ListAnimProperties.empty();
+		}
+	};
 }

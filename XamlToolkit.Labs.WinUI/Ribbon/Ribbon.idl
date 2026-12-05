@@ -1,31 +1,61 @@
 namespace XamlToolkit.Labs.WinUI
 {
+	/// <summary>
+	/// An Office like Ribbon control which displays groups of commands. If there is not enough space to display all the groups,
+	/// some of them can be collapsed based on a priority order.
+	/// </summary>
 	[webhosthidden]
 	[contentproperty("Items")]
 	runtimeclass Ribbon : Microsoft.UI.Xaml.Controls.Control
 	{
+		/// <summary>Initializes a new instance of the Ribbon class.</summary>
 		Ribbon();
 
+		/// <summary>
+		/// Gets or sets the amount to add or remove from the current scroll position.
+		/// </summary>
 		Double ScrollStep;
 
+		/// <summary>
+		/// The DP to store the <see cref="ScrollStep"/> property value.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ScrollStepProperty{ get; };
 
+		/// <summary>
+		/// Gets or sets the flyout to display when the user clicks on the ribbon options button.
+		/// </summary>
 		Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase OptionsFlyout;
 
+		/// <summary>
+		/// The DP to store the <see cref="OptionsFlyout"/> property value.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty OptionsFlyoutProperty{ get; };
 
+		/// <summary>
+		/// Gets or sets the accessible name for the options button.
+		/// </summary>
 		String OptionsAccessibleName;
 
+		/// <summary>
+		/// The DP to store the <see cref="OptionsAccessibleName"/> property value.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty OptionsAccessibleNameProperty{ get; };
 
+		/// <summary>
+		/// Gets or sets the access key to set on the options flyout button.
+		/// </summary>
 		String OptionsAccessKey;
 
+		/// <summary>
+		/// The DP to store the <see cref="OptionsAccessKey"/> property value.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty OptionsAccessKeyProperty{ get; };
 
+		/// <summary>Gets the value of the Items property.</summary>
 		[noexcept]
 		Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.UIElement> Items{ get; };
 	}

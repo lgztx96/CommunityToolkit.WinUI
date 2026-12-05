@@ -3,14 +3,19 @@ namespace XamlToolkit.Labs.WinUI
     [webhosthidden]
     interface ICanvasLayoutItem
     {
+        /// <summary>Gets or sets the value of the Left property.</summary>
         Int32 Left;
 
+        /// <summary>Gets or sets the value of the Top property.</summary>
         Int32 Top;
 
+        /// <summary>Gets or sets the value of the Width property.</summary>
         Int32 Width;
 
+        /// <summary>Gets or sets the value of the Height property.</summary>
         Int32 Height;
 
+        /// <summary>Gets or sets the value of the IsInView property.</summary>
         Boolean IsInView;
     }
 
@@ -18,6 +23,7 @@ namespace XamlToolkit.Labs.WinUI
     [default_interface]
     runtimeclass CanvasLayout : Microsoft.UI.Xaml.Controls.VirtualizingLayout
     {
+        /// <summary>Initializes a new instance of the CanvasLayout class.</summary>
         CanvasLayout();
     }
 }

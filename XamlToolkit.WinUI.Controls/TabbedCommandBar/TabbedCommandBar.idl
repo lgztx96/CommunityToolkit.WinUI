@@ -1,9 +1,15 @@
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// A basic TabbedCommandBar control that houses <see cref="TabbedCommandBarItem"/>s
+    /// </summary>
     [webhosthidden]
     [default_interface]
     runtimeclass TabbedCommandBar : Microsoft.UI.Xaml.Controls.NavigationView
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TabbedCommandBar"/> class.
+        /// </summary>
         TabbedCommandBar();
     }
 }

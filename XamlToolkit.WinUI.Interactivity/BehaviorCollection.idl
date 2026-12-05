@@ -1,15 +1,34 @@
 namespace XamlToolkit.WinUI.Interactivity
 {
+    /// <summary>
+    /// Represents a collection of IBehaviors with a shared <see cref="XamlToolkit.WinUI.Interactivity.BehaviorCollection.AssociatedObject"/>.
+    /// </summary>
     [webhosthidden]
     runtimeclass BehaviorCollection : Microsoft.UI.Xaml.DependencyObjectCollection
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BehaviorCollection"/> class.
+        /// </summary>
         BehaviorCollection();
 
+        /// <summary>
+        /// Gets the <see cref="DependencyObject"/> to which the <see cref="BehaviorCollection"/> is attached.
+        /// </summary>
         [noexcept]
         Microsoft.UI.Xaml.DependencyObject AssociatedObject{ get; };
 
+        /// <summary>
+        /// Attaches the collection of behaviors to the specified <see cref="DependencyObject"/>.
+        /// </summary>
+        /// <param name="associatedObject">The <see cref="DependencyObject"/> to which to attach.</param>
+        /// <exception cref="InvalidOperationException">
+        /// The <see cref="BehaviorCollection"/> is already attached to a different <see cref="DependencyObject"/>.
+        /// </exception>
         void Attach(Microsoft.UI.Xaml.DependencyObject associatedObject);
 
+        /// <summary>
+        /// Detaches the collection of behaviors from the <see cref="XamlToolkit.WinUI.Interactivity.BehaviorCollection.AssociatedObject"/>.
+        /// </summary>
         void Detach();
     }
 }

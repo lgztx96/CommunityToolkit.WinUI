@@ -21,33 +21,33 @@ import winrt.XamlToolkit.WinUI.Media.Pipelines;
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// An image effect, which displays an image loaded as a Win2D surface
-    /// </summary>
-    struct ImageSourceExtension : ImageSourceExtensionT<ImageSourceExtension, ImageSourceBaseExtension>
-    {
-        ImageSourceExtension() = default;
+	/// <summary>
+	/// An image effect, which displays an image loaded as a Win2D surface
+	/// </summary>
+	struct ImageSourceExtension : ImageSourceExtensionT<ImageSourceExtension, ImageSourceBaseExtension>
+	{
+		ImageSourceExtension() = default;
 
-        winrt::Windows::Foundation::IInspectable ProvideValue() const
-        {
-            auto uri = Uri();
-            if (!uri)
-            {
-                throw winrt::hresult_invalid_argument(L"Uri cannot be null");
-            }
-            return Pipelines::PipelineBuilder::FromImage(uri, DpiMode(), CacheMode());
-        }
+		winrt::Windows::Foundation::IInspectable ProvideValue() const
+		{
+			auto uri = Uri();
+			if (!uri)
+			{
+				throw winrt::hresult_invalid_argument(L"Uri cannot be null");
+			}
+			return Pipelines::PipelineBuilder::FromImage(uri, DpiMode(), CacheMode());
+		}
 
-        winrt::Windows::Foundation::IInspectable ProvideValue([[maybe_unused]] winrt::Microsoft::UI::Xaml::IXamlServiceProvider const& provider) const
-        {
-            return ProvideValue();
-        }
-    };
+		winrt::Windows::Foundation::IInspectable ProvideValue([[maybe_unused]] winrt::Microsoft::UI::Xaml::IXamlServiceProvider const& provider) const
+		{
+			return ProvideValue();
+		}
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct ImageSourceExtension : ImageSourceExtensionT<ImageSourceExtension, implementation::ImageSourceExtension>
-    {
-    };
+	struct ImageSourceExtension : ImageSourceExtensionT<ImageSourceExtension, implementation::ImageSourceExtension>
+	{
+	};
 }

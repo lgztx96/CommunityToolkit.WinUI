@@ -22,6 +22,9 @@ namespace XamlToolkit.WinUI.Media
         /// </summary>
         Double Amount;
 
+        /// <summary>
+        /// Identifies the <see cref="Amount"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty AmountProperty{ get; };
     };

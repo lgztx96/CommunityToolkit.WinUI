@@ -8,6 +8,9 @@ namespace XamlToolkit.WinUI.Helpers
     [webhosthidden]
     runtimeclass NetworkHelper
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NetworkHelper"/> class.
+        /// </summary>
         NetworkHelper();
 
         /// <summary>

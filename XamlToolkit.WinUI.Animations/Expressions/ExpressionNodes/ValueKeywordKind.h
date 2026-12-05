@@ -7,8 +7,8 @@
 namespace winrt::XamlToolkit::WinUI::Animations::Expressions
 {
 	/// <summary>
-/// Enum ValueKeywordKind
-/// </summary>
+	/// Enum ValueKeywordKind
+	/// </summary>
 	enum class ValueKeywordKind
 	{
 		/// <summary>

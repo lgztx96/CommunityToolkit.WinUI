@@ -15,12 +15,12 @@ import winrt.Microsoft.Graphics.Canvas.Geometry;
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml;
-	using namespace Windows::Foundation::Numerics;
-	using namespace Microsoft::Graphics::Canvas;
-	using namespace Microsoft::Graphics::Canvas::Effects;
-	using namespace Microsoft::Graphics::Canvas::Geometry;
-	using namespace Windows::Graphics::Imaging;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::Microsoft::Graphics::Canvas;
+	using namespace ::winrt::Microsoft::Graphics::Canvas::Effects;
+	using namespace ::winrt::Microsoft::Graphics::Canvas::Geometry;
+	using namespace ::winrt::Windows::Graphics::Imaging;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -34,8 +34,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		const auto right = std::min<uint32_t>(static_cast<uint32_t>(std::ceil(croppedRect.X + croppedRect.Width)), pixelWidth);
 		const auto bottom = std::min<uint32_t>(static_cast<uint32_t>(std::ceil(croppedRect.Y + croppedRect.Height)), pixelHeight);
 
-		return winrt::BitmapBounds
-		{
+		return winrt::BitmapBounds{
 			.X = left,
 			.Y = top,
 			.Width = right > left ? right - left : 0,
@@ -105,8 +104,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		drawingSession.Close();
 
 		auto pixelBytes = offScreen.GetPixelBytes();
+		const auto pixelSize = offScreen.SizeInPixels();
 		auto bitmapEncoder = co_await winrt::BitmapEncoder::CreateAsync(GetEncoderId(bitmapFileFormat), stream);
-		bitmapEncoder.SetPixelData(winrt::BitmapPixelFormat::Bgra8, winrt::BitmapAlphaMode::Premultiplied, offScreen.SizeInPixels().Width, offScreen.SizeInPixels().Height, 96.0, 96.0, pixelBytes);
+		bitmapEncoder.SetPixelData(winrt::BitmapPixelFormat::Bgra8, winrt::BitmapAlphaMode::Premultiplied, pixelSize.Width, pixelSize.Height, 96.0, 96.0, pixelBytes);
 		co_await bitmapEncoder.FlushAsync();
 	}
 
@@ -200,8 +200,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	bool ImageCropper::IsSafeRect(winrt::Point startPoint, winrt::Point endPoint, winrt::Size minSize)
 	{
 		winrt::Point checkPoint(startPoint.X + minSize.Width, startPoint.Y + minSize.Height);
-		return checkPoint.X - endPoint.X < ThresholdValue
-			&& checkPoint.Y - endPoint.Y < ThresholdValue;
+		return checkPoint.X - endPoint.X < ThresholdValue && checkPoint.Y - endPoint.Y < ThresholdValue;
 	}
 
 	winrt::Rect ImageCropper::GetSafeRect(winrt::Point startPoint, winrt::Point endPoint, winrt::Size minSize, ThumbPosition position)

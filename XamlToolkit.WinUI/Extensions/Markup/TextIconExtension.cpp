@@ -17,7 +17,10 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		return symbolThemeFontFamily;
 	}
 
-	winrt::IInspectable TextIconExtension::ProvideValue() { return nullptr; }
+	winrt::IInspectable TextIconExtension::ProvideValue()
+	{
+		return nullptr;
+	}
 
 	winrt::IInspectable TextIconExtension::ProvideValue([[maybe_unused]] winrt::IXamlServiceProvider const& provider)
 	{

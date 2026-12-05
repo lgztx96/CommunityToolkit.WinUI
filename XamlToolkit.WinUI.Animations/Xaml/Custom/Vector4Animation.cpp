@@ -7,5 +7,5 @@
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-  
+
 }

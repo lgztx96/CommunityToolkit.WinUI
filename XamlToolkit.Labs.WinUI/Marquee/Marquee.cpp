@@ -14,15 +14,7 @@
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	Marquee::Marquee()
-		: _marqueeContainer(nullptr)
-		, _segment1(nullptr)
-		, _segment2(nullptr)
-		, _marqueeTransform(nullptr)
-		, _marqueeStoryboard(nullptr)
-		, _isActive(false)
-		, _isPaused(false)
-		, _stoppedPosition(0.0)
-		, _animationProperty(nullptr)
+		: _marqueeContainer(nullptr), _segment1(nullptr), _segment2(nullptr), _marqueeTransform(nullptr), _marqueeStoryboard(nullptr), _isActive(false), _isPaused(false), _stoppedPosition(0.0), _animationProperty(nullptr)
 	{
 		DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
 		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
@@ -302,7 +294,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			_marqueeContainer.SetValue(dp, winrt::box_value(0));
 			_segment2.Visibility(winrt::Visibility::Collapsed);
 
-			if (_marqueeStoryboard) 
+			if (_marqueeStoryboard)
 			{
 				_marqueeStoryboard.Stop();
 				_marqueeStoryboard = nullptr;
@@ -403,7 +395,6 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		frame2.KeyTime({ duration });
 		frame2.Value(end);
 
-
 		// Add the key frames to the animation
 		auto keyFrames = animation.KeyFrames();
 		keyFrames.Append(frame1);
@@ -464,7 +455,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			return;
 		}
 
-		auto self = winrt::get_self<Marquee>(control)->get_strong();
+		auto self = winrt::get_self<Marquee>(control);
 		auto oldDirection = e.OldValue().try_as<MarqueeDirection>();
 		auto newDirection = e.NewValue().try_as<MarqueeDirection>();
 		bool oldAxisX = oldDirection == MarqueeDirection::Left || oldDirection == MarqueeDirection::Right;
@@ -537,7 +528,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 	void Marquee::Marquee_Unloaded([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
-		// Restore the loaded event and detach the unloaded event 
+		// Restore the loaded event and detach the unloaded event
 		_loadedRevoker = Loaded(winrt::auto_revoke, { this, &Marquee::Marquee_Loaded });
 		_unloadedRevoker.revoke();
 

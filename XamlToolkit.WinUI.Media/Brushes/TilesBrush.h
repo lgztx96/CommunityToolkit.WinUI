@@ -18,41 +18,41 @@ import winrt.Microsoft.UI.Xaml;
 
 namespace winrt
 {
-    using namespace winrt::Microsoft::UI::Xaml;
-    using namespace winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// A <see cref="XamlCompositionBrush"/> that displays a tiled image
-    /// </summary>
-    struct TilesBrush : TilesBrushT<TilesBrush, XamlCompositionEffectBrushBase>
-    {
-        TilesBrush() = default;
+	/// <summary>
+	/// A <see cref="XamlCompositionBrush"/> that displays a tiled image
+	/// </summary>
+	struct TilesBrush : TilesBrushT<TilesBrush, XamlCompositionEffectBrushBase>
+	{
+		TilesBrush() = default;
 
-        winrt::Uri TextureUri() const;
-        void TextureUri(winrt::Uri const& value);
+		winrt::Uri TextureUri() const;
+		void TextureUri(winrt::Uri const& value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> TextureUriProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> TextureUriProperty;
 
-        DpiMode DpiMode() const;
-        void DpiMode(Media::DpiMode value);
+		DpiMode DpiMode() const;
+		void DpiMode(Media::DpiMode value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> DpiModeProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> DpiModeProperty;
 
-        Pipelines::PipelineBuilder OnPipelineRequested() override;
+		Pipelines::PipelineBuilder OnPipelineRequested() override;
 
-    private:
-        static void OnDependencyPropertyChanged(
-            winrt::DependencyObject const& d,
-            winrt::DependencyPropertyChangedEventArgs const& e);
-    };
+	private:
+		static void OnDependencyPropertyChanged(
+			winrt::DependencyObject const& d,
+			winrt::DependencyPropertyChangedEventArgs const& e);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct TilesBrush : TilesBrushT<TilesBrush, implementation::TilesBrush>
-    {
-    };
+	struct TilesBrush : TilesBrushT<TilesBrush, implementation::TilesBrush>
+	{
+	};
 }

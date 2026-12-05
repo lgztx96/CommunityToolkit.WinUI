@@ -12,20 +12,20 @@
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
-    winrt::IInspectable ResourceNameToResourceStringConverter::Convert(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
-    {
+	winrt::IInspectable ResourceNameToResourceStringConverter::Convert(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
+	{
 		auto stringValue = ConverterTools::TryConvertValue<winrt::hstring>(value);
-        if (!stringValue || stringValue->empty())
-        {
-            return winrt::box_value(L"");
-        }
+		if (!stringValue || stringValue->empty())
+		{
+			return winrt::box_value(L"");
+		}
 
-        auto result = _resourceManager.MainResourceMap().TryGetValue(*stringValue).ValueAsString();
-        return winrt::box_value(result);
-    }
+		auto result = _resourceManager.MainResourceMap().TryGetValue(*stringValue).ValueAsString();
+		return winrt::box_value(result);
+	}
 
-    winrt::IInspectable ResourceNameToResourceStringConverter::ConvertBack([[maybe_unused]] winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
-    {
-        throw hresult_not_implemented();
-    }
+	winrt::IInspectable ResourceNameToResourceStringConverter::ConvertBack([[maybe_unused]] winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
+	{
+		throw hresult_not_implemented();
+	}
 }

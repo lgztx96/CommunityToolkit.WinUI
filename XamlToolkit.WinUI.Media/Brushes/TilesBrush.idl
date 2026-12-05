@@ -22,6 +22,9 @@ namespace XamlToolkit.WinUI.Media
         /// </summary>
         Windows.Foundation.Uri TextureUri;
 
+        /// <summary>
+        /// Identifies the <see cref="TextureUri"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TextureUriProperty{ get; };
 
@@ -30,6 +33,9 @@ namespace XamlToolkit.WinUI.Media
         /// </summary>
         DpiMode DpiMode;
 
+        /// <summary>
+        /// Identifies the <see cref="DpiMode"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty DpiModeProperty{ get; };
     };

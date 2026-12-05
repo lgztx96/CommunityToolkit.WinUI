@@ -8,6 +8,7 @@ namespace XamlToolkit.WinUI.Animations
     [webhosthidden]
     unsealed runtimeclass Activity : Microsoft.UI.Xaml.DependencyObject, [default] IActivity
     {
+        /// <summary>Initializes a new instance of the Activity class.</summary>
         Activity();
 
         /// <summary>
@@ -15,6 +16,9 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Windows.Foundation.IReference<Windows.Foundation.TimeSpan> Delay;
 
+		/// <summary>
+		/// Identifies the <seealso cref="Delay"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty DelayProperty{ get; };
     }

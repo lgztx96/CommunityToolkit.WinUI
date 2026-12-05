@@ -1,12 +1,24 @@
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// A control that displays a set of items that can be selected by the user.
+    /// </summary>
     [webhosthidden]
     runtimeclass Segmented : Microsoft.UI.Xaml.Controls.ListViewBase
     {
+        /// <summary>
+        /// Creates a new instance of <see cref="Segmented"/>.
+        /// </summary>
         Segmented();
 
+        /// <summary>
+        /// Gets or sets the orientation.
+        /// </summary>
         Microsoft.UI.Xaml.Controls.Orientation Orientation;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="Orientation"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
     }

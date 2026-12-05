@@ -8,38 +8,38 @@
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-    winrt::event_token GradientSlider::ThumbDragStarted(winrt::DragStartedEventHandler const& handler)
-    {
-        return _thumbDragStarted.add(handler);
-    }
+	winrt::event_token GradientSlider::ThumbDragStarted(winrt::DragStartedEventHandler const& handler)
+	{
+		return _thumbDragStarted.add(handler);
+	}
 
-    void GradientSlider::ThumbDragStarted(winrt::event_token const& token)
-    {
-        _thumbDragStarted.remove(token);
-    }
+	void GradientSlider::ThumbDragStarted(winrt::event_token const& token)
+	{
+		_thumbDragStarted.remove(token);
+	}
 
-    winrt::event_token GradientSlider::ThumbDragCompleted(winrt::DragCompletedEventHandler const& handler)
-    {
-        return _thumbDragCompleted.add(handler);
-    }
+	winrt::event_token GradientSlider::ThumbDragCompleted(winrt::DragCompletedEventHandler const& handler)
+	{
+		return _thumbDragCompleted.add(handler);
+	}
 
-    void GradientSlider::ThumbDragCompleted(winrt::event_token const& token)
-    {
-        _thumbDragCompleted.remove(token);
-    }
+	void GradientSlider::ThumbDragCompleted(winrt::event_token const& token)
+	{
+		_thumbDragCompleted.remove(token);
+	}
 
-    void GradientSlider::OnThumbDragStarted(winrt::DragStartedEventArgs const& e)
-    {
-        if (_thumbDragStarted) _thumbDragStarted(*this, e);
-    }
+	void GradientSlider::OnThumbDragStarted(winrt::DragStartedEventArgs const& e)
+	{
+		if (_thumbDragStarted) _thumbDragStarted(*this, e);
+	}
 
-    void GradientSlider::OnThumbDragCompleted(winrt::DragCompletedEventArgs const& e)
-    {
-        if (_thumbDragCompleted) _thumbDragCompleted(*this, e);
-    }
+	void GradientSlider::OnThumbDragCompleted(winrt::DragCompletedEventArgs const& e)
+	{
+		if (_thumbDragCompleted) _thumbDragCompleted(*this, e);
+	}
 
-    void GradientSlider::OnValueChanged()
-    {
-        ValueChanged.invoke(*this, nullptr);
-    }
+	void GradientSlider::OnValueChanged()
+	{
+		ValueChanged.invoke(*this, nullptr);
+	}
 }

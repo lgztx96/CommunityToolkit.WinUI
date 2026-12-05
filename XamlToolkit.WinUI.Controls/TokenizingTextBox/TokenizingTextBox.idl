@@ -3,105 +3,232 @@ import "TokenizingTextBox/TokenItemRemovingEventArgs.idl";
 
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// A text input control that auto-suggests and displays token items.
+    /// </summary>
     [webhosthidden]
     runtimeclass TokenizingTextBox : Microsoft.UI.Xaml.Controls.ListViewBase
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TokenizingTextBox"/> class.
+        /// </summary>
         TokenizingTextBox();
 
+        /// <summary>
+        /// Identifies the <see cref="AutoSuggestBoxStyle"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty AutoSuggestBoxStyleProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the Style for the contained AutoSuggestBox template part.
+        /// </summary>
         Microsoft.UI.Xaml.Style AutoSuggestBoxStyle;
 
+        /// <summary>
+        /// Identifies the <see cref="AutoSuggestBoxTextBoxStyle"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty AutoSuggestBoxTextBoxStyleProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the Style for the TextBox part of the AutoSuggestBox template part.
+        /// </summary>
         Microsoft.UI.Xaml.Style AutoSuggestBoxTextBoxStyle;
 
+        /// <summary>
+        /// Identifies the <see cref="TextMemberPath"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TextMemberPathProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the TextMemberPath of the AutoSuggestBox template part.
+        /// </summary>
         String TextMemberPath;
 
+        /// <summary>
+        /// Identifies the <see cref="TokenItemTemplate"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TokenItemTemplateProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the template for token items.
+        /// </summary>
         Microsoft.UI.Xaml.DataTemplate TokenItemTemplate;
 
+        /// <summary>
+        /// Identifies the <see cref="TokenItemTemplateSelector"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TokenItemTemplateSelectorProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the template selector for token items.
+        /// </summary>
         Microsoft.UI.Xaml.Controls.DataTemplateSelector TokenItemTemplateSelector;
 
+        /// <summary>
+        /// Identifies the <see cref="TokenDelimiter"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TokenDelimiterProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets delimiter used to determine when to process text input as a new token item.
+        /// </summary>
         String TokenDelimiter;
 
+        /// <summary>
+        /// Identifies the <see cref="TokenSpacing"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TokenSpacingProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the spacing value used to separate token items.
+        /// </summary>
         Double TokenSpacing;
 
+        /// <summary>
+        /// Identifies the <see cref="PlaceholderText"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty PlaceholderTextProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the PlaceholderText for the AutoSuggestBox template part.
+        /// </summary>
         String PlaceholderText;
 
+        /// <summary>
+        /// Identifies the <see cref="QueryIcon"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty QueryIconProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the icon to display in the AutoSuggestBox template part.
+        /// </summary>
         Microsoft.UI.Xaml.Controls.IconSource QueryIcon;
 
+        /// <summary>
+        /// Identifies the <see cref="Text"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TextProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the input text of the currently active text edit.
+        /// </summary>
         String Text;
 
+        /// <summary>
+        /// Identifies the <see cref="SuggestedItemsSource"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SuggestedItemsSourceProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the items source for token suggestions.
+        /// </summary>
         Object SuggestedItemsSource;
 
+        /// <summary>
+        /// Identifies the <see cref="SuggestedItemTemplate"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SuggestedItemTemplateProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the template for displaying suggested tokens.
+        /// </summary>
         Microsoft.UI.Xaml.DataTemplate SuggestedItemTemplate;
 
+        /// <summary>
+        /// Identifies the <see cref="SuggestedItemTemplateSelector"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SuggestedItemTemplateSelectorProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the template selector for displaying suggested tokens.
+        /// </summary>
         Microsoft.UI.Xaml.Controls.DataTemplateSelector SuggestedItemTemplateSelector;
 
+        /// <summary>
+        /// Identifies the <see cref="SuggestedItemContainerStyle"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SuggestedItemContainerStyleProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the item container style for displaying suggested tokens.
+        /// </summary>
         Microsoft.UI.Xaml.Style SuggestedItemContainerStyle;
 
+        /// <summary>
+        /// Identifies the <see cref="TabNavigateBackOnArrow"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TabNavigateBackOnArrowProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the control will move focus to the previous
+        /// control when an arrow key is pressed and selection is at one of the limits in the control.
+        /// </summary>
         Boolean TabNavigateBackOnArrow;
 
+        /// <summary>
+        /// Identifies the <see cref="MaximumTokens"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty MaximumTokensProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the maximum number of token results allowed at a time.
+        /// </summary>
         Int32 MaximumTokens;
 
+        /// <summary>
+        /// Gets the complete text value of any selection in the control. The result is the same text as would be copied to the clipboard.
+        /// </summary>
         String SelectedTokenText{ get; };
 
+        /// <summary>
+        /// Event raised when the text input value has changed.
+        /// </summary>
         event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.AutoSuggestBox, Microsoft.UI.Xaml.Controls.AutoSuggestBoxTextChangedEventArgs> TextChanged;
 
+        /// <summary>
+        /// Event raised when a suggested item is chosen by the user.
+        /// </summary>
         event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.AutoSuggestBox, Microsoft.UI.Xaml.Controls.AutoSuggestBoxSuggestionChosenEventArgs> SuggestionChosen;
 
+        /// <summary>
+        /// Event raised when the user submits the text query.
+        /// </summary>
         event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.AutoSuggestBox, Microsoft.UI.Xaml.Controls.AutoSuggestBoxQuerySubmittedEventArgs> QuerySubmitted;
 
+        /// <summary>
+        /// Event raised before a new token item is created from a string, can be used to transform data type from text user entered.
+        /// </summary>
         event Windows.Foundation.TypedEventHandler<TokenizingTextBox, TokenItemAddingEventArgs> TokenItemAdding;
 
+        /// <summary>
+        /// Event raised when a new token item has been added.
+        /// </summary>
         event Windows.Foundation.TypedEventHandler<TokenizingTextBox, Object> TokenItemAdded;
 
+        /// <summary>
+        /// Event raised when a token item is about to be removed. Can be canceled to prevent removal of a token.
+        /// </summary>
         event Windows.Foundation.TypedEventHandler<TokenizingTextBox, TokenItemRemovingEventArgs> TokenItemRemoving;
 
+        /// <summary>
+        /// Event raised after a token has been removed.
+        /// </summary>
         event Windows.Foundation.TypedEventHandler<TokenizingTextBox, Object> TokenItemRemoved;
     }
 }

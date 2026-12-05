@@ -19,15 +19,15 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::Foundation::Collections;
-	using namespace Windows::Media::Capture::Frames;
-	using namespace Windows::Media::Core;
-	using namespace Windows::Media::Playback;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Controls::Primitives;
-	using namespace XamlToolkit::WinUI::Helpers;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Windows::Media::Capture::Frames;
+	using namespace ::winrt::Windows::Media::Core;
+	using namespace ::winrt::Windows::Media::Playback;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls::Primitives;
+	using namespace ::winrt::XamlToolkit::WinUI::Helpers;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

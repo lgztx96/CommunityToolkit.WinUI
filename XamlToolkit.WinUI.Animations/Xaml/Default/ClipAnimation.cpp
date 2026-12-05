@@ -7,29 +7,34 @@
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-    Animations::AnimationBuilder& ClipAnimation::AppendToBuilder(
-        Animations::AnimationBuilder& builder,
-        std::optional<winrt::TimeSpan> delayHint,
-        std::optional<winrt::TimeSpan> durationHint,
-        std::optional<enum EasingType> easingTypeHint,
-        std::optional<winrt::EasingMode> easingModeHint)
-    {
-        auto to = To();
+	Animations::AnimationBuilder& ClipAnimation::AppendToBuilder(
+		Animations::AnimationBuilder& builder,
+		std::optional<winrt::TimeSpan> delayHint,
+		std::optional<winrt::TimeSpan> durationHint,
+		std::optional<enum EasingType> easingTypeHint,
+		std::optional<winrt::EasingMode> easingModeHint)
+	{
+		auto to = To();
 
-        if (!to)
-        {
-            throw winrt::hresult_invalid_argument(L"ClipAnimation.To must be set.");
-        }
+		if (!to)
+		{
+			throw winrt::hresult_invalid_argument(L"ClipAnimation.To must be set.");
+		}
 
-        std::optional<Thickness> from = From();
+		std::optional<Thickness> from = From();
 
-        return builder.Clip(
-            to.Value(),
-            from,
-            Delay() ? Delay().Value() : delayHint,
-            Duration() ? Duration().Value() : durationHint,
-            Repeat(),
-            EasingType() ? EasingType().Value() : easingTypeHint.value_or(Animations::AnimationExtensions::DefaultEasingType()),
-            EasingMode() ? EasingMode().Value() : easingModeHint.value_or(Animations::AnimationExtensions::DefaultEasingMode()));
-    }
+		const auto delay = Delay();
+		const auto duration = Duration();
+		const auto easingType = EasingType();
+		const auto easingMode = EasingMode();
+
+		return builder.Clip(
+			to.Value(),
+			from,
+			delay ? delay.Value() : delayHint,
+			duration ? duration.Value() : durationHint,
+			Repeat(),
+			easingType ? easingType.Value() : easingTypeHint.value_or(Animations::AnimationExtensions::DefaultEasingType()),
+			easingMode ? easingMode.Value() : easingModeHint.value_or(Animations::AnimationExtensions::DefaultEasingMode()));
+	}
 }

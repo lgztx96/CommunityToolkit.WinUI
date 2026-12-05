@@ -7,22 +7,23 @@
 
 namespace winrt
 {
-	using namespace Windows::UI;
+	using namespace ::winrt::Windows::UI;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-    winrt::IInspectable NullToTransparentConverter::Convert(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language)
-    {
-        return value;
-    }
+	winrt::IInspectable NullToTransparentConverter::Convert(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language)
+	{
+		return value;
+	}
 
-    winrt::IInspectable NullToTransparentConverter::ConvertBack([[maybe_unused]] winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language)
-    {
-        if (auto colorValue = value.try_as<winrt::Color>()) {
-            return value;
-        }
+	winrt::IInspectable NullToTransparentConverter::ConvertBack([[maybe_unused]] winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language)
+	{
+		if (auto colorValue = value.try_as<winrt::Color>())
+		{
+			return value;
+		}
 
-        return winrt::box_value(winrt::Windows::UI::Colors::Transparent());
-    }
+		return winrt::box_value(winrt::Windows::UI::Colors::Transparent());
+	}
 }

@@ -6,6 +6,7 @@ namespace XamlToolkit.WinUI.Behaviors
     [webhosthidden]
     runtimeclass ViewportBehavior : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IBehavior
     {
+        /// <summary>Initializes a new instance of the ViewportBehavior class.</summary>
         ViewportBehavior();
 
         /// <summary>
@@ -13,6 +14,9 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         Boolean IsInViewport;
 
+        /// <summary>
+        /// The IsInViewport value of the associated element
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsInViewportProperty { get; };
 
@@ -21,6 +25,9 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         Boolean IsFullyInViewport;
 
+        /// <summary>
+        /// The IsFullyInViewport value of the associated element
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsFullyInViewportProperty { get; };
 
@@ -29,6 +36,9 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         Boolean IsAlwaysOn;
 
+        /// <summary>
+        /// The IsAlwaysOn value of the associated element
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsAlwaysOnProperty { get; };
 

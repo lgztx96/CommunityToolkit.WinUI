@@ -1,27 +1,66 @@
 namespace XamlToolkit.WinUI.Controls
 {
+	/// <summary>
+	/// Arranges child elements into a staggered grid pattern where items are added to the column that has used least amount of space.
+	/// </summary>
 	[webhosthidden]
 	runtimeclass StaggeredPanel : Microsoft.UI.Xaml.Controls.Panel
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StaggeredPanel"/> class.
+        /// </summary>
         StaggeredPanel();
 
+        /// <summary>
+        /// Gets or sets the desired width for each column.
+        /// </summary>
+        /// <remarks>
+        /// The width of columns can exceed the DesiredColumnWidth if the HorizontalAlignment is set to Stretch.
+        /// </remarks>
         Double DesiredColumnWidth;
 
+        /// <summary>
+        /// Identifies the <see cref="DesiredColumnWidth"/> dependency property.
+        /// </summary>
+        /// <returns>The identifier for the <see cref="DesiredColumnWidth"/> dependency property.</returns>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty DesiredColumnWidthProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the distance between the border and its child object.
+        /// </summary>
+        /// <returns>
+        /// The dimensions of the space between the border and its child as a Thickness value.
+        /// Thickness is a structure that stores dimension values using pixel measures.
+        /// </returns>
         Microsoft.UI.Xaml.Thickness Padding;
 
+        /// <summary>
+        /// Identifies the Padding dependency property.
+        /// </summary>
+        /// <returns>The identifier for the <see cref="Padding"/> dependency property.</returns>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty PaddingProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the spacing between columns of items.
+        /// </summary>
         Double ColumnSpacing;
 
+        /// <summary>
+        /// Identifies the <see cref="ColumnSpacing"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ColumnSpacingProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the spacing between rows of items.
+        /// </summary>
         Double RowSpacing;
 
+        /// <summary>
+        /// Identifies the <see cref="RowSpacing"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty RowSpacingProperty{ get; };
     }

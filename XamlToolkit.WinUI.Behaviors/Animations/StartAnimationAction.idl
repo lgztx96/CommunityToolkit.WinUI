@@ -7,6 +7,7 @@ namespace XamlToolkit.WinUI.Behaviors
     [webhosthidden]
     runtimeclass StartAnimationAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
     {
+        /// <summary>Initializes a new instance of the StartAnimationAction class.</summary>
         StartAnimationAction();
 
         /// <summary>
@@ -14,6 +15,9 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         XamlToolkit.WinUI.Animations.AnimationSet Animation;
 
+        /// <summary>
+        /// Identifies the <seealso cref="Animation"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty AnimationProperty { get; };
 
@@ -22,6 +26,9 @@ namespace XamlToolkit.WinUI.Behaviors
         /// </summary>
         Microsoft.UI.Xaml.UIElement TargetObject;
 
+        /// <summary>
+        /// Identifies the <seealso cref="TargetObject"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TargetObjectProperty { get; };
     }

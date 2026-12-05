@@ -1,68 +1,146 @@
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    ///  The SettingsExpander is a collapsable control to host multiple SettingsCards.
+    /// </summary>
     [webhosthidden]
     [contentproperty("Content")]
     runtimeclass SettingsExpander : Microsoft.UI.Xaml.Controls.Control
     {
+        /// <summary>
+        /// The SettingsExpander is a collapsable control to host multiple SettingsCards.
+        /// </summary>
         SettingsExpander();
 
+        /// <summary>
+        /// Gets or sets the Content.
+        /// </summary>
         Object Content;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="Content"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ContentProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the Header.
+        /// </summary>
         Object Header;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="Header"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the Description.
+        /// </summary>
         Object Description;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="Description"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty DescriptionProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the HeaderIcon.
+        /// </summary>
         Microsoft.UI.Xaml.Controls.IconElement HeaderIcon;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="HeaderIcon"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty HeaderIconProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the ItemsFooter.
+        /// </summary>
         Microsoft.UI.Xaml.UIElement ItemsHeader;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="ItemsHeader"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ItemsHeaderProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the ItemsFooter.
+        /// </summary>
         Microsoft.UI.Xaml.UIElement ItemsFooter;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="ItemsFooter"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ItemsFooterProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the IsExpanded state.
+        /// </summary>
         Boolean IsExpanded;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="IsExpanded"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsExpandedProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the collection of items to display.
+        /// </summary>
         Windows.Foundation.Collections.IVector<Object> Items;
 
+        /// <summary>
+        /// Identifies the <see cref="Items"/> DependencyProperty.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ItemsProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the value to use for the inner <see cref="ItemsRepeater.ItemsSource"/>.
+        /// </summary>
         Object ItemsSource;
 
+        /// <summary>
+        /// Identifies the <see cref="ItemsSource"/> DependencyProperty.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ItemsSourceProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the value to use for the inner <see cref="ItemsRepeater.ItemTemplate"/>.
+        /// </summary>
         Object ItemTemplate;
 
+        /// <summary>
+        /// Identifies the <see cref="ItemTemplate"/> DependencyProperty.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ItemTemplateProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the value to use for the ItemContainerStyle applied to the inner <see cref="ItemsRepeater"/>.
+        /// </summary>
         Microsoft.UI.Xaml.Controls.StyleSelector ItemContainerStyleSelector;
 
+        /// <summary>
+        /// Identifies the <see cref="ItemContainerStyleSelector"/> DependencyProperty.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ItemContainerStyleSelectorProperty{ get; };
 
+        /// <summary>
+        /// Fires when the SettingsExpander is opened
+        /// </summary>
         event Windows.Foundation.EventHandler<Object> Expanded;
 
+        /// <summary>
+        /// Fires when the expander is closed
+        /// </summary>
         event Windows.Foundation.EventHandler<Object> Collapsed;
     }
 }

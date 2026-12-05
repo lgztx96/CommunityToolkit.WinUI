@@ -2,16 +2,27 @@ import "RichSuggestBox/RichSuggestToken.idl";
 
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Provides data for <see cref="RichSuggestBox.TokenSelected"/> event.
+    /// </summary>
     [webhosthidden]
     runtimeclass RichSuggestTokenSelectedEventArgs 
     {
+        /// <summary>Initializes a new instance of the RichSuggestTokenSelectedEventArgs class.</summary>
         RichSuggestTokenSelectedEventArgs();
 
+        /// <summary>Initializes a new instance of the RichSuggestTokenSelectedEventArgs class.</summary>
         RichSuggestTokenSelectedEventArgs(RichSuggestToken token, Microsoft.UI.Text.ITextRange range);
 
+        /// <summary>
+        /// Gets or sets the selected token.
+        /// </summary>
         [noexcept]
         RichSuggestToken Token;
 
+        /// <summary>
+        /// Gets or sets the range associated with the token.
+        /// </summary>
         [noexcept]
         Microsoft.UI.Text.ITextRange Range;
     }

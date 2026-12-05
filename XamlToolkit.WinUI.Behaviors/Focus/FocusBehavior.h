@@ -14,76 +14,76 @@
 
 namespace winrt
 {
-    using namespace ::winrt::Microsoft::UI::Xaml;
-    using namespace ::winrt::Microsoft::UI::Xaml::Controls;
-    using namespace ::winrt::Microsoft::UI::Dispatching;
-    using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Dispatching;
+	using namespace ::winrt::Windows::Foundation;
 }
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 {
-    /// <summary>
-    /// This behavior sets the focus on the first control of Targets which accepts it.
-    /// The focus will be set following the Targets order. The first control being ready
-    /// and accepting the focus will receive it.
-    /// The focus can be set to another control with a higher priority if it loads before FocusEngagementTimeout.
-    /// The focus can be set to another control if some controls will be loaded/unloaded later.
-    /// </summary>
-    struct FocusBehavior : FocusBehaviorT<FocusBehavior>, BehaviorBase<FocusBehavior, winrt::UIElement>
-    {
-        FocusBehavior();
+	/// <summary>
+	/// This behavior sets the focus on the first control of Targets which accepts it.
+	/// The focus will be set following the Targets order. The first control being ready
+	/// and accepting the focus will receive it.
+	/// The focus can be set to another control with a higher priority if it loads before FocusEngagementTimeout.
+	/// The focus can be set to another control if some controls will be loaded/unloaded later.
+	/// </summary>
+	struct FocusBehavior : FocusBehaviorT<FocusBehavior>, BehaviorBase<FocusBehavior, winrt::UIElement>
+	{
+		FocusBehavior();
 
-        ~FocusBehavior();
+		~FocusBehavior();
 
-        /// <summary>
-        /// Gets or sets the ordered list of controls which should receive the focus when the associated object is loaded.
-        /// </summary>
-        winrt::XamlToolkit::WinUI::Behaviors::FocusTargetList Targets() const;
-        void Targets(winrt::XamlToolkit::WinUI::Behaviors::FocusTargetList const& value);
+		/// <summary>
+		/// Gets or sets the ordered list of controls which should receive the focus when the associated object is loaded.
+		/// </summary>
+		winrt::XamlToolkit::WinUI::Behaviors::FocusTargetList Targets() const;
+		void Targets(winrt::XamlToolkit::WinUI::Behaviors::FocusTargetList const& value);
 
-        /// <summary>
-        /// Gets or sets the timeout before the FocusBehavior stops trying to set the focus to a control with
-        /// a higher priority.
-        /// </summary>
-        winrt::TimeSpan FocusEngagementTimeout() const;
-        void FocusEngagementTimeout(winrt::TimeSpan const& value);
+		/// <summary>
+		/// Gets or sets the timeout before the FocusBehavior stops trying to set the focus to a control with
+		/// a higher priority.
+		/// </summary>
+		winrt::TimeSpan FocusEngagementTimeout() const;
+		void FocusEngagementTimeout(winrt::TimeSpan const& value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> TargetsProperty;
-        static const wil::single_threaded_property<winrt::DependencyProperty> FocusEngagementTimeoutProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> TargetsProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> FocusEngagementTimeoutProperty;
 
-    protected:
-        /// <summary>
-        /// Called when the associated object has been loaded.
-        /// </summary>
-        void OnAssociatedObjectLoaded() override;
+	protected:
+		/// <summary>
+		/// Called when the associated object has been loaded.
+		/// </summary>
+		void OnAssociatedObjectLoaded() override;
 
-        /// <summary>
-        /// Uninitializes the behavior from the associated object.
-        /// </summary>
-        /// <returns>true if uninitialization succeeded; otherwise false.</returns>
-        bool Uninitialize() override;
+		/// <summary>
+		/// Uninitializes the behavior from the associated object.
+		/// </summary>
+		/// <returns>true if uninitialization succeeded; otherwise false.</returns>
+		bool Uninitialize() override;
 
-    private:
-        static void OnTargetsPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& args);
+	private:
+		static void OnTargetsPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& args);
 
-        void ApplyFocus();
-        void Stop();
-        void OnControlLoaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
-        void OnTargetControlChanged(winrt::IInspectable const& sender, winrt::IInspectable const& e);
-        void OnContainerContentChanging(winrt::ListViewBase const& sender, winrt::ContainerContentChangingEventArgs const& args);
-        void OnEngagementTimerTick(winrt::IInspectable const& sender, winrt::IInspectable const& e);
+		void ApplyFocus();
+		void Stop();
+		void OnControlLoaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
+		void OnTargetControlChanged(winrt::IInspectable const& sender, winrt::IInspectable const& e);
+		void OnContainerContentChanging(winrt::ListViewBase const& sender, winrt::ContainerContentChangingEventArgs const& args);
+		void OnEngagementTimerTick(winrt::IInspectable const& sender, winrt::IInspectable const& e);
 
-        winrt::DispatcherQueueTimer _timer{ nullptr };
+		winrt::DispatcherQueueTimer _timer{ nullptr };
 
-        std::vector<std::pair<winrt::weak_ref<winrt::XamlToolkit::WinUI::Behaviors::FocusTarget>, winrt::event_token>> _controlChangedTokens;
-        std::vector<std::pair<winrt::weak_ref<winrt::Control>, winrt::event_token>> _controlLoadedTokens;
-        std::vector<std::pair<winrt::weak_ref<winrt::ListViewBase>, winrt::event_token>> _containerContentChangingTokens;
-    };
+		std::vector<std::pair<winrt::weak_ref<winrt::XamlToolkit::WinUI::Behaviors::FocusTarget>, winrt::event_token>> _controlChangedTokens;
+		std::vector<std::pair<winrt::weak_ref<winrt::Control>, winrt::event_token>> _controlLoadedTokens;
+		std::vector<std::pair<winrt::weak_ref<winrt::ListViewBase>, winrt::event_token>> _containerContentChangingTokens;
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::factory_implementation
 {
-    struct FocusBehavior : FocusBehaviorT<FocusBehavior, implementation::FocusBehavior>
-    {
-    };
+	struct FocusBehavior : FocusBehaviorT<FocusBehavior, implementation::FocusBehavior>
+	{
+	};
 }

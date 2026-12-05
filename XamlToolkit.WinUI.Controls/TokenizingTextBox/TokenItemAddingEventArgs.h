@@ -11,22 +11,22 @@
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct TokenItemAddingEventArgs : TokenItemAddingEventArgsT<TokenItemAddingEventArgs>, winrt::deferrable_event_args<TokenItemAddingEventArgs>
-    {
-        TokenItemAddingEventArgs() = default;
+	{
+		TokenItemAddingEventArgs() = default;
 
-        TokenItemAddingEventArgs(winrt::hstring const& token) : TokenText(token) {};
+		TokenItemAddingEventArgs(winrt::hstring const& token) : TokenText(token) {};
 
-        wil::single_threaded_rw_property<winrt::hstring> TokenText;
+		wil::single_threaded_rw_property<winrt::hstring> TokenText;
 
-        wil::single_threaded_rw_property<winrt::Windows::Foundation::IInspectable> Item;
+		wil::single_threaded_rw_property<winrt::Windows::Foundation::IInspectable> Item;
 
-        wil::single_threaded_rw_property<bool> Cancel;
-    };
+		wil::single_threaded_rw_property<bool> Cancel;
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
-    struct TokenItemAddingEventArgs : TokenItemAddingEventArgsT<TokenItemAddingEventArgs, implementation::TokenItemAddingEventArgs>
-    {
-    };
+	struct TokenItemAddingEventArgs : TokenItemAddingEventArgsT<TokenItemAddingEventArgs, implementation::TokenItemAddingEventArgs>
+	{
+	};
 }

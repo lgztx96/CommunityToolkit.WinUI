@@ -14,6 +14,7 @@ namespace XamlToolkit.WinUI.Converters
     [webhosthidden]
     unsealed runtimeclass DoubleToObjectConverter : Microsoft.UI.Xaml.DependencyObject, Microsoft.UI.Xaml.Data.IValueConverter
     {
+        /// <summary>Initializes a new instance of the DoubleToObjectConverter class.</summary>
         DoubleToObjectConverter();
 
         /// <summary>

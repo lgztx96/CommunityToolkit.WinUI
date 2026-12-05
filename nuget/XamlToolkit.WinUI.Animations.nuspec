@@ -33,5 +33,6 @@
 		<file target="runtimes\win-arm64\native\XamlToolkit.WinUI.Animations.dll"                 src="..\arm64\Release\XamlToolkit.WinUI.Animations\XamlToolkit.WinUI.Animations.dll" />
 
 		<file target="lib\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Animations.Interop.dll" src="..\dotnet\XamlToolkit.WinUI.Animations\bin\Release\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Animations.Interop.dll" />
+		<file target="lib\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Animations.Interop.xml" src="..\dotnet\XamlToolkit.WinUI.Animations\XamlToolkit.WinUI.Animations.Interop.xml" />
 	</files>
 </package>

@@ -17,46 +17,28 @@ jobs:
         arch: [ x86, x64, arm64 ]
 
     env:
-      VCPKG_DEFAULT_TRIPLET: ${{ matrix.arch }}-windows-static
       SOLUTION_FILE: XamlToolkit.WinUI.slnx
 
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Setup MSVC environment
         uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: ${{ matrix.arch }}
 
-      - name: Install vcpkg
-        run: |
-          git clone https://github.com/microsoft/vcpkg.git C:\vcpkg
-          cd C:\vcpkg
-          .\bootstrap-vcpkg.bat
-
-      - name: Install dependencies (tree-sitter static)
-        run: |
-          cd C:\vcpkg
-          .\vcpkg install tree-sitter:${{ matrix.arch }}-windows-static
-
-      - name: Integrate vcpkg with MSBuild
-        run: |
-          C:\vcpkg\vcpkg integrate install
-
       - name: Restore NuGet packages
         working-directory: ${{ env.GITHUB_WORKSPACE }}
-        run: msbuild -t:restore ${{ env.SOLUTION_FILE }} -p:RestorePackagesConfig=true
+        run: msbuild -t:restore ${{ env.SOLUTION_FILE }}
 
       - name: Build solution
-        env:
-         VCPKG_ROOT: C:\vcpkg
         run: |
           msbuild ${{ env.SOLUTION_FILE }} `
           /p:Configuration=Release `
           /p:Platform=${{ matrix.arch }} `
-          /p:VcpkgTriplet=${{ matrix.arch }}-windows-static `
-          /p:VcpkgRoot=${{ env.VCPKG_ROOT }} `
           /m
 
       - name: Package artifacts

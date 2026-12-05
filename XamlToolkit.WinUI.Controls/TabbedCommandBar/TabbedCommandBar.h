@@ -12,11 +12,11 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Media;
-	using namespace Microsoft::UI::Xaml::Media::Animation;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media::Animation;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -46,7 +46,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::Storyboard _tabChangedStoryboard{ nullptr };
 
 		winrt::XamlToolkit::WinUI::Controls::TabbedCommandBarItem _previousSelectedItem{ nullptr };
-		int64_t _visibilityChangedToken;
+		int64_t _visibilityChangedToken{ 0 };
 	};
 }
 

@@ -11,48 +11,48 @@
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    const wil::single_threaded_property<winrt::DependencyProperty> PipelineBrush::EffectsProperty =
-        winrt::DependencyProperty::Register(
-            L"Effects",
-            winrt::xaml_typename<winrt::IVector<IPipelineEffect>>(),
-            winrt::xaml_typename<class_type>(),
-            winrt::PropertyMetadata(nullptr));
+	const wil::single_threaded_property<winrt::DependencyProperty> PipelineBrush::EffectsProperty =
+		winrt::DependencyProperty::Register(
+			L"Effects",
+			winrt::xaml_typename<winrt::IVector<IPipelineEffect>>(),
+			winrt::xaml_typename<class_type>(),
+			winrt::PropertyMetadata(nullptr));
 
-    winrt::IVector<IPipelineEffect> PipelineBrush::Effects() const
-    {
-        auto effects = GetValue(EffectsProperty())
-            .try_as<winrt::IVector<IPipelineEffect>>();
+	winrt::IVector<IPipelineEffect> PipelineBrush::Effects() const
+	{
+		auto effects = GetValue(EffectsProperty())
+						   .try_as<winrt::IVector<IPipelineEffect>>();
 
-        if (!effects)
-        {
-            effects = winrt::single_threaded_vector<IPipelineEffect>();
-            SetValue(EffectsProperty(), effects);
-        }
-        return effects;
-    }
+		if (!effects)
+		{
+			effects = winrt::single_threaded_vector<IPipelineEffect>();
+			SetValue(EffectsProperty(), effects);
+		}
+		return effects;
+	}
 
-    void PipelineBrush::Effects(winrt::IVector<IPipelineEffect> const& value)
-    {
-        SetValue(EffectsProperty(), value);
-    }
+	void PipelineBrush::Effects(winrt::IVector<IPipelineEffect> const& value)
+	{
+		SetValue(EffectsProperty(), value);
+	}
 
-    Pipelines::PipelineBuilder PipelineBrush::OnPipelineRequested()
-    {
-        auto builder = Source() ? Source() : Pipelines::PipelineBuilder::FromBackdrop();
+	Pipelines::PipelineBuilder PipelineBrush::OnPipelineRequested()
+	{
+		auto builder = Source() ? Source() : Pipelines::PipelineBuilder::FromBackdrop();
 
-        for (const auto& effect : Effects())
-        {
-            builder = effect.AppendToBuilder(builder);
-        }
+		for (const auto& effect : wil::batched_range(Effects()))
+		{
+			builder = effect.AppendToBuilder(builder);
+		}
 
-        return builder;
-    }
+		return builder;
+	}
 
-    void PipelineBrush::OnCompositionBrushUpdated()
-    {
-        for (const auto& effect : Effects())
-        {
-            effect.NotifyCompositionBrushInUse(CompositionBrush());
-        }
-    }
+	void PipelineBrush::OnCompositionBrushUpdated()
+	{
+		for (const auto& effect : wil::batched_range(Effects()))
+		{
+			effect.NotifyCompositionBrushInUse(CompositionBrush());
+		}
+	}
 }

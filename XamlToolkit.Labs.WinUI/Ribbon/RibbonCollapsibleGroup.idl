@@ -3,38 +3,89 @@ import "Ribbon/RibbonGroup.idl";
 
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A group which can be collapsed if its content does not fit in the <see cref="Ribbon"/>'s available space.
+    /// If the content does not fit, the group will display a single button. Clicking on this button will open
+    /// a flyout containing the group's content.
+    /// </summary>
     [webhosthidden]
     runtimeclass RibbonCollapsibleGroup : RibbonGroup
     {
+        /// <summary>Initializes a new instance of the RibbonCollapsibleGroup class.</summary>
         RibbonCollapsibleGroup();
 
+        /// <summary>
+        /// The group icon. It will only be displayed when the group is in the collapsed state.
+        /// </summary>
         Microsoft.UI.Xaml.Controls.IconSource IconSource;
 
+        /// <summary>
+        /// The DP to store the <see cref="IconSource"/> property value.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IconSourceProperty{ get; };
 
+        /// <summary>
+        /// The state of the group.
+        /// </summary>
         Microsoft.UI.Xaml.Visibility State;
 
+        /// <summary>
+        /// The DP to store the <see cref="State"/> property value.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty StateProperty{ get; };
 
+        /// <summary>
+        /// True to automatically close the overflow flyout if one interactive element is clicked.
+        /// Note that the logic to detect the click is very basic. It will request the flyout to close
+        /// for all the handled pointer released events. It assumes that if the pointer has been handled
+        /// something reacted to it. It works well for buttons or check boxes but does not work for text
+        /// or combo boxes.
+        /// </summary>
         Boolean AutoCloseFlyout;
 
+        /// <summary>
+        /// The DP to store the <see cref="AutoCloseFlyout"/> property value.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty AutoCloseFlyoutProperty{ get; };
 
+        /// <summary>
+        /// The priority of the group.
+        /// The group with the lower priority will be the first one to be collapsed.
+        /// </summary>
         Int32 Priority;
 
+        /// <summary>
+        /// The DP to store the <see cref="Priority"/> property value.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty PriorityProperty{ get; };
 
+        /// <summary>
+        /// The access key to access the collapsed button and open the flyout.
+        /// </summary>
         String CollapsedAccessKey;
 
+        /// <summary>
+        /// The DP to store the <see cref="CollapsedAccessKey"/> property value.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty CollapsedAccessKeyProperty{ get; };
 
+        /// <summary>
+        /// The list of requested widths for the group.
+        /// If null or empty, the group will automatically use the size of its content.
+        /// If set, the group will use the smallest provided width fitting in the ribbon.
+        /// This is useful if the group contains a variable size control which can adjust
+        /// its width (like a GridView with several items).
+        /// </summary>
         DoubleVector RequestedWidths;
 
+        /// <summary>
+        /// The DP to store the <see cref="RequestedWidths"/> property value.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty RequestedWidthsProperty{ get; };
     }

@@ -26,18 +26,18 @@ import winrt.Microsoft.Graphics.Canvas.Geometry;
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::Storage;
-	using namespace Windows::Storage::Streams;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Shapes;
-	using namespace Microsoft::UI::Xaml::Media;
-	using namespace Microsoft::UI::Xaml::Media::Imaging;
-	using namespace Microsoft::UI::Xaml::Media::Animation;
-	using namespace XamlToolkit::WinUI::Controls;
-	using namespace Microsoft::Graphics::Canvas;
-	using namespace Microsoft::Graphics::Canvas::Geometry;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Storage;
+	using namespace ::winrt::Windows::Storage::Streams;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Shapes;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media::Imaging;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media::Animation;
+	using namespace ::winrt::XamlToolkit::WinUI::Controls;
+	using namespace ::winrt::Microsoft::Graphics::Canvas;
+	using namespace ::winrt::Microsoft::Graphics::Canvas::Geometry;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -91,8 +91,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::Size MeasureOverride(winrt::Size availableSize);
 
 		winrt::IAsyncAction SaveAsync(
-			winrt::IRandomAccessStream stream, 
-			winrt::BitmapFileFormat bitmapFileFormat, 
+			winrt::IRandomAccessStream stream,
+			winrt::BitmapFileFormat bitmapFileFormat,
 			bool keepRectangularOutput = false);
 
 		void Reset();
@@ -107,7 +107,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		static void OnSourceChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 		{
-			auto target = winrt::get_self<ImageCropper>(d.as<class_type>())->get_strong();
+			auto target = winrt::get_self<ImageCropper>(d.as<class_type>());
 
 			target->UnhookSourceEvents();
 			target->SetSourceImage(nullptr, winrt::Size(0, 0));
@@ -131,7 +131,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		static void OnAspectRatioChanged(
 			winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 		{
-			auto target = winrt::get_self<ImageCropper>(d.as<class_type>())->get_strong();
+			auto target = winrt::get_self<ImageCropper>(d.as<class_type>());
 
 			if (target->TryUpdateAspectRatio())
 			{
@@ -146,7 +146,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		static void OnCropShapeChanged(
 			winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 		{
-			auto target = winrt::get_self<ImageCropper>(d.as<class_type>())->get_strong();
+			auto target = winrt::get_self<ImageCropper>(d.as<class_type>());
 			target->UpdateCropShape();
 			target->UpdateThumbsVisibility();
 
@@ -164,7 +164,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		static void OnThumbPlacementChanged(
 			winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 		{
-			auto target = winrt::get_self<ImageCropper>(d.as<class_type>())->get_strong();
+			auto target = winrt::get_self<ImageCropper>(d.as<class_type>());
 			target->UpdateThumbsVisibility();
 		}
 
@@ -194,59 +194,60 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> AspectRatioProperty =
 			winrt::DependencyProperty::Register(
-				L"AspectRatio", 
+				L"AspectRatio",
 				winrt::xaml_typename<winrt::IReference<double>>(),
-				winrt::xaml_typename<class_type>(), 
+				winrt::xaml_typename<class_type>(),
 				winrt::PropertyMetadata(nullptr, &ImageCropper::OnAspectRatioChanged));
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> SourceProperty =
 			winrt::DependencyProperty::Register(
-				L"Source", 
+				L"Source",
 				winrt::xaml_typename<winrt::Uri>(),
-				winrt::xaml_typename<class_type>(), 
+				winrt::xaml_typename<class_type>(),
 				winrt::PropertyMetadata(nullptr, &ImageCropper::OnSourceChanged));
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> CropShapeProperty =
 			winrt::DependencyProperty::Register(
-				L"CropShape", 
+				L"CropShape",
 				winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::CropShape>(),
 				winrt::xaml_typename<class_type>(),
 				winrt::PropertyMetadata(winrt::box_value(CropShape::
-				Rectangular), OnCropShapeChanged));
+															 Rectangular),
+										OnCropShapeChanged));
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> MaskProperty =
 			winrt::DependencyProperty::Register(
-				L"Mask", 
-				winrt::xaml_typename<winrt::Brush>(), 
-				winrt::xaml_typename<class_type>(), 
+				L"Mask",
+				winrt::xaml_typename<winrt::Brush>(),
+				winrt::xaml_typename<class_type>(),
 				winrt::PropertyMetadata(nullptr));
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> OverlayProperty =
 			winrt::DependencyProperty::Register(
-				L"Overlay", 
+				L"Overlay",
 				winrt::xaml_typename<winrt::Brush>(),
-				winrt::xaml_typename<class_type>(), 
+				winrt::xaml_typename<class_type>(),
 				winrt::PropertyMetadata(nullptr));
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> PrimaryThumbStyleProperty =
 			winrt::DependencyProperty::Register(
-				L"PrimaryThumbStyle", 
-				winrt::xaml_typename<winrt::Style>(), 
-				winrt::xaml_typename<class_type>(), 
+				L"PrimaryThumbStyle",
+				winrt::xaml_typename<winrt::Style>(),
+				winrt::xaml_typename<class_type>(),
 				winrt::PropertyMetadata(nullptr));
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> SecondaryThumbStyleProperty =
 			winrt::DependencyProperty::Register(
-				L"SecondaryThumbStyle", 
-				winrt::xaml_typename<winrt::Style>(), 
-				winrt::xaml_typename<class_type>(), 
+				L"SecondaryThumbStyle",
+				winrt::xaml_typename<winrt::Style>(),
+				winrt::xaml_typename<class_type>(),
 				winrt::PropertyMetadata(nullptr));
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> ThumbPlacementProperty =
 			winrt::DependencyProperty::Register(
-				L"ThumbPlacement", 
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::ThumbPlacement>(), 
-				winrt::xaml_typename<class_type>(), 
+				L"ThumbPlacement",
+				winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::ThumbPlacement>(),
+				winrt::xaml_typename<class_type>(),
 				winrt::PropertyMetadata(winrt::box_value(ThumbPlacement::All), &ImageCropper::OnThumbPlacementChanged));
 
 	private:
@@ -269,14 +270,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb _lowerRightThumb{ nullptr };
 
 		// Selection area
-		float _startX;
-		float _startY;
-		float _endX;
-		float _endY;
+		float _startX{ 0.0f };
+		float _startY{ 0.0f };
+		float _endX{ 0.0f };
+		float _endY{ 0.0f };
 
-		winrt::Rect _currentCroppedRect;
-		winrt::Rect _restrictedCropRect;
-		winrt::Rect _restrictedSelectRect;
+		winrt::Rect _currentCroppedRect{};
+		winrt::Rect _restrictedCropRect{};
+		winrt::Rect _restrictedSelectRect{};
 		winrt::RectangleGeometry _outerGeometry;
 		winrt::Microsoft::UI::Xaml::Media::Geometry _innerGeometry{ nullptr };
 		winrt::Microsoft::UI::Xaml::Media::Geometry _overlayGeometry{ nullptr };

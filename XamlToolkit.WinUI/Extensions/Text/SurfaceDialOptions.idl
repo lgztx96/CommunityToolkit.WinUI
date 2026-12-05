@@ -1,31 +1,66 @@
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// A model containing options for configuring the Surface Dial support through <see cref="TextBoxExtensions"/>.
+    /// </summary>
     [webhosthidden]
     runtimeclass SurfaceDialOptions : Microsoft.UI.Xaml.DependencyObject
     {
+        /// <summary>Initializes a new instance of the SurfaceDialOptions class.</summary>
         SurfaceDialOptions();
 
+        /// <summary>
+        /// Gets or sets the default icon of the menu item that gets added.
+        /// This will be visible if a user opens their Surface Dial menu by long-pressing the device.
+        /// Defaults to <see cref="RadialControllerMenuKnownIcon.Ruler"/>.
+        /// </summary>
         [noexcept]
         Windows.UI.Input.RadialControllerMenuKnownIcon Icon;
 
+        /// <summary>
+        /// Gets or sets the amount the <see cref="TextBox"/> value will be modified for each <see cref="RotationResolutionInDegrees"/> step on the Surface Dial.
+        /// This can be any double value.
+        /// </summary>
         [noexcept]
         Double StepValue;
 
+        /// <summary>
+        /// Gets or sets a value indicating whether to enable the haptic feedback when rotating the dial for the give TextBox.
+        /// This is enabled by default.
+        /// </summary>
         [noexcept]
         Boolean EnableHapticFeedback;
 
+        /// <summary>
+        /// Gets or sets the <see cref="RadialController.RotationResolutionInDegrees"/> property for the extension which is the amount the dial needs to rotate to trigger a change. Default is 10.
+        /// </summary>
         [noexcept]
         Double RotationResolutionInDegrees;
 
+        /// <summary>
+        /// Gets or sets the minimum value the <see cref="TextBox"/> can have when modifying it using a Surface Dial.
+        /// Default is -100.0.
+        /// </summary>
         [noexcept]
         Double MinValue;
 
+        /// <summary>
+        /// Gets or sets the maximum value the <see cref="TextBox"/> can have when modifying it using a Surface Dial.
+        /// Default is 100.0.
+        /// </summary>
         [noexcept]
         Double MaxValue;
 
+        /// <summary>
+        /// Gets or sets a value indicating whether to automatically try to focus the next focusable element from the Surface Dial enabled <see cref="TextBox"/>.
+        /// This is on by default.
+        /// </summary>
         [noexcept]
         Boolean EnableTapToNextControl;
 
+        /// <summary>
+        /// Gets or sets a value indicating whether to limit the value in the <see cref="TextBox"/> to <see cref="MinValue"/> and <see cref="MaxValue"/>.
+        /// </summary>
         [noexcept]
         Boolean EnableMinMaxValue;
     };

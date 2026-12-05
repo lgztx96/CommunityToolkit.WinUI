@@ -18,34 +18,34 @@ import winrt.Microsoft.UI.Xaml;
 
 namespace winrt
 {
-    using namespace winrt::Microsoft::UI::Xaml;
-    using namespace winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation::Collections;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// A <see cref="Brush"/> that renders a customizable Composition/Win2D effects pipeline
-    /// </summary>
-    struct PipelineBrush : PipelineBrushT<PipelineBrush, XamlCompositionEffectBrushBase>
-    {
-        PipelineBrush() = default;
+	/// <summary>
+	/// A <see cref="Brush"/> that renders a customizable Composition/Win2D effects pipeline
+	/// </summary>
+	struct PipelineBrush : PipelineBrushT<PipelineBrush, XamlCompositionEffectBrushBase>
+	{
+		PipelineBrush() = default;
 
-        wil::single_threaded_rw_property<Pipelines::PipelineBuilder> Source{ nullptr };
+		wil::single_threaded_rw_property<Pipelines::PipelineBuilder> Source{ nullptr };
 
-        winrt::IVector<IPipelineEffect> Effects() const;
-        void Effects(winrt::IVector<IPipelineEffect> const& value);
+		winrt::IVector<IPipelineEffect> Effects() const;
+		void Effects(winrt::IVector<IPipelineEffect> const& value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> EffectsProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> EffectsProperty;
 
-        Pipelines::PipelineBuilder OnPipelineRequested() override;
-        void OnCompositionBrushUpdated() override;
-    };
+		Pipelines::PipelineBuilder OnPipelineRequested() override;
+		void OnCompositionBrushUpdated() override;
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct PipelineBrush : PipelineBrushT<PipelineBrush, implementation::PipelineBrush>
-    {
-    };
+	struct PipelineBrush : PipelineBrushT<PipelineBrush, implementation::PipelineBrush>
+	{
+	};
 }

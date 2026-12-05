@@ -2,14 +2,26 @@ import "TokenizingTextBox/TokenizingTextBox.idl";
 
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// A control that manages as the item logic for the <see cref="TokenizingTextBox"/> control.
+    /// </summary>
     [webhosthidden]
     runtimeclass TokenizingTextBoxItem : Microsoft.UI.Xaml.Controls.ListViewItem
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TokenizingTextBoxItem"/> class.
+        /// </summary>
         TokenizingTextBoxItem();
 
+	    /// <summary>
+	    /// Identifies the <see cref="ClearButtonStyle"/> property.
+	    /// </summary>
 	    [noexcept]
 	    static Microsoft.UI.Xaml.DependencyProperty ClearButtonStyleProperty{ get; };
 
+	    /// <summary>
+	    /// Gets or sets the Style for the 'Clear' Button
+	    /// </summary>
 	    Microsoft.UI.Xaml.Style ClearButtonStyle;
     }
 }

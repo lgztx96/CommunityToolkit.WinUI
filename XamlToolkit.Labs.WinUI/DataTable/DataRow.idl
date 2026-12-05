@@ -1,9 +1,15 @@
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// Represents a <see cref="DataTable"/> row.
+    /// </summary>
     [webhosthidden]
     [default_interface]
     runtimeclass DataRow : Microsoft.UI.Xaml.Controls.Panel
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataRow"/> class.
+        /// </summary>
         DataRow();
     }
 }

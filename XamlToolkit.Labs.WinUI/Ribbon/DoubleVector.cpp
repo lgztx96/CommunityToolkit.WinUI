@@ -12,36 +12,36 @@
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-    DoubleVector::DoubleVector(winrt::Windows::Foundation::Collections::IIterable<double> const& values)
-    {
-        for (double v : values)
-        {
-            _values.push_back(v);
-        }
-    }
+	DoubleVector::DoubleVector(winrt::Windows::Foundation::Collections::IIterable<double> const& values)
+	{
+		for (double v : values)
+		{
+			_values.push_back(v);
+		}
+	}
 
-    winrt::XamlToolkit::Labs::WinUI::DoubleVector DoubleVector::CreateFromString(winrt::hstring const& value)
-    {
-        std::vector<double> doubles;
+	winrt::XamlToolkit::Labs::WinUI::DoubleVector DoubleVector::CreateFromString(winrt::hstring const& value)
+	{
+		std::vector<double> doubles;
 
-        for (const auto part : value | std::views::split(','))
-        {
-            std::wstring_view token(part);
+		for (const auto part : value | std::views::split(','))
+		{
+			std::wstring_view token(part);
 
-            const auto start = token.find_first_not_of(L" \t\r\n");
-            if (start == std::wstring_view::npos)
-            {
-                continue;
-            }
+			const auto start = token.find_first_not_of(L" \t\r\n");
+			if (start == std::wstring_view::npos)
+			{
+				continue;
+			}
 
-            token.remove_prefix(start);
+			token.remove_prefix(start);
 
-            const auto end = token.find_last_not_of(L" \t\r\n");
-            token.remove_suffix(token.size() - end - 1);
+			const auto end = token.find_last_not_of(L" \t\r\n");
+			token.remove_suffix(token.size() - end - 1);
 
-            doubles.push_back(std::stod(std::wstring{ token }));
-        }
+			doubles.push_back(std::stod(std::wstring{ token }));
+		}
 
-        return winrt::make<DoubleVector>(std::move(doubles));
-    }
+		return winrt::make<DoubleVector>(std::move(doubles));
+	}
 }

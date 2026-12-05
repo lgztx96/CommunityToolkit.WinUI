@@ -1,18 +1,40 @@
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// ConnectionStates
+    /// </summary>
     enum ConnectionState
     {
+        /// <summary>
+        /// Connected
+        /// </summary>
         Connected,
+
+        /// <summary>
+        /// Disconnected
+        /// </summary>
         Disconnected
     };
 
+    /// <summary>
+    /// Trigger for switching when the network availability changes
+    /// </summary>
     [webhosthidden]
     runtimeclass NetworkConnectionStateTrigger : Microsoft.UI.Xaml.StateTriggerBase
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NetworkConnectionStateTrigger"/> class.
+        /// </summary>
         NetworkConnectionStateTrigger();
 
+        /// <summary>
+        /// Gets or sets the state of the connection to trigger on.
+        /// </summary>
         ConnectionState ConnectionState;
 
+        /// <summary>
+        /// Identifies the <see cref="ConnectionState"/> DependencyProperty
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ConnectionStateProperty{ get; };
     }

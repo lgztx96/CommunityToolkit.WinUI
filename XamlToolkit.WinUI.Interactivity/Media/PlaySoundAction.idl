@@ -2,18 +2,46 @@ import "IAction.idl";
 
 namespace XamlToolkit.WinUI.Interactivity
 {
+    /// <summary>
+    /// An action that will play a sound to completion.
+    /// </summary>
+    /// <remarks>
+    /// This action is intended for use with short sound effects that don't need to be stopped or controlled. If you are trying 
+    /// to create a music player or game, it may not meet your needs.
+    /// </remarks>
     [webhosthidden]
     runtimeclass PlaySoundAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
     {
+        /// <summary>Initializes a new instance of the PlaySoundAction class.</summary>
         PlaySoundAction();
 
+        /// <summary>
+        /// Identifies the <seealso cref="Source"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SourceProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <seealso cref="Volume"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty VolumeProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the location of the sound file. This is used to set the source property of a <see cref="MediaPlayerElement"/>. This is a dependency property.
+        /// </summary>
+        /// <remarks>
+        /// The sound can be any file format supported by <see cref="MediaPlayerElement"/>. In the case of a video, it will play only the
+        /// audio portion.
+        /// </remarks>
         String Source;
+
+        /// <summary>
+        /// Gets or set the volume of the sound. This is used to set the <see cref="MediaPlayer.Volume"/> property of the <see cref="MediaPlayerElement"/>. This is a dependency property.
+        /// </summary>
+        /// <remarks>
+        /// By default this is set to 0.5.
+        /// </remarks>
         Double Volume;
     }
 }

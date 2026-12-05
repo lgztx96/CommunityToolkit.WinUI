@@ -1,12 +1,24 @@
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A base class for a color data source in the <see cref="ColorPaletteSampler"/>.
+    /// </summary>
     [webhosthidden]
     unsealed runtimeclass ColorSource : Microsoft.UI.Xaml.DependencyObject
     {
+        /// <summary>Initializes a new instance of the ColorSource class.</summary>
         ColorSource();
 
+        /// <summary>
+        /// An event invoked when the source pixels changed.
+        /// </summary>
         event Windows.Foundation.EventHandler<Object> SourceUpdated;
 
+        /// <summary>
+        /// Retreives the pixels from the source as a stream
+        /// </summary>
+        /// <param name="requestedSamples">The number of samples requested by the <see cref="ColorPaletteSampler"/>.</param>
+        /// <returns>A stream of pixels in rgba format.</returns>
         Windows.Foundation.IAsyncOperation<Windows.Storage.Streams.IRandomAccessStream> GetPixelDataAsync(Int32 requestedSamples);
     }
 }

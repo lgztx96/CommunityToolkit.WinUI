@@ -14,10 +14,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::xaml_typename<winrt::IInspectable>(),
 			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
 			winrt::PropertyMetadata(nullptr, [](auto&& d, auto&& e)
-			{
-				auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>())->get_strong();
-				self->OnHeaderPropertyChanged(e.OldValue().template as<winrt::IInspectable>(), e.NewValue().template as<winrt::IInspectable>());
-			}));
+	{
+		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
+		self->OnHeaderPropertyChanged(e.OldValue().template as<winrt::IInspectable>(), e.NewValue().template as<winrt::IInspectable>());
+	}));
 
 	const wil::single_threaded_property<winrt::DependencyProperty> SettingsCard::DescriptionProperty =
 		winrt::DependencyProperty::Register(
@@ -25,10 +25,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::xaml_typename<winrt::IInspectable>(),
 			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
 			winrt::PropertyMetadata(nullptr, [](auto&& d, auto&& e)
-			{
-				auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>())->get_strong();
-				self->OnDescriptionPropertyChanged(e.OldValue().template as<winrt::IInspectable>(), e.NewValue().template as<winrt::IInspectable>());
-			}));
+	{
+		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
+		self->OnDescriptionPropertyChanged(e.OldValue().template as<winrt::IInspectable>(), e.NewValue().template as<winrt::IInspectable>());
+	}));
 
 	const wil::single_threaded_property<winrt::DependencyProperty> SettingsCard::HeaderIconProperty =
 		winrt::DependencyProperty::Register(
@@ -36,10 +36,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::xaml_typename<winrt::IconElement>(),
 			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
 			winrt::PropertyMetadata(nullptr, [](auto&& d, auto&& e)
-			{
-				auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>())->get_strong();
-				self->OnHeaderIconPropertyChanged(e.OldValue().template as<winrt::IconElement>(), e.NewValue().template as<winrt::IconElement>());
-			}));
+	{
+		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
+		self->OnHeaderIconPropertyChanged(e.OldValue().template as<winrt::IconElement>(), e.NewValue().template as<winrt::IconElement>());
+	}));
 
 	const wil::single_threaded_property<winrt::DependencyProperty> SettingsCard::ActionIconProperty =
 		winrt::DependencyProperty::Register(
@@ -61,10 +61,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::xaml_typename<bool>(),
 			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
 			winrt::PropertyMetadata(winrt::box_value(false), [](auto&& d, auto&& e)
-			{
-				auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>())->get_strong();
-				self->OnIsClickEnabledPropertyChanged(e.OldValue().template as<bool>(), e.NewValue().template as<bool>());
-			}));
+	{
+		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
+		self->OnIsClickEnabledPropertyChanged(e.OldValue().template as<bool>(), e.NewValue().template as<bool>());
+	}));
 
 	const wil::single_threaded_property<winrt::DependencyProperty> SettingsCard::ContentAlignmentProperty =
 		winrt::DependencyProperty::Register(
@@ -79,10 +79,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::xaml_typename<bool>(),
 			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
 			winrt::PropertyMetadata(winrt::box_value(true), [](auto&& d, auto&& e)
-			{
-				auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>())->get_strong();
-				self->OnIsActionIconVisiblePropertyChanged(e.OldValue().template as<bool>(), e.NewValue().template as<bool>());
-			}));
+	{
+		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
+		self->OnIsActionIconVisiblePropertyChanged(e.OldValue().template as<bool>(), e.NewValue().template as<bool>());
+	}));
 
 	SettingsCard::SettingsCard()
 	{
@@ -178,9 +178,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void SettingsCard::Control_PreviewKeyUp([[maybe_unused]] winrt::IInspectable const& sender, winrt::KeyRoutedEventArgs const& e)
 	{
-		if (e.Key() == winrt::VirtualKey::Enter ||
-			e.Key() == winrt::VirtualKey::Space ||
-			e.Key() == winrt::VirtualKey::GamepadA)
+		const auto key = e.Key();
+		if (key == winrt::VirtualKey::Enter ||
+			key == winrt::VirtualKey::Space ||
+			key == winrt::VirtualKey::GamepadA)
 		{
 			winrt::VisualStateManager::GoToState(*this, NormalState, true);
 		}
@@ -188,9 +189,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void SettingsCard::Control_PreviewKeyDown([[maybe_unused]] winrt::IInspectable const& sender, winrt::KeyRoutedEventArgs const& e)
 	{
-		if (e.Key() == winrt::VirtualKey::Enter ||
-			e.Key() == winrt::VirtualKey::Space ||
-			e.Key() == winrt::VirtualKey::GamepadA)
+		const auto key = e.Key();
+		if (key == winrt::VirtualKey::Enter ||
+			key == winrt::VirtualKey::Space ||
+			key == winrt::VirtualKey::GamepadA)
 		{
 			// Check if the active focus is on the card itself - only then we show the pressed state.
 			if (GetFocusedElement().try_as<class_type>())
@@ -296,8 +298,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		if (auto headerIconPresenter = GetTemplateChild(HeaderIconPresenterHolder).try_as<winrt::FrameworkElement>())
 		{
 			headerIconPresenter.Visibility(HeaderIcon()
-				? winrt::Visibility::Visible
-				: winrt::Visibility::Collapsed);
+											   ? winrt::Visibility::Visible
+											   : winrt::Visibility::Collapsed);
 		}
 	}
 
@@ -306,8 +308,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		if (auto descriptionPresenter = GetTemplateChild(DescriptionPresenter).try_as<winrt::FrameworkElement>())
 		{
 			descriptionPresenter.Visibility(IsNullOrEmptyString(Description())
-				? winrt::Visibility::Collapsed
-				: winrt::Visibility::Visible);
+												? winrt::Visibility::Collapsed
+												: winrt::Visibility::Visible);
 		}
 	}
 
@@ -316,8 +318,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		if (auto headerPresenter = GetTemplateChild(HeaderPresenter).try_as<winrt::FrameworkElement>())
 		{
 			headerPresenter.Visibility(IsNullOrEmptyString(Header())
-				? winrt::Visibility::Collapsed
-				: winrt::Visibility::Visible);
+										   ? winrt::Visibility::Collapsed
+										   : winrt::Visibility::Visible);
 		}
 	}
 
@@ -329,14 +331,18 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void SettingsCard::CheckVerticalSpacingState(winrt::VisualState const& s)
 	{
 		// On state change, checking if the Content should be wrapped (e.g. when the card is made smaller or the ContentAlignment is set to Vertical). If the Content and the Header or Description are not null, we add spacing between the Content and the Header/Description.
-		if (s && (s.Name() == RightWrappedState || s.Name() == RightWrappedNoIconState || s.Name() == VerticalState) && (Content()) && (!IsNullOrEmptyString(Header()) || !IsNullOrEmptyString(Description())))
+		if (s)
 		{
-			winrt::VisualStateManager::GoToState(*this, ContentSpacingState, true);
+			auto stateName = s.Name();
+
+			if ((stateName == RightWrappedState || stateName == RightWrappedNoIconState || stateName == VerticalState) && Content() && (!IsNullOrEmptyString(Header()) || !IsNullOrEmptyString(Description())))
+			{
+				winrt::VisualStateManager::GoToState(*this, ContentSpacingState, true);
+				return;
+			}
 		}
-		else
-		{
-			winrt::VisualStateManager::GoToState(*this, NoContentSpacingState, true);
-		}
+
+		winrt::VisualStateManager::GoToState(*this, NoContentSpacingState, true);
 	}
 
 	winrt::FrameworkElement SettingsCard::GetFocusedElement()

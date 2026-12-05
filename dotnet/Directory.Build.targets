@@ -1,0 +1,14 @@
+<Project>
+  <!-- IntelliSense XML for the CsWinRT projection. The docs are generated into each
+       interop project directory as <AssemblyName>.xml; IDEs match an XML documentation
+       file to a compiled assembly by file name, so stage it beside the DLL. -->
+  <Target Name="StageProjectionXmlDocs"
+          AfterTargets="Build"
+          Condition="Exists('$(MSBuildProjectDirectory)/$(AssemblyName).xml')"
+          Inputs="$(MSBuildProjectDirectory)/$(AssemblyName).xml"
+          Outputs="$(TargetDir)$(AssemblyName).xml">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)/$(AssemblyName).xml"
+          DestinationFiles="$(TargetDir)$(AssemblyName).xml"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>

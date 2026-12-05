@@ -11,13 +11,13 @@
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
-    winrt::IInspectable BoolNegationConverter::Convert(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
-    {
-        return winrt::box_value(!winrt::unbox_value_or<bool>(value, false));
-    }
+	winrt::IInspectable BoolNegationConverter::Convert(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
+	{
+		return winrt::box_value(!winrt::unbox_value_or<bool>(value, false));
+	}
 
-    winrt::IInspectable BoolNegationConverter::ConvertBack(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
-    {
-        return winrt::box_value(!winrt::unbox_value_or<bool>(value, false));
-    }
+	winrt::IInspectable BoolNegationConverter::ConvertBack(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
+	{
+		return winrt::box_value(!winrt::unbox_value_or<bool>(value, false));
+	}
 }

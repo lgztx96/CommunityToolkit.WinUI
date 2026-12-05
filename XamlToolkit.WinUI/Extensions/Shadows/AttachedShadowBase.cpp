@@ -11,7 +11,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 	{
 		if (auto shadow = sender.try_as<class_type>())
 		{
-			auto ref = winrt::get_self<AttachedShadowBase>(shadow)->get_strong();
+			auto ref = winrt::get_self<AttachedShadowBase>(shadow);
 			ref->CallPropertyChangedForEachElement(args.Property(), args.OldValue(), args.NewValue());
 		}
 	}
@@ -78,22 +78,29 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		return nullptr;
 	}
 
-	bool AttachedShadowBase::SupportsOnSizeChangedEvent() const noexcept { return false; }
+	bool AttachedShadowBase::SupportsOnSizeChangedEvent() const noexcept
+	{
+		return false;
+	}
 
 	void AttachedShadowBase::OnSizeChanged(
 		[[maybe_unused]] winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context,
 		[[maybe_unused]] winrt::Size newSize,
 		[[maybe_unused]] winrt::Size previousSize)
 	{
-
 	}
 
 	void AttachedShadowBase::OnElementContextInitialized(winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context)
 	{
-		overridable().OnPropertyChanged(context, OpacityProperty, winrt::box_value(Opacity()), winrt::box_value(Opacity()));
-		overridable().OnPropertyChanged(context, BlurRadiusProperty, winrt::box_value(BlurRadius()), winrt::box_value(BlurRadius()));
-		overridable().OnPropertyChanged(context, ColorProperty, winrt::box_value(Color()), winrt::box_value(Color()));
-		overridable().OnPropertyChanged(context, OffsetProperty, winrt::box_value(Offset()), winrt::box_value(Offset()));
+		const auto opacity = Opacity();
+		const auto blurRadius = BlurRadius();
+		const auto color = Color();
+		const auto offset = Offset();
+
+		overridable().OnPropertyChanged(context, OpacityProperty, winrt::box_value(opacity), winrt::box_value(opacity));
+		overridable().OnPropertyChanged(context, BlurRadiusProperty, winrt::box_value(blurRadius), winrt::box_value(blurRadius));
+		overridable().OnPropertyChanged(context, ColorProperty, winrt::box_value(color), winrt::box_value(color));
+		overridable().OnPropertyChanged(context, OffsetProperty, winrt::box_value(offset), winrt::box_value(offset));
 		UpdateShadowClip(context);
 		UpdateShadowMask(context);
 		overridable().SetElementChildVisual(context);
@@ -164,26 +171,32 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	void AttachedShadowBase::OnPropertyChanged(winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context, winrt::DependencyProperty const& property, [[maybe_unused]] winrt::IInspectable const& oldValue, winrt::IInspectable const& newValue)
 	{
-		if (!context.IsInitialized() || context.Shadow() == nullptr)
+		if (!context.IsInitialized())
+		{
+			return;
+		}
+
+		const auto shadow = context.Shadow();
+		if (!shadow)
 		{
 			return;
 		}
 
 		if (property == BlurRadiusProperty)
 		{
-			context.Shadow().BlurRadius(static_cast<float>(winrt::unbox_value<double>(newValue)));
+			shadow.BlurRadius(static_cast<float>(winrt::unbox_value<double>(newValue)));
 		}
 		else if (property == OpacityProperty)
 		{
-			context.Shadow().Opacity(static_cast<float>(winrt::unbox_value<double>(newValue)));
+			shadow.Opacity(static_cast<float>(winrt::unbox_value<double>(newValue)));
 		}
 		else if (property == ColorProperty)
 		{
-			context.Shadow().Color(winrt::unbox_value<winrt::Color>(newValue));
+			shadow.Color(winrt::unbox_value<winrt::Color>(newValue));
 		}
 		else if (property == OffsetProperty)
 		{
-			context.Shadow().Offset(ToVector3(winrt::unbox_value<winrt::hstring>(newValue)));
+			shadow.Offset(ToVector3(winrt::unbox_value<winrt::hstring>(newValue)));
 		}
 	}
 }

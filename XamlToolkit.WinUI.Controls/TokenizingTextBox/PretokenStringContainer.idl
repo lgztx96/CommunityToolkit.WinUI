@@ -1,18 +1,31 @@
 namespace XamlToolkit.WinUI.Controls
 {
+	/// <summary>
+	/// Provides access to unresolved token string values within the tokenizing text box control
+	/// </summary>
 	[webhosthidden]
 	interface ITokenStringContainer
 	{
+		/// <summary>
+		/// Gets or sets the string text for this unresolved token
+		/// </summary>
 		String Text;
 
+		/// <summary>
+		/// Gets a value indicating whether this is the last text based token in the collection as it will always remain at the end.
+		/// </summary>
 		Boolean IsLast{ get; };
 	}
 
+	/// <summary>
+	/// <see cref="TokenizingTextBox"/> support class
+	/// </summary>
 	[bindable]
 	[webhosthidden]
 	[default_interface]
 	runtimeclass PretokenStringContainer : Microsoft.UI.Xaml.DependencyObject, Windows.Foundation.IStringable, ITokenStringContainer
 	{
+		/// <summary>Identifies the Text dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty TextProperty{ get; };
 	}

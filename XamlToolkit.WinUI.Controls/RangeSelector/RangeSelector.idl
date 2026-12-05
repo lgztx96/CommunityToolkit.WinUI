@@ -2,39 +2,109 @@ import "RangeSelector/RangeChangedEventArgs.idl";
 
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// RangeSelector is a "double slider" control for range values.
+    /// </summary>
     [webhosthidden]
     runtimeclass RangeSelector : Microsoft.UI.Xaml.Controls.Control
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RangeSelector"/> class.
+        /// Create a default range selector control.
+        /// </summary>
         RangeSelector();
 
+        /// <summary>
+        /// Event raised when lower or upper range thumbs start being dragged.
+        /// </summary>
         event Microsoft.UI.Xaml.Controls.Primitives.DragStartedEventHandler ThumbDragStarted;
 
+        /// <summary>
+        /// Event raised when lower or upper range thumbs end being dragged.
+        /// </summary>
         event Microsoft.UI.Xaml.Controls.Primitives.DragCompletedEventHandler ThumbDragCompleted;
 
+        /// <summary>
+        /// Event raised when lower or upper range values are changed.
+        /// </summary>
         event Windows.Foundation.EventHandler<RangeChangedEventArgs> ValueChanged;
 
+        /// <summary>
+        /// Identifies the <see cref="Minimum"/> property.
+        /// </summary>
         Microsoft.UI.Xaml.DependencyProperty MinimumProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="Maximum"/> property.
+        /// </summary>
         Microsoft.UI.Xaml.DependencyProperty MaximumProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="RangeStart"/> property.
+        /// </summary>
         Microsoft.UI.Xaml.DependencyProperty RangeStartProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="RangeEnd"/> property.
+        /// </summary>
         Microsoft.UI.Xaml.DependencyProperty RangeEndProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="StepFrequency"/> property.
+        /// </summary>
         Microsoft.UI.Xaml.DependencyProperty StepFrequencyProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <see cref="Orientation"/> property.
+        /// </summary>
         Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the absolute minimum value of the range.
+        /// </summary>
+        /// <value>
+        /// The minimum.
+        /// </value>
         Double Minimum;
 
+        /// <summary>
+        /// Gets or sets the absolute maximum value of the range.
+        /// </summary>
+        /// <value>
+        /// The maximum.
+        /// </value>
         Double Maximum;
 
+        /// <summary>
+        /// Gets or sets the current selected lower limit value of the range, modifiable by the user.
+        /// </summary>
+        /// <value>
+        /// The current lower limit.
+        /// </value>
         Double RangeStart;
 
+        /// <summary>
+        /// Gets or sets the current selected upper limit value of the range, modifiable by the user.
+        /// </summary>
+        /// <value>
+        /// The current upper limit.
+        /// </value>
         Double RangeEnd;
 
+        /// <summary>
+        /// Gets or sets the value part of a value range that steps should be created for.
+        /// </summary>
+        /// <value>
+        /// The value part of a value range that steps should be created for.
+        /// </value>
         Double StepFrequency;
 
+        /// <summary>
+        /// Gets or sets the orientation of the range selector (horizontal or vertical).
+        /// </summary>
+        /// <value>
+        /// The orientation of the range selector. Default is <see cref="Orientation.Horizontal"/>.
+        /// </value>
         Microsoft.UI.Xaml.Controls.Orientation Orientation;
     }
 }

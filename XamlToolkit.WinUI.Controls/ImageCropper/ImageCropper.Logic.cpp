@@ -8,9 +8,9 @@
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml;
-	using namespace Windows::Foundation::Numerics;
-	using namespace Microsoft::UI::Xaml::Hosting;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::Microsoft::UI::Xaml::Hosting;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -57,23 +57,26 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		auto imageScale = viewport.Width / viewportImageRect.Width;
 		_imageTransform.ScaleY(imageScale);
 		_imageTransform.ScaleX(imageScale);
-		_imageTransform.TranslateX(viewport.X - (viewportImageRect.X * imageScale));
-		_imageTransform.TranslateY(viewport.Y - (viewportImageRect.Y * imageScale));
-		_inverseImageTransform.ScaleY(1 / imageScale);
-		_inverseImageTransform.ScaleX(_inverseImageTransform.ScaleY());
-		_inverseImageTransform.TranslateX(-_imageTransform.TranslateX() / imageScale);
-		_inverseImageTransform.TranslateY(-_imageTransform.TranslateY() / imageScale);
+		const auto translateX = viewport.X - (viewportImageRect.X * imageScale);
+		const auto translateY = viewport.Y - (viewportImageRect.Y * imageScale);
+		_imageTransform.TranslateX(translateX);
+		_imageTransform.TranslateY(translateY);
+		const auto inverseScale = 1 / imageScale;
+		_inverseImageTransform.ScaleY(inverseScale);
+		_inverseImageTransform.ScaleX(inverseScale);
+		_inverseImageTransform.TranslateX(-translateX / imageScale);
+		_inverseImageTransform.TranslateY(-translateY / imageScale);
 		_restrictedSelectRect = _imageTransform.TransformBounds(_restrictedCropRect);
 
 		if (animate)
 		{
-			AnimateUIElementOffset(winrt::Point(static_cast<float>(_imageTransform.TranslateX()), static_cast<float>(_imageTransform.TranslateY())), _animationDuration, _sourceImage);
+			AnimateUIElementOffset(winrt::Point(static_cast<float>(translateX), static_cast<float>(translateY)), _animationDuration, _sourceImage);
 			AnimateUIElementScale(imageScale, _animationDuration, _sourceImage);
 		}
 		else
 		{
 			auto targetVisual = winrt::ElementCompositionPreview::GetElementVisual(_sourceImage);
-			targetVisual.Offset(winrt::float3(static_cast<float>(_imageTransform.TranslateX()), static_cast<float>(_imageTransform.TranslateY()), 0));
+			targetVisual.Offset(winrt::float3(static_cast<float>(translateX), static_cast<float>(translateY), 0));
 			targetVisual.Scale(winrt::float3(imageScale));
 		}
 
@@ -82,7 +85,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void ImageCropper::UpdateCroppedRect(ThumbPosition position, winrt::Point diffPos)
 	{
-		if ((diffPos.X == 0 && diffPos.X == 0) || !IsValidRect(CanvasRect()))
+		if ((diffPos.X == 0 && diffPos.Y == 0) || !IsValidRect(CanvasRect()))
 		{
 			return;
 		}
@@ -247,7 +250,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 
 		auto isEffectiveRegion = IsSafePoint(_restrictedSelectRect, startPoint) &&
-			IsSafePoint(_restrictedSelectRect, endPoint);
+								 IsSafePoint(_restrictedSelectRect, endPoint);
 		auto selectedRect = ToRect(startPoint, endPoint);
 		if (!isEffectiveRegion)
 		{
@@ -303,16 +306,18 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		auto center = SelectionAreaCenter();
 
 		winrt::Storyboard storyboard{ nullptr };
+		winrt::TimelineCollection children{ nullptr };
 		if (animate)
 		{
 			storyboard = winrt::Storyboard();
+			children = storyboard.Children();
 		}
 
 		if (_topThumb)
 		{
 			if (animate && storyboard)
 			{
-				if (auto children = storyboard.Children())
+				if (children)
 				{
 					children.Append(CreateDoubleAnimation(center.X, _animationDuration, _topThumb, L"X", true));
 					children.Append(CreateDoubleAnimation(_startY, _animationDuration, _topThumb, L"Y", true));
@@ -329,7 +334,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			if (animate && storyboard)
 			{
-				if (auto children = storyboard.Children())
+				if (children)
 				{
 					children.Append(CreateDoubleAnimation(center.X, _animationDuration, _bottomThumb, L"X", true));
 					children.Append(CreateDoubleAnimation(_endY, _animationDuration, _bottomThumb, L"Y", true));
@@ -346,7 +351,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			if (animate && storyboard)
 			{
-				if (auto children = storyboard.Children())
+				if (children)
 				{
 					children.Append(CreateDoubleAnimation(_startX, _animationDuration, _leftThumb, L"X", true));
 					children.Append(CreateDoubleAnimation(center.Y, _animationDuration, _leftThumb, L"Y", true));
@@ -363,7 +368,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			if (animate && storyboard)
 			{
-				if (auto children = storyboard.Children())
+				if (children)
 				{
 					children.Append(CreateDoubleAnimation(_endX, _animationDuration, _rightThumb, L"X", true));
 					children.Append(CreateDoubleAnimation(center.Y, _animationDuration, _rightThumb, L"Y", true));
@@ -380,7 +385,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			if (animate && storyboard)
 			{
-				if (auto children = storyboard.Children())
+				if (children)
 				{
 					children.Append(CreateDoubleAnimation(_startX, _animationDuration, _upperLeftThumb, L"X", true));
 					children.Append(CreateDoubleAnimation(_startY, _animationDuration, _upperLeftThumb, L"Y", true));
@@ -397,7 +402,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			if (animate && storyboard)
 			{
-				if (auto children = storyboard.Children())
+				if (children)
 				{
 					children.Append(CreateDoubleAnimation(_endX, _animationDuration, _upperRightThumb, L"X", true));
 					children.Append(CreateDoubleAnimation(_startY, _animationDuration, _upperRightThumb, L"Y", true));
@@ -414,7 +419,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			if (animate && storyboard)
 			{
-				if (auto children = storyboard.Children())
+				if (children)
 				{
 					children.Append(CreateDoubleAnimation(_startX, _animationDuration, _lowerLeftThumb, L"X", true));
 					children.Append(CreateDoubleAnimation(_endY, _animationDuration, _lowerLeftThumb, L"Y", true));
@@ -431,7 +436,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			if (animate && storyboard)
 			{
-				if (auto children = storyboard.Children())
+				if (children)
 				{
 					children.Append(CreateDoubleAnimation(_endX, _animationDuration, _lowerRightThumb, L"X", true));
 					children.Append(CreateDoubleAnimation(_endY, _animationDuration, _lowerRightThumb, L"Y", true));
@@ -482,13 +487,15 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			return;
 		}
 
+		const auto layoutGridPadding = _layoutGrid.Padding();
+		const auto layoutGridWidth = static_cast<float>(_layoutGrid.ActualWidth());
+		const auto layoutGridHeight = static_cast<float>(_layoutGrid.ActualHeight());
+
 		_outerGeometry.Rect(
-		{
-			static_cast<float>(-_layoutGrid.Padding().Left),
-			static_cast<float>(-_layoutGrid.Padding().Top),
-			static_cast<float>(_layoutGrid.ActualWidth()),
-			static_cast<float>(_layoutGrid.ActualHeight())
-		});
+			{ static_cast<float>(-layoutGridPadding.Left),
+			  static_cast<float>(-layoutGridPadding.Top),
+			  layoutGridWidth,
+			  layoutGridHeight });
 
 		switch (CropShape())
 		{
@@ -556,7 +563,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 
 		winrt::RectangleGeometry geometry;
-		geometry.Rect({ 0, 0, static_cast<float>(_layoutGrid.ActualWidth()), static_cast<float>(_layoutGrid.ActualHeight()) });
+		geometry.Rect({ 0, 0, layoutGridWidth, layoutGridHeight });
 		_layoutGrid.Clip(geometry);
 	}
 
@@ -694,5 +701,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 	}
 
-	winrt::Point ImageCropper::SelectionAreaCenter() { return winrt::Point(((_endX - _startX) / 2) + _startX, ((_endY - _startY) / 2) + _startY); }
+	winrt::Point ImageCropper::SelectionAreaCenter()
+	{
+		return winrt::Point(((_endX - _startX) / 2) + _startX, ((_endY - _startY) / 2) + _startY);
+	}
 }

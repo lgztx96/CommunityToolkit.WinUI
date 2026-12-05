@@ -11,33 +11,33 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Automation;
-	using namespace Microsoft::UI::Xaml::Automation::Peers;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Automation;
+	using namespace ::winrt::Microsoft::UI::Xaml::Automation::Peers;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-    struct SettingsCardAutomationPeer : SettingsCardAutomationPeerT<SettingsCardAutomationPeer>
-    {
-        using owner_type = winrt::XamlToolkit::WinUI::Controls::SettingsCard;
+	struct SettingsCardAutomationPeer : SettingsCardAutomationPeerT<SettingsCardAutomationPeer>
+	{
+		using owner_type = winrt::XamlToolkit::WinUI::Controls::SettingsCard;
 
-        SettingsCardAutomationPeer(owner_type const& owner);
+		SettingsCardAutomationPeer(owner_type const& owner);
 
-        winrt::AutomationControlType GetAutomationControlTypeCore();
+		winrt::AutomationControlType GetAutomationControlTypeCore();
 
-        winrt::hstring GetClassNameCore();
+		winrt::hstring GetClassNameCore();
 
-        winrt::hstring GetNameCore();
+		winrt::hstring GetNameCore();
 
-        winrt::IInspectable GetPatternCore(winrt::PatternInterface const& patternInterface);
-    };
+		winrt::IInspectable GetPatternCore(winrt::PatternInterface const& patternInterface);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
-    struct SettingsCardAutomationPeer : SettingsCardAutomationPeerT<SettingsCardAutomationPeer, implementation::SettingsCardAutomationPeer>
-    {
-    };
+	struct SettingsCardAutomationPeer : SettingsCardAutomationPeerT<SettingsCardAutomationPeer, implementation::SettingsCardAutomationPeer>
+	{
+	};
 }

@@ -20,6 +20,9 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Windows.Foundation.IReference<Windows.Foundation.TimeSpan> Delay;
 
+		/// <summary>
+		/// Identifies the <seealso cref="Delay"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty DelayProperty{ get; };
 
@@ -28,6 +31,9 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Windows.Foundation.IReference<Windows.Foundation.TimeSpan> Duration;
 
+		/// <summary>
+		/// Identifies the <seealso cref="Duration"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty DurationProperty{ get; };
 
@@ -36,6 +42,9 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Windows.Foundation.IReference<EasingType> EasingType;
 
+		/// <summary>
+		/// Identifies the <seealso cref="EasingType"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty EasingTypeProperty{ get; };
 
@@ -44,6 +53,9 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Windows.Foundation.IReference<Microsoft.UI.Xaml.Media.Animation.EasingMode> EasingMode;
 
+		/// <summary>
+		/// Identifies the <seealso cref="EasingMode"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty EasingModeProperty{ get; };
 
@@ -52,6 +64,9 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         RepeatOption Repeat;
 
+		/// <summary>
+		/// Identifies the <seealso cref="Repeat"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty RepeatProperty{ get; };
 
@@ -60,6 +75,9 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Microsoft.UI.Composition.AnimationDelayBehavior DelayBehavior;
 
+		/// <summary>
+		/// Identifies the <seealso cref="DelayBehavior"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty DelayBehaviorProperty{ get; };
     }

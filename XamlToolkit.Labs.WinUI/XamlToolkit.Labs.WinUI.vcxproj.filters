@@ -312,7 +312,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="XamlToolkit.Labs.WinUI.def" />
-    <None Include="packages.config" />
     <None Include="Adorners\Helpers\FrameworkElementExtensions.WaitUntilLoaded.h">
       <Filter>Adorners\Helpers</Filter>
     </None>
@@ -363,9 +362,5 @@
     <Page Include="Styles\StoreNavigationViewStyle.xaml">
       <Filter>Styles</Filter>
     </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Natvis Include="$(MSBuildThisFileDirectory)..\..\natvis\wil.natvis" />
-    <Natvis Include="$(MSBuildThisFileDirectory)..\..\natvis\wil.natstepfilter" />
   </ItemGroup>
 </Project>

@@ -1,23 +1,47 @@
 ﻿namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// <see cref="Case"/> is the value container for the <see cref="SwitchPresenter"/>.
+    /// </summary>
     [webhosthidden]
     [contentproperty("Content")]
     runtimeclass Case : Microsoft.UI.Xaml.DependencyObject
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Case"/> class.
+        /// </summary>
         Case();
 
+        /// <summary>
+        /// Gets or sets the Content to display when this case is active.
+        /// </summary>
         Object Content;
 
+        /// <summary>
+        /// Identifies the <see cref="Content"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ContentProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets a value indicating whether this is the default case to display when no values match the specified value in the <see cref="SwitchPresenter"/>. There should only be a single default case provided. Do not set the <see cref="Value"/> property when setting <see cref="IsDefault"/> to <c>true</c>. Default is <c>false</c>.
+        /// </summary>
         Boolean IsDefault;
 
+        /// <summary>
+        /// Identifies the <see cref="IsDefault"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsDefaultProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the <see cref="Value"/> that this case represents. If it matches the <see cref="SwitchPresenter.Value"/> this case's <see cref="Content"/> will be displayed in the presenter.
+        /// </summary>
         Object Value;
 
+        /// <summary>
+        /// Identifies the <see cref="Value"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
     }

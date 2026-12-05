@@ -11,14 +11,14 @@
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
-    bool EmptyStringToObjectConverter::CheckValueIsEmpty(winrt::IInspectable const& value) const noexcept
-    {
-        if (!value)
-        {
-            return true;
-        }
+	bool EmptyStringToObjectConverter::CheckValueIsEmpty(winrt::IInspectable const& value) const noexcept
+	{
+		if (!value)
+		{
+			return true;
+		}
 
-        auto strValue = value.try_as<winrt::hstring>();
-        return !strValue || strValue->empty();
-    }
+		auto strValue = value.try_as<winrt::hstring>();
+		return !strValue || strValue->empty();
+	}
 }

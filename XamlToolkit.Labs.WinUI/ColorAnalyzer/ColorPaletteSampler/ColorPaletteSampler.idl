@@ -3,26 +3,54 @@ import "ColorAnalyzer/PaletteSelectors/ColorPaletteSelector.idl";
 
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A resource that can be used to extract color palettes out of any <see cref="UIElement"/>.
+    /// </summary>
     [webhosthidden]
     [contentproperty("PaletteSelectors")]
     runtimeclass ColorPaletteSampler : Microsoft.UI.Xaml.DependencyObject
     {
+        /// <summary>
+        /// Initialize an instance of the <see cref="ColorPaletteSampler"/> class.
+        /// </summary>
         ColorPaletteSampler();
 
         void UpdatePalette();
 
+		/// <summary>
+		/// Updates the <see cref="Palette"/> and <see cref="PaletteSelectors"/> by sampling the <see cref="Source"/> element.
+		/// </summary>
 		Windows.Foundation.IAsyncAction UpdatePaletteAsync();
 
+        /// <summary>
+        /// An event fired when the <see cref="Palette"/> and <see cref="PaletteSelectors"/> are updated.
+        /// </summary>
         event Windows.Foundation.EventHandler<Object> PaletteUpdated;
 
+        /// <summary>
+        /// Gets or sets the <see cref="ColorSource"/> for the color palette.
+        /// </summary>
         ColorSource Source;
 
+        /// <summary>
+        /// Gets the <see cref="DependencyProperty"/> for the <see cref="Source"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SourceProperty{ get; };
 
+        /// <summary>
+        /// The list of <see cref="ColorPaletteSelector"/> to update when the <see cref="Source"/> is set or changed.
+        /// </summary>
         [noexcept]
         Windows.Foundation.Collections.IVector<ColorPaletteSelector> PaletteSelectors;
 
+        /// <summary>
+        /// Gets the set of <see cref="PaletteColor"/> extracted on last update.
+        /// </summary>
+        /// <remarks>
+        /// The palette is the set of colors extracted from the <see cref="Source"/> element, and
+        /// the fraction of the image that each <see cref="PaletteColor"/> covers.
+        /// </remarks>
         Windows.Foundation.Collections.IVectorView<PaletteColor> Palette{ get; };
     }
 }

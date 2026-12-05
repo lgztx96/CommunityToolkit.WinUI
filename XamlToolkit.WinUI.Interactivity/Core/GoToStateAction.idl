@@ -2,22 +2,51 @@ import "IAction.idl";
 
 namespace XamlToolkit.WinUI.Interactivity
 {
+    /// <summary>
+    /// An action that will transition a <see cref="FrameworkElement"/> to a specified <seealso cref="VisualState"/> when executed.
+    /// </summary>
+    /// <remarks>
+    /// If the <seealso cref="TargetObject"/> property is set, this action will attempt to change the state of the targeted element. If it is not set, the action walks
+    /// the element tree in an attempt to locate an alternative target that defines states. <see cref="ControlTemplate"/> and <see cref="UserControl"/> are 
+    /// two common results.
+    /// </remarks>
     [webhosthidden]
     runtimeclass GoToStateAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
     {
+        /// <summary>Initializes a new instance of the GoToStateAction class.</summary>
         GoToStateAction();
 
+        /// <summary>
+        /// Identifies the <seealso cref="UseTransitions"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty UseTransitionsProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <seealso cref="StateName"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty StateNameProperty{ get; };
 
+        /// <summary>
+        /// Identifies the <seealso cref="TargetObject"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TargetObjectProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets whether or not to use a <see cref="VisualTransition"/> to transition between states. This is a dependency property.
+        /// </summary>
         Boolean UseTransitions;
+
+        /// <summary>
+        /// Gets or sets the name of the <see cref="VisualState"/>. This is a dependency property.
+        /// </summary>
         String StateName;
+
+        /// <summary>
+        /// Gets or sets the target object. This is a dependency property.
+        /// </summary>
         Microsoft.UI.Xaml.FrameworkElement TargetObject;
     }
 }

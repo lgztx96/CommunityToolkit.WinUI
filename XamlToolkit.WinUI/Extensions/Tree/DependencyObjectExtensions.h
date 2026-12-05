@@ -20,18 +20,18 @@ import winrt.Microsoft.UI.Xaml.Media;
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::UI::Xaml::Interop;
-    using namespace Microsoft::UI::Xaml;
-    using namespace Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::UI::Xaml::Interop;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
 }
 
 namespace winrt::XamlToolkit::WinUI
 {
-	class DependencyObjectEx 
+	class DependencyObjectEx
 	{
 	public:
-		template <typename T, IPredicate<T> TPredicate>
+		template<typename T, IPredicate<T> TPredicate>
 		static T FindDescendant(winrt::DependencyObject const& element, TPredicate&& predicate)
 			requires winrt::derived_from<T, winrt::DependencyObject>
 		{
@@ -62,7 +62,7 @@ namespace winrt::XamlToolkit::WinUI
 			return FindDescendant<winrt::DependencyObject>(element, predicateByType);
 		}
 
-		template <typename T>
+		template<typename T>
 		static T FindDescendant(winrt::DependencyObject const& element)
 			requires winrt::derived_from<T, winrt::DependencyObject>
 		{
@@ -88,7 +88,7 @@ namespace winrt::XamlToolkit::WinUI
 			return FindDescendant(element, name);
 		}
 
-		template <typename T>
+		template<typename T>
 		static T FindDescendantOrSelf(winrt::DependencyObject const& element)
 			requires winrt::derived_from<T, winrt::DependencyObject>
 		{
@@ -110,7 +110,7 @@ namespace winrt::XamlToolkit::WinUI
 			return FindDescendant(element, type);
 		}
 
-		template <typename T, IPredicate<T> TPredicate>
+		template<typename T, IPredicate<T> TPredicate>
 		static T FindDescendantOrSelf(winrt::DependencyObject const& element, TPredicate&& predicate)
 			requires winrt::derived_from<T, winrt::DependencyObject>
 		{
@@ -168,7 +168,7 @@ namespace winrt::XamlToolkit::WinUI
 			return FindAscendant<winrt::DependencyObject>(element, predicateByType);
 		}
 
-		template <typename T>
+		template<typename T>
 		static T FindAscendant(winrt::DependencyObject const& element)
 			requires winrt::derived_from<T, winrt::DependencyObject>
 		{

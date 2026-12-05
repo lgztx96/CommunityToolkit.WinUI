@@ -16,37 +16,37 @@ import winrt.Microsoft.UI.Xaml;
 
 namespace winrt
 {
-    using namespace winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// Brush which applies a SaturationEffect to the Backdrop.
-    /// </summary>
-    struct BackdropSaturationBrush : BackdropSaturationBrushT<BackdropSaturationBrush, XamlCompositionEffectBrushBase>
-    {
-        BackdropSaturationBrush() = default;
+	/// <summary>
+	/// Brush which applies a SaturationEffect to the Backdrop.
+	/// </summary>
+	struct BackdropSaturationBrush : BackdropSaturationBrushT<BackdropSaturationBrush, XamlCompositionEffectBrushBase>
+	{
+		BackdropSaturationBrush() = default;
 
-        double Saturation() const;
-        void Saturation(double value);
+		double Saturation() const;
+		void Saturation(double value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> SaturationProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> SaturationProperty;
 
-        Pipelines::PipelineBuilder OnPipelineRequested() override;
+		Pipelines::PipelineBuilder OnPipelineRequested() override;
 
-    private:
-        std::function<void(winrt::Microsoft::UI::Composition::CompositionBrush const&, float const&)> _setter;
+	private:
+		std::function<void(winrt::Microsoft::UI::Composition::CompositionBrush const&, float const&)> _setter;
 
-        static void OnSaturationChanged(
-            winrt::DependencyObject const& d,
-            winrt::DependencyPropertyChangedEventArgs const& e);
-    };
+		static void OnSaturationChanged(
+			winrt::DependencyObject const& d,
+			winrt::DependencyPropertyChangedEventArgs const& e);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct BackdropSaturationBrush : BackdropSaturationBrushT<BackdropSaturationBrush, implementation::BackdropSaturationBrush>
-    {
-    };
+	struct BackdropSaturationBrush : BackdropSaturationBrushT<BackdropSaturationBrush, implementation::BackdropSaturationBrush>
+	{
+	};
 }

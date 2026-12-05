@@ -14,11 +14,11 @@
 
 namespace winrt
 {
-    using namespace Windows::Foundation;
-	using namespace Windows::Foundation::Numerics;
-    using namespace Microsoft::UI::Xaml;
-    using namespace Microsoft::UI::Composition;
-    using namespace Microsoft::UI::Xaml::Hosting;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::UI::Xaml::Hosting;
 }
 
 namespace winrt::XamlToolkit::WinUI::implementation
@@ -72,7 +72,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		void RemoveAndDisposeResource(std::wstring_view key);
 
-		template <typename T>
+		template<typename T>
 		T AddResource(winrt::hstring key, T resource)
 		{
 			if (_resources.contains(key))
@@ -87,11 +87,13 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			return resource;
 		}
 
-		template <typename T>
+		template<typename T>
 		bool TryGetResource(std::wstring_view key, T&& resource)
 		{
-			if (auto iter = _resources.find(key); iter != _resources.end()) {
-				if (iter->second) {
+			if (auto iter = _resources.find(key); iter != _resources.end())
+			{
+				if (iter->second)
+				{
 					resource = iter->second;
 					return true;
 				}
@@ -100,7 +102,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			return false;
 		}
 
-		template <typename T>
+		template<typename T>
 		T GetResource(std::wstring_view key)
 		{
 			T resource{ nullptr };
@@ -112,7 +114,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			return resource;
 		}
 
-		template <typename T>
+		template<typename T>
 		T RemoveResource(std::wstring_view key)
 		{
 			if (auto iter = _resources.find(key); iter != _resources.end())
@@ -127,25 +129,25 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			return { nullptr };
 		}
 
-		template <typename T>
+		template<typename T>
 		T AddResource(TypedResourceKey<T> key, T resource)
 		{
 			return AddResource(key.Key(), resource);
 		}
 
-		template <typename T>
+		template<typename T>
 		bool TryGetResource(TypedResourceKey<T> key, T&& resource)
 		{
 			return TryGetResource(key.Key(), resource);
 		}
 
-		template <typename T>
+		template<typename T>
 		T GetResource(TypedResourceKey<T> key)
 		{
 			return GetResource(key.Key());
 		}
 
-		template <typename T>
+		template<typename T>
 		T RemoveResource(TypedResourceKey<T> key)
 		{
 			return RemoveResource(key.Key());

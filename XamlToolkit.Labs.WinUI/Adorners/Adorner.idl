@@ -2,16 +2,47 @@ import "Adorners/AdornerLayer.idl";
 
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A class which represents a <see cref="FrameworkElement"/> that decorates a <see cref="UIElement"/>.
+    /// </summary>
+    /// <remarks>
+    /// An adorner is a custom element which is bound to a specific <see cref="UIElement"/> and can
+    /// provide additional visual cues to the user. Adorners are rendered in an
+    /// <see cref="AdornerLayer"/>, a special layer that is on top of the adorned element or a collection
+    /// of adorned elements. Rendering of an adorner is independent of the UIElement it is bound to. An
+    /// adorner is typically positioned relative to the element it is bound to based on the upper-left 
+    /// coordinate origin of the adorned element.
+    ///
+    /// Note: The parent of an <see cref="Adorner"/> is always an <see cref="AdornerLayer"/> and not the element being adorned.
+    /// </remarks>
     [webhosthidden]
     unsealed runtimeclass Adorner : Microsoft.UI.Xaml.Controls.ContentControl
     {
+        /// <summary>
+        /// Constructs a new instance of <see cref="Adorner"/>.
+        /// </summary>
         Adorner();
 
+        /// <summary>
+        /// Gets the element being adorned by this <see cref="Adorner"/>.
+        /// </summary>
         [noexcept]
         overridable Microsoft.UI.Xaml.UIElement AdornedElement{ get; };
 
+        /// <summary>
+        /// Called after the <see cref="Adorner"/> is attached to the <see cref="AdornedElement"/>.
+        /// </summary>
+        /// <remarks>
+        /// Override this method in a subclass to initiate functionality of the <see cref="Adorner"/>.
+        /// </remarks>
         overridable void OnAttached();
 
+        /// <summary>
+        /// Called when the <see cref="Adorner"/> is being detached from the <see cref="AdornedElement"/>.
+        /// </summary>
+        /// <remarks>
+        /// Override this method to unhook functionality from the <see cref="AdornedElement"/>.
+        /// </remarks>
         overridable void OnDetaching();
 
         void UpdateLayout();

@@ -2,14 +2,39 @@
 
 namespace XamlToolkit.WinUI.Controls
 {
+	/// <summary>
+	/// A helper <see cref="IValueConverter"/> which can automatically translate incoming data to a set of resulting values defined in XAML.
+	/// </summary>
+	/// <example>
+	/// &lt;converters:SwitchConverter x:Key=&quot;StatusToColorSwitchConverter&quot;
+	///                                TargetType=&quot;models:CheckStatus&quot;&gt;
+	///     &lt;controls:Case Value=&quot;Error&quot; Content=&quot;{ThemeResource SystemFillColorCriticalBrush}&quot;/&gt;
+	///     &lt;controls:Case Value=&quot;Warning&quot; Content=&quot;{ThemeResource SystemFillColorCautionBrush}&quot;/&gt;
+	///     &lt;controls:Case Value=&quot;Success&quot; Content=&quot;{ThemeResource SystemFillColorSuccessBrush}&quot;/&gt;
+	/// &lt;/converters:SwitchConverter&gt;
+	/// ...
+	/// &lt;TextBlock
+	///     FontWeight=&quot;SemiBold&quot;
+	///     Foreground=&quot;{x:Bind Status, Converter={StaticResource StatusToColorSwitchConverter}}&quot;
+	///     Text = &quot;{x:Bind Status}&quot; /&gt;
+	/// </example>
 	[webhosthidden]
 	[contentproperty("SwitchCases")]
 	runtimeclass SwitchConverter : Microsoft.UI.Xaml.DependencyObject, Microsoft.UI.Xaml.Data.IValueConverter
 	{
+		/// <summary>
+		/// Initializes a new instance of the <see cref="SwitchPresenter"/> class.
+		/// </summary>
 		SwitchConverter();
 
+		/// <summary>
+		/// Gets or sets a value representing the collection of cases to evaluate.
+		/// </summary>
 		CaseCollection SwitchCases;
 
+		/// <summary>
+		/// Identifies the <see cref="SwitchCases"/> property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty SwitchCasesProperty{ get; };
 

@@ -11,37 +11,39 @@
 
 namespace winrt
 {
-    using namespace Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-    /// <summary>
-    /// Attached properties to support explicitly triggered animations for UIElement instances.
-    /// </summary>
-    struct Explicit
-    {
-        /// <summary>
-        /// Gets the value of the AnimationsProperty property.
-        /// </summary>
-        static winrt::XamlToolkit::WinUI::Animations::AnimationDictionary GetAnimations(winrt::UIElement const& element);
+	/// <summary>
+	/// Attached properties to support explicitly triggered animations for UIElement instances.
+	/// </summary>
+	struct Explicit
+	{
+		/// <summary>
+		/// Gets the value of the AnimationsProperty property.
+		/// </summary>
+		static winrt::XamlToolkit::WinUI::Animations::AnimationDictionary GetAnimations(winrt::UIElement const& element);
 
-        /// <summary>
-        /// Sets the value of the AnimationsProperty property.
-        /// </summary>
-        static void SetAnimations(winrt::UIElement const& element, winrt::XamlToolkit::WinUI::Animations::AnimationDictionary const& value);
+		/// <summary>
+		/// Sets the value of the AnimationsProperty property.
+		/// </summary>
+		static void SetAnimations(winrt::UIElement const& element, winrt::XamlToolkit::WinUI::Animations::AnimationDictionary const& value);
 
-        /// <summary>
-        /// Identifies the AnimationsProperty dependency property.
-        /// </summary>
-        static const wil::single_threaded_property<winrt::DependencyProperty> AnimationsProperty;
+		/// <summary>
+		/// Identifies the AnimationsProperty dependency property.
+		/// </summary>
+		static const wil::single_threaded_property<winrt::DependencyProperty> AnimationsProperty;
 
-    private:
-        static void OnAnimationsPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
-    };
+	private:
+		static void OnAnimationsPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
-    struct Explicit : ExplicitT<Explicit, implementation::Explicit> {};
+	struct Explicit : ExplicitT<Explicit, implementation::Explicit>
+	{
+	};
 }

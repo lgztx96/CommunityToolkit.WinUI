@@ -1,14 +1,32 @@
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// Extensions for the <see cref="Size"/> type.
+    /// </summary>
     [webhosthidden]
     static runtimeclass SizeExtensions 
     {
+        /// <summary>
+        /// Creates a new <see cref="Rect"/> of the specified size, starting at the origin.
+        /// </summary>
+        /// <param name="size">The input <see cref="Size"/> value to convert.</param>
+        /// <returns>A <see cref="Rect"/> value of the specified size, starting at the origin.</returns>
         [noexcept]
         static Windows.Foundation.Rect ToRect(Windows.Foundation.Size size);
 
+        /// <summary>
+        /// Creates a new <see cref="Rect"/> of the specified size, starting at the origin.
+        /// </summary>
+        /// <param name="size">The input <see cref="Size"/> value to convert.</param>
+        /// <returns>A <see cref="Rect"/> value of the specified size, starting at the origin.</returns>
         [noexcept]
         static Windows.Foundation.Rect ToRect(Windows.Foundation.Size size, Double x, Double y);
 
+        /// <summary>
+        /// Creates a new <see cref="Rect"/> of the specified size, starting at the origin.
+        /// </summary>
+        /// <param name="size">The input <see cref="Size"/> value to convert.</param>
+        /// <returns>A <see cref="Rect"/> value of the specified size, starting at the origin.</returns>
         [noexcept]
         static Windows.Foundation.Rect ToRect(Windows.Foundation.Size size, Windows.Foundation.Point point);
     }

@@ -104,6 +104,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::IAsyncAction CameraPreview::InitializeAsync()
 	{
+		auto strongThis = get_strong();
+
 		auto result = co_await CameraHelper.InitializeAndStartCaptureAsync();
 		if (result != CameraHelperResult::Success)
 		{
@@ -116,19 +118,21 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	winrt::IAsyncAction CameraPreview::FrameSourceGroupButton_ClickAsync(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e)
 	{
 		const auto oldGroup = CameraHelper.FrameSourceGroup();
+		const auto groups = wil::to_vector(_frameSourceGroups);
+		const auto groupCount = groups.size();
 		int currentIndex = 0;
 
-		for (uint32_t i = 0; i < _frameSourceGroups.Size(); ++i)
+		for (uint32_t i = 0; i < groupCount; ++i)
 		{
-			if (_frameSourceGroups.GetAt(i).Id() == oldGroup.Id())
+			if (groups[i].Id() == oldGroup.Id())
 			{
 				currentIndex = i;
 				break;
 			}
 		}
 
-		uint32_t newIndex = (currentIndex < static_cast<int>(_frameSourceGroups.Size()) - 1) ? currentIndex + 1 : 0;
-		const auto group = _frameSourceGroups.GetAt(newIndex);
+		uint32_t newIndex = (currentIndex < static_cast<int>(groupCount) - 1) ? currentIndex + 1 : 0;
+		const auto& group = groups[newIndex];
 		_frameSourceGroupButton.IsEnabled(false);
 		CameraHelper.FrameSourceGroup(group);
 		co_await InitializeAsync();
@@ -187,8 +191,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		_frameSourceGroupButton.Visibility(
 			IsFrameSourceGroupButtonAvailable() && IsFrameSourceGroupButtonVisible()
-			? winrt::Visibility::Visible
-			: winrt::Visibility::Collapsed);
+				? winrt::Visibility::Visible
+				: winrt::Visibility::Collapsed);
 	}
 
 	void CameraPreview::Stop()

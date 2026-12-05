@@ -2,21 +2,42 @@ import "TokenizingTextBox/TokenizingTextBoxItem.idl";
 
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Event arguments for <see cref="TokenizingTextBox.TokenItemRemoving"/> event.
+    /// </summary>
     [webhosthidden]
     runtimeclass TokenItemRemovingEventArgs
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TokenItemRemovingEventArgs"/> class.
+        /// </summary>
+        /// <param name="item">Item being removed.</param>
+        /// <param name="token"><see cref="TokenizingTextBoxItem"/> container being closed.</param>
         TokenItemRemovingEventArgs();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TokenItemRemovingEventArgs"/> class.
+        /// </summary>
+        /// <param name="item">Item being removed.</param>
+        /// <param name="token"><see cref="TokenizingTextBoxItem"/> container being closed.</param>
         TokenItemRemovingEventArgs(Object item, TokenizingTextBoxItem token);
 
+        /// <summary>Gets the value of the Deferral property.</summary>
         Windows.Foundation.Deferral GetDeferral();
 
+        /// <summary>
+        /// Gets the Item being closed.
+        /// </summary>
         [noexcept]
         Object Item{ get; };
 
+        /// <summary>
+        /// Gets the <see cref="TokenizingTextBoxItem"/> being removed.
+        /// </summary>
         [noexcept]
         TokenizingTextBoxItem Token{ get; };
 
+        /// <summary>Gets or sets the value of the Cancel property.</summary>
         [noexcept]
         Boolean Cancel;
     }

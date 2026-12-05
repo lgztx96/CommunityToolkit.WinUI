@@ -13,8 +13,8 @@
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml;
-	using namespace XamlToolkit::WinUI;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::XamlToolkit::WinUI;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -222,7 +222,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		_layoutRoot.Measure(measureSize);
 
 		// Transform DesiredSize to find its width/height
-		winrt::Rect startingRect = winrt::Rect(0, 0, _layoutRoot.DesiredSize().Width, _layoutRoot.DesiredSize().Height);
+		const auto layoutRootDesiredSize = _layoutRoot.DesiredSize();
+		winrt::Rect startingRect = winrt::Rect(0, 0, layoutRootDesiredSize.Width, layoutRootDesiredSize.Height);
 		winrt::Rect transformedDesiredRect = RectExtensions::Transform(startingRect, _transformation);
 		winrt::Size transformedDesiredSize = winrt::Size(transformedDesiredRect.Width, transformedDesiredRect.Height);
 
@@ -247,11 +248,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		// Determine the largest available size after the transformation
 		winrt::Size finalSizeTransformed = ComputeLargestTransformedSize(finalSize);
-		if (IsSizeSmaller(finalSizeTransformed, _layoutRoot.DesiredSize()))
+		const auto layoutRootDesiredSize = _layoutRoot.DesiredSize();
+		if (IsSizeSmaller(finalSizeTransformed, layoutRootDesiredSize))
 		{
 			// Some elements do not like being given less space than they asked for (ex: TextBlock)
 			// Bump the working size up to do the right thing by them
-			finalSizeTransformed = _layoutRoot.DesiredSize();
+			finalSizeTransformed = layoutRootDesiredSize;
 		}
 
 		// Transform the working size to find its width/height

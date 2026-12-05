@@ -15,24 +15,24 @@ import winrt.XamlToolkit.WinUI.Media.Pipelines;
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    /// <summary>
-    /// A grayscale effect
-    /// </summary>
-    /// <remarks>This effect maps to the Win2D GrayscaleEffect effect</remarks>
-    struct GrayscaleEffect : GrayscaleEffectT<GrayscaleEffect, implementation::PipelineEffect>
-    {
-        GrayscaleEffect() = default;
+	/// <summary>
+	/// A grayscale effect
+	/// </summary>
+	/// <remarks>This effect maps to the Win2D GrayscaleEffect effect</remarks>
+	struct GrayscaleEffect : GrayscaleEffectT<GrayscaleEffect, implementation::PipelineEffect>
+	{
+		GrayscaleEffect() = default;
 
-        Pipelines::PipelineBuilder AppendToBuilder(Pipelines::PipelineBuilder const& builder) override
-        {
-            return builder.Grayscale();
-        }
-    };
+		Pipelines::PipelineBuilder AppendToBuilder(Pipelines::PipelineBuilder const& builder) override
+		{
+			return builder.Grayscale();
+		}
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
-    struct GrayscaleEffect : GrayscaleEffectT<GrayscaleEffect, implementation::GrayscaleEffect>
-    {
-    };
+	struct GrayscaleEffect : GrayscaleEffectT<GrayscaleEffect, implementation::GrayscaleEffect>
+	{
+	};
 }

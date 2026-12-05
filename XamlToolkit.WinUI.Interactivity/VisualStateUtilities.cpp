@@ -7,103 +7,103 @@
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {
-    bool VisualStateUtilities::GoToState(winrt::Control const& control, winrt::hstring const& stateName, bool useTransitions)
-    {
-        if (!control)
-        {
-            throw winrt::hresult_invalid_argument(L"control");
-        }
+	bool VisualStateUtilities::GoToState(winrt::Control const& control, winrt::hstring const& stateName, bool useTransitions)
+	{
+		if (!control)
+		{
+			throw winrt::hresult_invalid_argument(L"control");
+		}
 
-        if (stateName.empty())
-        {
-            throw winrt::hresult_invalid_argument(L"stateName");
-        }
+		if (stateName.empty())
+		{
+			throw winrt::hresult_invalid_argument(L"stateName");
+		}
 
-        control.ApplyTemplate();
-        return winrt::VisualStateManager::GoToState(control, stateName, useTransitions);
-    }
+		control.ApplyTemplate();
+		return winrt::VisualStateManager::GoToState(control, stateName, useTransitions);
+	}
 
-    winrt::IVector<winrt::VisualStateGroup> VisualStateUtilities::GetVisualStateGroups(winrt::FrameworkElement const& element)
-    {
-        if (!element)
-        {
-            throw winrt::hresult_invalid_argument(L"element");
-        }
+	winrt::IVector<winrt::VisualStateGroup> VisualStateUtilities::GetVisualStateGroups(winrt::FrameworkElement const& element)
+	{
+		if (!element)
+		{
+			throw winrt::hresult_invalid_argument(L"element");
+		}
 
-        auto visualStateGroups = winrt::VisualStateManager::GetVisualStateGroups(element);
+		auto visualStateGroups = winrt::VisualStateManager::GetVisualStateGroups(element);
 
-        if (!visualStateGroups || visualStateGroups.Size() == 0)
-        {
-            int childrenCount = winrt::VisualTreeHelper::GetChildrenCount(element);
-            if (childrenCount > 0)
-            {
-                auto childElement = winrt::VisualTreeHelper::GetChild(element, 0).try_as<winrt::FrameworkElement>();
-                if (childElement)
-                {
-                    visualStateGroups = winrt::VisualStateManager::GetVisualStateGroups(childElement);
-                }
-            }
-        }
+		if (!visualStateGroups || visualStateGroups.Size() == 0)
+		{
+			int childrenCount = winrt::VisualTreeHelper::GetChildrenCount(element);
+			if (childrenCount > 0)
+			{
+				auto childElement = winrt::VisualTreeHelper::GetChild(element, 0).try_as<winrt::FrameworkElement>();
+				if (childElement)
+				{
+					visualStateGroups = winrt::VisualStateManager::GetVisualStateGroups(childElement);
+				}
+			}
+		}
 
-        return visualStateGroups;
-    }
+		return visualStateGroups;
+	}
 
-    winrt::Control VisualStateUtilities::FindNearestStatefulControl(winrt::FrameworkElement const& element)
-    {
-        if (!element)
-        {
-            throw winrt::hresult_invalid_argument(L"element");
-        }
+	winrt::Control VisualStateUtilities::FindNearestStatefulControl(winrt::FrameworkElement const& element)
+	{
+		if (!element)
+		{
+			throw winrt::hresult_invalid_argument(L"element");
+		}
 
-        winrt::FrameworkElement currentElement{ element };
-        auto parent = currentElement.Parent().try_as<winrt::FrameworkElement>();
+		winrt::FrameworkElement currentElement{ element };
+		auto parent = currentElement.Parent().try_as<winrt::FrameworkElement>();
 
-        while (!VisualStateUtilities::HasVisualStateGroupsDefined(currentElement) && VisualStateUtilities::ShouldContinueTreeWalk(parent))
-        {
-            currentElement = parent;
-            parent = currentElement.Parent().try_as<winrt::FrameworkElement>();
-        }
+		while (!VisualStateUtilities::HasVisualStateGroupsDefined(currentElement) && VisualStateUtilities::ShouldContinueTreeWalk(parent))
+		{
+			currentElement = parent;
+			parent = currentElement.Parent().try_as<winrt::FrameworkElement>();
+		}
 
-        if (VisualStateUtilities::HasVisualStateGroupsDefined(currentElement))
-        {
-            const auto templatedParent = winrt::VisualTreeHelper::GetParent(currentElement).try_as<winrt::Control>();
-            if (templatedParent)
-            {
-                return templatedParent;
-            }
+		if (VisualStateUtilities::HasVisualStateGroupsDefined(currentElement))
+		{
+			const auto templatedParent = winrt::VisualTreeHelper::GetParent(currentElement).try_as<winrt::Control>();
+			if (templatedParent)
+			{
+				return templatedParent;
+			}
 
-            return currentElement.try_as<winrt::Control>();
-        }
+			return currentElement.try_as<winrt::Control>();
+		}
 
-        return nullptr;
-    }
+		return nullptr;
+	}
 
-    bool VisualStateUtilities::HasVisualStateGroupsDefined(winrt::FrameworkElement const& element)
-    {
-        return element && winrt::VisualStateManager::GetVisualStateGroups(element).Size() != 0;
-    }
+	bool VisualStateUtilities::HasVisualStateGroupsDefined(winrt::FrameworkElement const& element)
+	{
+		return element && winrt::VisualStateManager::GetVisualStateGroups(element).Size() != 0;
+	}
 
-    bool VisualStateUtilities::ShouldContinueTreeWalk(winrt::FrameworkElement const& element)
-    {
-        if (!element)
-        {
-            return false;
-        }
+	bool VisualStateUtilities::ShouldContinueTreeWalk(winrt::FrameworkElement const& element)
+	{
+		if (!element)
+		{
+			return false;
+		}
 
-        if (element.try_as<winrt::UserControl>())
-        {
-            return false;
-        }
+		if (element.try_as<winrt::UserControl>())
+		{
+			return false;
+		}
 
-        if (!element.Parent())
-        {
-            const auto templatedParent = winrt::VisualTreeHelper::GetParent(element).try_as<winrt::FrameworkElement>();
-            if (!templatedParent || (!templatedParent.try_as<winrt::Control>() && !templatedParent.try_as<winrt::ContentPresenter>()))
-            {
-                return false;
-            }
-        }
+		if (!element.Parent())
+		{
+			const auto templatedParent = winrt::VisualTreeHelper::GetParent(element).try_as<winrt::FrameworkElement>();
+			if (!templatedParent || (!templatedParent.try_as<winrt::Control>() && !templatedParent.try_as<winrt::ContentPresenter>()))
+			{
+				return false;
+			}
+		}
 
-        return true;
-    }
+		return true;
+	}
 }

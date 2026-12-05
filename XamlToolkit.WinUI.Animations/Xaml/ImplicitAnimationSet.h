@@ -11,38 +11,40 @@
 #include <unordered_map>
 #endif
 
-namespace winrt 
+namespace winrt
 {
-    using namespace winrt::Windows::Foundation::Collections;
-    using namespace winrt::Microsoft::UI::Composition;
-    using namespace winrt::Microsoft::UI::Xaml;
-    using namespace winrt::Microsoft::UI::Xaml::Hosting;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Hosting;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-    struct ImplicitAnimationSet : ImplicitAnimationSetT<ImplicitAnimationSet>
-    {
-        ImplicitAnimationSet();
+	struct ImplicitAnimationSet : ImplicitAnimationSetT<ImplicitAnimationSet>
+	{
+		ImplicitAnimationSet();
 
-        winrt::weak_ref<winrt::UIElement> ParentReference() const noexcept;
-        void ParentReference(winrt::weak_ref<winrt::UIElement> const& value) noexcept;
+		winrt::weak_ref<winrt::UIElement> ParentReference() const noexcept;
+		void ParentReference(winrt::weak_ref<winrt::UIElement> const& value) noexcept;
 
-        winrt::CompositionAnimationGroup GetCompositionAnimationGroup(winrt::UIElement const& element);
-        winrt::ImplicitAnimationCollection GetImplicitAnimationCollection(winrt::UIElement const& element);
+		winrt::CompositionAnimationGroup GetCompositionAnimationGroup(winrt::UIElement const& element);
+		winrt::ImplicitAnimationCollection GetImplicitAnimationCollection(winrt::UIElement const& element);
 
-        wil::untyped_event<winrt::IInspectable> AnimationsChanged;
+		wil::untyped_event<winrt::IInspectable> AnimationsChanged;
 
-    private:
-        winrt::weak_ref<winrt::UIElement> _parent;
-        std::unordered_map<void*, winrt::event_token> _itemsEventTokens;
+	private:
+		winrt::weak_ref<winrt::UIElement> _parent;
+		std::unordered_map<void*, winrt::event_token> _itemsEventTokens;
 
-        void OnVectorChanged(winrt::IObservableVector<winrt::DependencyObject> const& sender, winrt::IVectorChangedEventArgs const& event);
-        void RaiseAnimationsChanged(winrt::IInspectable const& sender, winrt::IInspectable const& e);
-    };
+		void OnVectorChanged(winrt::IObservableVector<winrt::DependencyObject> const& sender, winrt::IVectorChangedEventArgs const& event);
+		void RaiseAnimationsChanged(winrt::IInspectable const& sender, winrt::IInspectable const& e);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
-    struct ImplicitAnimationSet : ImplicitAnimationSetT<ImplicitAnimationSet, implementation::ImplicitAnimationSet> {};
+	struct ImplicitAnimationSet : ImplicitAnimationSetT<ImplicitAnimationSet, implementation::ImplicitAnimationSet>
+	{
+	};
 }

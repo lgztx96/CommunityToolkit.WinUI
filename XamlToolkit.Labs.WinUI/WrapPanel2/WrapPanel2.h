@@ -13,9 +13,9 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
@@ -103,7 +103,6 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		}
 
 	private:
-
 		static void OnPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
 		static void OnAlignmentPropertyChanged(winrt::DependencyObject const& obj, winrt::DependencyProperty const& prop);
@@ -123,11 +122,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		public:
 			UVCoord(double x, double y, winrt::Orientation orientation)
 				: X(x), Y(y), _horizontal(orientation == winrt::Orientation::Horizontal)
-			{}
+			{
+			}
 
 			UVCoord(winrt::Size const& size, winrt::Orientation orientation)
 				: UVCoord(size.Width, size.Height, orientation)
-			{}
+			{
+			}
 
 			double U() const
 			{
@@ -174,10 +175,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 			RowSpec(winrt::GridLength const& layout, UVCoord const& desiredSize)
 			{
+				const auto desiredU = desiredSize.U();
+				const auto desiredV = desiredSize.V();
+
 				switch (layout.GridUnitType)
 				{
 				case winrt::GridUnitType::Auto:
-					ReservedSpace = desiredSize.U();
+					ReservedSpace = desiredU;
 					break;
 
 				case winrt::GridUnitType::Pixel:
@@ -186,12 +190,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 				case winrt::GridUnitType::Star:
 					PortionsSum = layout.Value;
-					MinPortionSize = desiredSize.U() / layout.Value;
+					MinPortionSize = desiredU / layout.Value;
 					break;
 				}
 
-				MaxInAxisSize = desiredSize.U();
-				MaxOffAxisSize = desiredSize.V();
+				MaxInAxisSize = desiredU;
+				MaxOffAxisSize = desiredV;
 				ItemsCount = 1;
 			}
 
@@ -288,5 +292,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
-	struct WrapPanel2 : WrapPanel2T<WrapPanel2, implementation::WrapPanel2>{ };
+	struct WrapPanel2 : WrapPanel2T<WrapPanel2, implementation::WrapPanel2>
+	{
+	};
 }

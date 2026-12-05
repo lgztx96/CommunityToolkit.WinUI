@@ -1,13 +1,25 @@
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// <see cref="StyleSelector"/> used by <see cref="SettingsExpander"/> to choose the proper <see cref="SettingsCard"/> container style (clickable or not).
+    /// </summary>
     [webhosthidden]
     runtimeclass SettingsExpanderItemStyleSelector : Microsoft.UI.Xaml.Controls.StyleSelector
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SettingsExpanderItemStyleSelector"/> class.
+        /// </summary>
         SettingsExpanderItemStyleSelector();
 
+        /// <summary>
+        /// Gets or sets the default <see cref="Style"/>.
+        /// </summary>
         [noexcept]
         Microsoft.UI.Xaml.Style DefaultStyle{ get; set; };
 
+        /// <summary>
+        /// Gets or sets the <see cref="Style"/> when clickable.
+        /// </summary>
         [noexcept]
         Microsoft.UI.Xaml.Style ClickableStyle{ get; set; };
     }

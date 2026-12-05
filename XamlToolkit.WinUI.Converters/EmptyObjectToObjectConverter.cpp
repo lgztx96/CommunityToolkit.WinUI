@@ -12,60 +12,58 @@
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
-    winrt::IInspectable EmptyObjectToObjectConverter::NotEmptyValue() const
-    {
-        return GetValue(NotEmptyValueProperty());
-    }
+	winrt::IInspectable EmptyObjectToObjectConverter::NotEmptyValue() const
+	{
+		return GetValue(NotEmptyValueProperty());
+	}
 
-    void EmptyObjectToObjectConverter::NotEmptyValue(winrt::IInspectable const& value)
-    {
-        SetValue(NotEmptyValueProperty(), value);
-    }
+	void EmptyObjectToObjectConverter::NotEmptyValue(winrt::IInspectable const& value)
+	{
+		SetValue(NotEmptyValueProperty(), value);
+	}
 
-    winrt::IInspectable EmptyObjectToObjectConverter::EmptyValue() const
-    {
-        return GetValue(EmptyValueProperty());
-    }
+	winrt::IInspectable EmptyObjectToObjectConverter::EmptyValue() const
+	{
+		return GetValue(EmptyValueProperty());
+	}
 
-    void EmptyObjectToObjectConverter::EmptyValue(winrt::IInspectable const& value)
-    {
-        SetValue(EmptyValueProperty(), value);
-    }
+	void EmptyObjectToObjectConverter::EmptyValue(winrt::IInspectable const& value)
+	{
+		SetValue(EmptyValueProperty(), value);
+	}
 
-    const wil::single_threaded_property<winrt::DependencyProperty> EmptyObjectToObjectConverter::NotEmptyValueProperty = winrt::DependencyProperty::Register(
-        L"NotEmptyValue",
-        winrt::xaml_typename<winrt::IInspectable>(),
-        winrt::xaml_typename<class_type>(),
-        winrt::PropertyMetadata{ nullptr }
-    );
+	const wil::single_threaded_property<winrt::DependencyProperty> EmptyObjectToObjectConverter::NotEmptyValueProperty = winrt::DependencyProperty::Register(
+		L"NotEmptyValue",
+		winrt::xaml_typename<winrt::IInspectable>(),
+		winrt::xaml_typename<class_type>(),
+		winrt::PropertyMetadata{ nullptr });
 
-    const wil::single_threaded_property<winrt::DependencyProperty> EmptyObjectToObjectConverter::EmptyValueProperty = winrt::DependencyProperty::Register(
-        L"EmptyValue",
-        winrt::xaml_typename<winrt::IInspectable>(),
-        winrt::xaml_typename<class_type>(),
-        winrt::PropertyMetadata{ nullptr }
-    );
+	const wil::single_threaded_property<winrt::DependencyProperty> EmptyObjectToObjectConverter::EmptyValueProperty = winrt::DependencyProperty::Register(
+		L"EmptyValue",
+		winrt::xaml_typename<winrt::IInspectable>(),
+		winrt::xaml_typename<class_type>(),
+		winrt::PropertyMetadata{ nullptr });
 
-    winrt::IInspectable EmptyObjectToObjectConverter::Convert(winrt::IInspectable const& value, winrt::TypeName targetType, winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
-    {
-        auto isEmpty = CheckValueIsEmpty(value);
+	winrt::IInspectable EmptyObjectToObjectConverter::Convert(winrt::IInspectable const& value, winrt::TypeName targetType, winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
+	{
+		auto isEmpty = CheckValueIsEmpty(value);
 
-        // Negate if needed
-        if (ConverterTools::TryParseBool(parameter))
-        {
-            isEmpty = !isEmpty;
-        }
+		// Negate if needed
+		if (ConverterTools::TryParseBool(parameter))
+		{
+			isEmpty = !isEmpty;
+		}
 
-        return ConverterTools::TryConvertValue(isEmpty ? EmptyValue() : NotEmptyValue(), targetType);
-    }
+		return ConverterTools::TryConvertValue(isEmpty ? EmptyValue() : NotEmptyValue(), targetType);
+	}
 
-    winrt::IInspectable EmptyObjectToObjectConverter::ConvertBack([[maybe_unused]] winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
-    {
-        throw hresult_not_implemented();
-    }
+	winrt::IInspectable EmptyObjectToObjectConverter::ConvertBack([[maybe_unused]] winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
+	{
+		throw hresult_not_implemented();
+	}
 
-    bool EmptyObjectToObjectConverter::CheckValueIsEmpty(winrt::IInspectable const& value) const
-    {
-        return !value;
-    }
+	bool EmptyObjectToObjectConverter::CheckValueIsEmpty(winrt::IInspectable const& value) const
+	{
+		return !value;
+	}
 }

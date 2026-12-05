@@ -8,6 +8,7 @@ namespace XamlToolkit.WinUI.Animations
     [webhosthidden]
     runtimeclass ColorKeyFrame : KeyFrame
     {
+        /// <summary>Initializes a new instance of the ColorKeyFrame class.</summary>
         ColorKeyFrame();
 
         /// <summary>
@@ -15,6 +16,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Windows.Foundation.IReference<Windows.UI.Color> Value;
 
+		/// <summary>Identifies the Value dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
     }

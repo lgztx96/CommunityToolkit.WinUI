@@ -6,6 +6,7 @@ namespace XamlToolkit.WinUI
     [webhosthidden]
     runtimeclass NullableBoolExtension : Microsoft.UI.Xaml.Markup.MarkupExtension
     {
+        /// <summary>Initializes a new instance of the NullableBoolExtension class.</summary>
         NullableBoolExtension();
 
         /// <summary>

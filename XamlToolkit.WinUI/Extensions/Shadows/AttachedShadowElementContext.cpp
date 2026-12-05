@@ -50,18 +50,29 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		if (auto element = Element(); !IsInitialized() && _isConnected && (element.IsLoaded() || forceIfNotLoaded))
 		{
 			IsInitialized(true);
-			ElementVisual(winrt::ElementCompositionPreview::GetElementVisual(element));
-			Compositor(ElementVisual().Compositor());
-			Shadow(Compositor().CreateDropShadow());
-			SpriteVisual(Compositor().CreateSpriteVisual());
-			SpriteVisual().RelativeSizeAdjustment(winrt::float2::one());
-			SpriteVisual().Shadow(Shadow());
-			if (Parent().as<IAttachedShadowBaseOverrides>().SupportsOnSizeChangedEvent())
+
+			const auto elementVisual = winrt::ElementCompositionPreview::GetElementVisual(element);
+			ElementVisual(elementVisual);
+
+			const auto compositor = elementVisual.Compositor();
+			Compositor(compositor);
+
+			const auto shadow = compositor.CreateDropShadow();
+			Shadow(shadow);
+
+			const auto spriteVisual = compositor.CreateSpriteVisual();
+			SpriteVisual(spriteVisual);
+			spriteVisual.RelativeSizeAdjustment(winrt::float2::one());
+			spriteVisual.Shadow(shadow);
+
+			const auto parent = Parent();
+			const auto overrides = parent.as<IAttachedShadowBaseOverrides>();
+			if (overrides.SupportsOnSizeChangedEvent())
 			{
 				_sizeChangedToken = element.SizeChanged({ get_weak(), &AttachedShadowElementContext::OnElementSizeChanged });
 			}
 
-			Parent().as<IAttachedShadowBaseOverrides>().OnElementContextInitialized(*this);
+			overrides.OnElementContextInitialized(*this);
 		}
 	}
 
@@ -78,9 +89,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			}
 
 			Parent().as<IAttachedShadowBaseOverrides>().OnElementContextUninitialized(*this);
-			if (SpriteVisual())
+			if (const auto spriteVisual = SpriteVisual())
 			{
-				SpriteVisual().Shadow(nullptr);
+				spriteVisual.Shadow(nullptr);
 			}
 
 			SpriteVisual(nullptr);
@@ -112,7 +123,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	winrt::IInspectable AttachedShadowElementContext::GetResource(std::wstring_view key)
 	{
-		if (auto iter = _resources.find(key); iter != _resources.end()) 
+		if (auto iter = _resources.find(key); iter != _resources.end())
 		{
 			return iter->second;
 		}

@@ -2,14 +2,24 @@ import "Adorners/AdornerLayer.idl";
 
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// Helper class to hold content with an <see cref="AdornerLayer"/>. Use this to wrap another <see cref="UIElement"/> and direct where the <see cref="AdornerLayer"/> should sit. This class is helpful to constrain the <see cref="AdornerLayer"/> or in cases where an appropriate location for the layer can't be automatically determined.
+    /// </summary>
     [webhosthidden]
     [contentproperty("Child")]
     runtimeclass AdornerDecorator : Microsoft.UI.Xaml.Controls.Control
     {
+        /// <summary>
+        /// Constructs a new instance of <see cref="AdornerDecorator"/>.
+        /// </summary>
         AdornerDecorator();
 
+        /// <summary>
+        /// Gets or sets the single child element of the <see cref="AdornerDecorator"/>.
+        /// </summary>
         Microsoft.UI.Xaml.UIElement Child{ get; set; };
 
+        /// <summary>Identifies the Child dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ChildProperty{ get; };
     }

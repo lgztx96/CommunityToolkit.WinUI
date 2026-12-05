@@ -1,9 +1,17 @@
 namespace XamlToolkit.WinUI.Helpers
 {
+    /// <summary>
+    /// Provides data for the <see cref="CameraHelper.FrameArrived"/> event.
+    /// </summary>
     [webhosthidden]
     runtimeclass FrameEventArgs 
     {
+        /// <summary>Initializes a new instance of the FrameEventArgs class.</summary>
         FrameEventArgs();
+
+	    /// <summary>
+	    /// Gets the video frame.
+	    /// </summary>
 	    Windows.Media.VideoFrame VideoFrame{ get; };
     }
 }

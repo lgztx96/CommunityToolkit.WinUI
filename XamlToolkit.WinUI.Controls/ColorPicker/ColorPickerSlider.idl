@@ -2,53 +2,124 @@
 
 namespace XamlToolkit.WinUI.Controls.Primitives
 {
+    /// <summary>
+    /// A slider that represents a single color channel for use in the <see cref="ColorPicker"/>.
+    /// </summary>
     [webhosthidden]
     runtimeclass ColorPickerSlider : Microsoft.UI.Xaml.Controls.Slider
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ColorPickerSlider"/> class.
+        /// </summary>
         ColorPickerSlider();
 
+        /// <summary>
+        /// Gets or sets the RGB color represented by the slider.
+        /// For accuracy use <see cref="HsvColor"/> instead.
+        /// </summary>
         Windows.UI.Color Color;
 
+        /// <summary>
+        /// Identifies the <see cref="Color"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ColorProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the color channel represented by the slider.
+        /// </summary>
         XamlToolkit.WinUI.Controls.ColorChannel ColorChannel;
 
+        /// <summary>
+        /// Identifies the <see cref="ColorChannel"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ColorChannelProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the color representation used by the slider.
+        /// </summary>
         XamlToolkit.WinUI.Controls.ColorRepresentation ColorRepresentation;
 
+        /// <summary>
+        /// Identifies the <see cref="ColorRepresentation"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ColorRepresentationProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the default foreground brush to use when the slider background is hardly visible and nearly transparent.
+        /// Generally, this should be the default Foreground text brush.
+        /// </summary>
         Microsoft.UI.Xaml.Media.Brush DefaultForeground;
 
+        /// <summary>
+        /// Identifies the <see cref="DefaultForeground"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty DefaultForegroundProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the HSV color represented by the slider.
+        /// This is the preferred color property for accuracy.
+        /// </summary>
         XamlToolkit.WinUI.HsvColor HsvColor;
 
+        /// <summary>
+        /// Identifies the <see cref="HsvColor"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty HsvColorProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the alpha channel is always forced to maximum for channels
+        /// other than <see cref="ColorChannel"/>.
+        /// This ensures that the background is always visible and never transparent regardless of the actual color.
+        /// </summary>
         Boolean IsAlphaMaxForced;
 
+        /// <summary>
+        /// Identifies the <see cref="IsAlphaMaxForced"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsAlphaMaxForcedProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets a value indicating whether automatic background and foreground updates will be
+        /// calculated when the set color changes. This can be disabled for performance reasons when working with
+        /// multiple sliders.
+        /// </summary>
         Boolean IsAutoUpdatingEnabled;
 
+        /// <summary>
+        /// Identifies the <see cref="IsAutoUpdatingEnabled"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsAutoUpdatingEnabledProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the saturation and value channels are always forced to maximum values
+        /// when in HSVA color representation. Only channel values other than <see cref="ColorChannel"/> will be changed.
+        /// This ensures, for example, that the Hue background is always visible and never washed out regardless of the actual color.
+        /// </summary>
         Boolean IsSaturationValueMaxForced;
 
+        /// <summary>
+        /// Identifies the <see cref="IsSaturationValueMaxForced"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IsSaturationValueMaxForcedProperty{ get; };
 
+        /// <summary>
+        /// Update the slider's Foreground and Background brushes based on the current slider state and color.
+        /// </summary>
+        /// <remarks>
+        /// Manually refreshes the background gradient of the slider.
+        /// This is callable separately for performance reasons.
+        /// </remarks>
         void UpdateColors();
 
+        /// <summary>Gets or sets the value of the CheckerBackgroundColor property.</summary>
         [noexcept]
         Windows.UI.Color CheckerBackgroundColor;
     }

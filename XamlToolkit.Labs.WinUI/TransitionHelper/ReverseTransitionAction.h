@@ -11,35 +11,35 @@
 
 namespace winrt
 {
-    using namespace ::winrt::Microsoft::UI::Xaml;
-    using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-    struct ReverseTransitionAction : ReverseTransitionActionT<ReverseTransitionAction>
-    {
-        ReverseTransitionAction() = default;
+	struct ReverseTransitionAction : ReverseTransitionActionT<ReverseTransitionAction>
+	{
+		ReverseTransitionAction() = default;
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> TransitionProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> TransitionProperty;
 
-        winrt::XamlToolkit::Labs::WinUI::TransitionHelper Transition() const
-        {
-            return GetValue(TransitionProperty()).try_as<winrt::XamlToolkit::Labs::WinUI::TransitionHelper>();
-        }
+		winrt::XamlToolkit::Labs::WinUI::TransitionHelper Transition() const
+		{
+			return GetValue(TransitionProperty()).try_as<winrt::XamlToolkit::Labs::WinUI::TransitionHelper>();
+		}
 
-        void Transition(winrt::XamlToolkit::Labs::WinUI::TransitionHelper const& value)
-        {
-            SetValue(TransitionProperty(), value);
-        }
+		void Transition(winrt::XamlToolkit::Labs::WinUI::TransitionHelper const& value)
+		{
+			SetValue(TransitionProperty(), value);
+		}
 
-        winrt::IInspectable Execute(winrt::IInspectable const& sender, winrt::IInspectable const&) const;
-    };
+		winrt::IInspectable Execute(winrt::IInspectable const& sender, winrt::IInspectable const&) const;
+	};
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
-    struct ReverseTransitionAction : ReverseTransitionActionT<ReverseTransitionAction, implementation::ReverseTransitionAction>
-    {
-    };
+	struct ReverseTransitionAction : ReverseTransitionActionT<ReverseTransitionAction, implementation::ReverseTransitionAction>
+	{
+	};
 }

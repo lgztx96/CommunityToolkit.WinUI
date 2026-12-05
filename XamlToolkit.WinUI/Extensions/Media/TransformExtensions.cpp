@@ -51,7 +51,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	winrt::Matrix TransformExtensions::GetMatrix(winrt::Transform const& transform)
 	{
-		if (const auto rotate = transform.try_as<winrt::RotateTransform>()) 
+		if (const auto rotate = transform.try_as<winrt::RotateTransform>())
 		{
 			return GetMatrix(rotate);
 		}
@@ -67,7 +67,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		{
 			return GetMatrix(translate);
 		}
-		else 
+		else
 		{
 			throw winrt::hresult_invalid_argument(L"unsupported transform type");
 		}

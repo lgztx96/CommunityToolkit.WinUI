@@ -1,8 +1,16 @@
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// <see cref="CanvasView"/> is an <see cref="ItemsControl"/> which uses a <see cref="Canvas"/> for the layout of its items.
+    /// It which provides built-in support for presenting a collection of items bound to specific coordinates 
+    /// and <see cref="UIElement.ManipulationMode"/> support of those items.
+    /// </summary>
     [default_interface]
     runtimeclass CanvasView : Microsoft.UI.Xaml.Controls.ItemsControl
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CanvasView"/> class.
+        /// </summary>
         CanvasView();
     }
 }

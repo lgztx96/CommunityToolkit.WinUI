@@ -1,30 +1,69 @@
 namespace XamlToolkit.WinUI
 {
+    /// Specifies options that modify regular expression matching behavior.
     enum RegexOptions
     {
+        /// Specifies that no options are enabled.
         None,
+
+        /// Specifies case-insensitive matching.
         IgnoreCase,
+
+        /// Specifies that ^ and $ match the beginning and end of each line,
+        /// rather than only the beginning and end of the entire input sequence.
         Multiline,
+
+        /// Enables optimizations for regular expression matching.
         Optimize
     };
 
+    /// <summary>
+    /// Enables a state if the regex expression is true for a given string value
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// Example: Trigger user entered a valid email
+    /// <code lang="xaml">
+    ///     &lt;triggers:RegexStateTrigger Value="{x:Bind myTextBox.Text}" Expression="^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$" Options="IgnoreCase" />
+    /// </code>
+    /// </para>
+    /// </remarks>
     [webhosthidden]
     runtimeclass RegexStateTrigger : Microsoft.UI.Xaml.StateTriggerBase
     {
+        /// <summary>Initializes a new instance of the RegexStateTrigger class.</summary>
         RegexStateTrigger();
 
+        /// <summary>
+        /// Gets or sets the value for regex evaluation.
+        /// </summary>
         String Value;
 
+        /// <summary>
+        /// Identifies the <see cref="Value"/> DependencyProperty
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the regular expression.
+        /// </summary>
         String Expression;
 
+        /// <summary>
+        /// Identifies the <see cref="Expression"/> DependencyProperty
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ExpressionProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the regular expression options
+        /// </summary>
         RegexOptions Options;
 
+        /// <summary>
+        /// Identifies the <see cref="Options"/> DependencyProperty
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty OptionsProperty{ get; };
     }

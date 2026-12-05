@@ -2,11 +2,23 @@ import "SettingsControls/SettingsExpander/SettingsExpander.idl";
 
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// AutomationPeer for SettingsExpander
+    /// </summary>
     [webhosthidden]
     runtimeclass SettingsExpanderAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SettingsExpander"/> class.
+        /// </summary>
+        /// <param name="owner">SettingsExpander</param>
         SettingsExpanderAutomationPeer(XamlToolkit.WinUI.Controls.SettingsExpander owner);
 
+        /// <summary>
+        /// Raises the property changed event for this AutomationPeer for the provided identifier.
+        /// Narrator does not announce this due to: https://github.com/microsoft/microsoft-ui-xaml/issues/3469
+        /// </summary>
+        /// <param name="newValue">New Expanded state</param>
         void RaiseExpandedChangedEvent(Boolean newValue);
     }
 }

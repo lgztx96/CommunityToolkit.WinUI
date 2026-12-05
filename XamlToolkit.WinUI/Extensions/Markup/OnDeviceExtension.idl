@@ -6,6 +6,7 @@ namespace XamlToolkit.WinUI
     [webhosthidden]
     runtimeclass OnDeviceExtension : Microsoft.UI.Xaml.Markup.MarkupExtension
     {
+        /// <summary>Initializes a new instance of the OnDeviceExtension class.</summary>
         OnDeviceExtension();
 
         /// <summary>

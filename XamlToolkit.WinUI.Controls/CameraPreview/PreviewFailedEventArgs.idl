@@ -1,12 +1,20 @@
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// PreviewFailed Event Args
+    /// </summary>
     [webhosthidden]
     runtimeclass PreviewFailedEventArgs 
     {
+        /// <summary>Initializes a new instance of the PreviewFailedEventArgs class.</summary>
         PreviewFailedEventArgs();
 
+        /// <summary>Initializes a new instance of the PreviewFailedEventArgs class.</summary>
         PreviewFailedEventArgs(String error);
 
+		/// <summary>
+		/// Gets error information about failure
+		/// </summary>
 		[noexcept]
         String Error{ get; };
     }

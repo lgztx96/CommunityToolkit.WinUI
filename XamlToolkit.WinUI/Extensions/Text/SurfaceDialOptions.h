@@ -9,32 +9,32 @@
 
 namespace winrt
 {
-    using namespace Windows::Foundation;
-    using namespace Windows::UI::Input;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::UI::Input;
 }
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-    struct SurfaceDialOptions : SurfaceDialOptionsT<SurfaceDialOptions>
-    {
-        SurfaceDialOptions() = default;
+	struct SurfaceDialOptions : SurfaceDialOptionsT<SurfaceDialOptions>
+	{
+		SurfaceDialOptions() = default;
 
-        static winrt::XamlToolkit::WinUI::SurfaceDialOptions Default();
+		static winrt::XamlToolkit::WinUI::SurfaceDialOptions Default();
 
-        wil::single_threaded_rw_property<RadialControllerMenuKnownIcon> Icon = RadialControllerMenuKnownIcon::Ruler;
-        wil::single_threaded_rw_property<double> StepValue{ 0.0 };
-        wil::single_threaded_rw_property<bool> EnableHapticFeedback{ true };
-        wil::single_threaded_rw_property<double> RotationResolutionInDegrees{ 10.0 };
-        wil::single_threaded_rw_property<double> MinValue{ -100.0 };
-        wil::single_threaded_rw_property<double> MaxValue{ 100.0 };
-        wil::single_threaded_rw_property<bool> EnableTapToNextControl{ true };
-        wil::single_threaded_rw_property<bool> EnableMinMaxValue{ false };
-    };
+		wil::single_threaded_rw_property<RadialControllerMenuKnownIcon> Icon = RadialControllerMenuKnownIcon::Ruler;
+		wil::single_threaded_rw_property<double> StepValue{ 0.0 };
+		wil::single_threaded_rw_property<bool> EnableHapticFeedback{ true };
+		wil::single_threaded_rw_property<double> RotationResolutionInDegrees{ 10.0 };
+		wil::single_threaded_rw_property<double> MinValue{ -100.0 };
+		wil::single_threaded_rw_property<double> MaxValue{ 100.0 };
+		wil::single_threaded_rw_property<bool> EnableTapToNextControl{ true };
+		wil::single_threaded_rw_property<bool> EnableMinMaxValue{ false };
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
-    struct SurfaceDialOptions : SurfaceDialOptionsT<SurfaceDialOptions, implementation::SurfaceDialOptions>
-    {
-    };
+	struct SurfaceDialOptions : SurfaceDialOptionsT<SurfaceDialOptions, implementation::SurfaceDialOptions>
+	{
+	};
 }

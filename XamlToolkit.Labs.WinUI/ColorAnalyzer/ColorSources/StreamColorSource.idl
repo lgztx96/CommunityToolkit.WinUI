@@ -2,13 +2,23 @@ import "ColorAnalyzer/ColorSources/ColorSource.idl";
 
 namespace XamlToolkit.Labs.WinUI
 {
+	/// <summary>
+	/// A <see cref="ColorSource"/> that uses a <see cref="Stream"/> directly as a source.
+	/// </summary>
 	[webhosthidden]
 	runtimeclass StreamColorSource : ColorSource
     {
+        /// <summary>Initializes a new instance of the StreamColorSource class.</summary>
         StreamColorSource();
 
+        /// <summary>
+        /// Gets or sets the stream source sampled for a color palette.
+        /// </summary>
         Windows.Storage.Streams.IRandomAccessStream Source;
 
+        /// <summary>
+        /// Gets the <see cref="DependencyProperty"/> for the <see cref="Source"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SourceProperty{ get; };
     }

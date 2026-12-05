@@ -19,57 +19,60 @@
 
 namespace winrt
 {
-    using namespace ::winrt::Windows::Foundation;
-    using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-    /// <summary>
-    /// A collection of animations that can be grouped together.
-    /// </summary>
-    struct AnimationSet : AnimationSetT<AnimationSet, winrt::cloaked<winrt::XamlToolkit::WinUI::Animations::IAnimationSetOwner>>
-    {
-        struct ExecutionContext { winrt::IAsyncAction operation{ nullptr }; };
+	/// <summary>
+	/// A collection of animations that can be grouped together.
+	/// </summary>
+	struct AnimationSet : AnimationSetT<AnimationSet, winrt::cloaked<winrt::XamlToolkit::WinUI::Animations::IAnimationSetOwner>>
+	{
+		struct ExecutionContext
+		{
+			winrt::IAsyncAction operation{ nullptr };
+		};
 
-        bool IsSequential() const noexcept;
-        void IsSequential(bool value) noexcept;
+		bool IsSequential() const noexcept;
+		void IsSequential(bool value) noexcept;
 
-        winrt::UIElement ParentReference() const noexcept { return parentReference.get(); }
-        void ParentReference(winrt::weak_ref<winrt::UIElement> const& value) noexcept { parentReference = value; }
+		winrt::UIElement ParentReference() const noexcept { return parentReference.get(); }
+		void ParentReference(winrt::weak_ref<winrt::UIElement> const& value) noexcept { parentReference = value; }
 
-        wil::untyped_event<winrt::IInspectable> Started;
+		wil::untyped_event<winrt::IInspectable> Started;
 
 		wil::untyped_event<winrt::IInspectable> Completed;
 
-        void Start();
-        void Start(winrt::UIElement const& element);
+		void Start();
+		void Start(winrt::UIElement const& element);
 
-        winrt::IAsyncAction StartAsync();
-        winrt::IAsyncAction StartAsync(winrt::UIElement const& element);
-        winrt::IAsyncAction StartAsync(winrt::UIElement element, std::weak_ptr<ExecutionContext> token);
+		winrt::IAsyncAction StartAsync();
+		winrt::IAsyncAction StartAsync(winrt::UIElement const& element);
+		winrt::IAsyncAction StartAsync(winrt::UIElement element, std::weak_ptr<ExecutionContext> token);
 
-        void Stop();
-        void Stop(winrt::UIElement const& element);
+		void Stop();
+		void Stop(winrt::UIElement const& element);
 
-    private:
-        winrt::UIElement GetParent() const;
+	private:
+		winrt::UIElement GetParent() const;
 
-        bool TryAppendTimelineNode(
-            winrt::IInspectable const& node,
-            winrt::XamlToolkit::WinUI::Animations::AnimationBuilder& builder,
-            winrt::UIElement const& element);
+		bool TryAppendTimelineNode(
+			winrt::IInspectable const& node,
+			winrt::XamlToolkit::WinUI::Animations::AnimationBuilder& builder,
+			winrt::UIElement const& element);
 
-        std::unordered_map<void*, std::shared_ptr<ExecutionContext>> executionContexts;
-        std::mutex executionContextMutex;
-        winrt::weak_ref<winrt::UIElement> parentReference{ nullptr };
-        bool isSequential{ false };
-    };
+		std::unordered_map<void*, std::shared_ptr<ExecutionContext>> executionContexts;
+		std::mutex executionContextMutex;
+		winrt::weak_ref<winrt::UIElement> parentReference{ nullptr };
+		bool isSequential{ false };
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
-    struct AnimationSet : AnimationSetT<AnimationSet, implementation::AnimationSet>
-    {
-    };
+	struct AnimationSet : AnimationSetT<AnimationSet, implementation::AnimationSet>
+	{
+	};
 }

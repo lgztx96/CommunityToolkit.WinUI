@@ -2,11 +2,18 @@ import "Adorners/Adorner.idl";
 
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// An <see cref="Adorner"/> that will allow a user to resize the adorned element.
+    /// </summary>
     [webhosthidden]
     runtimeclass ResizeElementAdorner : Adorner
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ResizeElementAdorner"/> class.
+        /// </summary>
         ResizeElementAdorner();
 
+	    /// <summary>Gets the value of the AdornedElement property.</summary>
 	    [noexcept]
         Microsoft.UI.Xaml.FrameworkElement AdornedElement{ get; };
     }

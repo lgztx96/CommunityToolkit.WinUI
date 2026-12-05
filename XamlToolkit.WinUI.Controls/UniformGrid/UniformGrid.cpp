@@ -70,13 +70,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	winrt::Size UniformGrid::MeasureOverride(winrt::Size availableSize)
 	{
 		// Get all Visible FrameworkElement Children
-		auto visible = Children() | 
-		std::views::filter([](const auto& item)
+		auto children = wil::to_vector(Children());
+		auto visible = children |
+					   std::views::filter([](const auto& item)
 		{
-			return item.Visibility() != winrt::Visibility::Collapsed
-				&& static_cast<bool>(item.template try_as<winrt::FrameworkElement>());
-		}) | 
-		std::views::transform([](const auto& item)
+			return item.Visibility() != winrt::Visibility::Collapsed && static_cast<bool>(item.template try_as<winrt::FrameworkElement>());
+		}) | std::views::transform([](const auto& item)
 		{
 			return item.template as<winrt::FrameworkElement>();
 		}) | std::ranges::to<std::vector>();
@@ -115,14 +114,15 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				auto col = winrt::Grid::GetColumn(child);
 				auto rowspan = winrt::Grid::GetRowSpan(child);
 				auto colspan = winrt::Grid::GetColumnSpan(child);
+				const auto autoLayout = GetAutoLayout(child);
 
 				// If an element needs to be forced in the 0, 0 position,
 				// they should manually set UniformGrid.AutoLayout to False for that element.
-				if ((row == 0 && col == 0 && GetAutoLayout(child) == nullptr))
+				if ((row == 0 && col == 0 && autoLayout == nullptr))
 				{
 					SetAutoLayout(child, true);
 				}
-				else if (auto layout = GetAutoLayout(child); layout && layout.GetBoolean())
+				else if (autoLayout && autoLayout.GetBoolean())
 				{
 					SetAutoLayout(child, true);
 				}
@@ -186,7 +186,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				}
 			}
 			else if (winrt::Grid::GetRow(child) < 0 || winrt::Grid::GetRow(child) >= rows ||
-				winrt::Grid::GetColumn(child) < 0 || winrt::Grid::GetColumn(child) >= columns)
+					 winrt::Grid::GetColumn(child) < 0 || winrt::Grid::GetColumn(child) >= columns)
 			{
 				child.Measure(winrt::SizeHelper::Empty());
 				_overflow.push_back(child);
@@ -217,7 +217,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		// Make sure all overflown elements have no size.
 		for (const auto& child : _overflow)
 		{
-			child.Arrange(winrt::Rect{ 0,0,0,0 });
+			child.Arrange(winrt::Rect{ 0, 0, 0, 0 });
 		}
 
 		_overflow.clear(); // Reset for next time.
@@ -228,39 +228,42 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	// Provides the next spot in the boolean array with a 'false' value.
 	std::generator<std::tuple<int, int>> UniformGrid::GetFreeSpot(TakenSpotsReferenceHolder* arrayref, int firstcolumn, bool topdown)
 	{
+		const auto height = arrayref->Height();
+		const auto width = arrayref->Width();
+
 		if (topdown)
 		{
-			int rows = arrayref->Height();
+			int rows = height;
 
 			// Layout spots from Top-Bottom, Left-Right (right-left handled automatically by Grid with Flow-Direction).
 			// Effectively transpose the Grid Layout.
-			for (int c = 0; c < arrayref->Width(); c++)
+			for (int c = 0; c < width; c++)
 			{
 				int start = (c == 0 && firstcolumn > 0 && firstcolumn < rows) ? firstcolumn : 0;
 				for (int r = start; r < rows; r++)
 				{
 					if (!arrayref->Get(r, c))
 					{
-						co_yield{ r, c };
+						co_yield { r, c };
 					}
 				}
 			}
 		}
 		else
 		{
-			int columns = arrayref->Width();
+			int columns = width;
 
 			// Layout spots as normal from Left-Right.
 			// (right-left handled automatically by Grid with Flow-Direction
 			// during its layout, internal model is always left-right).
-			for (int r = 0; r < arrayref->Height(); r++)
+			for (int r = 0; r < height; r++)
 			{
 				int start = (r == 0 && firstcolumn > 0 && firstcolumn < columns) ? firstcolumn : 0;
 				for (int c = start; c < columns; c++)
 				{
 					if (!arrayref->Get(r, c))
 					{
-						co_yield{ r, c };
+						co_yield { r, c };
 					}
 				}
 			}

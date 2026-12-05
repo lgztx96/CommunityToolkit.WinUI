@@ -11,6 +11,7 @@ namespace XamlToolkit.WinUI.Animations
     [contentproperty("KeyFrames")]
     runtimeclass Vector4Animation : Animation
     {
+        /// <summary>Initializes a new instance of the Vector4Animation class.</summary>
         Vector4Animation();
 
         /// <summary>
@@ -24,6 +25,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         String To;
 
+		/// <summary>Identifies the To dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
 
@@ -32,6 +34,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         String From;
 
+		/// <summary>Identifies the From dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty FromProperty{ get; };
 
@@ -50,6 +53,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Windows.Foundation.Collections.IVector<Vector4KeyFrame> KeyFrames;
 
+		/// <summary>Identifies the KeyFrames dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty KeyFramesProperty{ get; };
     }

@@ -1,67 +1,166 @@
 ﻿namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// How the Marquee moves.
+    /// </summary>
     enum MarqueeBehavior
     {
+        /// <summary>
+        /// The text flows across the screen from start to finish.
+        /// </summary>
         Ticker,
+
+        /// <summary>
+        /// As the text flows across the screen a duplicate follows.
+        /// </summary>
+        /// <remarks>
+        /// Looping text won't move if all the text already fits on the screen.
+        /// </remarks>
         Looping,
+
+        /// <summary>
+        /// The text bounces back and forth across the screen.
+        /// </summary>
         Bouncing,
     };
 
+    /// <summary>
+    /// The direction a Marquee moves.
+    /// </summary>
     enum MarqueeDirection
     {
+        /// <summary>
+        /// The text will flow from left to right.
+        /// </summary>
         Left,
+
+        /// <summary>
+        /// The text will flow from right to left.
+        /// </summary>
         Right,
+
+        /// <summary>
+        /// The text will flow from bottom to top.
+        /// </summary>
         Up,
+
+        /// <summary>
+        /// The text will flow from top to bottom.
+        /// </summary>
         Down,
     };
 
+    /// <summary>
+    /// A Control that displays Text in a Marquee style.
+    /// </summary>
     [webhosthidden]
     runtimeclass Marquee : Microsoft.UI.Xaml.Controls.ContentControl
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Marquee"/> class.
+        /// </summary>
         Marquee();
 
+        /// <summary>
+        /// Begins the Marquee animation if not running or resumes if paused.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">Thrown when template parts are not supplied.</exception>
         void StartMarquee();
 
+        /// <summary>
+        /// Restarts the Marquee from the start of the animation regardless of current state.
+        /// </summary>
+        /// <remarks>
+        /// <see cref="MarqueeStarted"/> will not be raised if the marquee was already active.
+        /// </remarks>
         void RestartMarquee();
 
+        /// <summary>
+        /// Resumes the Marquee animation if paused.
+        /// </summary>
         void ResumeMarquee();
 
+        /// <summary>
+        /// Pauses the Marquee animation.
+        /// </summary>
         void PauseMarquee();
 
+        /// <summary>
+        /// Stops the Marquee animation.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">Thrown when template parts are not supplied.</exception>
         void StopMarquee();
 
+        /// <summary>
+        /// Event raised when the Marquee begins scrolling.
+        /// </summary>
         event Windows.Foundation.TypedEventHandler<Marquee, Object> MarqueeStarted;
 
+        /// <summary>
+        /// Event raised when the Marquee is stopped manually or completed.
+        /// </summary>
         event Windows.Foundation.TypedEventHandler<Marquee, Object> MarqueeStopped;
 
+        /// <summary>
+        /// Event raised when the Marquee is resumed from a pause.
+        /// </summary>
         event Windows.Foundation.TypedEventHandler<Marquee, Object> MarqueeResumed;
 
+        /// <summary>
+        /// Event raised when the Marquee is paused.
+        /// </summary>
         event Windows.Foundation.TypedEventHandler<Marquee, Object> MarqueePaused;
 
+        /// <summary>
+        /// Event raised when the Marquee completes scrolling.
+        /// </summary>
         event Windows.Foundation.TypedEventHandler<Marquee, Object> MarqueeCompleted;
 
+        /// <summary>
+        /// Gets or sets whether or not the Marquee plays immediately upon loading or updating a property.
+        /// </summary>
         Boolean AutoPlay;
 
+        /// <summary>Identifies the AutoPlay dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty AutoPlayProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the speed the text moves in the Marquee.
+        /// </summary>
         Double Speed;
 
+        /// <summary>Identifies the Speed dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty SpeedProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets a value indicating whether or not the marquee scroll repeats.
+        /// </summary>
         Microsoft.UI.Xaml.Media.Animation.RepeatBehavior RepeatBehavior;
 
+        /// <summary>Identifies the RepeatBehavior dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty RepeatBehaviorProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the marquee behavior.
+        /// </summary>
         MarqueeBehavior Behavior;
 
+        /// <summary>Identifies the Behavior dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty BehaviorProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets a value indicating whether or not the marquee text wraps.
+        /// </summary>
+        /// <remarks>
+        /// Wrapping text won't scroll if the text can already fit in the screen.
+        /// </remarks>
         MarqueeDirection Direction;
 
+        /// <summary>Identifies the Direction dependency property.</summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty DirectionProperty{ get; };
     }

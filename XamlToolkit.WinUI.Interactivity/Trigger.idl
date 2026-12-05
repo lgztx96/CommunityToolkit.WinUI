@@ -3,12 +3,19 @@ import "ITrigger.idl";
 
 namespace XamlToolkit.WinUI.Interactivity
 {
+    /// <summary>
+    /// A base class for behaviors, implementing the basic plumbing of ITrigger
+    /// </summary>
     [webhosthidden]
     [contentproperty("Actions")]
     unsealed runtimeclass Trigger : Behavior, ITrigger
     {
+        /// <summary>Initializes a new instance of the Trigger class.</summary>
         Trigger();
 
+        /// <summary>
+        /// Identifies the <seealso cref="Actions"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ActionsProperty{ get; };
     }

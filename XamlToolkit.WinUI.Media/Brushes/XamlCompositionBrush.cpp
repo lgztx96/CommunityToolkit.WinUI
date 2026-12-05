@@ -11,15 +11,15 @@
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-    XamlCompositionBrush::XamlCompositionBrush(Pipelines::PipelineBuilder const& pipeline)
-        : Pipeline(pipeline)
-    {
-    }
+	XamlCompositionBrush::XamlCompositionBrush(Pipelines::PipelineBuilder const& pipeline)
+		: Pipeline(pipeline)
+	{
+	}
 
-    Pipelines::PipelineBuilder XamlCompositionBrush::OnPipelineRequested()
-    {
-        return Pipeline();
-    }
+	Pipelines::PipelineBuilder XamlCompositionBrush::OnPipelineRequested()
+	{
+		return Pipeline();
+	}
 
 	winrt::XamlToolkit::WinUI::Media::XamlCompositionBrush XamlCompositionBrush::Clone()
 	{

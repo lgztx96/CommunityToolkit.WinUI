@@ -10,6 +10,7 @@ namespace XamlToolkit.WinUI.Animations
     [contentproperty("KeyFrames")]
     runtimeclass OrientationAnimation : Animation
     {
+        /// <summary>Initializes a new instance of the OrientationAnimation class.</summary>
         OrientationAnimation();
 
         /// <summary>
@@ -23,6 +24,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         String To;
 
+		/// <summary>Identifies the To dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
 
@@ -31,6 +33,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         String From;
 
+		/// <summary>Identifies the From dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty FromProperty{ get; };
 
@@ -39,6 +42,7 @@ namespace XamlToolkit.WinUI.Animations
         /// </summary>
         Windows.Foundation.Collections.IVector<QuaternionKeyFrame> KeyFrames;
 
+		/// <summary>Identifies the KeyFrames dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty KeyFramesProperty{ get; };
     }

@@ -1,9 +1,13 @@
 ﻿namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Value converter that converts null values to Transparent.
+    /// </summary>
     [webhosthidden]
     [default_interface]
     runtimeclass NullToTransparentConverter : Microsoft.UI.Xaml.Data.IValueConverter
     {
+        /// <summary>Initializes a new instance of the NullToTransparentConverter class.</summary>
         NullToTransparentConverter();
     }
 }

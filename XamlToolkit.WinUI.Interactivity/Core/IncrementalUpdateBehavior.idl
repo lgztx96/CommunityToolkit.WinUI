@@ -2,14 +2,25 @@ import "Behavior.idl";
 
 namespace XamlToolkit.WinUI.Interactivity
 {
+    /// <summary>
+    /// A behavior that allows incremental updating of <seealso cref="ListView"/> and <seealso cref="GridView"/> contents to support faster updating.
+    /// By attaching this behavior to elements in the <seealso cref="ItemsControl.ItemTemplate"/> used by these views, some of the updates can be deferred until there is render time available, resulting in a smoother experience.
+    /// </summary>
     [webhosthidden]
     runtimeclass IncrementalUpdateBehavior : XamlToolkit.WinUI.Interactivity.Behavior
     {
+        /// <summary>Initializes a new instance of the IncrementalUpdateBehavior class.</summary>
         IncrementalUpdateBehavior();
 
+	    /// <summary>
+	    /// Identifies the <seealso cref="Phase"/> dependency property.
+	    /// </summary>
 	    [noexcept]
 	    static Microsoft.UI.Xaml.DependencyProperty PhaseProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the relative priority of this incremental update. Lower Phase values are addressed first.
+        /// </summary>
         Int32 Phase;
     }
 }

@@ -50,5 +50,6 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct BlurEffect : BlurEffectT<BlurEffect, implementation::BlurEffect>
-	{};
+	{
+	};
 }

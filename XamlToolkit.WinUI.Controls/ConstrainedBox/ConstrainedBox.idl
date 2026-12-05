@@ -2,29 +2,77 @@ import "ConstrainedBox/AspectRatio.idl";
 
 namespace XamlToolkit.WinUI.Controls
 {
+	/// <summary>
+	/// The <see cref="ConstrainedBox"/> is a <see cref="FrameworkElement"/> control akin to <see cref="Viewbox"/>
+	/// which can modify the behavior of it's child element's layout. <see cref="ConstrainedBox"/> restricts the
+	/// available size for its content based on a scale factor, multiple factor, and/or a specific <see cref="AspectRatio"/>, in that order.
+	/// This is performed as a layout calculation modification.
+	/// </summary>
+	/// <remarks>
+	/// Note that this class being implemented as a <see cref="ContentPresenter"/> is an implementation detail, and
+	/// is not meant to be used as one with a template. It is recommended to avoid styling the frame of the control
+	/// with borders and not using <see cref="ContentPresenter.ContentTemplate"/> for future compatibility of your
+	/// code if moving to WinUI 3 in the future.
+	/// </remarks>
 	[webhosthidden]
 	runtimeclass ConstrainedBox : Microsoft.UI.Xaml.Controls.ContentPresenter
     {
+        /// <summary>Initializes a new instance of the ConstrainedBox class.</summary>
         ConstrainedBox();
 
+		/// <summary>
+		/// Identifies the <see cref="ScaleX"/> property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ScaleXProperty{ get; };
+
+		/// <summary>
+		/// Gets or sets the scale for the width of the panel. Should be a value between 0-1.0. Default is 1.0.
+		/// </summary>
 		Double ScaleX;
 
+		/// <summary>
+		/// Identifies the <see cref="ScaleY"/> property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ScaleYProperty{ get; };
+
+		/// <summary>
+		/// Gets or sets the scale for the height of the panel. Should be a value between 0-1.0. Default is 1.0.
+		/// </summary>
 		Double ScaleY;
 
+		/// <summary>
+		/// Identifies the <see cref="MultipleX"/> property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty MultipleXProperty{ get; };
+
+		/// <summary>
+		/// Gets or sets the integer multiple that the width of the panel should be floored to. Default is null (no snap).
+		/// </summary>
 		Int32 MultipleX;
 
+		/// <summary>
+		/// Identifies the <see cref="MultipleY"/> property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty MultipleYProperty{ get; };
+
+		/// <summary>
+		/// Gets or sets the integer multiple that the height of the panel should be floored to. Default is null (no snap).
+		/// </summary>
 		Int32 MultipleY;
 
+		/// <summary>
+		/// Identifies the <see cref="AspectRatio"/> property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty AspectRatioProperty{ get; };
+
+		/// <summary>
+		/// Gets or sets aspect Ratio to use for the contents of the Panel (after scaling).
+		/// </summary>
 		AspectRatio AspectRatio;
     }
 }

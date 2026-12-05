@@ -12,44 +12,44 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-    struct DataTable : DataTableT<DataTable>
-    {
-        DataTable();
+	struct DataTable : DataTableT<DataTable>
+	{
+		DataTable();
 
-        ~DataTable();
+		~DataTable();
 
-        // TODO: We should cache this result and update if column properties change
-        bool IsAnyColumnAuto();
+		// TODO: We should cache this result and update if column properties change
+		bool IsAnyColumnAuto();
 
-        // TODO: Check with Sergio if there's a better structure here, as I don't need a Dictionary like ConditionalWeakTable
-        std::set<winrt::XamlToolkit::Labs::WinUI::DataRow>& Rows();
+		// TODO: Check with Sergio if there's a better structure here, as I don't need a Dictionary like ConditionalWeakTable
+		std::set<winrt::XamlToolkit::Labs::WinUI::DataRow>& Rows();
 
-        void ColumnResized();
+		void ColumnResized();
 
-        //// TODO: Would we want this named 'Spacing' instead if we support an Orientation in the future for columns being items instead of rows?
-        bool ColumnSpacing() const;
-        void ColumnSpacing(double value);
+		//// TODO: Would we want this named 'Spacing' instead if we support an Orientation in the future for columns being items instead of rows?
+		bool ColumnSpacing() const;
+		void ColumnSpacing(double value);
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> ColumnSpacingProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> ColumnSpacingProperty;
 
-        winrt::Size MeasureOverride(winrt::Size availableSize);
+		winrt::Size MeasureOverride(winrt::Size availableSize);
 
-        winrt::Size ArrangeOverride(winrt::Size finalSize);
+		winrt::Size ArrangeOverride(winrt::Size finalSize);
 
-    private:
+	private:
 		std::set<winrt::XamlToolkit::Labs::WinUI::DataRow> _rows;
-    };
+	};
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
-    struct DataTable : DataTableT<DataTable, implementation::DataTable>
-    {
-    };
+	struct DataTable : DataTableT<DataTable, implementation::DataTable>
+	{
+	};
 }

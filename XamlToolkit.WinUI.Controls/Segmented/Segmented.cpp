@@ -14,11 +14,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			L"Orientation",
 			winrt::xaml_typename<winrt::Microsoft::UI::Xaml::Controls::Orientation>(),
 			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata
-			{
+			winrt::PropertyMetadata{
 				winrt::box_value(winrt::Microsoft::UI::Xaml::Controls::Orientation::Horizontal),
-				&Segmented::OnOrientationChanged
-			});
+				&Segmented::OnOrientationChanged });
 
 	winrt::Microsoft::UI::Xaml::Controls::Orientation Segmented::Orientation() const
 	{
@@ -45,7 +43,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	winrt::Microsoft::UI::Xaml::Automation::Peers::AutomationPeer Segmented::OnCreateAutomationPeer() { return winrt::make<SegmentedAutomationPeer>(*this); }
+	winrt::Microsoft::UI::Xaml::Automation::Peers::AutomationPeer Segmented::OnCreateAutomationPeer()
+	{
+		return winrt::make<SegmentedAutomationPeer>(*this);
+	}
 
 	void Segmented::PrepareContainerForItemOverride(winrt::DependencyObject const& element, winrt::IInspectable const& item) const
 	{
@@ -76,7 +77,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			// https://github.com/CommunityToolkit/Windows/issues/698
 			// https://github.com/CommunityToolkit/Windows/issues/843
-			if (const auto items = Items(); 
+			if (const auto items = Items();
 				items && _internalSelectedIndex != -1 && _internalSelectedIndex < static_cast<int>(items.Size()))
 			{
 				SelectedItem(items.GetAt(_internalSelectedIndex));

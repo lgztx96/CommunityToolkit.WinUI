@@ -9,7 +9,7 @@
 
 namespace winrt
 {
-	using namespace Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
@@ -32,6 +32,5 @@ namespace winrt::XamlToolkit::WinUI::Converters::factory_implementation
 {
 	struct DoubleToVisibilityConverter : DoubleToVisibilityConverterT<DoubleToVisibilityConverter, implementation::DoubleToVisibilityConverter>
 	{
-
 	};
 }

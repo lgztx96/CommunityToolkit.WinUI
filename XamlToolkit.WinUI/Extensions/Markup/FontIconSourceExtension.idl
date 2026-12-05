@@ -2,14 +2,24 @@ import "Extensions/Markup/TextIconExtension.idl";
 
 namespace XamlToolkit.WinUI
 {
+    /// <summary>
+    /// Custom <see cref="MarkupExtension"/> which can provide <see cref="FontIconSource"/> values.
+    /// </summary>
     [webhosthidden]
     runtimeclass FontIconSourceExtension : TextIconExtension
     {
+        /// <summary>Initializes a new instance of the FontIconSourceExtension class.</summary>
         FontIconSourceExtension();
 
+        /// <summary>
+        /// Gets or sets the <see cref="string"/> value representing the icon to display.
+        /// </summary>
         [noexcept]
         String Glyph;
 
+        /// <summary>
+        /// Gets or sets the font family to use to display the icon. If <see langword="null"/>, "Segoe MDL2 Assets" will be used.
+        /// </summary>
         [noexcept]
         Microsoft.UI.Xaml.Media.FontFamily FontFamily;
     }

@@ -12,8 +12,8 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -99,8 +99,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		static constexpr double CalculationTolerance = 1.5;
 
-		winrt::Size _originalSize;
-		winrt::Size _lastMeasuredSize;
+		winrt::Size _originalSize{};
+		winrt::Size _lastMeasuredSize{};
 
 		bool _propertyUpdating;
 	};

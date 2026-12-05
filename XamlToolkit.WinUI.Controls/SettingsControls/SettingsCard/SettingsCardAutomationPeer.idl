@@ -2,10 +2,17 @@
 
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// AutomationPeer for SettingsCard
+    /// </summary>
     [webhosthidden]
     [default_interface]
     unsealed runtimeclass SettingsCardAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.ButtonBaseAutomationPeer
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SettingsCard"/> class.
+        /// </summary>
+        /// <param name="owner">SettingsCard</param>
         SettingsCardAutomationPeer(XamlToolkit.WinUI.Controls.SettingsCard owner);
     }
 }

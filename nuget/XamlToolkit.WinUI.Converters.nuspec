@@ -32,5 +32,6 @@
 		<file target="runtimes\win-arm64\native\XamlToolkit.WinUI.Converters.dll"                 src="..\arm64\Release\XamlToolkit.WinUI.Converters\XamlToolkit.WinUI.Converters.dll" />
 
 		<file target="lib\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Converters.Interop.dll" src="..\dotnet\XamlToolkit.WinUI.Converters\bin\Release\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Converters.Interop.dll" />
+		<file target="lib\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Converters.Interop.xml" src="..\dotnet\XamlToolkit.WinUI.Converters\XamlToolkit.WinUI.Converters.Interop.xml" />
 	</files>
 </package>

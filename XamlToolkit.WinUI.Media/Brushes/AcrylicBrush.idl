@@ -22,6 +22,9 @@ namespace XamlToolkit.WinUI.Media
         /// </summary>
         Double BlurAmount;
 
+        /// <summary>
+        /// Identifies the <see cref="BlurAmount"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty BlurAmountProperty{ get; };
 
@@ -30,6 +33,9 @@ namespace XamlToolkit.WinUI.Media
         /// </summary>
         Windows.UI.Color TintColor;
 
+        /// <summary>
+        /// Identifies the <see cref="TintColor"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TintColorProperty{ get; };
 
@@ -38,6 +44,9 @@ namespace XamlToolkit.WinUI.Media
         /// </summary>
         Double TintOpacity;
 
+        /// <summary>
+        /// Identifies the <see cref="TintOpacity"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TintOpacityProperty{ get; };
 
@@ -46,6 +55,9 @@ namespace XamlToolkit.WinUI.Media
         /// </summary>
         Windows.Foundation.Uri TextureUri;
 
+        /// <summary>
+        /// Identifies the <see cref="TextureUri"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty TextureUriProperty{ get; };
     };

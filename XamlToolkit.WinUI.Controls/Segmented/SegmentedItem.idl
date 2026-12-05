@@ -1,13 +1,25 @@
 ﻿namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Represents an item in a <see cref="Segmented"/> control.
+    /// </summary>
     [webhosthidden]
     [contentproperty("Content")]
     runtimeclass SegmentedItem : Microsoft.UI.Xaml.Controls.ListViewItem
     {
+        /// <summary>
+        /// Creates a new instance of <see cref="SegmentedItem"/>.
+        /// </summary>
         SegmentedItem();
 
+        /// <summary>
+        /// Gets or sets the icon.
+        /// </summary>
         Microsoft.UI.Xaml.Controls.IconElement Icon;
 
+        /// <summary>
+        /// The backing <see cref="DependencyProperty"/> for the <see cref="Icon"/> property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty IconProperty{ get; };
     }

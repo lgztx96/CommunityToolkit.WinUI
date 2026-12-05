@@ -1,0 +1,3684 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <assembly>
+        <name>XamlToolkit.WinUI.Controls.Interop</name>
+    </assembly>
+    <members>
+        <member name="T:XamlToolkit.WinUI.Controls.CameraPreview">
+            <summary>
+            Camera Control to preview video. Can subscribe to video frames, software bitmap when they arrive.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.CameraPreview.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="CameraPreview"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.CameraPreview.IsFrameSourceGroupButtonVisible">
+            <summary>
+            Gets or sets a value indicating whether Frame Source Group Button is visible or not
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.CameraPreview.IsFrameSourceGroupButtonVisibleProperty">
+            <summary>
+            Using a DependencyProperty as the backing store for <see cref="IsFrameSourceGroupButtonVisible "/>.  This enables animation, styling, binding, etc...
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.CameraPreview.CameraHelper">
+            <summary>
+            Gets Camera Helper
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.CameraPreview.PreviewFailed">
+            <summary>
+            Event raised when camera preview fails.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.CameraPreview.StartAsync">
+            <summary>
+            Initialize control with a default CameraHelper instance for video preview and frame capture.
+            </summary>
+            <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.CameraPreview.StartAsync(XamlToolkit.WinUI.Helpers.CameraHelper)">
+            <summary>
+            Initialize control with a default CameraHelper instance for video preview and frame capture.
+            </summary>
+            <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.CameraPreview.Stop">
+            <summary>
+            Stops preview.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.PreviewFailedEventArgs">
+            <summary>
+            PreviewFailed Event Args
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.PreviewFailedEventArgs.#ctor">
+            <summary>Initializes a new instance of the PreviewFailedEventArgs class.</summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.PreviewFailedEventArgs.#ctor(System.String)">
+            <summary>Initializes a new instance of the PreviewFailedEventArgs class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.PreviewFailedEventArgs.Error">
+            <summary>
+            Gets error information about failure
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.AccentColorConverter">
+            <summary>
+            Creates an accent color for a base color value.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.AccentColorConverter.#ctor">
+            <summary>Initializes a new instance of the AccentColorConverter class.</summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.AccentColorConverter.GetAccent(XamlToolkit.WinUI.HsvColor,System.Int32)">
+            <summary>
+            This does not account for perceptual differences and also does not match with
+            system accent color calculation.
+            </summary>
+            <remarks>
+            Use the HSV representation as it's more perceptual.
+            In most cases only the value is changed by a fixed percentage so the algorithm is reproducible.
+            </remarks>
+            <param name="hsvColor">The base color to calculate the accent from.</param>
+            <param name="accentStep">The number of accent color steps to move.</param>
+            <returns>The new accent color.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.ColorPicker">
+            <summary>
+            Presents a color spectrum, a palette of colors, and color channel sliders for user selection of a color.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.ColorPicker.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ColorPicker"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ColorPicker.CheckerBackgroundColor">
+            <summary>Gets or sets the value of the CheckerBackgroundColor property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ColorPicker.CustomPaletteColors">
+            <summary>
+            Gets the list of custom palette colors.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ColorPicker.CustomPaletteColumnCount">
+            <summary>
+            Gets or sets the number of colors in each row (section) of the custom color palette.
+            Within a standard palette, rows are shades and columns are unique colors.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ColorPicker.CustomPalette">
+            <summary>
+            Gets or sets the custom color palette.
+            This will automatically set <see cref="CustomPaletteColors"/> and <see cref="CustomPaletteColumnCount"/>
+            overwriting any existing values.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ColorPicker.IsColorPaletteVisible">
+            <summary>
+            Gets or sets a value indicating whether the color palette is visible.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ColorPicker.ShowAccentColors">
+            <summary>
+            Gets or sets a value indicating whether accent colors are shown along
+            with the preview color.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ColorPicker.CustomPaletteColorsProperty">
+            <summary>
+            Identifies the <see cref="CustomPaletteColors"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ColorPicker.CustomPaletteColumnCountProperty">
+            <summary>
+            Identifies the <see cref="CustomPaletteColumnCount"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ColorPicker.CustomPaletteProperty">
+            <summary>
+            Identifies the <see cref="CustomPalette"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ColorPicker.IsColorPaletteVisibleProperty">
+            <summary>
+            Identifies the <see cref="IsColorPaletteVisible"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ColorPicker.ShowAccentColorsProperty">
+            <summary>
+            Identifies the <see cref="ShowAccentColors"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.ColorPickerButton">
+            <summary>
+            A <see cref="DropDownButton"/> which displays a color as its <c>Content</c> and it's <c>Flyout</c> is a <see cref="ColorPicker"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.ColorPickerButton.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ColorPickerButton"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ColorPickerButton.ColorPicker">
+            <summary>
+            Gets the <see cref="Controls.ColorPicker"/> instances contained by the <see cref="DropDownButton"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ColorPickerButton.SelectedColor">
+            <summary>
+            Gets or sets the selected <see cref="Windows.UI.Color"/> the user has picked from the <see cref="ColorPicker"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ColorPickerButton.SelectedColorProperty">
+            <summary>
+            Identifies the <see cref="SelectedColor"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.ColorToHexConverter">
+            <summary>
+            Converts a color to a hex string and vice versa.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.ColorToHexConverter.#ctor">
+            <summary>Initializes a new instance of the ColorToHexConverter class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.ContrastBrushConverter">
+            <summary>
+            Gets a color, either black or white, depending on the brightness of the supplied color.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.ContrastBrushConverter.#ctor">
+            <summary>Initializes a new instance of the ContrastBrushConverter class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.NullToTransparentConverter">
+            <summary>
+            Value converter that converts null values to Transparent.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.NullToTransparentConverter.#ctor">
+            <summary>Initializes a new instance of the NullToTransparentConverter class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.AspectRatio">
+            <summary>
+            The <see cref="AspectRatio"/> structure is used by the <see cref="ConstrainedBox"/> control to
+            define a specific ratio to restrict its content.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.AspectRatio.#ctor(System.Double,System.Double)">
+            <summary>
+            Initializes a new instance of the <see cref="AspectRatio"/> struct with the provided width and height.
+            </summary>
+            <param name="width">Width side of the ratio.</param>
+            <param name="height">Height side of the ratio.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.AspectRatio.#ctor(System.Double)">
+            <summary>
+            Initializes a new instance of the <see cref="AspectRatio"/> struct with the provided width and height.
+            </summary>
+            <param name="width">Width side of the ratio.</param>
+            <param name="height">Height side of the ratio.</param>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.AspectRatio.Width">
+            <summary>
+            Gets the width component of the aspect ratio or the aspect ratio itself (and height will be 1).
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.AspectRatio.Height">
+            <summary>
+            Gets the height component of the aspect ratio.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.AspectRatio.Value">
+            <summary>
+            Gets the raw numerical aspect ratio value itself (Width / Height).
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.AspectRatio.ConvertToAspectRatio(System.String)">
+            <summary>
+            Converter to take a string aspect ration like "16:9" and convert it to an <see cref="AspectRatio"/> struct.
+            Used automatically by XAML.
+            </summary>
+            <param name="rawString">The string to be converted in format "Width:Height" or a decimal value.</param>
+            <returns>The <see cref="AspectRatio"/> struct representing that ratio.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.ConstrainedBox">
+            <summary>
+            The <see cref="ConstrainedBox"/> is a <see cref="FrameworkElement"/> control akin to <see cref="Viewbox"/>
+            which can modify the behavior of it's child element's layout. <see cref="ConstrainedBox"/> restricts the
+            available size for its content based on a scale factor, multiple factor, and/or a specific <see cref="AspectRatio"/>, in that order.
+            This is performed as a layout calculation modification.
+            </summary>
+            <remarks>
+            Note that this class being implemented as a <see cref="ContentPresenter"/> is an implementation detail, and
+            is not meant to be used as one with a template. It is recommended to avoid styling the frame of the control
+            with borders and not using <see cref="ContentPresenter.ContentTemplate"/> for future compatibility of your
+            code if moving to WinUI 3 in the future.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.ConstrainedBox.#ctor">
+            <summary>Initializes a new instance of the ConstrainedBox class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ConstrainedBox.ScaleXProperty">
+            <summary>
+            Identifies the <see cref="ScaleX"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ConstrainedBox.ScaleX">
+            <summary>
+            Gets or sets the scale for the width of the panel. Should be a value between 0-1.0. Default is 1.0.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ConstrainedBox.ScaleYProperty">
+            <summary>
+            Identifies the <see cref="ScaleY"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ConstrainedBox.ScaleY">
+            <summary>
+            Gets or sets the scale for the height of the panel. Should be a value between 0-1.0. Default is 1.0.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ConstrainedBox.MultipleXProperty">
+            <summary>
+            Identifies the <see cref="MultipleX"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ConstrainedBox.MultipleX">
+            <summary>
+            Gets or sets the integer multiple that the width of the panel should be floored to. Default is null (no snap).
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ConstrainedBox.MultipleYProperty">
+            <summary>
+            Identifies the <see cref="MultipleY"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ConstrainedBox.MultipleY">
+            <summary>
+            Gets or sets the integer multiple that the height of the panel should be floored to. Default is null (no snap).
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ConstrainedBox.AspectRatioProperty">
+            <summary>
+            Identifies the <see cref="AspectRatio"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ConstrainedBox.AspectRatio">
+            <summary>
+            Gets or sets aspect Ratio to use for the contents of the Panel (after scaling).
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.DockPanel">
+            <summary>
+            Defines an area where you can arrange child elements either horizontally or vertically, relative to each other.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.DockPanel.#ctor">
+            <summary>Initializes a new instance of the DockPanel class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.DockPanel.DockProperty">
+            <summary>
+            Gets or sets a value that indicates the position of a child element within a parent <see cref="DockPanel"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.DockPanel.GetDock(Microsoft.UI.Xaml.FrameworkElement)">
+            <summary>
+            Gets DockProperty attached property
+            </summary>
+            <param name="obj">Target FrameworkElement</param>
+            <returns>Dock value</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.DockPanel.SetDock(Microsoft.UI.Xaml.FrameworkElement,XamlToolkit.WinUI.Controls.Dock)">
+            <summary>
+            Sets DockProperty attached property
+            </summary>
+            <param name="obj">Target FrameworkElement</param>
+            <param name="value">Dock Value</param>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.DockPanel.LastChildFillProperty">
+            <summary>
+            Identifies the <see cref="LastChildFill"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.DockPanel.LastChildFill">
+            <summary>
+            Gets or sets a value indicating whether the last child element within a DockPanel stretches to fill the remaining available space.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.DockPanel.PaddingProperty">
+            <summary>
+            Identifies the Padding dependency property.
+            </summary>
+            <returns>The identifier for the <see cref="Padding"/> dependency property.</returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.DockPanel.Padding">
+            <summary>
+            Gets or sets the distance between the border and its child object.
+            </summary>
+            <returns>
+            The dimensions of the space between the border and its child as a Thickness value.
+            Thickness is a structure that stores dimension values using pixel measures.
+            </returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.DockPanel.HorizontalSpacingProperty">
+            <summary>
+            Identifies the HorizontalSpacing dependency property.
+            </summary>
+            <returns>The identifier for the <see cref="HorizontalSpacing"/> dependency property.</returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.DockPanel.HorizontalSpacing">
+            <summary>
+            Gets or sets the horizontal distance between the child objects.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.DockPanel.VerticalSpacingProperty">
+            <summary>
+            Identifies the VerticalSpacing dependency property.
+            </summary>
+            <returns>The identifier for the <see cref="VerticalSpacing"/> dependency property.</returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.DockPanel.VerticalSpacing">
+            <summary>
+            Gets or sets the vertical distance between the child objects.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.HeaderedContentControl">
+            <summary>
+            Provides the base implementation for all controls that contain single content and have a header.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.HeaderedContentControl.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="HeaderedContentControl"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedContentControl.HeaderProperty">
+            <summary>
+            Identifies the <see cref="Header"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedContentControl.Header">
+            <summary>
+            Gets or sets the data used for the header of each control.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedContentControl.HeaderTemplateProperty">
+            <summary>
+            Identifies the <see cref="HeaderTemplate"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedContentControl.HeaderTemplate">
+            <summary>
+            Gets or sets the template used to display the content of the control's header.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedContentControl.OrientationProperty">
+            <summary>
+            Identifies the <see cref="Orientation"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedContentControl.Orientation">
+            <summary>
+            Gets or sets the <see cref="Orientation"/> used for the header.
+            </summary>
+            <remarks>
+            If set to <see cref="Orientation.Vertical"/> the header will be above the content.
+            If set to <see cref="Orientation.Horizontal"/> the header will be to the left of the content.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.HeaderedContentControl.OnHeaderChanged(System.Object,System.Object)">
+            <summary>
+            Called when the <see cref="Header"/> property changes.
+            </summary>
+            <param name="oldValue">The old value of the <see cref="Header"/> property.</param>
+            <param name="newValue">The new value of the <see cref="Header"/> property.</param>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.HeaderedItemsControl">
+            <summary>
+            Represents a control that contains multiple items and has a header.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.HeaderedItemsControl.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="HeaderedItemsControl"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedItemsControl.HeaderProperty">
+            <summary>
+            Identifies the <see cref="Header"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedItemsControl.Header">
+            <summary>
+            Gets or sets the data used for the header of each control.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedItemsControl.HeaderTemplateProperty">
+            <summary>
+            Identifies the <see cref="HeaderTemplate"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedItemsControl.HeaderTemplate">
+            <summary>
+            Gets or sets the template used to display the content of the control's header.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedItemsControl.FooterProperty">
+            <summary>
+            Identifies the <see cref="Footer"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedItemsControl.Footer">
+            <summary>
+            Gets or sets the data used for the Footer of each control.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedItemsControl.FooterTemplateProperty">
+            <summary>
+            Identifies the <see cref="FooterTemplate"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedItemsControl.FooterTemplate">
+            <summary>
+            Gets or sets the template used to display the content of the control's Footer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.HeaderedItemsControl.OnFooterChanged(System.Object,System.Object)">
+            <summary>
+            Called when the <see cref="Footer"/> property changes.
+            </summary>
+            <param name="oldValue">The old value of the <see cref="Footer"/> property.</param>
+            <param name="newValue">The new value of the <see cref="Footer"/> property.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.HeaderedItemsControl.OnHeaderChanged(System.Object,System.Object)">
+            <summary>
+            Called when the <see cref="Header"/> property changes.
+            </summary>
+            <param name="oldValue">The old value of the <see cref="Header"/> property.</param>
+            <param name="newValue">The new value of the <see cref="Header"/> property.</param>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.HeaderedTreeView">
+            <summary>
+            Represents a <see cref="TreeView"/> and has a header.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.HeaderedTreeView.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="HeaderedTreeView"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedTreeView.HeaderProperty">
+            <summary>
+            Identifies the <see cref="Header"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedTreeView.Header">
+            <summary>
+            Gets or sets the data used for the header of each control.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedTreeView.HeaderTemplateProperty">
+            <summary>
+            Identifies the <see cref="HeaderTemplate"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedTreeView.HeaderTemplate">
+            <summary>
+            Gets or sets the template used to display the content of the control's header.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedTreeView.FooterProperty">
+            <summary>
+            Identifies the <see cref="Footer"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedTreeView.Footer">
+            <summary>
+            Gets or sets the data used for the Footer of each control.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedTreeView.FooterTemplateProperty">
+            <summary>
+            Identifies the <see cref="FooterTemplate"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.HeaderedTreeView.FooterTemplate">
+            <summary>
+            Gets or sets the template used to display the content of the control's Footer.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.HeaderedTreeView.OnFooterChanged(System.Object,System.Object)">
+            <summary>
+            Called when the <see cref="Footer"/> property changes.
+            </summary>
+            <param name="oldValue">The old value of the <see cref="Footer"/> property.</param>
+            <param name="newValue">The new value of the <see cref="Footer"/> property.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.HeaderedTreeView.OnHeaderChanged(System.Object,System.Object)">
+            <summary>
+            Called when the <see cref="Header"/> property changes.
+            </summary>
+            <param name="oldValue">The old value of the <see cref="Header"/> property.</param>
+            <param name="newValue">The new value of the <see cref="Header"/> property.</param>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.ImageCropper">
+            <summary>
+            The <see cref="ImageCropper"/> control allows user to crop image freely.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.ImageCropper.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ImageCropper"/> class.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.ImageCropper.SaveAsync(Windows.Storage.Streams.IRandomAccessStream,XamlToolkit.WinUI.Controls.BitmapFileFormat,System.Boolean)">
+            <summary>
+            Saves the cropped image to a stream with the specified format.
+            </summary>
+            <param name="stream">The target stream.</param>
+            <param name="bitmapFileFormat">the specified format.</param>
+            <param name="keepRectangularOutput">Whether to always keep rectangular output.</param>
+            <returns>Task</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.ImageCropper.Reset">
+            <summary>
+            Reset the cropped area.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.ImageCropper.TrySetCroppedRegion(Windows.Foundation.Rect)">
+            <summary>
+            Tries to set a new value for the cropped region, returns true if it succeeded, false if the region is invalid
+            </summary>
+            <param name="rect">The new cropped region.</param>
+            <returns>bool</returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.MinCroppedPixelLength">
+            <summary>
+            Gets or sets the minimum cropped length(in pixel).
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.MinSelectedLength">
+            <summary>
+            Gets or sets the minimum selectable length.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.CroppedRegion">
+            <summary>
+            Gets the current cropped region.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.Source">
+            <summary>
+             Gets or sets the source of the cropped image.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.AspectRatio">
+            <summary>
+            Gets or sets the aspect ratio of the cropped image, the default value is null.
+            Only works when <see cref="CropShape"/> = <see cref="CropShape.Rectangular"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.CropShape">
+            <summary>
+            Gets or sets the shape to use when cropping.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.Mask">
+            <summary>
+            Gets or sets the mask on the cropped image.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.Overlay">
+            <summary>
+            Gets or sets the overlay on the cropped image.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.PrimaryThumbStyle">
+            <summary>
+            Gets or sets a value for the style to use for the primary thumbs of the ImageCropper.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.SecondaryThumbStyle">
+            <summary>
+            Gets or sets a value for the style to use for the secondary thumbs of the ImageCropper.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.ThumbPlacement">
+            <summary>
+            Gets or sets a value for thumb placement.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.AspectRatioProperty">
+            <summary>
+            Identifies the <see cref="AspectRatio"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.SourceProperty">
+            <summary>
+            Identifies the <see cref="Source"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.CropShapeProperty">
+            <summary>
+            Identifies the <see cref="CropShape"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.MaskProperty">
+            <summary>
+            Identifies the <see cref="Mask"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.OverlayProperty">
+            <summary>
+            Identifies the <see cref="Overlay"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.PrimaryThumbStyleProperty">
+            <summary>
+            Identifies the <see cref="PrimaryThumbStyle"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.SecondaryThumbStyleProperty">
+            <summary>
+            Identifies the <see cref="SecondaryThumbStyle"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropper.ThumbPlacementProperty">
+            <summary>
+            Identifies the <see cref="ThumbPlacement"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.ImageCropperThumb">
+            <summary>
+            The <see cref="ImageCropperThumb"/> control is used for <see cref="ImageCropper"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.ImageCropperThumb.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ImageCropperThumb"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropperThumb.X">
+            <summary>
+            Gets or sets the X coordinate of the ImageCropperThumb.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropperThumb.Y">
+            <summary>
+            Gets or sets the Y coordinate of the ImageCropperThumb.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropperThumb.Position">
+            <summary>Gets or sets the value of the Position property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropperThumb.XProperty">
+            <summary>
+            Identifies the <see cref="X"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ImageCropperThumb.YProperty">
+            <summary>
+            Identifies the <see cref="Y"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.LayoutTransformControl">
+            <summary>
+            Control that implements support for transformations as if applied by LayoutTransform.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.LayoutTransformControl.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="LayoutTransformControl"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.LayoutTransformControl.Child">
+            <summary>
+            Gets or sets the single child of the LayoutTransformControl.
+            </summary>
+            <remarks>
+            Corresponds to WPF's Decorator.Child
+            property.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.LayoutTransformControl.ChildProperty">
+            <summary>
+            Identifies the ChildProperty.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.LayoutTransformControl.Transform">
+            <summary>
+            Gets or sets the Transform of the LayoutTransformControl.
+            </summary>
+            <remarks>
+            Corresponds to UIElement.RenderTransform.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.LayoutTransformControl.TransformProperty">
+            <summary>
+            Identifies the TransformProperty dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.MetadataControl">
+            <summary>
+            Display <see cref="MetadataItem"/>s separated by bullets.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.MetadataControl.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="MetadataControl"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.MetadataControl.SeparatorProperty">
+            <summary>
+            The DP to store the <see cref="Separator"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.MetadataControl.AccessibleSeparatorProperty">
+            <summary>
+            The DP to store the <see cref="AccessibleSeparator"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.MetadataControl.ItemsProperty">
+            <summary>
+            The DP to store the <see cref="Items"/> property value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.MetadataControl.TextBlockStyleProperty">
+            <summary>
+            The DP to store the TextBlockStyle value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.MetadataControl.Separator">
+            <summary>
+            Gets or sets the separator to display between the <see cref="MetadataItem"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.MetadataControl.AccessibleSeparator">
+            <summary>
+            Gets or sets the separator that will be used to generate the accessible string representing the control content.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.MetadataControl.Items">
+            <summary>
+            Gets or sets the <see cref="MetadataItem"/> to display in the control.
+            If it implements <see cref="INotifyCollectionChanged"/>, the control will automatically update itself.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.MetadataControl.TextBlockStyle">
+            <summary>
+            Gets or sets the <see cref="Style"/> to use on the inner <see cref="TextBlock"/> control.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.MetadataItem">
+            <summary>
+            An item to display in <see cref="MetadataControl"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.MetadataItem.#ctor">
+            <summary>Initializes a new instance of the MetadataItem class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.MetadataItem.Label">
+            <summary>
+            Gets or sets the label of the item.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.MetadataItem.AccessibleLabel">
+            <summary>
+            Gets or sets the automation name that will be set on the item.
+            If not set, <see cref="Label"/> will be used.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.MetadataItem.Command">
+            <summary>
+            Gets or sets the command associated to the item.
+            If null, the item will be displayed as a text field.
+            If set, the item will be displayed as an hyperlink.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.MetadataItem.CommandParameter">
+            <summary>
+            Gets or sets the parameter that will be provided to the <see cref="Command"/>.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.RadialGauge">
+            <summary>
+            A Modern UI Radial Gauge using XAML and Composition API.
+            The scale of the gauge is a clockwise arc that sweeps from MinAngle (default lower left, at -150°) to MaxAngle (default lower right, at +150°).
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RadialGauge.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="RadialGauge"/> class.
+            Create a default radial gauge control.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.IsInteractiveProperty">
+            <summary>
+            Identifies the <see cref="IsInteractive"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ScaleWidthProperty">
+            <summary>
+            Identifies the ScaleWidth dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.StepSizeProperty">
+            <summary>
+            Identifies the optional StepSize property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.NeedleBrushProperty">
+            <summary>
+            Identifies the NeedleBrush dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.NeedleBorderBrushProperty">
+            <summary>
+            Identifies the NeedleBrush dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.UnitProperty">
+            <summary>
+            Identifies the Unit dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.TrailBrushProperty">
+            <summary>
+            Identifies the TrailBrush dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ScaleBrushProperty">
+            <summary>
+            Identifies the ScaleBrush dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ScaleTickBrushProperty">
+            <summary>
+            Identifies the ScaleTickBrush dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.TickBrushProperty">
+            <summary>
+            Identifies the TickBrush dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ValueStringFormatProperty">
+            <summary>
+            Identifies the ValueStringFormat dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.NeedleLengthProperty">
+            <summary>
+            Identifies the NeedleLength dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.NeedleBorderThicknessProperty">
+            <summary>
+            Identifies the NeedleLength dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.NeedleWidthProperty">
+            <summary>
+            Identifies the NeedleWidth dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ScalePaddingProperty">
+            <summary>
+            Identifies the ScalePadding dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ScaleTickWidthProperty">
+            <summary>
+            Identifies the ScaleTickWidth dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ScaleTickLengthProperty">
+            <summary>
+            Identifies the ScaleTickWidth dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ScaleTickCornerRadiusProperty">
+            <summary>
+            Identifies the ScaleTickWidth dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.TickSpacingProperty">
+            <summary>
+            Identifies the TickSpacing dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.TickWidthProperty">
+            <summary>
+            Identifies the TickWidth dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.TickLengthProperty">
+            <summary>
+            Identifies the TickLength dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.TickPaddingProperty">
+            <summary>
+            Identifies the TickPadding dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.TickCornerRadiusProperty">
+            <summary>
+            Identifies the TickCornerRadius dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.MinAngleProperty">
+            <summary>
+            Identifies the MinAngle dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.MaxAngleProperty">
+            <summary>
+            Identifies the MaxAngle dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ValueAngleProperty">
+            <summary>
+            Identifies the ValueAngle dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.IsInteractive">
+            <summary>
+            Gets or sets a value indicating whether the control accepts setting its value through interaction.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ScaleWidth">
+            <summary>
+            Gets or sets the width of the scale, in percentage of the gauge radius.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.StepSize">
+            <summary>
+            Gets or sets the rounding interval for the Value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.NeedleBrush">
+            <summary>
+            Gets or sets the needle brush.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.NeedleBorderBrush">
+            <summary>
+            Gets or sets the needle border brush.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.Unit">
+            <summary>
+            Gets or sets the displayed unit measure.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.TrailBrush">
+            <summary>
+            Gets or sets the trail brush.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ScaleBrush">
+            <summary>
+            Gets or sets the scale brush.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ScaleTickBrush">
+            <summary>
+            Gets or sets the scale tick brush.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.TickBrush">
+            <summary>
+            Gets or sets the outer tick brush.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ValueStringFormat">
+            <summary>
+            Gets or sets the value string format.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.TickSpacing">
+            <summary>
+            Gets or sets the tick spacing, in units. Values of zero or less will be ignored when drawing.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.NeedleLength">
+            <summary>
+            Gets or sets the needle length, in percentage of the gauge radius.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.NeedleBorderThickness">
+            <summary>
+            Gets or sets the needle length, in percentage of the gauge radius.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.NeedleWidth">
+            <summary>
+            Gets or sets the needle width, in percentage of the gauge radius.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ScalePadding">
+            <summary>
+            Gets or sets the distance of the scale from the outside of the control, in percentage of the gauge radius.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.TickPadding">
+            <summary>
+            Gets or sets the distance of the ticks from the outside of the control, in percentage of the gauge radius.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ScaleTickWidth">
+            <summary>
+            Gets or sets the width of the scale ticks, in percentage of the gauge radius.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ScaleTickLength">
+            <summary>
+            Gets or sets the length of the ticks, in percentage of the gauge radius.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.TickLength">
+            <summary>
+            Gets or sets the length of the ticks, in percentage of the gauge radius.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.TickWidth">
+            <summary>
+            Gets or sets the width of the ticks, in percentage of the gauge radius.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ScaleTickCornerRadius">
+            <summary>
+            Gets or sets the scale tick cornerradius.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.TickCornerRadius">
+            <summary>
+            Gets or sets the CornerRadius of the ticks, in percentage of the gauge radius.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.MinAngle">
+            <summary>
+            Gets or sets the start angle of the scale, which corresponds with the Minimum value, in degrees.
+            </summary>
+            <remarks>Changing MinAngle may require retemplating the control.</remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.MaxAngle">
+            <summary>
+            Gets or sets the end angle of the scale, which corresponds with the Maximum value, in degrees.
+            </summary>
+            <remarks>Changing MaxAngle may require retemplating the control.</remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RadialGauge.ValueAngle">
+            <summary>
+            Gets or sets the current angle of the needle (between MinAngle and MaxAngle). Setting the angle will update the Value.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.RadialGaugeAutomationPeer">
+            <summary>
+            Exposes <see cref="RadialGauge"/> to Microsoft UI Automation.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RadialGaugeAutomationPeer.#ctor(XamlToolkit.WinUI.Controls.RadialGauge)">
+            <summary>
+            Initializes a new instance of the <see cref="RadialGaugeAutomationPeer"/> class.
+            </summary>
+            <param name="owner">The owner element to create for.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RadialGaugeAutomationPeer.RaiseValueChangedEvent(System.Double,System.Double)">
+            <summary>
+            Raises the property changed event for this AutomationPeer for the provided identifier.
+            </summary>
+            <param name="oldValue">Old value</param>
+            <param name="newValue">New value</param>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.RangeChangedEventArgs">
+            <summary>
+            Event args for a value changing event
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RangeChangedEventArgs.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="RangeChangedEventArgs"/> class.
+            </summary>
+            <param name="oldValue">The old value</param>
+            <param name="newValue">The new value</param>
+            <param name="changedRangeProperty">The changed range property</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RangeChangedEventArgs.#ctor(System.Double,System.Double,XamlToolkit.WinUI.Controls.RangeSelectorProperty)">
+            <summary>
+            Initializes a new instance of the <see cref="RangeChangedEventArgs"/> class.
+            </summary>
+            <param name="oldValue">The old value</param>
+            <param name="newValue">The new value</param>
+            <param name="changedRangeProperty">The changed range property</param>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeChangedEventArgs.OldValue">
+            <summary>
+            Gets the old value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeChangedEventArgs.NewValue">
+            <summary>
+            Gets the new value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeChangedEventArgs.ChangedRangeProperty">
+            <summary>
+            Gets the range property that triggered the event
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.RangeSelector">
+            <summary>
+            RangeSelector is a "double slider" control for range values.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RangeSelector.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="RangeSelector"/> class.
+            Create a default range selector control.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.RangeSelector.ThumbDragStarted">
+            <summary>
+            Event raised when lower or upper range thumbs start being dragged.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.RangeSelector.ThumbDragCompleted">
+            <summary>
+            Event raised when lower or upper range thumbs end being dragged.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.RangeSelector.ValueChanged">
+            <summary>
+            Event raised when lower or upper range values are changed.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeSelector.MinimumProperty">
+            <summary>
+            Identifies the <see cref="Minimum"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeSelector.MaximumProperty">
+            <summary>
+            Identifies the <see cref="Maximum"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeSelector.RangeStartProperty">
+            <summary>
+            Identifies the <see cref="RangeStart"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeSelector.RangeEndProperty">
+            <summary>
+            Identifies the <see cref="RangeEnd"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeSelector.StepFrequencyProperty">
+            <summary>
+            Identifies the <see cref="StepFrequency"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeSelector.OrientationProperty">
+            <summary>
+            Identifies the <see cref="Orientation"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeSelector.Minimum">
+            <summary>
+            Gets or sets the absolute minimum value of the range.
+            </summary>
+            <value>
+            The minimum.
+            </value>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeSelector.Maximum">
+            <summary>
+            Gets or sets the absolute maximum value of the range.
+            </summary>
+            <value>
+            The maximum.
+            </value>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeSelector.RangeStart">
+            <summary>
+            Gets or sets the current selected lower limit value of the range, modifiable by the user.
+            </summary>
+            <value>
+            The current lower limit.
+            </value>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeSelector.RangeEnd">
+            <summary>
+            Gets or sets the current selected upper limit value of the range, modifiable by the user.
+            </summary>
+            <value>
+            The current upper limit.
+            </value>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeSelector.StepFrequency">
+            <summary>
+            Gets or sets the value part of a value range that steps should be created for.
+            </summary>
+            <value>
+            The value part of a value range that steps should be created for.
+            </value>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RangeSelector.Orientation">
+            <summary>
+            Gets or sets the orientation of the range selector (horizontal or vertical).
+            </summary>
+            <value>
+            The orientation of the range selector. Default is <see cref="Orientation.Horizontal"/>.
+            </value>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.RichSuggestBox">
+            <summary>
+            The RichSuggestBox control extends <see cref="RichEditBox"/> control that suggests and embeds custom data in a rich document.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RichSuggestBox.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="RichSuggestBox"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PlaceholderText">
+            <summary>
+            Gets or sets the text that is displayed in the control until the value is changed by a user action or some other operation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PlaceholderTextProperty">
+            <summary>
+            Identifies the <see cref="PlaceholderText"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.RichEditBoxStyle">
+            <summary>
+            Gets or sets the style of the underlying <see cref="RichEditBox"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.RichEditBoxStyleProperty">
+            <summary>
+            Identifies the <see cref="RichEditBoxStyle"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.Header">
+            <summary>
+            Gets or sets the content for the control's header.
+            </summary>
+            <remarks>
+            Suggestion popup relies on the actual size of the text control to calculate its placement on the screen.
+            It is recommended to set the header using this property instead of using <see cref="RichEditBox.Header"/>.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.HeaderProperty">
+            <summary>
+            Identifies the <see cref="Header"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.HeaderTemplate">
+            <summary>
+            Gets or sets the <see cref="DataTemplate"/> used to display the content of the control's header.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.HeaderTemplateProperty">
+            <summary>
+            Identifies the <see cref="HeaderTemplate"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.Description">
+            <summary>
+            Gets or sets content that is shown below the control. The content should provide guidance about the input expected by the control.
+            </summary>
+            <remarks>
+            Suggestion popup relies on the actual size of the text control to calculate its placement on the screen.
+            It is recommended to set the description using this property instead of using <see cref="RichEditBox.Description"/>.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.DescriptionProperty">
+            <summary>
+            Identifies the <see cref="Description"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PopupPlacement">
+            <summary>
+            Gets or sets suggestion popup placement to either Floating or Attached to the text box.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PopupPlacementProperty">
+            <summary>
+            Identifies the <see cref="PopupPlacement"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PopupCornerRadius">
+            <summary>
+            Gets or sets the radius for the corners of the popup control's border.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PopupCornerRadiusProperty">
+            <summary>
+            Identifies the <see cref="PopupCornerRadius"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PopupHeader">
+            <summary>
+            Gets or sets the content for the suggestion popup control's header.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PopupHeaderProperty">
+            <summary>
+            Identifies the <see cref="PopupHeader"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PopupHeaderTemplate">
+            <summary>
+            Gets or sets the <see cref="DataTemplate"/> used to display the content of the suggestion popup control's header.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PopupHeaderTemplateProperty">
+            <summary>
+            Identifies the <see cref="PopupHeaderTemplate"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PopupFooter">
+            <summary>
+            Gets or sets the content for the suggestion popup control's footer.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PopupFooterProperty">
+            <summary>
+            Identifies the <see cref="PopupFooter"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PopupFooterTemplate">
+            <summary>
+            Gets or sets the <see cref="DataTemplate"/> used to display the content of the suggestion popup control's footer.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PopupFooterTemplateProperty">
+            <summary>
+            Identifies the <see cref="PopupFooterTemplate"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.TokenBackground">
+            <summary>
+            Gets or sets the default brush used to color the suggestion token background.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.TokenBackgroundProperty">
+            <summary>
+            Identifies the <see cref="TokenBackground"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.TokenForeground">
+            <summary>
+            Gets or sets the default brush used to color the suggestion token foreground.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.TokenForegroundProperty">
+            <summary>
+            Identifies the <see cref="TokenForeground"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.Prefixes">
+            <summary>
+            Gets or sets prefix characters to start a query.
+            </summary>
+            <remarks>
+            Prefix characters must be punctuations (must satisfy <see cref="char.IsPunctuation(char)"/> method).
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.PrefixesProperty">
+            <summary>
+            Identifies the <see cref="Prefixes"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.ClipboardPasteFormat">
+            <summary>
+            Gets or sets a value that specifies whether pasted text preserves all formats, or as plain text only.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.ClipboardPasteFormatProperty">
+            <summary>
+            Identifies the <see cref="ClipboardPasteFormat"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.ClipboardCopyFormat">
+            <summary>
+            Gets or sets a value that specifies whether text is copied with all formats, or as plain text only.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.ClipboardCopyFormatProperty">
+            <summary>
+            Identifies the <see cref="ClipboardCopyFormat"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.DisabledFormattingAccelerators">
+            <summary>
+            Gets or sets a value that indicates which keyboard shortcuts for formatting are disabled.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.DisabledFormattingAcceleratorsProperty">
+            <summary>
+            Identifies the <see cref="DisabledFormattingAccelerators"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.TextDocument">
+            <summary>
+            Gets an object that enables access to the text object model for the text contained in a <see cref="RichEditBox"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.HorizontalOffset">
+            <summary>
+            Gets the distance the content has been scrolled horizontally from the underlying <see cref="ScrollViewer"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.VerticalOffset">
+            <summary>
+            Gets the distance the content has been scrolled vertically from the underlying <see cref="ScrollViewer"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestBox.Tokens">
+            <summary>
+            Gets a collection of suggestion tokens that are present in the document.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.RichSuggestBox.SuggestionRequested">
+            <summary>
+            Event raised when the control needs to show suggestions.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.RichSuggestBox.SuggestionChosen">
+            <summary>
+            Event raised when user click on a suggestion.
+            This event lets you customize the token appearance in the document.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.RichSuggestBox.TokenSelected">
+            <summary>
+            Event raised when a token is fully highlighted.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.RichSuggestBox.TokenPointerOver">
+            <summary>
+            Event raised when a pointer is hovering over a token.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.RichSuggestBox.TextChanged">
+            <summary>
+            Event raised when text is changed, either by user or by internal formatting.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.RichSuggestBox.SelectionChanged">
+            <summary>
+            Event raised when the text selection has changed.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.RichSuggestBox.Paste">
+            <summary>
+            Event raised when text is pasted into the control.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RichSuggestBox.ClearUndoRedoSuggestionHistory">
+            <summary>
+            Clear unused tokens and undo/redo history.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RichSuggestBox.Clear">
+            <summary>
+            Clear the document and token list. This will also clear the undo/redo history.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RichSuggestBox.AddTokens(System.Collections.Generic.IEnumerable{XamlToolkit.WinUI.Controls.RichSuggestToken})">
+            <summary>
+            Add tokens to be tracked against the document. Duplicate tokens will not be updated.
+            </summary>
+            <param name="tokens">The collection of tokens to be tracked.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RichSuggestBox.Load(System.String,System.Collections.Generic.IEnumerable{XamlToolkit.WinUI.Controls.RichSuggestToken})">
+            <summary>
+            Populate the <see cref="RichSuggestBox"/> with an existing Rich Text Format (RTF) document and a collection of tokens.
+            </summary>
+            <param name="rtf">The Rich Text Format (RTF) text to be imported.</param>
+            <param name="tokens">The collection of tokens embedded in the document.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RichSuggestBox.TryGetTokenFromRange(Microsoft.UI.Text.ITextRange,XamlToolkit.WinUI.Controls.RichSuggestToken@)">
+            <summary>
+            Try getting the token associated with a text range.
+            </summary>
+            <param name="range">The range of the token to get.</param>
+            <param name="token">When this method returns, contains the token associated with the specified range; otherwise, it is null.</param>
+            <returns>true if there is a token associated with the text range; otherwise false.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RichSuggestBox.GetRectFromRange(Microsoft.UI.Text.ITextRange)">
+            <summary>
+            Retrieves the bounding rectangle that encompasses the text range
+            with position measured from the top left of the <see cref="RichSuggestBox"/> control.
+            </summary>
+            <param name="range">Text range to retrieve the bounding box from.</param>
+            <returns>The bounding rectangle.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.RichSuggestToken">
+            <summary>
+            RichSuggestToken describes a suggestion token in the document.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RichSuggestToken.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="RichSuggestToken"/> class.
+            </summary>
+            <param name="id">Token ID</param>
+            <param name="displayText">Text in the document</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RichSuggestToken.#ctor(System.Guid,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="RichSuggestToken"/> class.
+            </summary>
+            <param name="id">Token ID</param>
+            <param name="displayText">Text in the document</param>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestToken.Id">
+            <summary>
+            Gets the token ID.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestToken.DisplayText">
+            <summary>
+            Gets the text displayed in the document.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestToken.Item">
+            <summary>
+            Gets or sets the suggested item associated with this token.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestToken.RangeStart">
+            <summary>
+            Gets the start position of the text range.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestToken.RangeEnd">
+            <summary>
+            Gets the end position of the text range.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestToken.Position">
+            <summary>
+            Gets the start position of the token in number of characters.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestToken.Active">
+            <summary>Gets or sets the value of the Active property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.RichSuggestTokenPointerOverEventArgs">
+            <summary>
+            Provides data for <see cref="RichSuggestBox.TokenPointerOver"/> event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RichSuggestTokenPointerOverEventArgs.#ctor">
+            <summary>Initializes a new instance of the RichSuggestTokenPointerOverEventArgs class.</summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RichSuggestTokenPointerOverEventArgs.#ctor(XamlToolkit.WinUI.Controls.RichSuggestToken,Microsoft.UI.Text.ITextRange,Microsoft.UI.Input.PointerPoint)">
+            <summary>Initializes a new instance of the RichSuggestTokenPointerOverEventArgs class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestTokenPointerOverEventArgs.Token">
+            <summary>
+            Gets or sets the selected token.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestTokenPointerOverEventArgs.Range">
+            <summary>
+            Gets or sets the range associated with the token.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestTokenPointerOverEventArgs.CurrentPoint">
+            <summary>
+            Gets or sets a PointerPoint object relative to the <see cref="RichSuggestBox"/> control.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.RichSuggestTokenSelectedEventArgs">
+            <summary>
+            Provides data for <see cref="RichSuggestBox.TokenSelected"/> event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RichSuggestTokenSelectedEventArgs.#ctor">
+            <summary>Initializes a new instance of the RichSuggestTokenSelectedEventArgs class.</summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.RichSuggestTokenSelectedEventArgs.#ctor(XamlToolkit.WinUI.Controls.RichSuggestToken,Microsoft.UI.Text.ITextRange)">
+            <summary>Initializes a new instance of the RichSuggestTokenSelectedEventArgs class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestTokenSelectedEventArgs.Token">
+            <summary>
+            Gets or sets the selected token.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.RichSuggestTokenSelectedEventArgs.Range">
+            <summary>
+            Gets or sets the range associated with the token.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.SuggestionChosenEventArgs">
+            <summary>
+            Provides data for the <see cref="RichSuggestBox.SuggestionChosen"/> event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SuggestionChosenEventArgs.#ctor">
+            <summary>Initializes a new instance of the SuggestionChosenEventArgs class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SuggestionChosenEventArgs.QueryText">
+            <summary>
+            Gets the query used for this token.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SuggestionChosenEventArgs.Prefix">
+            <summary>
+            Gets the prefix character used for this token.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SuggestionChosenEventArgs.DisplayText">
+            <summary>
+            Gets or sets the display text.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SuggestionChosenEventArgs.SelectedItem">
+            <summary>
+            Gets the suggestion item associated with this token.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SuggestionChosenEventArgs.Id">
+            <summary>
+            Gets token ID.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SuggestionChosenEventArgs.Format">
+            <summary>
+            Gets or sets the <see cref="ITextCharacterFormat"/> object used to format the display text for this token.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SuggestionChosenEventArgs.GetDeferral">
+            <summary>Gets the value of the Deferral property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.SuggestionRequestedEventArgs">
+            <summary>
+            Provide data for <see cref="RichSuggestBox.SuggestionRequested"/> event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SuggestionRequestedEventArgs.#ctor">
+            <summary>Initializes a new instance of the SuggestionRequestedEventArgs class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SuggestionRequestedEventArgs.Prefix">
+            <summary>
+            Gets or sets the prefix character used for the query.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SuggestionRequestedEventArgs.QueryText">
+            <summary>
+            Gets or sets the query for suggestions.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SuggestionRequestedEventArgs.Cancel">
+            <summary>Gets or sets the value of the Cancel property.</summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SuggestionRequestedEventArgs.GetDeferral">
+            <summary>Gets the value of the Deferral property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.EqualPanel">
+            <summary>
+            A panel that arranges its children in equal columns.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.EqualPanel.#ctor">
+            <summary>
+            Creates a new instance of the <see cref="EqualPanel"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.EqualPanel.Orientation">
+            <summary>
+            Gets or sets the panel orientation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.EqualPanel.OrientationProperty">
+            <summary>
+            Backing <see cref="DependencyProperty"/> for the <see cref="Orientation"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.EqualPanel.Spacing">
+            <summary>
+            Gets or sets the spacing between items.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.EqualPanel.SpacingProperty">
+            <summary>
+            Identifies the Spacing dependency property.
+            </summary>
+            <returns>The identifier for the <see cref="Spacing"/> dependency property.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.Segmented">
+            <summary>
+            A control that displays a set of items that can be selected by the user.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.Segmented.#ctor">
+            <summary>
+            Creates a new instance of <see cref="Segmented"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Segmented.Orientation">
+            <summary>
+            Gets or sets the orientation.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Segmented.OrientationProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="Orientation"/> property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.SegmentedItem">
+            <summary>
+            Represents an item in a <see cref="Segmented"/> control.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SegmentedItem.#ctor">
+            <summary>
+            Creates a new instance of <see cref="SegmentedItem"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SegmentedItem.Icon">
+            <summary>
+            Gets or sets the icon.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SegmentedItem.IconProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="Icon"/> property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.SegmentedMarginConverter">
+            <summary>
+            A converter that returns a margin based on the position of the item in a segmented control.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SegmentedMarginConverter.#ctor">
+            <summary>Initializes a new instance of the SegmentedMarginConverter class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SegmentedMarginConverter.LeftItemMargin">
+            <summary>
+            Gets or sets the margin of the first item
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SegmentedMarginConverter.LeftItemMarginProperty">
+            <summary>
+            Identifies the <see cref="LeftItemMargin"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SegmentedMarginConverter.MiddleItemMargin">
+            <summary>
+            Gets or sets the margin of any middle item
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SegmentedMarginConverter.MiddleItemMarginProperty">
+            <summary>
+            Identifies the <see cref="MiddleItemMargin"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SegmentedMarginConverter.RightItemMargin">
+            <summary>
+            Gets or sets the margin of the last item
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SegmentedMarginConverter.RightItemMarginProperty">
+            <summary>
+            Identifies the <see cref="RightItemMargin"/> property.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.CornerRadiusConverter.#ctor">
+            <summary>Initializes a new instance of the CornerRadiusConverter class.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.StyleExtensions">
+            <summary>
+            Helper class for setting a ResourceDictionary on a Style.
+            </summary>
+            <remarks>
+            Adapted from https://github.com/rudyhuyn/XamlPlus
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.StyleExtensions.GetResources(Microsoft.UI.Xaml.Style)">
+            <summary>
+            Get a ResourceDictionary from a Style.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.StyleExtensions.SetResources(Microsoft.UI.Xaml.Style,Microsoft.UI.Xaml.ResourceDictionary)">
+            <summary>
+            Set the <see cref="ResourcesProperty"/> on a Style to a ResourceDictionary value.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StyleExtensions.ResourcesProperty">
+            <summary>
+            Attached property to set a Style to a ResourceDictionary value.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.SettingsCard">
+            <summary>
+            This is the base control to create consistent settings experiences, inline with the Windows 11 design language.
+            A SettingsCard can also be hosted within a SettingsExpander.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SettingsCard.#ctor">
+            <summary>
+            Creates a new instance of the <see cref="SettingsCard"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.Header">
+            <summary>
+            Gets or sets the Header.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.HeaderProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="Header"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.Description">
+            <summary>
+            Gets or sets the description.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.DescriptionProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="Description"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.HeaderIcon">
+            <summary>
+            Gets or sets the icon on the left.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.HeaderIconProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="HeaderIcon"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.ActionIcon">
+            <summary>
+            Gets or sets the icon that is shown when IsClickEnabled is set to true.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.ActionIconProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="ActionIcon"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.ActionIconToolTip">
+            <summary>
+            Gets or sets the tooltip of the ActionIcon.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.ActionIconToolTipProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="ActionIconToolTip"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.IsClickEnabled">
+            <summary>
+            Gets or sets if the card can be clicked.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.IsClickEnabledProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="IsClickEnabled"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.IsActionIconVisible">
+            <summary>
+            Gets or sets if the ActionIcon is shown.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.IsActionIconVisibleProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="IsActionIconVisible"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.ContentAlignment">
+            <summary>
+            Gets or sets the alignment of the Content
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsCard.ContentAlignmentProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="ContentAlignment"/> property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.SettingsCardAutomationPeer">
+            <summary>
+            AutomationPeer for SettingsCard
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SettingsCardAutomationPeer.#ctor(XamlToolkit.WinUI.Controls.SettingsCard)">
+            <summary>
+            Initializes a new instance of the <see cref="SettingsCard"/> class.
+            </summary>
+            <param name="owner">SettingsCard</param>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.SettingsExpander">
+            <summary>
+             The SettingsExpander is a collapsable control to host multiple SettingsCards.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SettingsExpander.#ctor">
+            <summary>
+            The SettingsExpander is a collapsable control to host multiple SettingsCards.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.Content">
+            <summary>
+            Gets or sets the Content.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.ContentProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="Content"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.Header">
+            <summary>
+            Gets or sets the Header.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.HeaderProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="Header"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.Description">
+            <summary>
+            Gets or sets the Description.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.DescriptionProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="Description"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.HeaderIcon">
+            <summary>
+            Gets or sets the HeaderIcon.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.HeaderIconProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="HeaderIcon"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.ItemsHeader">
+            <summary>
+            Gets or sets the ItemsFooter.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.ItemsHeaderProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="ItemsHeader"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.ItemsFooter">
+            <summary>
+            Gets or sets the ItemsFooter.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.ItemsFooterProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="ItemsFooter"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.IsExpanded">
+            <summary>
+            Gets or sets the IsExpanded state.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.IsExpandedProperty">
+            <summary>
+            The backing <see cref="DependencyProperty"/> for the <see cref="IsExpanded"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.Items">
+            <summary>
+            Gets or sets the collection of items to display.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.ItemsProperty">
+            <summary>
+            Identifies the <see cref="Items"/> DependencyProperty.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.ItemsSource">
+            <summary>
+            Gets or sets the value to use for the inner <see cref="ItemsRepeater.ItemsSource"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.ItemsSourceProperty">
+            <summary>
+            Identifies the <see cref="ItemsSource"/> DependencyProperty.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.ItemTemplate">
+            <summary>
+            Gets or sets the value to use for the inner <see cref="ItemsRepeater.ItemTemplate"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.ItemTemplateProperty">
+            <summary>
+            Identifies the <see cref="ItemTemplate"/> DependencyProperty.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.ItemContainerStyleSelector">
+            <summary>
+            Gets or sets the value to use for the ItemContainerStyle applied to the inner <see cref="ItemsRepeater"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpander.ItemContainerStyleSelectorProperty">
+            <summary>
+            Identifies the <see cref="ItemContainerStyleSelector"/> DependencyProperty.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.SettingsExpander.Expanded">
+            <summary>
+            Fires when the SettingsExpander is opened
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.SettingsExpander.Collapsed">
+            <summary>
+            Fires when the expander is closed
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.SettingsExpanderAutomationPeer">
+            <summary>
+            AutomationPeer for SettingsExpander
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SettingsExpanderAutomationPeer.#ctor(XamlToolkit.WinUI.Controls.SettingsExpander)">
+            <summary>
+            Initializes a new instance of the <see cref="SettingsExpander"/> class.
+            </summary>
+            <param name="owner">SettingsExpander</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SettingsExpanderAutomationPeer.RaiseExpandedChangedEvent(System.Boolean)">
+            <summary>
+            Raises the property changed event for this AutomationPeer for the provided identifier.
+            Narrator does not announce this due to: https://github.com/microsoft/microsoft-ui-xaml/issues/3469
+            </summary>
+            <param name="newValue">New Expanded state</param>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.SettingsExpanderItemStyleSelector">
+            <summary>
+            <see cref="StyleSelector"/> used by <see cref="SettingsExpander"/> to choose the proper <see cref="SettingsCard"/> container style (clickable or not).
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SettingsExpanderItemStyleSelector.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="SettingsExpanderItemStyleSelector"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpanderItemStyleSelector.DefaultStyle">
+            <summary>
+            Gets or sets the default <see cref="Style"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SettingsExpanderItemStyleSelector.ClickableStyle">
+            <summary>
+            Gets or sets the <see cref="Style"/> when clickable.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.SizerBase">
+            <summary>
+            Base class for splitting/resizing type controls like <see cref="GridSplitter"/> and <see cref="ContentSizer"/>. Acts similar to an enlarged <see cref="Thumb"/> type control, but with keyboard support. Subclasses should override the various abstract methods here to implement their behavior.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SizerBase.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="SizerBase"/> class.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SizerBase.OnLoaded(Microsoft.UI.Xaml.RoutedEventArgs)">
+            <summary>
+            Called when the control has been initialized.
+            </summary>
+            <param name="e">Loaded event args.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SizerBase.OnDragStarting">
+            <summary>
+            Called when the <see cref="SizerBase"/> control starts to be dragged by the user.
+            Implementer should record current state of manipulated target at this point in time.
+            They will receive the cumulative change in <see cref="OnDragHorizontal(double)"/> or
+            <see cref="OnDragVertical(double)"/> based on the <see cref="Orientation"/> property.
+            </summary>
+            <remarks>
+            This method is also called at the start of a keyboard interaction. Keyboard strokes use the same pattern to emulate a mouse movement for a single change. The appropriate
+            <see cref="OnDragHorizontal(double)"/> or <see cref="OnDragVertical(double)"/>
+            method will also be called after when the keyboard is used.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SizerBase.OnDragHorizontal(System.Double)">
+            <summary>
+            Method to process the requested horizontal resize.
+            </summary>
+            <param name="horizontalChange">The <see cref="ManipulationDeltaRoutedEventArgs.Cumulative"/> horizontal change amount from the start in device-independent pixels DIP.</param>
+            <returns><see cref="bool"/> indicates if a change was made</returns>
+            <remarks>
+            The value provided here is the cumulative change from the beginning of the
+            manipulation. This method will be used regardless of input device. It will already
+            be adjusted for RightToLeft <see cref="FlowDirection"/> of the containing
+            layout/settings. It will also already account for any settings such as
+            <see cref="DragIncrement"/> or <see cref="KeyboardIncrement"/>. The implementer
+            just needs to use the provided value to manipulate their baseline stored
+            in <see cref="OnDragStarting"/> to provide the desired change.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SizerBase.OnDragVertical(System.Double)">
+            <summary>
+            Method to process the requested vertical resize.
+            </summary>
+            <param name="verticalChange">The <see cref="ManipulationDeltaRoutedEventArgs.Cumulative"/> vertical change amount from the start in device-independent pixels DIP.</param>
+            <returns><see cref="bool"/> indicates if a change was made</returns>
+            <remarks>
+            The value provided here is the cumulative change from the beginning of the
+            manipulation. This method will be used regardless of input device. It will also
+            already account for any settings such as <see cref="DragIncrement"/> or
+            <see cref="KeyboardIncrement"/>. The implementer just needs
+            to use the provided value to manipulate their baseline stored
+            in <see cref="OnDragStarting"/> to provide the desired change.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SizerBase.Cursor">
+            <summary>
+            Gets or sets the cursor to use when hovering over the gripper bar. If left as <c>null</c>, the control will manage the cursor automatically based on the <see cref="Orientation"/> property value (default).
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SizerBase.CursorProperty">
+            <summary>
+            Identifies the <see cref="Cursor"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SizerBase.DragIncrement">
+            <summary>
+            Gets or sets the incremental amount of change for dragging with the mouse or touch of a sizer control. Effectively a snapping increment for changes. The default is 1.
+            </summary>
+            <example>
+            For instance, if the DragIncrement is set to 16. Then when a component is resized with the sizer, it will only increase or decrease in size in that increment. I.e. -16, 0, 16, 32, 48, etc...
+            </example>
+            <remarks>
+            This value is independent of the <see cref="KeyboardIncrement"/> property. If you need to provide consistent snapping when moving regardless of input device, set these properties to the same value.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SizerBase.DragIncrementProperty">
+            <summary>
+            Identifies the <see cref="DragIncrement"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SizerBase.KeyboardIncrement">
+            <summary>
+            Gets or sets the distance each press of an arrow key moves a sizer control. The default is 8.
+            </summary>
+            <remarks>
+            This value is independent of the <see cref="DragIncrement"/> setting when using mouse/touch. If you want a consistent behavior regardless of input device, set them to the same value if snapping is required.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SizerBase.KeyboardIncrementProperty">
+            <summary>
+            Identifies the <see cref="KeyboardIncrement"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SizerBase.Orientation">
+            <summary>
+            Gets or sets the orientation the sizer will be and how it will interact with other elements. Defaults to <see cref="Orientation.Vertical"/>.
+            </summary>
+            <remarks>
+            Note if using <see cref="GridSplitter"/>, use the <see cref="GridSplitter.ResizeDirection"/> property instead.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SizerBase.OrientationProperty">
+            <summary>
+            Identifies the <see cref="Orientation"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SizerBase.IsThumbVisible">
+            <summary>
+            Gets or sets if the Thumb is visible. If not visible, only the background and cursor will be shown on MouseOver or Pressed states.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SizerBase.IsThumbVisibleProperty">
+            <summary>
+            Identifies the <see cref="IsThumbVisible"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.PropertySizer">
+            <summary>
+            The <see cref="PropertySizer"/> is a control which can be used to manipulate the value of another <c>double</c> based property. For instance manipulating the <c>OpenPaneLength</c> of a <c>NavigationView</c> control. If you are using a <see cref="Grid"/>, use <see cref="GridSplitter"/> instead.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.PropertySizer.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="PropertySizer"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.PropertySizer.IsDragInverted">
+            <summary>
+            Gets or sets a value indicating whether the <see cref="PropertySizer"/> control is resizing in the opposite direction.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.PropertySizer.IsDragInvertedProperty">
+            <summary>
+            Identifies the <see cref="IsDragInverted"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.PropertySizer.Binding">
+            <summary>
+            Gets or sets a two-way binding to a <c>double</c> value that the <see cref="PropertySizer"/> is manipulating.
+            </summary>
+            <remarks>
+            Note that the binding should be configured to be a <c>TwoWay</c> binding in order for the control to notify the source of the changed value.
+            </remarks>
+            <example>
+            &lt;controls:PropertySizer Binding="{Binding OpenPaneLength, ElementName=ViewPanel, Mode=TwoWay}"&gt;
+            </example>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.PropertySizer.BindingProperty">
+            <summary>
+            Identifies the <see cref="Binding"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.PropertySizer.Minimum">
+            <summary>
+            Gets or sets the minimum allowed value for the <see cref="PropertySizer"/> to allow for the <see cref="Binding"/> value. Ignored if not provided.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.PropertySizer.MinimumProperty">
+            <summary>
+            Identifies the <see cref="Minimum"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.PropertySizer.Maximum">
+            <summary>
+            Gets or sets the maximum allowed value for the <see cref="PropertySizer"/> to allow for the <see cref="Binding"/> value. Ignored if not provided.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.PropertySizer.MaximumProperty">
+            <summary>
+            Identifies the <see cref="Maximum"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.ContentSizer">
+            <summary>
+            The <see cref="ContentSizer"/> is a control which can be used to resize any element, usually its parent. If you are using a <see cref="Grid"/>, use <see cref="GridSplitter"/> instead.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.ContentSizer.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ContentSizer"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ContentSizer.IsDragInverted">
+            <summary>
+            Gets or sets a value indicating whether the <see cref="ContentSizer"/> control is resizing in the opposite direction.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ContentSizer.IsDragInvertedProperty">
+            <summary>
+            Identifies the <see cref="IsDragInverted"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ContentSizer.TargetControl">
+            <summary>
+            Gets or sets the control that the <see cref="ContentSizer"/> is resizing. Be default, this will be the visual ancestor of the <see cref="ContentSizer"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ContentSizer.TargetControlProperty">
+            <summary>
+            Identifies the <see cref="TargetControl"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.GridSplitter">
+            <summary>
+            Represents the control that redistributes space between columns or rows of a Grid control.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.GridSplitter.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="GridSplitter"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.GridSplitter.ResizeDirection">
+            <summary>
+            Gets or sets whether the Splitter resizes the Columns, Rows, or Both.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.GridSplitter.ResizeDirectionProperty">
+            <summary>
+            Identifies the <see cref="ResizeDirection"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.GridSplitter.ResizeBehavior">
+            <summary>
+            Gets or sets which Columns or Rows the Splitter resizes.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.GridSplitter.ResizeBehaviorProperty">
+            <summary>
+            Identifies the <see cref="ResizeBehavior"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.GridSplitter.ParentLevel">
+            <summary>
+            Gets or sets the level of the parent grid to resize
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.GridSplitter.ParentLevelProperty">
+            <summary>
+            Identifies the <see cref="ParentLevel"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.SizerAutomationPeer">
+            <summary>
+            Defines a framework element automation peer for the <see cref="SizerBase"/> controls.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SizerAutomationPeer.#ctor(XamlToolkit.WinUI.Controls.SizerBase)">
+            <summary>
+            Initializes a new instance of the <see cref="SizerAutomationPeer"/> class.
+            </summary>
+            <param name="owner">
+            The <see cref="SizerBase" /> that is associated with this <see cref="SizerAutomationPeer" />.
+            </param>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.StaggeredLayout">
+            <summary>
+            Arranges child elements into a staggered grid pattern where items are added to the column that has used least amount of space.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.StaggeredLayout.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="StaggeredLayout"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredLayout.ItemsStretch">
+            <summary>
+            Gets or sets the desired width for each column.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredLayout.DesiredColumnWidth">
+            <summary>
+            Gets or sets the desired width for each column.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredLayout.ColumnSpacing">
+            <summary>
+            Gets or sets the spacing between columns of items.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredLayout.RowSpacing">
+            <summary>
+            Gets or sets the spacing between rows of items.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredLayout.DesiredColumnWidthProperty">
+            <summary>
+            Identifies the <see cref="DesiredColumnWidth"/> dependency property.
+            </summary>
+            <returns>The identifier for the <see cref="DesiredColumnWidth"/> dependency property.</returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredLayout.ColumnSpacingProperty">
+            <summary>
+            Identifies the <see cref="ColumnSpacing"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredLayout.RowSpacingProperty">
+            <summary>
+            Identifies the <see cref="RowSpacing"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredLayout.ItemsStretchProperty">
+            <summary>
+            Identifies the <see cref="ItemsStretch"/> dependency property.
+            </summary>
+            <returns>The identifier for the <see cref="DesiredColumnWidth"/> dependency property.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.StaggeredPanel">
+            <summary>
+            Arranges child elements into a staggered grid pattern where items are added to the column that has used least amount of space.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.StaggeredPanel.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="StaggeredPanel"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredPanel.DesiredColumnWidth">
+            <summary>
+            Gets or sets the desired width for each column.
+            </summary>
+            <remarks>
+            The width of columns can exceed the DesiredColumnWidth if the HorizontalAlignment is set to Stretch.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredPanel.DesiredColumnWidthProperty">
+            <summary>
+            Identifies the <see cref="DesiredColumnWidth"/> dependency property.
+            </summary>
+            <returns>The identifier for the <see cref="DesiredColumnWidth"/> dependency property.</returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredPanel.Padding">
+            <summary>
+            Gets or sets the distance between the border and its child object.
+            </summary>
+            <returns>
+            The dimensions of the space between the border and its child as a Thickness value.
+            Thickness is a structure that stores dimension values using pixel measures.
+            </returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredPanel.PaddingProperty">
+            <summary>
+            Identifies the Padding dependency property.
+            </summary>
+            <returns>The identifier for the <see cref="Padding"/> dependency property.</returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredPanel.ColumnSpacing">
+            <summary>
+            Gets or sets the spacing between columns of items.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredPanel.ColumnSpacingProperty">
+            <summary>
+            Identifies the <see cref="ColumnSpacing"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredPanel.RowSpacing">
+            <summary>
+            Gets or sets the spacing between rows of items.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.StaggeredPanel.RowSpacingProperty">
+            <summary>
+            Identifies the <see cref="RowSpacing"/> dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.Case">
+            <summary>
+            <see cref="Case"/> is the value container for the <see cref="SwitchPresenter"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.Case.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="Case"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Case.Content">
+            <summary>
+            Gets or sets the Content to display when this case is active.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Case.ContentProperty">
+            <summary>
+            Identifies the <see cref="Content"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Case.IsDefault">
+            <summary>
+            Gets or sets a value indicating whether this is the default case to display when no values match the specified value in the <see cref="SwitchPresenter"/>. There should only be a single default case provided. Do not set the <see cref="Value"/> property when setting <see cref="IsDefault"/> to <c>true</c>. Default is <c>false</c>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Case.IsDefaultProperty">
+            <summary>
+            Identifies the <see cref="IsDefault"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Case.Value">
+            <summary>
+            Gets or sets the <see cref="Value"/> that this case represents. If it matches the <see cref="SwitchPresenter.Value"/> this case's <see cref="Content"/> will be displayed in the presenter.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Case.ValueProperty">
+            <summary>
+            Identifies the <see cref="Value"/> property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.CaseCollection">
+            <summary>
+            An collection of <see cref="Case"/> to help with XAML interop.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.CaseCollection.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="CaseCollection"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.SwitchConverter">
+            <summary>
+            A helper <see cref="IValueConverter"/> which can automatically translate incoming data to a set of resulting values defined in XAML.
+            </summary>
+            <example>
+            &lt;converters:SwitchConverter x:Key=&quot;StatusToColorSwitchConverter&quot;
+                                           TargetType=&quot;models:CheckStatus&quot;&gt;
+                &lt;controls:Case Value=&quot;Error&quot; Content=&quot;{ThemeResource SystemFillColorCriticalBrush}&quot;/&gt;
+                &lt;controls:Case Value=&quot;Warning&quot; Content=&quot;{ThemeResource SystemFillColorCautionBrush}&quot;/&gt;
+                &lt;controls:Case Value=&quot;Success&quot; Content=&quot;{ThemeResource SystemFillColorSuccessBrush}&quot;/&gt;
+            &lt;/converters:SwitchConverter&gt;
+            ...
+            &lt;TextBlock
+                FontWeight=&quot;SemiBold&quot;
+                Foreground=&quot;{x:Bind Status, Converter={StaticResource StatusToColorSwitchConverter}}&quot;
+                Text = &quot;{x:Bind Status}&quot; /&gt;
+            </example>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SwitchConverter.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="SwitchPresenter"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SwitchConverter.SwitchCases">
+            <summary>
+            Gets or sets a value representing the collection of cases to evaluate.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SwitchConverter.SwitchCasesProperty">
+            <summary>
+            Identifies the <see cref="SwitchCases"/> property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.SwitchPresenter">
+            <summary>
+            The <see cref="SwitchPresenter"/> is a <see cref="ContentPresenter"/> which can allow a developer to mimic a <c>switch</c> statement within XAML.
+            When provided a set of <see cref="Case"/>s and a <see cref="Value"/>, it will pick the matching <see cref="Case"/> with the corresponding <see cref="Case.Value"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.SwitchPresenter.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="SwitchPresenter"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SwitchPresenter.CurrentCase">
+            <summary>
+            Gets the current <see cref="Case"/> which is being displayed.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SwitchPresenter.CurrentCaseProperty">
+            <summary>
+            Identifies the <see cref="CurrentCase"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SwitchPresenter.SwitchCases">
+            <summary>
+            Gets or sets a value representing the collection of cases to evaluate.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SwitchPresenter.SwitchCasesProperty">
+            <summary>
+            Identifies the <see cref="SwitchCases"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SwitchPresenter.Value">
+            <summary>
+            Gets or sets a value indicating the value to compare all cases against. When this value is bound to and changes, the presenter will automatically evaluate cases and select the new appropriate content from the switch.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.SwitchPresenter.ValueProperty">
+            <summary>
+            Identifies the <see cref="Value"/> property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.TabbedCommandBar">
+            <summary>
+            A basic TabbedCommandBar control that houses <see cref="TabbedCommandBarItem"/>s
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.TabbedCommandBar.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="TabbedCommandBar"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.TabbedCommandBarItem">
+            <summary>
+            A <see cref="CommandBar"/> to be displayed in a <see cref="TabbedCommandBar"/>
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.TabbedCommandBarItem.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="TabbedCommandBarItem"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TabbedCommandBarItem.HeaderProperty">
+            <summary>
+            Identifies the <see cref="Header"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TabbedCommandBarItem.Header">
+            <summary>
+            Gets or sets the text or <see cref="UIElement"/> to display in the header of this TabbedCommandBar tab.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TabbedCommandBarItem.IsContextualProperty">
+            <summary>
+            Identifies the <see cref="IsContextual"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TabbedCommandBarItem.IsContextual">
+            <summary>
+            Gets or sets a value indicating whether this tab is contextual.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TabbedCommandBarItem.OverflowButtonAlignmentProperty">
+            <summary>
+            Identifies the <see cref="OverflowButtonAlignment"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TabbedCommandBarItem.OverflowButtonAlignment">
+            <summary>
+            Gets or sets a value indicating the alignment of the command overflow button.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TabbedCommandBarItem.CommandAlignmentProperty">
+            <summary>
+            Identifies the <see cref="CommandAlignment"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TabbedCommandBarItem.CommandAlignment">
+            <summary>
+            Gets or sets a value indicating the alignment of the commands in the <see cref="TabbedCommandBarItem"/>.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.TabbedCommandBarItemTemplateSelector">
+            <summary>
+            <see cref="DataTemplateSelector"/> used by <see cref="TabbedCommandBar"/> for determining the style of normal vs. contextual <see cref="TabbedCommandBarItem"/>s.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.TabbedCommandBarItemTemplateSelector.#ctor">
+            <summary>Initializes a new instance of the TabbedCommandBarItemTemplateSelector class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TabbedCommandBarItemTemplateSelector.Normal">
+            <summary>
+            Gets or sets the <see cref="Style"/> of a normal <see cref="TabbedCommandBarItem"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TabbedCommandBarItemTemplateSelector.Contextual">
+            <summary>
+            Gets or sets the <see cref="Style"/> of a contextual <see cref="TabbedCommandBarItem"/>.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.PretokenStringContainer">
+            <summary>
+            <see cref="TokenizingTextBox"/> support class
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.PretokenStringContainer.TextProperty">
+            <summary>Identifies the Text dependency property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.TokenItemAddingEventArgs">
+            <summary>
+            Event arguments for <see cref="TokenizingTextBox.TokenItemAdding"/> event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.TokenItemAddingEventArgs.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="TokenItemAddingEventArgs"/> class.
+            </summary>
+            <param name="token">User entered string.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.TokenItemAddingEventArgs.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="TokenItemAddingEventArgs"/> class.
+            </summary>
+            <param name="token">User entered string.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.TokenItemAddingEventArgs.GetDeferral">
+            <summary>Gets the value of the Deferral property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenItemAddingEventArgs.TokenText">
+            <summary>
+            Gets token as typed by the user.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenItemAddingEventArgs.Item">
+            <summary>
+            Gets or sets the item to be added to the <see cref="TokenizingTextBox"/>. If null, <see cref="TokenText"/> string will be added.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenItemAddingEventArgs.Cancel">
+            <summary>Gets or sets the value of the Cancel property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.TokenItemRemovingEventArgs">
+            <summary>
+            Event arguments for <see cref="TokenizingTextBox.TokenItemRemoving"/> event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.TokenItemRemovingEventArgs.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="TokenItemRemovingEventArgs"/> class.
+            </summary>
+            <param name="item">Item being removed.</param>
+            <param name="token"><see cref="TokenizingTextBoxItem"/> container being closed.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.TokenItemRemovingEventArgs.#ctor(System.Object,XamlToolkit.WinUI.Controls.TokenizingTextBoxItem)">
+            <summary>
+            Initializes a new instance of the <see cref="TokenItemRemovingEventArgs"/> class.
+            </summary>
+            <param name="item">Item being removed.</param>
+            <param name="token"><see cref="TokenizingTextBoxItem"/> container being closed.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.TokenItemRemovingEventArgs.GetDeferral">
+            <summary>Gets the value of the Deferral property.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenItemRemovingEventArgs.Item">
+            <summary>
+            Gets the Item being closed.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenItemRemovingEventArgs.Token">
+            <summary>
+            Gets the <see cref="TokenizingTextBoxItem"/> being removed.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenItemRemovingEventArgs.Cancel">
+            <summary>Gets or sets the value of the Cancel property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.TokenizingTextBox">
+            <summary>
+            A text input control that auto-suggests and displays token items.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.TokenizingTextBox.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="TokenizingTextBox"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.AutoSuggestBoxStyleProperty">
+            <summary>
+            Identifies the <see cref="AutoSuggestBoxStyle"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.AutoSuggestBoxStyle">
+            <summary>
+            Gets or sets the Style for the contained AutoSuggestBox template part.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.AutoSuggestBoxTextBoxStyleProperty">
+            <summary>
+            Identifies the <see cref="AutoSuggestBoxTextBoxStyle"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.AutoSuggestBoxTextBoxStyle">
+            <summary>
+            Gets or sets the Style for the TextBox part of the AutoSuggestBox template part.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.TextMemberPathProperty">
+            <summary>
+            Identifies the <see cref="TextMemberPath"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.TextMemberPath">
+            <summary>
+            Gets or sets the TextMemberPath of the AutoSuggestBox template part.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.TokenItemTemplateProperty">
+            <summary>
+            Identifies the <see cref="TokenItemTemplate"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.TokenItemTemplate">
+            <summary>
+            Gets or sets the template for token items.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.TokenItemTemplateSelectorProperty">
+            <summary>
+            Identifies the <see cref="TokenItemTemplateSelector"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.TokenItemTemplateSelector">
+            <summary>
+            Gets or sets the template selector for token items.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.TokenDelimiterProperty">
+            <summary>
+            Identifies the <see cref="TokenDelimiter"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.TokenDelimiter">
+            <summary>
+            Gets or sets delimiter used to determine when to process text input as a new token item.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.TokenSpacingProperty">
+            <summary>
+            Identifies the <see cref="TokenSpacing"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.TokenSpacing">
+            <summary>
+            Gets or sets the spacing value used to separate token items.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.PlaceholderTextProperty">
+            <summary>
+            Identifies the <see cref="PlaceholderText"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.PlaceholderText">
+            <summary>
+            Gets or sets the PlaceholderText for the AutoSuggestBox template part.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.QueryIconProperty">
+            <summary>
+            Identifies the <see cref="QueryIcon"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.QueryIcon">
+            <summary>
+            Gets or sets the icon to display in the AutoSuggestBox template part.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.TextProperty">
+            <summary>
+            Identifies the <see cref="Text"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.Text">
+            <summary>
+            Gets or sets the input text of the currently active text edit.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.SuggestedItemsSourceProperty">
+            <summary>
+            Identifies the <see cref="SuggestedItemsSource"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.SuggestedItemsSource">
+            <summary>
+            Gets or sets the items source for token suggestions.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.SuggestedItemTemplateProperty">
+            <summary>
+            Identifies the <see cref="SuggestedItemTemplate"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.SuggestedItemTemplate">
+            <summary>
+            Gets or sets the template for displaying suggested tokens.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.SuggestedItemTemplateSelectorProperty">
+            <summary>
+            Identifies the <see cref="SuggestedItemTemplateSelector"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.SuggestedItemTemplateSelector">
+            <summary>
+            Gets or sets the template selector for displaying suggested tokens.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.SuggestedItemContainerStyleProperty">
+            <summary>
+            Identifies the <see cref="SuggestedItemContainerStyle"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.SuggestedItemContainerStyle">
+            <summary>
+            Gets or sets the item container style for displaying suggested tokens.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.TabNavigateBackOnArrowProperty">
+            <summary>
+            Identifies the <see cref="TabNavigateBackOnArrow"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.TabNavigateBackOnArrow">
+            <summary>
+            Gets or sets a value indicating whether the control will move focus to the previous
+            control when an arrow key is pressed and selection is at one of the limits in the control.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.MaximumTokensProperty">
+            <summary>
+            Identifies the <see cref="MaximumTokens"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.MaximumTokens">
+            <summary>
+            Gets or sets the maximum number of token results allowed at a time.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBox.SelectedTokenText">
+            <summary>
+            Gets the complete text value of any selection in the control. The result is the same text as would be copied to the clipboard.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.TokenizingTextBox.TextChanged">
+            <summary>
+            Event raised when the text input value has changed.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.TokenizingTextBox.SuggestionChosen">
+            <summary>
+            Event raised when a suggested item is chosen by the user.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.TokenizingTextBox.QuerySubmitted">
+            <summary>
+            Event raised when the user submits the text query.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.TokenizingTextBox.TokenItemAdding">
+            <summary>
+            Event raised before a new token item is created from a string, can be used to transform data type from text user entered.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.TokenizingTextBox.TokenItemAdded">
+            <summary>
+            Event raised when a new token item has been added.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.TokenizingTextBox.TokenItemRemoving">
+            <summary>
+            Event raised when a token item is about to be removed. Can be canceled to prevent removal of a token.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.TokenizingTextBox.TokenItemRemoved">
+            <summary>
+            Event raised after a token has been removed.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.TokenizingTextBoxAutomationPeer">
+            <summary>
+            Defines a framework element automation peer for the <see cref="TokenizingTextBox"/> control.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.TokenizingTextBoxAutomationPeer.#ctor(XamlToolkit.WinUI.Controls.TokenizingTextBox)">
+            <summary>
+            Initializes a new instance of the <see cref="TokenizingTextBoxAutomationPeer"/> class.
+            </summary>
+            <param name="owner">
+            The <see cref="TokenizingTextBox" /> that is associated with this <see cref="T:XamlToolkit.WinUI.UI.Automation.Peers.TokenizingTextBoxAutomationPeer" />.
+            </param>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.TokenizingTextBoxItem">
+            <summary>
+            A control that manages as the item logic for the <see cref="TokenizingTextBox"/> control.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.TokenizingTextBoxItem.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="TokenizingTextBoxItem"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBoxItem.ClearButtonStyleProperty">
+            <summary>
+            Identifies the <see cref="ClearButtonStyle"/> property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBoxItem.ClearButtonStyle">
+            <summary>
+            Gets or sets the Style for the 'Clear' Button
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.TokenizingTextBoxStyleSelector">
+            <summary>
+            <see cref="StyleSelector"/> used by <see cref="TokenizingTextBox"/> to choose the proper <see cref="TokenizingTextBoxItem"/> container style (text entry or token).
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.TokenizingTextBoxStyleSelector.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="TokenizingTextBoxStyleSelector"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBoxStyleSelector.TokenStyle">
+            <summary>
+            Gets or sets the <see cref="Style"/> of a token item.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.TokenizingTextBoxStyleSelector.TextStyle">
+            <summary>
+            Gets or sets the <see cref="Style"/> of a text entry item.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.UniformGrid">
+            <summary>
+            The UniformGrid control presents information within a Grid with even spacing.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.UniformGrid.#ctor">
+            <summary>Initializes a new instance of the UniformGrid class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.UniformGrid.Columns">
+            <summary>
+            Gets or sets the number of columns in the UniformGrid.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.UniformGrid.FirstColumn">
+            <summary>
+            Gets or sets the starting column offset for the first row of the UniformGrid.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.UniformGrid.Orientation">
+            <summary>
+            Gets or sets the orientation of the grid. When <see cref="Orientation.Vertical"/>,
+            will transpose the layout of automatically arranged items such that they start from
+            top to bottom then based on <see cref="FlowDirection"/>.
+            Defaults to <see cref="Orientation.Horizontal"/>.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.UniformGrid.Rows">
+            <summary>
+            Gets or sets the number of rows in the UniformGrid.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.UniformGrid.AutoLayoutProperty">
+            <summary>
+            Determines if this element in the grid participates in the auto-layout algorithm.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.UniformGrid.ColumnsProperty">
+            <summary>
+            Identifies the <see cref="Columns"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.UniformGrid.FirstColumnProperty">
+            <summary>
+            Identifies the <see cref="FirstColumn"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.UniformGrid.OrientationProperty">
+            <summary>
+            Identifies the <see cref="Orientation"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.UniformGrid.RowsProperty">
+            <summary>
+            Identifies the <see cref="Rows"/> dependency property.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.UniformGrid.SetAutoLayout(Microsoft.UI.Xaml.FrameworkElement,System.Nullable{System.Boolean})">
+            <summary>
+            Sets the AutoLayout Attached Property Value. Used internally to track items which need to be arranged vs. fixed in place.
+            Though it its required to use this property to force an element to the 0, 0 position.
+            </summary>
+            <param name="element"><see cref="FrameworkElement"/></param>
+            <param name="value">A true value indicates this item should be automatically arranged.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.UniformGrid.GetAutoLayout(Microsoft.UI.Xaml.FrameworkElement)">
+            <summary>
+            Gets the AutoLayout Attached Property Value. Used internally to track items which need to be arranged vs. fixed in place.
+            </summary>
+            <param name="element"><see cref="FrameworkElement"/></param>
+            <returns>A true value indicates this item should be automatically arranged.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.UniformGrid.SetAutoLayout(Microsoft.UI.Xaml.Controls.RowDefinition,System.Nullable{System.Boolean})">
+            <summary>
+            Sets the AutoLayout Attached Property Value. Used internally to track items which need to be arranged vs. fixed in place.
+            Though it its required to use this property to force an element to the 0, 0 position.
+            </summary>
+            <param name="element"><see cref="FrameworkElement"/></param>
+            <param name="value">A true value indicates this item should be automatically arranged.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.UniformGrid.GetAutoLayout(Microsoft.UI.Xaml.Controls.RowDefinition)">
+            <summary>
+            Gets the AutoLayout Attached Property Value. Used internally to track items which need to be arranged vs. fixed in place.
+            </summary>
+            <param name="element"><see cref="FrameworkElement"/></param>
+            <returns>A true value indicates this item should be automatically arranged.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.UniformGrid.SetAutoLayout(Microsoft.UI.Xaml.Controls.ColumnDefinition,System.Nullable{System.Boolean})">
+            <summary>
+            Sets the AutoLayout Attached Property Value. Used internally to track items which need to be arranged vs. fixed in place.
+            Though it its required to use this property to force an element to the 0, 0 position.
+            </summary>
+            <param name="element"><see cref="FrameworkElement"/></param>
+            <param name="value">A true value indicates this item should be automatically arranged.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.UniformGrid.GetAutoLayout(Microsoft.UI.Xaml.Controls.ColumnDefinition)">
+            <summary>
+            Gets the AutoLayout Attached Property Value. Used internally to track items which need to be arranged vs. fixed in place.
+            </summary>
+            <param name="element"><see cref="FrameworkElement"/></param>
+            <returns>A true value indicates this item should be automatically arranged.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.WrapPanel">
+            <summary>
+            WrapPanel is a panel that position child control vertically or horizontally based on the orientation and when max width / max height is reached a new row (in case of horizontal) or column (in case of vertical) is created to fit new controls.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.WrapPanel.#ctor">
+            <summary>Initializes a new instance of the WrapPanel class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.WrapPanel.Padding">
+            <summary>
+            Gets or sets the distance between the border and its child object.
+            </summary>
+            <returns>
+            The dimensions of the space between the border and its child as a Thickness value.
+            Thickness is a structure that stores dimension values using pixel measures.
+            </returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.WrapPanel.PaddingProperty">
+            <summary>
+            Identifies the Padding dependency property.
+            </summary>
+            <returns>The identifier for the <see cref="Padding"/> dependency property.</returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.WrapPanel.HorizontalSpacing">
+            <summary>
+            Gets or sets a uniform Horizontal distance (in pixels) between items when <see cref="Orientation"/> is set to Horizontal,
+            or between columns of items when <see cref="Orientation"/> is set to Vertical.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.WrapPanel.HorizontalSpacingProperty">
+            <summary>
+            Identifies the <see cref="HorizontalSpacing"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.WrapPanel.VerticalSpacing">
+            <summary>
+            Gets or sets a uniform Vertical distance (in pixels) between items when <see cref="Orientation"/> is set to Vertical,
+            or between rows of items when <see cref="Orientation"/> is set to Horizontal.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.WrapPanel.VerticalSpacingProperty">
+            <summary>
+            Identifies the <see cref="VerticalSpacing"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.WrapPanel.Orientation">
+            <summary>
+            Gets or sets the orientation of the WrapPanel.
+            Horizontal means that child controls will be added horizontally until the width of the panel is reached, then a new row is added to add new child controls.
+            Vertical means that children will be added vertically until the height of the panel is reached, then a new column is added.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.WrapPanel.OrientationProperty">
+            <summary>
+            Identifies the <see cref="Orientation"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.WrapPanel.StretchChild">
+            <summary>
+            Gets or sets a value indicating how to arrange child items
+            </summary>
+            <remarks>
+            When the available size provided to the panel is infinite (for example,
+            when placed in a container with Auto sizing), the last child will not be
+            stretched. Attempting to stretch in this scenario would cause the element
+            to expand to an infinite size and result in a runtime exception.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.WrapPanel.StretchChildProperty">
+            <summary>
+            Identifies the <see cref="StretchChild"/> dependency property.
+            </summary>
+            <returns>The identifier for the <see cref="StretchChild"/> dependency property.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.IColorPalette">
+            <summary>
+            Interface to define a color palette.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.IColorPalette.ColorCount">
+            <summary>
+            Gets the total number of colors in this palette.
+            A color is not necessarily a single value and may be composed of several shades.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.IColorPalette.ShadeCount">
+            <summary>
+            Gets the total number of shades for each color in this palette.
+            Shades are usually a variation of the color lightening or darkening it.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.IColorPalette.GetColor(System.Int32,System.Int32)">
+            <summary>
+            Gets a color in the palette by index.
+            </summary>
+            <param name="colorIndex">The index of the color in the palette.
+            The index must be between zero and <see cref="ColorCount"/>.</param>
+            <param name="shadeIndex">The index of the color shade in the palette.
+            The index must be between zero and <see cref="ShadeCount"/>.</param>
+            <returns>The color at the specified index or an exception.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.ITokenStringContainer">
+            <summary>
+            Provides access to unresolved token string values within the tokenizing text box control
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ITokenStringContainer.Text">
+            <summary>
+            Gets or sets the string text for this unresolved token
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.ITokenStringContainer.IsLast">
+            <summary>
+            Gets a value indicating whether this is the last text based token in the collection as it will always remain at the end.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.ColorChannel">
+            <summary>
+            Defines a specific channel within a color representation.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.ColorChannel.Alpha">
+            <summary>
+            Represents the alpha channel.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.ColorChannel.Channel1">
+            <summary>
+            Represents the first color channel which is Red when RGB or Hue when HSV.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.ColorChannel.Channel2">
+            <summary>
+            Represents the second color channel which is Green when RGB or Saturation when HSV.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.ColorChannel.Channel3">
+            <summary>
+            Represents the third color channel which is Blue when RGB or Value when HSV.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.ColorRepresentation">
+            <summary>
+            Defines how colors are represented.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.ColorRepresentation.Hsva">
+            <summary>
+            Color is represented by hue, saturation, value and alpha channels.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.ColorRepresentation.Rgba">
+            <summary>
+            Color is represented by red, green, blue and alpha channels.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.Dock">
+            <summary>
+            Specifies the Dock position of a child element that is inside a <see cref="DockPanel"/>.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.Dock.Left">
+            <summary>
+            Dock left
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.Dock.Top">
+            <summary>
+            Dock Top
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.Dock.Right">
+            <summary>
+            Dock Right
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.Dock.Bottom">
+            <summary>
+            Dock Bottom
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.CropShape">
+            <summary>
+            Crop shape enumeration.
+            Default is <see cref="Rectangular"/>
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.CropShape.Rectangular">
+            <summary>
+            Use rectangular shape to crop image.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.CropShape.Circular">
+            <summary>
+            Use circular shape to crop image.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.ThumbPlacement">
+            <summary>
+            Thumb placement enumeration.
+            Default is <see cref="All"/>
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.ThumbPlacement.All">
+            <summary>
+            Shows the thumbs in all four corners, top, bottom, left and right.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.ThumbPlacement.Corners">
+            <summary>
+            Shows the thumbs in all four corners.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.BitmapFileFormat">
+            <summary>
+            This denotes the format used when saving a bitmap to a file.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.BitmapFileFormat.Bmp">
+            <summary>
+            Indicates Windows Imaging Component's bitmap encoder.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.BitmapFileFormat.Png">
+            <summary>
+            Indicates Windows Imaging Component's PNG encoder.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.BitmapFileFormat.Jpeg">
+            <summary>
+            Indicates Windows Imaging Component's bitmap JPEG encoder.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.BitmapFileFormat.Tiff">
+            <summary>
+            Indicates Windows Imaging Component's TIFF encoder.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.BitmapFileFormat.Gif">
+            <summary>
+            Indicates Windows Imaging Component's GIF encoder.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.BitmapFileFormat.JpegXR">
+            <summary>
+            Indicates Windows Imaging Component's JPEGXR encoder.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.ThumbPosition">
+            <summary>
+            Thumb position enumeration.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.RangeSelectorProperty">
+            <summary>
+            Enumeration used to determine what value triggered ValueChanged event on the
+            RangeSelector
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.RangeSelectorProperty.MinimumValue">
+            <summary>
+            Minimum value was changed
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.RangeSelectorProperty.MaximumValue">
+            <summary>
+            Maximum value was changed
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.SuggestionPopupPlacementMode">
+            <summary>
+            Placement modes for the suggestion popup in <see cref="RichSuggestBox"/>.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.SuggestionPopupPlacementMode.Floating">
+            <summary>
+            Suggestion popup floats above or below the typing caret.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.SuggestionPopupPlacementMode.Attached">
+            <summary>
+            Suggestion popup is attached to either the top edge or the bottom edge of the text box.
+            </summary>
+            <remarks>
+            In this mode, popup width will be text box's width and the interior corners that connect the text box and the popup are square.
+            This is the same behavior as in <see cref="AutoSuggestBox"/>.
+            </remarks>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.ContentAlignment">
+            <summary>
+            The alignment of Content.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.ContentAlignment.Right">
+            <summary>
+            The Content is aligned to the right. Default state.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.ContentAlignment.Left">
+            <summary>
+            The Content is left-aligned while the Header, HeaderIcon and Description are collapsed. This is commonly used for Content types such as CheckBoxes, RadioButtons and custom layouts.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.ContentAlignment.Vertical">
+            <summary>
+            The Content is vertically aligned.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.GridResizeDirection">
+            <summary>
+            Enum to indicate whether GridSplitter resizes Columns or Rows
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.GridResizeDirection.Auto">
+            <summary>
+            Determines whether to resize rows or columns based on its Alignment and
+            width compared to height
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.GridResizeDirection.Columns">
+            <summary>
+            Resize columns when dragging Splitter.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.GridResizeDirection.Rows">
+            <summary>
+            Resize rows when dragging Splitter.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.GridResizeBehavior">
+            <summary>
+            Enum to indicate what Columns or Rows the GridSplitter resizes
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.GridResizeBehavior.BasedOnAlignment">
+            <summary>
+            Determine which columns or rows to resize based on its Alignment.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.GridResizeBehavior.CurrentAndNext">
+            <summary>
+            Resize the current and next Columns or Rows.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.GridResizeBehavior.PreviousAndCurrent">
+            <summary>
+            Resize the previous and current Columns or Rows.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.GridResizeBehavior.PreviousAndNext">
+            <summary>
+            Resize the previous and next Columns or Rows.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.StaggeredLayoutItemsStretch">
+            <summary>
+            Defines constants that specify how items are sized to fill the available space in a <see cref="StaggeredLayout"/>.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.StaggeredLayoutItemsStretch.None">
+            <summary>
+            The items' width is determined by the <see cref="StaggeredLayout.DesiredColumnWidth"/>.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.StaggeredLayoutItemsStretch.Fill">
+            <summary>
+            The items' width is determined by the parent's width. The minimum width is determined by the <see cref="StaggeredLayout.DesiredColumnWidth"/>.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.StretchChild">
+            <summary>
+            Options for how to calculate the layout of <see cref="WrapGrid"/> items.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.StretchChild.None">
+            <summary>
+            Don't apply any additional stretching logic
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Controls.StretchChild.Last">
+            <summary>
+            Make the last child stretch to fill the available space
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider">
+            <summary>
+            A slider that represents a single color channel for use in the <see cref="ColorPicker"/>.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ColorPickerSlider"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.Color">
+            <summary>
+            Gets or sets the RGB color represented by the slider.
+            For accuracy use <see cref="HsvColor"/> instead.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.ColorProperty">
+            <summary>
+            Identifies the <see cref="Color"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.ColorChannel">
+            <summary>
+            Gets or sets the color channel represented by the slider.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.ColorChannelProperty">
+            <summary>
+            Identifies the <see cref="ColorChannel"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.ColorRepresentation">
+            <summary>
+            Gets or sets the color representation used by the slider.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.ColorRepresentationProperty">
+            <summary>
+            Identifies the <see cref="ColorRepresentation"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.DefaultForeground">
+            <summary>
+            Gets or sets the default foreground brush to use when the slider background is hardly visible and nearly transparent.
+            Generally, this should be the default Foreground text brush.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.DefaultForegroundProperty">
+            <summary>
+            Identifies the <see cref="DefaultForeground"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.HsvColor">
+            <summary>
+            Gets or sets the HSV color represented by the slider.
+            This is the preferred color property for accuracy.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.HsvColorProperty">
+            <summary>
+            Identifies the <see cref="HsvColor"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.IsAlphaMaxForced">
+            <summary>
+            Gets or sets a value indicating whether the alpha channel is always forced to maximum for channels
+            other than <see cref="ColorChannel"/>.
+            This ensures that the background is always visible and never transparent regardless of the actual color.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.IsAlphaMaxForcedProperty">
+            <summary>
+            Identifies the <see cref="IsAlphaMaxForced"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.IsAutoUpdatingEnabled">
+            <summary>
+            Gets or sets a value indicating whether automatic background and foreground updates will be
+            calculated when the set color changes. This can be disabled for performance reasons when working with
+            multiple sliders.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.IsAutoUpdatingEnabledProperty">
+            <summary>
+            Identifies the <see cref="IsAutoUpdatingEnabled"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.IsSaturationValueMaxForced">
+            <summary>
+            Gets or sets a value indicating whether the saturation and value channels are always forced to maximum values
+            when in HSVA color representation. Only channel values other than <see cref="ColorChannel"/> will be changed.
+            This ensures, for example, that the Hue background is always visible and never washed out regardless of the actual color.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.IsSaturationValueMaxForcedProperty">
+            <summary>
+            Identifies the <see cref="IsSaturationValueMaxForced"/> dependency property.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.UpdateColors">
+            <summary>
+            Update the slider's Foreground and Background brushes based on the current slider state and color.
+            </summary>
+            <remarks>
+            Manually refreshes the background gradient of the slider.
+            This is callable separately for performance reasons.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPickerSlider.CheckerBackgroundColor">
+            <summary>Gets or sets the value of the CheckerBackgroundColor property.</summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Controls.Primitives.ColorPreviewer">
+            <summary>
+            Presents a <see cref="ColorPicker"/>'s preview color with optional accent colors.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Controls.Primitives.ColorPreviewer.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ColorPreviewer"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPreviewer.HsvColor">
+            <summary>
+            Gets or sets the HSV color represented by the color previewer.
+            This is the preferred color property for accuracy.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPreviewer.HsvColorProperty">
+            <summary>
+            Identifies the <see cref="HsvColor"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPreviewer.ShowAccentColors">
+            <summary>
+            Gets or sets a value indicating whether accent colors are shown along
+            with the preview color.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Controls.Primitives.ColorPreviewer.ShowAccentColorsProperty">
+            <summary>
+            Identifies the <see cref="ShowAccentColors"/> dependency property.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Controls.Primitives.ColorPreviewer.ColorChangeRequested">
+            <summary>
+            Event for when a color change is requested by user interaction with the previewer.
+            </summary>
+        </member>
+    </members>
+</doc>

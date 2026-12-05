@@ -11,232 +11,246 @@ import winrt.Microsoft.UI.Dispatching;
 
 namespace winrt::XamlToolkit::WinUI::Animations
 {
-    ConnectedAnimationHelper::ConnectedAnimationHelper(winrt::Frame const& frame)
-    {
-        if (!frame)
-        {
-            throw winrt::hresult_invalid_argument(L"frame cannot be null");
-        }
+	namespace
+	{
+		winrt::fire_and_forget StartListConnectedAnimationAsync(
+			winrt::Microsoft::UI::Xaml::Controls::ListViewBase listView,
+			winrt::IInspectable parameter,
+			winrt::hstring elementName,
+			winrt::ConnectedAnimation animation)
+		{
+			try
+			{
+				co_await listView.TryStartConnectedAnimationAsync(animation, parameter, elementName);
+			}
+			catch (...)
+			{
+				animation.Cancel();
+			}
+		}
+	}
 
-        _navigatingRevoker = frame.Navigating(winrt::auto_revoke, { get_weak(), &ConnectedAnimationHelper::Frame_Navigating});
-        _navigatedRevoker = frame.Navigated(winrt::auto_revoke, { get_weak(), &ConnectedAnimationHelper::Frame_Navigated });
-    }
+	ConnectedAnimationHelper::ConnectedAnimationHelper(winrt::Frame const& frame)
+	{
+		if (!frame)
+		{
+			throw winrt::hresult_invalid_argument(L"frame cannot be null");
+		}
 
-    void ConnectedAnimationHelper::SetParameterForNextFrameNavigation(winrt::IInspectable const& parameter)
-    {
-        _nextParameter = parameter;
-    }
+		_navigatingRevoker = frame.Navigating(winrt::auto_revoke, { get_weak(), &ConnectedAnimationHelper::Frame_Navigating });
+		_navigatedRevoker = frame.Navigated(winrt::auto_revoke, { get_weak(), &ConnectedAnimationHelper::Frame_Navigated });
+	}
 
-    void ConnectedAnimationHelper::Frame_Navigating(
-        winrt::IInspectable const& sender,
-        winrt::NavigatingCancelEventArgs const& e)
-    {
-        const auto frame = sender.as<winrt::Frame>();
-        winrt::IInspectable parameter{ nullptr };
+	void ConnectedAnimationHelper::SetParameterForNextFrameNavigation(winrt::IInspectable const& parameter)
+	{
+		_nextParameter = parameter;
+	}
 
-        if (_nextParameter)
-        {
-            parameter = _nextParameter;
-        }
-        else if (auto value = e.Parameter())
-        {
-            if (const auto text = value.try_as<winrt::hstring>(); text && !text->empty())
-            {
-                parameter = value;
-            }
-        }
+	void ConnectedAnimationHelper::Frame_Navigating(
+		winrt::IInspectable const& sender,
+		winrt::NavigatingCancelEventArgs const& e)
+	{
+		const auto frame = sender.as<winrt::Frame>();
+		winrt::IInspectable parameter{ nullptr };
 
-        const auto cas = winrt::ConnectedAnimationService::GetForCurrentView();
-        const auto page = frame.Content().try_as<winrt::Page>();
+		if (_nextParameter)
+		{
+			parameter = _nextParameter;
+		}
+		else if (auto value = e.Parameter())
+		{
+			if (const auto text = value.try_as<winrt::hstring>(); text && !text->empty())
+			{
+				parameter = value;
+			}
+		}
 
-        if (!page)
-        {
-            return;
-        }
+		const auto cas = winrt::ConnectedAnimationService::GetForCurrentView();
+		const auto page = frame.Content().try_as<winrt::Page>();
 
-        const auto connectedAnimationsProps = implementation::Connected::GetPageConnectedAnimationProperties(page);
+		if (!page)
+		{
+			return;
+		}
 
-        for (const auto& [key, props] : *connectedAnimationsProps)
-        {
-            winrt::ConnectedAnimation animation{ nullptr };
+		const auto connectedAnimationsProps = implementation::Connected::GetPageConnectedAnimationProperties(page);
 
-            if (props.IsListAnimation() && parameter)
-            {
-                for (const auto& listAnimProperty : props.ListAnimProperties)
-                {
-                    if (!listAnimProperty.ListViewBase || listAnimProperty.ElementName.empty())
-                    {
-                        continue;
-                    }
+		for (const auto& [key, props] : *connectedAnimationsProps)
+		{
+			winrt::ConnectedAnimation animation{ nullptr };
 
-                    try
-                    {
-                        animation = listAnimProperty.ListViewBase.PrepareConnectedAnimation(props.Key, parameter, listAnimProperty.ElementName);
-                    }
-                    catch (...)
-                    {
-                        animation = nullptr;
-                    }
+			if (props.IsListAnimation() && parameter)
+			{
+				for (const auto& listAnimProperty : props.ListAnimProperties)
+				{
+					if (!listAnimProperty.ListViewBase || listAnimProperty.ElementName.empty())
+					{
+						continue;
+					}
 
-                    if (animation)
-                    {
-                        break;
-                    }
-                }
-            }
-            else if (!props.IsListAnimation() && props.Element)
-            {
-                animation = cas.PrepareToAnimate(props.Key, props.Element);
-            }
-            else
-            {
-                continue;
-            }
+					try
+					{
+						animation = listAnimProperty.ListViewBase.PrepareConnectedAnimation(props.Key, parameter, listAnimProperty.ElementName);
+					}
+					catch (...)
+					{
+						animation = nullptr;
+					}
 
-            if (animation)
-            {
-                if (e.NavigationMode() == winrt::NavigationMode::Back)
-                {
-                    UseDirectConnectedAnimationConfiguration(animation);
-                }
+					if (animation)
+					{
+						break;
+					}
+				}
+			}
+			else if (!props.IsListAnimation() && props.Element)
+			{
+				animation = cas.PrepareToAnimate(props.Key, props.Element);
+			}
+			else
+			{
+				continue;
+			}
 
-                _previousPageConnectedAnimationProps[props.Key] = props;
-            }
-        }
-    }
+			if (animation)
+			{
+				if (e.NavigationMode() == winrt::NavigationMode::Back)
+				{
+					UseDirectConnectedAnimationConfiguration(animation);
+				}
 
-    void ConnectedAnimationHelper::Frame_Navigated(
-        winrt::IInspectable const& sender,
-        winrt::NavigationEventArgs const& e)
-    {
-        const auto frame = sender.as<winrt::Frame>();
-        const auto navigatedPage = frame.Content().try_as<winrt::Page>();
+				_previousPageConnectedAnimationProps[props.Key] = props;
+			}
+		}
+	}
 
-        if (!navigatedPage)
-        {
-            return;
-        }
+	void ConnectedAnimationHelper::Frame_Navigated(
+		winrt::IInspectable const& sender,
+		winrt::NavigationEventArgs const& e)
+	{
+		const auto frame = sender.as<winrt::Frame>();
+		const auto navigatedPage = frame.Content().try_as<winrt::Page>();
 
-        const auto weakFrame = winrt::make_weak(frame);
-        const auto token = std::make_shared<winrt::event_token>();
+		if (!navigatedPage)
+		{
+			return;
+		}
 
-        *token = navigatedPage.Loaded([this, weakFrame, token, e](winrt::IInspectable const& source, winrt::RoutedEventArgs const&)
-        {
-            const auto page = source.try_as<winrt::Page>();
+		const auto weakFrame = winrt::make_weak(frame);
+		const auto token = std::make_shared<winrt::event_token>();
 
-            if (!page)
-            {
-                return;
-            }
+		*token = navigatedPage.Loaded([this, weakFrame, token, e](winrt::IInspectable const& source, winrt::RoutedEventArgs const&)
+		{
+			const auto page = source.try_as<winrt::Page>();
 
-            page.Loaded(*token);
+			if (!page)
+			{
+				return;
+			}
 
-            winrt::IInspectable parameter{ nullptr };
+			page.Loaded(*token);
 
-            if (_nextParameter)
-            {
-                parameter = _nextParameter;
-            }
-            else if (e.NavigationMode() == winrt::NavigationMode::Back)
-            {
-                if (auto strongFrame = weakFrame.get())
-                {
-                    auto forwardStack = strongFrame.ForwardStack();
-                    if (forwardStack.Size() > 0)
-                    {
-                        parameter = forwardStack.GetAt(forwardStack.Size() - 1).Parameter();
-                    }
-                }
-            }
-            else
-            {
-                parameter = e.Parameter();
-            }
+			winrt::IInspectable parameter{ nullptr };
 
-            const auto cas = winrt::ConnectedAnimationService::GetForCurrentView();
+			if (_nextParameter)
+			{
+				parameter = _nextParameter;
+			}
+			else if (e.NavigationMode() == winrt::NavigationMode::Back)
+			{
+				if (auto strongFrame = weakFrame.get())
+				{
+					auto forwardStack = strongFrame.ForwardStack();
+					const auto forwardStackSize = forwardStack.Size();
+					if (forwardStackSize > 0)
+					{
+						parameter = forwardStack.GetAt(forwardStackSize - 1).Parameter();
+					}
+				}
+			}
+			else
+			{
+				parameter = e.Parameter();
+			}
 
-            const auto connectedAnimationsProps = implementation::Connected::GetPageConnectedAnimationProperties(page);
-            const auto coordinatedAnimationElements = implementation::Connected::GetPageCoordinatedAnimationElements(page);
+			const auto cas = winrt::ConnectedAnimationService::GetForCurrentView();
 
-            for (const auto& [_, props] : *connectedAnimationsProps)
-            {
-                const auto connectedAnimation = cas.GetAnimation(props.Key);
-                bool animationHandled = false;
+			const auto connectedAnimationsProps = implementation::Connected::GetPageConnectedAnimationProperties(page);
+			const auto coordinatedAnimationElements = implementation::Connected::GetPageCoordinatedAnimationElements(page);
 
-                if (connectedAnimation)
-                {
-                    if (props.IsListAnimation() && parameter)
-                    {
-                        for (const auto& listAnimProperty : props.ListAnimProperties)
-                        {
-                            auto itemsSource = listAnimProperty.ListViewBase.ItemsSource().try_as<winrt::IVector<winrt::IInspectable>>();
-                            uint32_t index;
-                            if (itemsSource && itemsSource.IndexOf(parameter, index))
-                            {
-                                listAnimProperty.ListViewBase.ScrollIntoView(parameter);
+			for (const auto& [_, props] : *connectedAnimationsProps)
+			{
+				const auto connectedAnimation = cas.GetAnimation(props.Key);
+				bool animationHandled = false;
 
-                                // give time to the UI thread to scroll the list
-                                const auto dispatcherQueue = winrt::Microsoft::UI::Dispatching::DispatcherQueue::GetForCurrentThread();
-                                dispatcherQueue.TryEnqueue([=]() -> winrt::fire_and_forget
-                                {
-                                    try
-                                    {
-                                        co_await listAnimProperty.ListViewBase.TryStartConnectedAnimationAsync(
-                                                connectedAnimation,
-                                                parameter,
-                                                listAnimProperty.ElementName);
-                                    }
-                                    catch (...)
-                                    {
-                                        connectedAnimation.Cancel();
-                                    }
-                                });
+				if (connectedAnimation)
+				{
+					if (props.IsListAnimation() && parameter)
+					{
+						for (const auto& listAnimProperty : props.ListAnimProperties)
+						{
+							auto itemsSource = listAnimProperty.ListViewBase.ItemsSource().try_as<winrt::IVector<winrt::IInspectable>>();
+							uint32_t index;
+							if (itemsSource && itemsSource.IndexOf(parameter, index))
+							{
+								listAnimProperty.ListViewBase.ScrollIntoView(parameter);
 
-                                animationHandled = true;
-                            }
-                        }
-                    }
-                    else if (!props.IsListAnimation())
-                    {
-                        const auto it = coordinatedAnimationElements->find(props.Element);
+								// give time to the UI thread to scroll the list
+								const auto dispatcherQueue = winrt::Microsoft::UI::Dispatching::DispatcherQueue::GetForCurrentThread();
+								dispatcherQueue.TryEnqueue([=]()
+								{
+									StartListConnectedAnimationAsync(
+										listAnimProperty.ListViewBase,
+										parameter,
+										listAnimProperty.ElementName,
+										connectedAnimation);
+								});
 
-                        if (it != coordinatedAnimationElements->end() && !it->second.empty())
-                        {
-                            auto list = winrt::single_threaded_vector<winrt::UIElement>();
-                            list.ReplaceAll(it->second);
-                            connectedAnimation.TryStart(props.Element, list);
-                        }
-                        else
-                        {
-                            connectedAnimation.TryStart(props.Element);
-                        }
+								animationHandled = true;
+							}
+						}
+					}
+					else if (!props.IsListAnimation())
+					{
+						const auto it = coordinatedAnimationElements->find(props.Element);
 
-                        animationHandled = true;
-                    }
-                }
+						if (it != coordinatedAnimationElements->end() && !it->second.empty())
+						{
+							auto list = winrt::single_threaded_vector<winrt::UIElement>();
+							list.ReplaceAll(it->second);
+							connectedAnimation.TryStart(props.Element, list);
+						}
+						else
+						{
+							connectedAnimation.TryStart(props.Element);
+						}
 
-                if (animationHandled)
-                {
-                    _previousPageConnectedAnimationProps.erase(props.Key);
-                }
-            }
+						animationHandled = true;
+					}
+				}
 
-            // if there are animations that were prepared on previous page but no elements on this page have the same key - cancel
-            for (const auto& [key, _] : _previousPageConnectedAnimationProps)
-            {
-                if (const auto animation = cas.GetAnimation(key))
-                {
-                    animation.Cancel();
-                }
-            }
+				if (animationHandled)
+				{
+					_previousPageConnectedAnimationProps.erase(props.Key);
+				}
+			}
 
-            _previousPageConnectedAnimationProps.clear();
-            _nextParameter = nullptr;
-        });
-    }
+			// if there are animations that were prepared on previous page but no elements on this page have the same key - cancel
+			for (const auto& [key, _] : _previousPageConnectedAnimationProps)
+			{
+				if (const auto animation = cas.GetAnimation(key))
+				{
+					animation.Cancel();
+				}
+			}
 
-    void ConnectedAnimationHelper::UseDirectConnectedAnimationConfiguration(winrt::ConnectedAnimation const& animation)
-    {
-        animation.Configuration(winrt::DirectConnectedAnimationConfiguration{});
-    }
+			_previousPageConnectedAnimationProps.clear();
+			_nextParameter = nullptr;
+		});
+	}
+
+	void ConnectedAnimationHelper::UseDirectConnectedAnimationConfiguration(winrt::ConnectedAnimation const& animation)
+	{
+		animation.Configuration(winrt::DirectConnectedAnimationConfiguration{});
+	}
 }

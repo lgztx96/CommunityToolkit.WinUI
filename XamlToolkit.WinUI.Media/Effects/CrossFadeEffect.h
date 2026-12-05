@@ -23,8 +23,8 @@ import winrt.XamlToolkit.WinUI.Media.Pipelines;
 
 namespace winrt
 {
-	using namespace winrt::Windows::Foundation::Collections;
-	using namespace winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Microsoft::UI::Composition;
 }
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
@@ -66,7 +66,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 			}
 
 			// Apply effects
-			for (const auto& effect : Effects())
+			for (const auto& effect : wil::batched_range(Effects()))
 			{
 				sourcePipeline = effect.AppendToBuilder(sourcePipeline);
 			}
@@ -83,7 +83,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 		{
 			PipelineEffect::NotifyCompositionBrushInUse(brush);
 
-			for (const auto& effect : Effects())
+			for (const auto& effect : wil::batched_range(Effects()))
 			{
 				effect.NotifyCompositionBrushInUse(brush);
 			}
@@ -97,5 +97,6 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct CrossFadeEffect : CrossFadeEffectT<CrossFadeEffect, implementation::CrossFadeEffect>
-	{};
+	{
+	};
 }

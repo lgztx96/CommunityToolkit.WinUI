@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+    <assembly>
+        <name>XamlToolkit.WinUI.Helpers.Interop</name>
+    </assembly>
+    <members>
+        <member name="T:XamlToolkit.WinUI.Helpers.CameraHelper">
+            <summary>
+            Helper class for capturing frames from available camera sources.
+            Make sure you have the capability webcam enabled for your app to access the device's camera.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.CameraHelper.#ctor">
+            <summary>Initializes a new instance of the CameraHelper class.</summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.CameraHelper.GetFrameSourceGroupsAsync">
+            <summary>
+            Gets a list of <see cref="MediaFrameSourceGroup"/> available for video preview or video record.
+            </summary>
+            <returns>A <see cref="MediaFrameSourceGroup"/> list.</returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.CameraHelper.FrameSourceGroup">
+            <summary>
+            Gets or sets the source group for camera video preview.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.CameraHelper.FrameFormatsAvailable">
+            <summary>
+            Gets a list of <see cref="MediaFrameFormat"/> available on the source.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.CameraHelper.PreviewFrameSource">
+            <summary>
+            Gets the currently selected <see cref="MediaFrameSource"/> for video preview.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Helpers.CameraHelper.FrameArrived">
+            <summary>
+            Occurs when a new frame arrives.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.CameraHelper.InitializeAndStartCaptureAsync">
+            <summary>
+            Initializes Camera Media Capture settings and initializes Frame Reader to capture frames in real time.
+            If no MediaFrameSourceGroup is provided, it selects the first available camera source to  use for media capture.
+            You could select a specific MediaFrameSourceGroup from the available sources using the CameraHelper FrameSourceGroups property.
+            </summary>
+            <returns>Result of the async operation.<see cref="CameraHelperResult"/></returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.CameraHelper.CleanUpAsync">
+            <summary>
+            Clean up the Camera Helper resources
+            </summary>
+            <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Helpers.FrameEventArgs">
+            <summary>
+            Provides data for the <see cref="CameraHelper.FrameArrived"/> event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.FrameEventArgs.#ctor">
+            <summary>Initializes a new instance of the FrameEventArgs class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.FrameEventArgs.VideoFrame">
+            <summary>
+            Gets the video frame.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Helpers.ColorHelper">
+            <summary>
+            This class provides static helper methods for colors.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.ColorHelper.ToColor(System.String)">
+            <summary>
+            Creates a <see cref="Color"/> from a XAML color string.
+            Any format used in XAML should work.
+            </summary>
+            <param name="colorString">The XAML color string.</param>
+            <returns>The created <see cref="Color"/>.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.ColorHelper.ToHex(Windows.UI.Color)">
+            <summary>
+            Converts a <see cref="Color"/> to a hexadecimal string representation.
+            </summary>
+            <param name="color">The color to convert.</param>
+            <returns>The hexadecimal string representation of the color.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.ColorHelper.ToInt(Windows.UI.Color)">
+            <summary>
+            Converts a <see cref="Color"/> to a premultiplied Int32 - 4 byte ARGB structure.
+            </summary>
+            <param name="color">The color to convert.</param>
+            <returns>The int representation of the color.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.ColorHelper.ToHsl(Windows.UI.Color)">
+            <summary>
+            Converts a <see cref="Color"/> to an <see cref="HslColor"/>.
+            </summary>
+            <param name="color">The <see cref="Color"/> to convert.</param>
+            <returns>The converted <see cref="HslColor"/>.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.ColorHelper.ToHsv(Windows.UI.Color)">
+            <summary>
+            Converts a <see cref="Color"/> to an <see cref="HsvColor"/>.
+            </summary>
+            <param name="color">The <see cref="Color"/> to convert.</param>
+            <returns>The converted <see cref="HsvColor"/>.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.ColorHelper.FromHsl(System.Double,System.Double,System.Double,System.Double)">
+            <summary>
+            Creates a <see cref="Color"/> from the specified hue, saturation, lightness, and alpha values.
+            </summary>
+            <param name="hue">0..360 range hue</param>
+            <param name="saturation">0..1 range saturation</param>
+            <param name="lightness">0..1 range lightness</param>
+            <param name="alpha">0..1 alpha</param>
+            <returns>The created <see cref="Color"/>.</returns>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.ColorHelper.FromHsv(System.Double,System.Double,System.Double,System.Double)">
+            <summary>
+            Creates a <see cref="Color"/> from the specified hue, saturation, value, and alpha values.
+            </summary>
+            <param name="hue">0..360 range hue</param>
+            <param name="saturation">0..1 range saturation</param>
+            <param name="value">0..1 range value</param>
+            <param name="alpha">0..1 alpha</param>
+            <returns>The created <see cref="Color"/>.</returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Helpers.CompositionTargetHelper">
+            <summary>
+            Provides helpers for the <see cref="CompositionTarget"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Helpers.DesignTimeHelpers">
+            <summary>
+            Class used to provide helpers for design time
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.DesignTimeHelpers.IsRunningInLegacyDesignerMode">
+            <summary>
+            Gets a value indicating whether app is running in the Legacy Designer
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.DesignTimeHelpers.IsRunningInEnhancedDesignerMode">
+            <summary>
+            Gets a value indicating whether app is running in the Enhanced Designer
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.DesignTimeHelpers.IsRunningInApplicationRuntimeMode">
+            <summary>
+            Gets a value indicating whether app is not running in the Designer
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Helpers.ConnectionInformation">
+            <summary>
+            This class exposes information about the network connectivity.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.ConnectionInformation.#ctor">
+            <summary>Initializes a new instance of the ConnectionInformation class.</summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.ConnectionInformation.UpdateConnectionInformation(Windows.Networking.Connectivity.ConnectionProfile)">
+            <summary>
+            Updates the current object based on profile passed.
+            </summary>
+            <param name="profile">instance of <see cref="ConnectionProfile"/></param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.ConnectionInformation.Reset">
+            <summary>
+            Resets the current object to default values.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.ConnectionInformation.IsInternetOnMeteredConnection">
+            <summary>
+            Gets a value indicating whether if the current internet connection is metered.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.ConnectionInformation.IsInternetAvailable">
+            <summary>
+            Gets a value indicating whether internet is available across all connections.
+            </summary>
+            <returns>True if internet can be reached.</returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.ConnectionInformation.ConnectionType">
+            <summary>
+            Gets connection type for the current Internet Connection Profile.
+            </summary>
+            <returns>value of <see cref="ConnectionType"/></returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.ConnectionInformation.ConnectivityLevel">
+            <summary>
+            Gets connectivity level for the current Internet Connection Profile.
+            </summary>
+            <returns>value of <see cref="NetworkConnectivityLevel"/></returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.ConnectionInformation.ConnectionCost">
+            <summary>
+            Gets connection cost for the current Internet Connection Profile.
+            </summary>
+            <returns>value of <see cref="NetworkConnectivityLevel"/></returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.ConnectionInformation.SignalStrength">
+            <summary>
+            Gets signal strength for the current Internet Connection Profile.
+            </summary>
+            <returns>value of <see cref="NetworkConnectivityLevel"/></returns>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.ConnectionInformation.NetworkNames">
+            <summary>
+            Gets the network names associated with the current Internet Connection Profile.
+            </summary>
+            <returns>value of <see cref="IReadOnlyList{String}"/></returns>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Helpers.NetworkHelper">
+            <summary>
+            This class exposes functionality of NetworkInformation through a singleton.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.NetworkHelper.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="NetworkHelper"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.NetworkHelper.Instance">
+            <summary>
+            Gets public singleton property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.NetworkHelper.ConnectionInformation">
+            <summary>
+            Gets instance of <see cref="ConnectionInformation"/>.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Helpers.NetworkHelper.NetworkChanged">
+            <summary>
+            Event raised when the network changes.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Helpers.ThemeListener">
+            <summary>
+            Class which listens for changes to Application Theme or High Contrast Modes
+            and Signals an Event when they occur.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.ThemeListener.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ThemeListener"/> class.
+            </summary>
+            <param name="dispatcherQueue">The DispatcherQueue that should be used to dispatch UI updates, or null if this is being called from the UI thread.</param>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Helpers.ThemeListener.#ctor(Microsoft.UI.Dispatching.DispatcherQueue)">
+            <summary>
+            Initializes a new instance of the <see cref="ThemeListener"/> class.
+            </summary>
+            <param name="dispatcherQueue">The DispatcherQueue that should be used to dispatch UI updates, or null if this is being called from the UI thread.</param>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.ThemeListener.CurrentTheme">
+            <summary>
+            Gets or sets the Current Theme.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.ThemeListener.CurrentThemeName">
+            <summary>
+            Gets the Name of the Current Theme.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Helpers.ThemeListener.IsHighContrast">
+            <summary>
+            Gets or sets a value indicating whether the current theme is high contrast.
+            </summary>
+        </member>
+        <member name="E:XamlToolkit.WinUI.Helpers.ThemeListener.ThemeChanged">
+            <summary>
+            An event that fires if the Theme changes.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Helpers.CameraHelperResult">
+            <summary>
+            Enum indicating result of <see cref="CameraHelper"/> initialization.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Helpers.CameraHelperResult.Success">
+            <summary>
+            Initialization was successful.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Helpers.CameraHelperResult.CreateFrameReaderFailed">
+            <summary>
+            Initialization failed; Frame Reader Creation failed.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Helpers.CameraHelperResult.StartFrameReaderFailed">
+            <summary>
+            Initialization failed; Unable to start Frame Reader.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Helpers.CameraHelperResult.NoFrameSourceGroupAvailable">
+            <summary>
+            Initialization failed; Frame Source Group is null.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Helpers.CameraHelperResult.NoFrameSourceAvailable">
+            <summary>
+            Initialization failed; Frame Source is null.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Helpers.CameraHelperResult.CameraAccessDenied">
+            <summary>
+            Access to the camera is denied.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Helpers.CameraHelperResult.InitializationFailed_UnknownError">
+            <summary>
+            Initialization failed due to an exception.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Helpers.CameraHelperResult.NoCompatibleFrameFormatAvailable">
+            <summary>
+            Initialization failed; No compatible frame format exposed by the frame source.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Helpers.ConnectionType">
+            <summary>
+            Enumeration denoting connection type.
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Helpers.ConnectionType.Ethernet">
+            <summary>
+            Connected to wired network
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Helpers.ConnectionType.WiFi">
+            <summary>
+            Connected to wireless network
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Helpers.ConnectionType.Data">
+            <summary>
+            Connected to mobile data connection
+            </summary>
+        </member>
+        <member name="F:XamlToolkit.WinUI.Helpers.ConnectionType.Unknown">
+            <summary>
+            Connection type not identified
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,28 +1,51 @@
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Provides data for the <see cref="RichSuggestBox.SuggestionChosen"/> event.
+    /// </summary>
     [webhosthidden]
     runtimeclass SuggestionChosenEventArgs 
     {
+        /// <summary>Initializes a new instance of the SuggestionChosenEventArgs class.</summary>
         SuggestionChosenEventArgs();
 
+        /// <summary>
+        /// Gets the query used for this token.
+        /// </summary>
         [noexcept]
         String QueryText{ get; };
 
+        /// <summary>
+        /// Gets the prefix character used for this token.
+        /// </summary>
         [noexcept]
         String Prefix{ get; };
 
+        /// <summary>
+        /// Gets or sets the display text.
+        /// </summary>
         [noexcept]
         String DisplayText{ get; set; };
 
+        /// <summary>
+        /// Gets the suggestion item associated with this token.
+        /// </summary>
         [noexcept]
         Object SelectedItem{ get; };
 
+        /// <summary>
+        /// Gets token ID.
+        /// </summary>
         [noexcept]
         Guid Id{ get; };
 
+        /// <summary>
+        /// Gets or sets the <see cref="ITextCharacterFormat"/> object used to format the display text for this token.
+        /// </summary>
         [noexcept]
         Microsoft.UI.Text.ITextCharacterFormat Format;
 
+        /// <summary>Gets the value of the Deferral property.</summary>
         Windows.Foundation.Deferral GetDeferral();
     }
 }

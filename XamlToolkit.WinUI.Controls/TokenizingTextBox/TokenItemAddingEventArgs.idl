@@ -1,20 +1,39 @@
 namespace XamlToolkit.WinUI.Controls
 {
+    /// <summary>
+    /// Event arguments for <see cref="TokenizingTextBox.TokenItemAdding"/> event.
+    /// </summary>
     [webhosthidden]
     runtimeclass TokenItemAddingEventArgs 
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TokenItemAddingEventArgs"/> class.
+        /// </summary>
+        /// <param name="token">User entered string.</param>
         TokenItemAddingEventArgs();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TokenItemAddingEventArgs"/> class.
+        /// </summary>
+        /// <param name="token">User entered string.</param>
         TokenItemAddingEventArgs(String token);
 
+        /// <summary>Gets the value of the Deferral property.</summary>
         Windows.Foundation.Deferral GetDeferral();
 
+        /// <summary>
+        /// Gets token as typed by the user.
+        /// </summary>
         [noexcept]
         String TokenText;
 
+        /// <summary>
+        /// Gets or sets the item to be added to the <see cref="TokenizingTextBox"/>. If null, <see cref="TokenText"/> string will be added.
+        /// </summary>
         [noexcept]
         Object Item;
 
+        /// <summary>Gets or sets the value of the Cancel property.</summary>
         [noexcept]
         Boolean Cancel;
     }

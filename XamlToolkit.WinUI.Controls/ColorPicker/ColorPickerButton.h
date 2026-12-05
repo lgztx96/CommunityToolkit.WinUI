@@ -12,11 +12,11 @@
 
 namespace winrt
 {
-	using namespace Windows::UI;
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Controls::Primitives;
+	using namespace ::winrt::Windows::UI;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls::Primitives;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -60,7 +60,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			return winrt::unbox_value<winrt::Color>(GetValue(SelectedColorProperty()));
 		}
 
-		void SelectedColor(winrt::Color const& value) 
+		void SelectedColor(winrt::Color const& value)
 		{
 			SetValue(SelectedColorProperty(), winrt::box_value(value));
 		}

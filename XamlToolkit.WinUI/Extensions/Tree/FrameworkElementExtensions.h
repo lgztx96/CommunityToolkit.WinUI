@@ -27,12 +27,12 @@ import winrt.Microsoft.UI.Xaml.Media;
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::UI::Xaml::Interop;
-    using namespace Microsoft::UI::Xaml;
-    using namespace Microsoft::UI::Xaml::Media;
-    using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Markup;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::UI::Xaml::Interop;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Markup;
 }
 
 namespace winrt::XamlToolkit::WinUI
@@ -47,7 +47,7 @@ namespace winrt::XamlToolkit::WinUI
 			return FindChild<winrt::FrameworkElement>(element, predicateByName);
 		}
 
-		template <typename T>
+		template<typename T>
 		static T FindChild(winrt::FrameworkElement const& element)
 			requires winrt::derived_from<T, winrt::FrameworkElement>
 		{
@@ -63,7 +63,7 @@ namespace winrt::XamlToolkit::WinUI
 			return FindChild<winrt::FrameworkElement>(element, predicateByType);
 		}
 
-		template <typename T, IPredicate<T> TPredicate>
+		template<typename T, IPredicate<T> TPredicate>
 		static T FindChild(winrt::FrameworkElement element, TPredicate&& predicate)
 			requires winrt::derived_from<T, winrt::FrameworkElement>
 		{

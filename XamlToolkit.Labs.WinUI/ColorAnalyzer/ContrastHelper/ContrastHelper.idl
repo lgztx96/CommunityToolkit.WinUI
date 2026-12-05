@@ -1,35 +1,109 @@
 namespace XamlToolkit.Labs.WinUI
 {
+    /// <summary>
+    /// A class that provides attached properties for contrast analysis and adjustment.
+    /// </summary>
     [webhosthidden]
     static runtimeclass ContrastHelper
     {
+        /// <summary>
+        /// Gets the opponent color to compare against.
+        /// </summary>
+        /// <returns>The opponent color.</returns>
         static Windows.UI.Color GetOpponent(Microsoft.UI.Xaml.DependencyObject obj);
+
+        /// <summary>
+        /// Sets the opponent color to compare against.
+        /// </summary>
         static void SetOpponent(Microsoft.UI.Xaml.DependencyObject obj, Windows.UI.Color value);
 
+        /// <summary>
+        /// An attached property that defines the color to compare against.
+        /// </summary>
+        /// <remarks>
+        /// This property can be attached to any <see cref="TextBlock"/> or <see cref="Control"/>
+        /// to update their <see cref="TextBlock.Foreground"/> or <see cref="Control.Foreground"/>.
+        /// If the original Foreground is not a <see cref="SolidColorBrush"/>, it will always apply contrast.
+        /// It can also be attached to any <see cref="SolidColorBrush"/> to update the <see cref="SolidColorBrush.Color"/>.
+        /// </remarks>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty OpponentProperty{ get; };
 
+        /// <summary>
+        /// Gets the minimum acceptable contrast ratio against the opponent color.
+        /// </summary>
         static Double GetMinRatio(Microsoft.UI.Xaml.DependencyObject obj);
+
+        /// <summary>
+        /// Sets the minimum acceptable contrast ratio against the opponent color.
+        /// </summary>
         static void SetMinRatio(Microsoft.UI.Xaml.DependencyObject obj, Double value);
 
+        /// <summary>
+        /// An attached property that defines the minimum acceptable contrast ratio against the opponent color.
+        /// </summary>
+        /// <remarks>
+        /// Range: 1 to 21 (inclusive). Default is 21 (maximum contrast).
+        /// </remarks>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty MinRatioProperty{ get; };
 
+        /// <summary>
+        /// Gets the calculated contrast ratio compared to the actual foreground color.
+        /// </summary>
         static Double GetContrastRatio(Microsoft.UI.Xaml.DependencyObject obj);
+
+        /// <summary>
+        /// Sets the calculated contrast ratio compared to the actual foreground color.
+        /// </summary>
+        /// <remarks>
+        /// This must be provided for binding, but should be treated as if it were private.
+        /// </remarks>
         static void SetContrastRatio(Microsoft.UI.Xaml.DependencyObject obj, Double value);
 
+        /// <summary>
+        /// An attached property for binding to the calculated contrast ratio
+        /// compared to the actual foreground color.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty ContrastRatioProperty{ get; };
 
+        /// <summary>
+        /// Gets the original color before adjustment for contrast.
+        /// </summary>
         static Windows.UI.Color GetOriginalColor(Microsoft.UI.Xaml.DependencyObject obj);
+
+        /// <summary>
+        /// Sets the original color before adjustment for contrast.
+        /// </summary>
+        /// <remarks>
+        /// This must be provided for binding, but should be treated as if it were private.
+        /// </remarks>
         static void SetOriginalColor(Microsoft.UI.Xaml.DependencyObject obj, Windows.UI.Color value);
 
+        /// <summary>
+        /// An attached property that records the original color before adjusting for contrast.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty OriginalColorProperty{ get; };
 
+        /// <summary>
+        /// Gets the calculated contrast ratio compared to the original foreground color.
+        /// </summary>
         static Double GetOriginalContrastRatio(Microsoft.UI.Xaml.DependencyObject obj);
+
+        /// <summary>
+        /// Sets the calculated contrast ratio compared to the original foreground color.
+        /// </summary>
+        /// <remarks>
+        /// This must be provided for binding, but should be treated as if it were private.
+        /// </remarks>
         static void SetOriginalContrastRatio(Microsoft.UI.Xaml.DependencyObject obj, Double value);
 
+        /// <summary>
+        /// An attached property for binding to the calculated contrast ratio
+        /// compared to the original color.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty OriginalContrastRatioProperty{ get; };
     }

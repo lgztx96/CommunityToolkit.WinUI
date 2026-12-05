@@ -13,8 +13,8 @@
 
 namespace winrt
 {
-	using namespace Windows::System;
-	using namespace Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::System;
+	using namespace ::winrt::Microsoft::UI::Xaml;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -51,10 +51,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				return;
 			}
 
-			auto keysToDelete = _tokens
-				| std::views::filter([](const auto& pair) { return !pair.second.Active(); })
-				| std::views::transform([](const auto& pair) { return pair.first; })
-				| std::ranges::to<std::vector>();
+			auto keysToDelete = _tokens | std::views::filter([](const auto& pair)
+			{ return !pair.second.Active(); }) |
+								std::views::transform([](const auto& pair)
+			{ return pair.first; }) |
+								std::ranges::to<std::vector>();
 			for (const auto& key : keysToDelete)
 			{
 				_tokens.erase(key);
@@ -165,12 +166,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			_editBoxSizeChangedToken = _richEditBox.SizeChanged({ this, &RichSuggestBox::RichEditBox_SizeChanged });
 			_editBoxTextChangingToken = _richEditBox.TextChanging({ this, &RichSuggestBox::RichEditBox_TextChanging });
-			_editBoxTextChangedToken = _richEditBox.TextChanged({ this,&RichSuggestBox::RichEditBox_TextChanged });
-			_editBoxTextCompositionStartedToken = _richEditBox.TextCompositionStarted({ this,&RichSuggestBox::RichEditBox_TextCompositionStarted });
-			_editBoxTextCompositionChangedToken = _richEditBox.TextCompositionChanged({ this,&RichSuggestBox::RichEditBox_TextCompositionChanged });
-			_editBoxTextCompositionEndedToken = _richEditBox.TextCompositionEnded({ this,&RichSuggestBox::RichEditBox_TextCompositionEnded });
-			_editBoxSelectionChangingToken = _richEditBox.SelectionChanging({ this,&RichSuggestBox::RichEditBox_SelectionChanging });
-			_editBoxSelectionChangedToken = _richEditBox.SelectionChanged({ this,&RichSuggestBox::RichEditBox_SelectionChanged });
+			_editBoxTextChangedToken = _richEditBox.TextChanged({ this, &RichSuggestBox::RichEditBox_TextChanged });
+			_editBoxTextCompositionStartedToken = _richEditBox.TextCompositionStarted({ this, &RichSuggestBox::RichEditBox_TextCompositionStarted });
+			_editBoxTextCompositionChangedToken = _richEditBox.TextCompositionChanged({ this, &RichSuggestBox::RichEditBox_TextCompositionChanged });
+			_editBoxTextCompositionEndedToken = _richEditBox.TextCompositionEnded({ this, &RichSuggestBox::RichEditBox_TextCompositionEnded });
+			_editBoxSelectionChangingToken = _richEditBox.SelectionChanging({ this, &RichSuggestBox::RichEditBox_SelectionChanging });
+			_editBoxSelectionChangedToken = _richEditBox.SelectionChanged({ this, &RichSuggestBox::RichEditBox_SelectionChanged });
 			_editBoxPasteToken = _richEditBox.Paste({ this, &RichSuggestBox::RichEditBox_Paste });
 			_editBoxPreviewKeyDownToken = _richEditBox.PreviewKeyDown({ this, &RichSuggestBox::RichEditBox_PreviewKeyDown });
 			_richEditBox.AddHandler(winrt::UIElement::PointerMovedEvent(), _pointerMovedHandler, true);
@@ -182,31 +183,31 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			_listItemClickToken = _suggestionsList.ItemClick({ this, &RichSuggestBox::SuggestionsList_ItemClick });
 			_listSizeChangedToken = _suggestionsList.SizeChanged({ this, &RichSuggestBox::SuggestionsList_SizeChanged });
-			_listGotFocusToken = _suggestionsList.GotFocus({ this,  &RichSuggestBox::SuggestionList_GotFocus });
+			_listGotFocusToken = _suggestionsList.GotFocus({ this, &RichSuggestBox::SuggestionList_GotFocus });
 		}
 	}
 
 	void RichSuggestBox::OnHeaderChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>())->get_strong();
+		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>());
 		view->ConditionallyLoadElement(e.NewValue(), PartHeaderContentPresenter);
 	}
 
 	void RichSuggestBox::OnDescriptionChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>())->get_strong();
+		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>());
 		view->ConditionallyLoadElement(e.NewValue(), PartDescriptionPresenter);
 	}
 
 	void RichSuggestBox::OnSuggestionPopupPlacementChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>())->get_strong();
+		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>());
 		view->UpdatePopupWidth();
 	}
 
 	void RichSuggestBox::OnPrefixesChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{
-		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>())->get_strong();
+		auto view = winrt::get_self<RichSuggestBox>(d.as<class_type>());
 
 		auto newValue = winrt::unbox_value<winrt::hstring>(e.NewValue());
 		auto prefixes = EnforcePrefixesRequirements(newValue);
@@ -326,30 +327,31 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			co_return;
 		}
 
+		const auto itemCount = itemsList.Size();
 		auto key = args.Key();
 		switch (key)
 		{
 		case winrt::VirtualKey::Up:
-			if (itemsList.Size() == 1)
+			if (itemCount == 1)
 			{
 				args.Handled(true);
 				UpdateSuggestionsListSelectedItem(1);
 				break;
 			}
 			args.Handled(true);
-			_suggestionChoice = _suggestionChoice <= 0 ? itemsList.Size() : _suggestionChoice - 1;
+			_suggestionChoice = _suggestionChoice <= 0 ? itemCount : _suggestionChoice - 1;
 			UpdateSuggestionsListSelectedItem(_suggestionChoice);
 			break;
 
 		case winrt::VirtualKey::Down:
-			if (itemsList.Size() == 1)
+			if (itemCount == 1)
 			{
 				args.Handled(true);
 				UpdateSuggestionsListSelectedItem(1);
 				break;
 			}
 			args.Handled(true);
-			_suggestionChoice = _suggestionChoice >= static_cast<int>(itemsList.Size()) ? 0 : _suggestionChoice + 1;
+			_suggestionChoice = _suggestionChoice >= static_cast<int>(itemCount) ? 0 : _suggestionChoice + 1;
 			UpdateSuggestionsListSelectedItem(_suggestionChoice);
 			break;
 
@@ -389,7 +391,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		{
 			std::unique_lock<std::recursive_mutex> lock(_tokensLock);
-			CreateSingleEdit([this]() { ValidateTokensInDocument(); });
+			CreateSingleEdit([this]()
+			{ ValidateTokensInDocument(); });
 		}
 	}
 
@@ -475,14 +478,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 		}
 
-		auto toBeAdded = _tokens
-			| std::views::values
-			| std::views::filter([&](const auto& token)
-			{
-				uint32_t index;
-				return token.Active() && !_visibleTokens.IndexOf(token, index);
-			})
-			| std::ranges::to<std::vector>();
+		auto toBeAdded = _tokens | std::views::values | std::views::filter([&](const auto& token)
+		{
+			uint32_t index;
+			return token.Active() && !_visibleTokens.IndexOf(token, index);
+		}) | std::ranges::to<std::vector>();
 
 		for (const auto& elem : toBeAdded)
 		{

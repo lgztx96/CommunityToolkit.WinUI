@@ -16,12 +16,12 @@
 
 namespace winrt
 {
-	using namespace Windows::UI;
-	using namespace Windows::Foundation;
-	using namespace Windows::Foundation::Collections;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Composition;
-	using namespace Microsoft::UI::Xaml::Hosting;
+	using namespace ::winrt::Windows::UI;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::UI::Xaml::Hosting;
 }
 
 namespace winrt::XamlToolkit::WinUI::implementation
@@ -80,9 +80,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> OpacityProperty =
 			winrt::DependencyProperty::Register(L"Opacity",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(1.0), &AttachedShadowBase::OnDependencyPropertyChanged));
+												winrt::xaml_typename<double>(),
+												winrt::xaml_typename<class_type>(),
+												winrt::PropertyMetadata(winrt::box_value(1.0), &AttachedShadowBase::OnDependencyPropertyChanged));
 
 		double Opacity() const { return winrt::unbox_value<double>(GetValue(OpacityProperty())); }
 		void Opacity(double value) const { SetValue(OpacityProperty(), winrt::box_value(value)); }

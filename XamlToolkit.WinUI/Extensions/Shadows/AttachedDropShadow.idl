@@ -2,24 +2,49 @@ import "component.idl";
 
 namespace XamlToolkit.WinUI
 {   
+    /// <summary>
+    /// A helper to add a composition based drop shadow to a <see cref="FrameworkElement"/>.
+    /// </summary>
     [webhosthidden]
     runtimeclass AttachedDropShadow : AttachedShadowBase
     {
+        /// <summary>Initializes a new instance of the AttachedDropShadow class.</summary>
         AttachedDropShadow();
 
+		/// <summary>
+		/// Identifies the <see cref="IsMasked"/> dependency property.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty IsMaskedProperty{ get; };
 
+		/// <summary>
+		/// Gets or sets a value indicating whether the panel uses an alpha mask to create a more precise shadow vs. a quicker rectangle shape.
+		/// </summary>
+		/// <remarks>
+		/// Turn this off to lose fidelity and gain performance of the panel.
+		/// </remarks>
 		Boolean IsMasked;
 
+		/// <summary>
+		/// The <see cref="DependencyProperty"/> for <see cref="CornerRadius"/>
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty CornerRadiusProperty{ get; };
 
+		/// <summary>
+		/// Gets or sets the roundness of the shadow's corners.
+		/// </summary>
 		Double CornerRadius;
 
+		/// <summary>
+		/// The <see cref="DependencyProperty"/> for <see cref="CastTo"/>
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty CastToProperty{ get; };
 
+		/// <summary>
+		/// Gets or sets the <see cref="Panel"/> to be used as a backdrop to cast shadows on.
+		/// </summary>
 		Microsoft.UI.Xaml.FrameworkElement CastTo;
     }
 }

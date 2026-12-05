@@ -18,14 +18,14 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::Foundation::Collections;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Data;
-	using namespace Microsoft::UI::Xaml::Input;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Xaml::Controls::Primitives;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Data;
+	using namespace ::winrt::Microsoft::UI::Xaml::Input;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls::Primitives;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
@@ -41,7 +41,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		static constexpr std::wstring_view TokenViewScrollViewerName = L"ScrollViewer";
 		static constexpr std::wstring_view TokenViewScrollBackButtonName = L"ScrollBackButton";
 		static constexpr std::wstring_view TokenViewScrollForwardButtonName = L"ScrollForwardButton";
-		
+
 		TokenView();
 
 		~TokenView();

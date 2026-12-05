@@ -10,6 +10,7 @@ namespace XamlToolkit.WinUI.Converters
     [webhosthidden]
     runtimeclass BoolNegationConverter : [default] Microsoft.UI.Xaml.Data.IValueConverter
     {
+        /// <summary>Initializes a new instance of the BoolNegationConverter class.</summary>
         BoolNegationConverter();
     }
 }

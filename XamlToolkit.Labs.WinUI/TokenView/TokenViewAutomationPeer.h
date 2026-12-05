@@ -10,8 +10,7 @@ import winrt.Microsoft.UI.Xaml.Automation.Peers;
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct TokenViewAutomationPeer :
-		public winrt::Microsoft::UI::Xaml::Automation::Peers::ListViewBaseAutomationPeerT<TokenViewAutomationPeer>
+	struct TokenViewAutomationPeer : public winrt::Microsoft::UI::Xaml::Automation::Peers::ListViewBaseAutomationPeerT<TokenViewAutomationPeer>
 	{
 		TokenViewAutomationPeer(winrt::XamlToolkit::Labs::WinUI::TokenView const& owner)
 			: winrt::Microsoft::UI::Xaml::Automation::Peers::ListViewBaseAutomationPeerT<TokenViewAutomationPeer>(owner)

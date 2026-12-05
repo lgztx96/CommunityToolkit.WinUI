@@ -15,96 +15,96 @@
 
 namespace winrt
 {
-    using namespace Windows::Foundation;
-    using namespace Windows::Foundation::Collections;
-    using namespace Microsoft::UI::Xaml;
-    using namespace Microsoft::UI::Xaml::Controls;
-    using namespace Microsoft::UI::Xaml::Controls::Primitives;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Collections;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls::Primitives;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-    struct Ribbon : RibbonT<Ribbon>
-    {
-        static constexpr std::wstring_view PanelTemplatePart = L"Panel";
-        static constexpr std::wstring_view ScrollViewerTemplatePart = L"ScrollViewer";
-        static constexpr std::wstring_view ScrollDecrementButtonTempatePart = L"ScrollDecrementButton";
-        static constexpr std::wstring_view ScrollIncrementButtonTempatePart = L"ScrollIncrementButton";
-        static constexpr std::wstring_view ScrollButtonGroupNameTemplatePart = L"ScrollButtonGroup";
-        static constexpr std::wstring_view NoButtonsStateTemplatePart = L"NoButtons";
-        static constexpr std::wstring_view DecrementButtonStateTemplatePart = L"DecrementButton";
-        static constexpr std::wstring_view IncrementButtonStateTemplatePart = L"IncrementButton";
-        static constexpr std::wstring_view BothButtonsStateTemplatePart = L"BothButtons";
-        static constexpr std::wstring_view OptionsGroupNameTemplatePart = L"OptionsGroup";
-        static constexpr std::wstring_view OptionsVisibleStateTemplatePart = L"OptionsVisible";
-        static constexpr std::wstring_view OptionsCollapsedStateTemplatePart = L"OptionsCollapsed";
+	struct Ribbon : RibbonT<Ribbon>
+	{
+		static constexpr std::wstring_view PanelTemplatePart = L"Panel";
+		static constexpr std::wstring_view ScrollViewerTemplatePart = L"ScrollViewer";
+		static constexpr std::wstring_view ScrollDecrementButtonTempatePart = L"ScrollDecrementButton";
+		static constexpr std::wstring_view ScrollIncrementButtonTempatePart = L"ScrollIncrementButton";
+		static constexpr std::wstring_view ScrollButtonGroupNameTemplatePart = L"ScrollButtonGroup";
+		static constexpr std::wstring_view NoButtonsStateTemplatePart = L"NoButtons";
+		static constexpr std::wstring_view DecrementButtonStateTemplatePart = L"DecrementButton";
+		static constexpr std::wstring_view IncrementButtonStateTemplatePart = L"IncrementButton";
+		static constexpr std::wstring_view BothButtonsStateTemplatePart = L"BothButtons";
+		static constexpr std::wstring_view OptionsGroupNameTemplatePart = L"OptionsGroup";
+		static constexpr std::wstring_view OptionsVisibleStateTemplatePart = L"OptionsVisible";
+		static constexpr std::wstring_view OptionsCollapsedStateTemplatePart = L"OptionsCollapsed";
 
-        Ribbon();
+		Ribbon();
 
-        ~Ribbon();
+		~Ribbon();
 
-        void OnApplyTemplate();
+		void OnApplyTemplate();
 
-        winrt::IVector<winrt::UIElement> Items() const noexcept { return _items; }
+		winrt::IVector<winrt::UIElement> Items() const noexcept { return _items; }
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> ScrollStepProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> ScrollStepProperty;
 
-        double ScrollStep() const { return winrt::unbox_value<double>(GetValue(ScrollStepProperty())); }
+		double ScrollStep() const { return winrt::unbox_value<double>(GetValue(ScrollStepProperty())); }
 
-        void ScrollStep(double value) { SetValue(ScrollStepProperty(), winrt::box_value(value)); }
+		void ScrollStep(double value) { SetValue(ScrollStepProperty(), winrt::box_value(value)); }
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> OptionsFlyoutProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> OptionsFlyoutProperty;
 
-        winrt::FlyoutBase OptionsFlyout() const { return GetValue(OptionsFlyoutProperty()).try_as<winrt::FlyoutBase>(); }
+		winrt::FlyoutBase OptionsFlyout() const { return GetValue(OptionsFlyoutProperty()).try_as<winrt::FlyoutBase>(); }
 
-        void OptionsFlyout(winrt::FlyoutBase const& value) { SetValue(OptionsFlyoutProperty(), value); }
+		void OptionsFlyout(winrt::FlyoutBase const& value) { SetValue(OptionsFlyoutProperty(), value); }
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> OptionsAccessibleNameProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> OptionsAccessibleNameProperty;
 
-        winrt::hstring OptionsAccessibleName() const { return winrt::unbox_value<winrt::hstring>(GetValue(OptionsAccessibleNameProperty())); }
+		winrt::hstring OptionsAccessibleName() const { return winrt::unbox_value<winrt::hstring>(GetValue(OptionsAccessibleNameProperty())); }
 
-        void OptionsAccessibleName(winrt::hstring const& value) { SetValue(OptionsAccessibleNameProperty(), winrt::box_value(value)); }
+		void OptionsAccessibleName(winrt::hstring const& value) { SetValue(OptionsAccessibleNameProperty(), winrt::box_value(value)); }
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> OptionsAccessKeyProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> OptionsAccessKeyProperty;
 
-        winrt::hstring OptionsAccessKey() const { return winrt::unbox_value<winrt::hstring>(GetValue(OptionsAccessKeyProperty())); }
+		winrt::hstring OptionsAccessKey() const { return winrt::unbox_value<winrt::hstring>(GetValue(OptionsAccessKeyProperty())); }
 
-        void OptionsAccessKey(winrt::hstring const& value) { SetValue(OptionsAccessKeyProperty(), winrt::box_value(value)); }
+		void OptionsAccessKey(winrt::hstring const& value) { SetValue(OptionsAccessKeyProperty(), winrt::box_value(value)); }
 
-    private:
-        static void OnOptionsFlyoutPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
+	private:
+		static void OnOptionsFlyoutPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-        void OnItemsVectorChanged(winrt::IObservableVector<winrt::UIElement> const& sender, winrt::IVectorChangedEventArgs const& args);
+		void OnItemsVectorChanged(winrt::IObservableVector<winrt::UIElement> const& sender, winrt::IVectorChangedEventArgs const& args);
 
-        void OnViewChanged(winrt::IInspectable const& sender, winrt::ScrollViewerViewChangedEventArgs const& e);
+		void OnViewChanged(winrt::IInspectable const& sender, winrt::ScrollViewerViewChangedEventArgs const& e);
 
-        void OnSizeChanged(winrt::IInspectable const& sender, winrt::SizeChangedEventArgs const& e);
+		void OnSizeChanged(winrt::IInspectable const& sender, winrt::SizeChangedEventArgs const& e);
 
-        void UpdateScrollButtonsState();
+		void UpdateScrollButtonsState();
 
-        void OnDecrementScrollViewer(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
+		void OnDecrementScrollViewer(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 
-        void OnIncrementScrollViewer(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
+		void OnIncrementScrollViewer(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 
-        void UpdateOptionsFlyoutState();
+		void UpdateOptionsFlyoutState();
 
-        winrt::Panel _panel{ nullptr };
-        winrt::ScrollViewer _scrollViewer{ nullptr };
-        winrt::ButtonBase _decrementButton{ nullptr };
-        winrt::ButtonBase _incrementButton{ nullptr };
-        winrt::IObservableVector<winrt::UIElement> _items{ nullptr };
+		winrt::Panel _panel{ nullptr };
+		winrt::ScrollViewer _scrollViewer{ nullptr };
+		winrt::ButtonBase _decrementButton{ nullptr };
+		winrt::ButtonBase _incrementButton{ nullptr };
+		winrt::IObservableVector<winrt::UIElement> _items{ nullptr };
 
-        winrt::event_token _panelSizeChangedToken;
-        winrt::event_token _incrementButtonClickToken;
-        winrt::event_token _decrementButtonClickToken;
-        winrt::event_token _scrollViewerViewChangedToken;
-        winrt::event_token _scrollViewerSizeChangedToken;
-    };
+		winrt::event_token _panelSizeChangedToken;
+		winrt::event_token _incrementButtonClickToken;
+		winrt::event_token _decrementButtonClickToken;
+		winrt::event_token _scrollViewerViewChangedToken;
+		winrt::event_token _scrollViewerSizeChangedToken;
+	};
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
-    struct Ribbon : RibbonT<Ribbon, implementation::Ribbon>
-    {
-    };
+	struct Ribbon : RibbonT<Ribbon, implementation::Ribbon>
+	{
+	};
 }

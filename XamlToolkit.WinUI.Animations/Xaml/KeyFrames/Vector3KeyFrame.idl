@@ -8,10 +8,13 @@ namespace XamlToolkit.WinUI.Animations
     [webhosthidden]
     runtimeclass Vector3KeyFrame : KeyFrame
     {
+        /// <summary>Initializes a new instance of the Vector3KeyFrame class.</summary>
         Vector3KeyFrame();
 
+        /// <summary>Gets or sets the value of the Value property.</summary>
         String Value;
 
+		/// <summary>Identifies the Value dependency property.</summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
     }

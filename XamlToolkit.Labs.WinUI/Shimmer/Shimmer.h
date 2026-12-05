@@ -18,13 +18,13 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Windows::Foundation::Numerics;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Controls;
-	using namespace Microsoft::UI::Composition;
-	using namespace Microsoft::UI::Xaml::Hosting;
-	using namespace Microsoft::UI::Xaml::Shapes;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Windows::Foundation::Numerics;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Microsoft::UI::Composition;
+	using namespace ::winrt::Microsoft::UI::Xaml::Hosting;
+	using namespace ::winrt::Microsoft::UI::Xaml::Shapes;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
@@ -47,12 +47,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				L"Duration",
 				winrt::xaml_typename<winrt::TimeSpan>(),
 				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata
-				{
+				winrt::PropertyMetadata{
 					winrt::box_value(winrt::TimeSpan{ std::chrono::milliseconds(1600) }),
-					&Shimmer::PropertyChanged
-				}
-			);
+					&Shimmer::PropertyChanged });
 
 		winrt::TimeSpan Duration() const
 		{

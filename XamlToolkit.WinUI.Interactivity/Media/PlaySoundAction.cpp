@@ -142,7 +142,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		const auto weak = get_weak();
 		auto closePopupImpl = [weak]()
 		{
-			if (const auto strong = weak.get()) 
+			if (const auto strong = weak.get())
 			{
 				if (strong->_popup)
 				{

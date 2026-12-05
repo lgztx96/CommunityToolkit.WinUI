@@ -18,86 +18,186 @@ namespace XamlToolkit.WinUI.Media
         BackdropGammaTransferBrush();
 
         // Alpha channel
+
+        /// <summary>
+        /// Gets or sets the amount of scale to apply to the alpha chennel.
+        /// </summary>
         Double AlphaAmplitude;
 
+        /// <summary>
+        /// Identifies the <see cref="AlphaAmplitude"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty AlphaAmplitudeProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets a value indicating whether to disable alpha transfer.
+        /// </summary>
         Boolean AlphaDisable;
 
+        /// <summary>
+        /// Identifies the <see cref="AlphaDisable"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty AlphaDisableProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the amount of scale to apply to the alpha chennel.
+        /// </summary>
         Double AlphaExponent;
 
+        /// <summary>
+        /// Identifies the <see cref="AlphaExponent"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty AlphaExponentProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the amount of scale to apply to the alpha chennel.
+        /// </summary>
         Double AlphaOffset;
 
+        /// <summary>
+        /// Identifies the <see cref="AlphaOffset"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty AlphaOffsetProperty{ get; };
 
         // Red channel
+
+        /// <summary>
+        /// Gets or sets the amount of scale to apply to the Red chennel.
+        /// </summary>
         Double RedAmplitude;
 
+        /// <summary>
+        /// Identifies the <see cref="RedAmplitude"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty RedAmplitudeProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets a value indicating whether to disable Red transfer.
+        /// </summary>
         Boolean RedDisable;
 
+        /// <summary>
+        /// Identifies the <see cref="RedDisable"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty RedDisableProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the amount of scale to apply to the Red chennel.
+        /// </summary>
         Double RedExponent;
 
+        /// <summary>
+        /// Identifies the <see cref="RedExponent"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty RedExponentProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the amount of scale to apply to the Red chennel.
+        /// </summary>
         Double RedOffset;
 
+        /// <summary>
+        /// Identifies the <see cref="RedOffset"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty RedOffsetProperty{ get; };
 
         // Green channel
+
+        /// <summary>
+        /// Gets or sets the amount of scale to apply to the Green chennel.
+        /// </summary>
         Double GreenAmplitude;
 
+        /// <summary>
+        /// Identifies the <see cref="GreenAmplitude"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty GreenAmplitudeProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets a value indicating whether to disable Green transfer.
+        /// </summary>
         Boolean GreenDisable;
 
+        /// <summary>
+        /// Identifies the <see cref="GreenDisable"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty GreenDisableProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the amount of scale to apply to the Green chennel.
+        /// </summary>
         Double GreenExponent;
 
+        /// <summary>
+        /// Identifies the <see cref="GreenExponent"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty GreenExponentProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the amount of scale to apply to the Green chennel.
+        /// </summary>
         Double GreenOffset;
 
+        /// <summary>
+        /// Identifies the <see cref="GreenOffset"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty GreenOffsetProperty{ get; };
 
         // Blue channel
+
+        /// <summary>
+        /// Gets or sets the amount of scale to apply to the Blue chennel.
+        /// </summary>
         Double BlueAmplitude;
 
+        /// <summary>
+        /// Identifies the <see cref="BlueAmplitude"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty BlueAmplitudeProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets a value indicating whether to disable Blue transfer.
+        /// </summary>
         Boolean BlueDisable;
 
+        /// <summary>
+        /// Identifies the <see cref="BlueDisable"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty BlueDisableProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the amount of scale to apply to the Blue chennel.
+        /// </summary>
         Double BlueExponent;
 
+        /// <summary>
+        /// Identifies the <see cref="BlueExponent"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty BlueExponentProperty{ get; };
 
+        /// <summary>
+        /// Gets or sets the amount of scale to apply to the Blue chennel.
+        /// </summary>
         Double BlueOffset;
 
+        /// <summary>
+        /// Identifies the <see cref="BlueOffset"/> dependency property.
+        /// </summary>
         [noexcept]
         static Microsoft.UI.Xaml.DependencyProperty BlueOffsetProperty{ get; };
     };

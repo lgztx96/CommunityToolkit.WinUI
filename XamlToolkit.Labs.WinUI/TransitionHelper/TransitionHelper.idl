@@ -2,106 +2,279 @@
 
 namespace XamlToolkit.Labs.WinUI
 {
+	/// <summary>
+	/// Indicates the method of changing the visibility of UI elements.
+	/// </summary>
 	enum VisualStateToggleMethod
 	{
+		/// <summary>
+		/// Change the visibility of UI elements by modifying the Visibility property.
+		/// </summary>
 		ByVisibility,
+
+		/// <summary>
+		/// Change the visibility of UI elements by modifying the IsVisible property of it's Visual.
+		/// </summary>
 		ByIsVisible
 	};
 
+	/// <summary>
+	/// A animation helper that morphs between two controls.
+	/// </summary>
 	[webhosthidden]
 	[contentproperty("Configs")]
 	runtimeclass TransitionHelper : Microsoft.UI.Xaml.DependencyObject
 	{
+		/// <summary>Initializes a new instance of the TransitionHelper class.</summary>
 		TransitionHelper();
 
+		/// <summary>
+		/// Id is used to mark the animation id of UI elements.
+		/// Two elements of the same id on different controls will be connected by animation.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty IdProperty{ get; };
+
+		/// <summary>
+		/// Get the animation id of the UI element.
+		/// </summary>
+		/// <returns>The animation id of the UI element</returns>
 		static String GetId(Microsoft.UI.Xaml.DependencyObject obj);
+
+		/// <summary>
+		/// Set the animation id of the UI element.
+		/// </summary>
 		static void SetId(Microsoft.UI.Xaml.DependencyObject obj, String value);
 
+		/// <summary>
+		/// IsIndependent is used to mark controls that do not need to be connected by animation, it will disappear/show independently.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty IsIndependentProperty{ get; };
+
+		/// <summary>
+		/// Get the value indicating whether the UI element is animated independently.
+		/// </summary>
+		/// <returns>A bool value indicating whether the UI element needs to be connected by animation.</returns>
 		static Boolean GetIsIndependent(Microsoft.UI.Xaml.DependencyObject obj);
+
+		/// <summary>
+		/// Set the value indicating whether the UI element is animated independently.
+		/// </summary>
 		static void SetIsIndependent(Microsoft.UI.Xaml.DependencyObject obj, Boolean value);
 
+		/// <summary>
+		/// IsIndependent is used by the show or hide animation for independent or unpaired UI elements.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty IndependentTranslationProperty{ get; };
+
+		/// <summary>
+		/// Get the translation used by the show or hide animation for independent or unpaired UI elements.
+		/// </summary>
+		/// <returns>A bool value indicating whether the UI element needs to be connected by animation.</returns>
 		static Windows.Foundation.IReference<Windows.Foundation.Point> GetIndependentTranslation(Microsoft.UI.Xaml.DependencyObject obj);
+
+		/// <summary>
+		/// Set the translation used by the show or hide animation for independent or unpaired UI elements.
+		/// </summary>
 		static void SetIndependentTranslation(Microsoft.UI.Xaml.DependencyObject obj, Windows.Foundation.IReference<Windows.Foundation.Point> value);
 
+		/// <summary>
+		/// CoordinatedTarget is used to mark the target animation id of coordinated animation.
+		/// These elements that use coordinated animation will travel alongside the target UI element.
+		/// </summary>
 		[noexcept]
 		static Microsoft.UI.Xaml.DependencyProperty CoordinatedTargetProperty{ get; };
+
+		/// <summary>
+		/// Get the target animation id for coordinated animation of the UI element.
+		/// </summary>
+		/// <returns>The target animation id for coordinated animation of the UI element.</returns>
 		static String GetCoordinatedTarget(Microsoft.UI.Xaml.DependencyObject obj);
+
+		/// <summary>
+		/// Set the target animation id for coordinated animation of the UI element.
+		/// </summary>
 		static void SetCoordinatedTarget(Microsoft.UI.Xaml.DependencyObject obj, String value);
 
+		/// <summary>
+		/// Gets or sets the source control.
+		/// </summary>
 		Microsoft.UI.Xaml.FrameworkElement Source;
+
+		/// <summary>
+		/// Gets or sets the target control.
+		/// </summary>
 		Microsoft.UI.Xaml.FrameworkElement Target;
 
+		/// <summary>
+		/// Gets or sets transition configurations of UI elements that need to be connected by animation.
+		/// </summary>
 		[noexcept]
 		IVector<TransitionConfig> Configs;
 
+		/// <summary>
+		/// Gets a value indicating whether the source control has been morphed to the target control.
+		/// The default value is false.
+		/// </summary>
 		[noexcept]
 		Boolean IsTargetState{ get; };
 
+		/// <summary>
+		/// Gets a value indicating whether the source and target controls are animating.
+		/// </summary>
 		[noexcept]
 		Boolean IsAnimating{ get; };
 
+		/// <summary>
+		/// Gets or sets a value indicating whether the contained area of the source or target control can return true values for hit testing when animating.
+		/// The default value is false.
+		/// </summary>
 		[noexcept]
 		Boolean IsHitTestVisibleWhenAnimating;
 
+		/// <summary>
+		/// Gets or sets the method of changing the visibility of the source control.
+		/// The default value is <see cref="VisualStateToggleMethod.ByVisibility"/>.
+		/// </summary>
 		[noexcept]
 		VisualStateToggleMethod SourceToggleMethod;
 
+		/// <summary>
+		/// Gets or sets the method of changing the visibility of the target control.
+		/// The default value is <see cref="VisualStateToggleMethod.ByVisibility"/>.
+		/// </summary>
 		[noexcept]
 		VisualStateToggleMethod TargetToggleMethod;
 
+		/// <summary>
+		/// Gets or sets the duration of the connected animation between two UI elements.
+		/// The default value is 600ms.
+		/// </summary>
 		[noexcept]
 		Windows.Foundation.TimeSpan Duration;
 
+		/// <summary>
+		/// Gets or sets the reverse duration of the connected animation between two UI elements.
+		/// The default value is 600ms.
+		/// </summary>
 		[noexcept]
 		Windows.Foundation.TimeSpan ReverseDuration;
 
+		/// <summary>
+		/// Gets or sets a value indicating whether to use the inverse easing function when animating in reverse direction.
+		/// The default value is true.
+		/// </summary>
 		[noexcept]
 		Boolean InverseEasingFunctionWhenReversing;
 
+		/// <summary>
+		/// Gets or sets the duration of the show animation for independent or unpaired UI elements.
+		/// The default value is 200ms.
+		/// </summary>
 		[noexcept]
 		Windows.Foundation.TimeSpan IndependentElementShowDuration;
 
+		/// <summary>
+		/// Gets or sets the delay of the show animation for independent or unpaired UI elements.
+		/// The default value is 300ms.
+		/// </summary>
 		[noexcept]
 		Windows.Foundation.TimeSpan IndependentElementShowDelay;
 
+		/// <summary>
+		/// Gets or sets the interval between the show animations for independent or unpaired UI elements.
+		/// The default value is 50ms.
+		/// </summary>
 		[noexcept]
 		Windows.Foundation.TimeSpan IndependentElementShowInterval;
 
+		/// <summary>
+		/// Gets or sets the duration of the hide animation for independent or unpaired UI elements.
+		/// The default value is 100ms.
+		/// </summary>
 		[noexcept]
 		Windows.Foundation.TimeSpan IndependentElementHideDuration;
 
+		/// <summary>
+		/// Gets or sets the default easing function type for the transition.
+		/// The default value is <see cref="EasingType.Default"/>.
+		/// </summary>
 		[noexcept]
 		XamlToolkit.WinUI.Animations.EasingType DefaultEasingType;
 
+		/// <summary>
+		/// Gets or sets the default easing function mode for the transition.
+		/// The default value is <see cref="EasingMode.EaseInOut"/>.
+		/// </summary>
 		[noexcept]
 		Microsoft.UI.Xaml.Media.Animation.EasingMode DefaultEasingMode;
 
+		/// <summary>
+		/// Gets or sets the default translation used by the show or hide animation for independent or unpaired UI elements.
+		/// The default value is (0, 20).
+		/// </summary>
 		[noexcept]
 		Windows.Foundation.Point DefaultIndependentTranslation;
 
+		/// <summary>
+		/// Gets or sets the default key point of opacity transition.
+		/// The time the keyframe of opacity from 0 to 1 or from 1 to 0 should occur at, expressed as a percentage of the animation duration. The allowed values are from (0, 0) to (1, 1).
+		/// <see cref="DefaultOpacityTransitionProgressKey"/>.X will be used in the animation of the normal direction.
+		/// <see cref="DefaultOpacityTransitionProgressKey"/>.Y will be used in the animation of the reverse direction.
+		/// The default value is (0.3, 0.3).
+		/// </summary>
 		[noexcept]
 		Windows.Foundation.Point DefaultOpacityTransitionProgressKey;
 
+		/// <summary>
+		/// Gets or sets the easing function type for animation of independent or unpaired UI elements.
+		/// The default value is <see cref="EasingType.Default"/>.
+		/// </summary>
 		[noexcept]
 		XamlToolkit.WinUI.Animations.EasingType IndependentElementEasingType;
 
+		/// <summary>
+		/// Gets or sets the easing function mode for animation of independent or unpaired UI elements.
+		/// The default value is <see cref="EasingMode.EaseInOut"/>.
+		/// </summary>
 		[noexcept]
 		Microsoft.UI.Xaml.Media.Animation.EasingMode IndependentElementEasingMode;
 
+		/// <summary>
+		/// Morphs from source control to target control.
+		/// </summary>
+		/// <returns>A <see cref="Task"/> that completes when all animations have completed.</returns>
 		Windows.Foundation.IAsyncAction StartAsync();
+
+		/// <summary>
+		/// Morphs from source control to target control.
+		/// </summary>
+		/// <returns>A <see cref="Task"/> that completes when all animations have completed.</returns>
 		Windows.Foundation.IAsyncAction StartAsync(Boolean forceUpdateAnimatedElements);
 
+		/// <summary>
+		/// Reverse animation, morphs from target control to source control.
+		/// </summary>
+		/// <returns>A <see cref="Task"/> that completes when all animations have completed.</returns>
 		Windows.Foundation.IAsyncAction ReverseAsync();
+
+		/// <summary>
+		/// Reverse animation, morphs from target control to source control.
+		/// </summary>
+		/// <returns>A <see cref="Task"/> that completes when all animations have completed.</returns>
 		Windows.Foundation.IAsyncAction ReverseAsync(Boolean forceUpdateAnimatedElements);
 
+		/// <summary>
+		/// Stop all animations.
+		/// </summary>
 		void Stop();
 
+		/// <summary>
+		/// Reset to initial or target state.
+		/// </summary>
+		/// <param name="toInitialState">Indicates whether to reset to initial state. default value is True, if it is False, it will be reset to target state.</param>
 		void Reset(Boolean toInitialState);
 	}
 }

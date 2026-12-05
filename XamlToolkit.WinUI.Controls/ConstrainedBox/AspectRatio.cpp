@@ -16,9 +16,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		using std::string_view_literals::operator""sv;
 
 		auto sv = std::wstring_view(rawString);
-		auto ratio = Split(sv, L":"sv)
-			| std::ranges::views::transform([](std::wstring_view sv) { return std::wstring(sv); })
-			| std::ranges::to<std::vector>();
+		auto ratio = Split(sv, L":"sv) | std::ranges::views::transform([](std::wstring_view sv)
+		{ return std::wstring(sv); }) |
+					 std::ranges::to<std::vector>();
 
 		if (ratio.size() == 2)
 		{

@@ -12,9 +12,9 @@
 
 namespace winrt
 {
-	using namespace Windows::Foundation;
-	using namespace Microsoft::UI::Xaml;
-	using namespace Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
 }
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -35,15 +35,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				L"Header",
 				winrt::xaml_typename<winrt::Windows::Foundation::IInspectable>(),
 				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(L"") }
-			);
+				winrt::PropertyMetadata{ winrt::box_value(L"") });
 
 		winrt::IInspectable Header() const
 		{
 			return GetValue(HeaderProperty());
 		}
 
-		void Header(winrt::IInspectable const& value) 
+		void Header(winrt::IInspectable const& value)
 		{
 			SetValue(HeaderProperty(), value);
 		}
@@ -103,8 +102,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::ItemsControl _primaryItemsControl{ nullptr };
 		winrt::Button _moreButton{ nullptr };
 
-		int64_t _commandAlignmentChangedToken;
-		int64_t _overflowAlignmentChangedToken;
+		int64_t _commandAlignmentChangedToken{ 0 };
+		int64_t _overflowAlignmentChangedToken{ 0 };
 	};
 }
 

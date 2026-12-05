@@ -181,7 +181,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		static winrt::IAsyncAction SmoothScrollIntoViewWithItemAsync(winrt::ListViewBase listViewBase, winrt::IInspectable const& item, ScrollItemPlacement itemPlacement = ScrollItemPlacement::Default, bool disableAnimation = false, bool scrollIfVisible = true, int additionalHorizontalOffset = 0, int additionalVerticalOffset = 0);
 
 	private:
-		static winrt::IAsyncAction ChangeViewAsync(winrt::ScrollViewer const& scrollViewer, std::optional<double> horizontalOffset, std::optional<double> verticalOffset, std::optional<float> zoomFactor, bool disableAnimation);
+		static winrt::IAsyncAction ChangeViewAsync(winrt::ScrollViewer scrollViewer, std::optional<double> horizontalOffset, std::optional<double> verticalOffset, std::optional<float> zoomFactor, bool disableAnimation);
 #pragma endregion
 	};
 }

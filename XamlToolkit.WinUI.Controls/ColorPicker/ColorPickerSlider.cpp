@@ -74,9 +74,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 	 *
 	 ***************************************************************************************/
 
-	 /// <summary>
-	 /// Initializes a new instance of the <see cref="ColorPickerSlider"/> class.
-	 /// </summary>
+	/// <summary>
+	/// Initializes a new instance of the <see cref="ColorPickerSlider"/> class.
+	/// </summary>
 	ColorPickerSlider::ColorPickerSlider()
 	{
 		DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
@@ -94,13 +94,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 	 *
 	 ***************************************************************************************/
 
-	 /// <summary>
-	 /// Update the slider's Foreground and Background brushes based on the current slider state and color.
-	 /// </summary>
-	 /// <remarks>
-	 /// Manually refreshes the background gradient of the slider.
-	 /// This is callable separately for performance reasons.
-	 /// </remarks>
+	/// <summary>
+	/// Update the slider's Foreground and Background brushes based on the current slider state and color.
+	/// </summary>
+	/// <remarks>
+	/// Manually refreshes the background gradient of the slider.
+	/// This is callable separately for performance reasons.
+	/// </remarks>
 	void ColorPickerSlider::UpdateColors()
 	{
 		auto hsvColor = HsvColor();
@@ -118,8 +118,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			if (IsAlphaMaxForced() &&
 				ColorChannel() != ColorChannel::Alpha)
 			{
-				hsvColor = winrt::XamlToolkit::WinUI::HsvColor
-				{
+				hsvColor = winrt::XamlToolkit::WinUI::HsvColor{
 					.H = hsvColor.H,
 					.S = hsvColor.S,
 					.V = hsvColor.V,
@@ -133,8 +132,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			{
 				auto channelValue = std::clamp(sliderPercent * 360.0, 0.0, 360.0);
 
-				hsvColor = winrt::XamlToolkit::WinUI::HsvColor
-				{
+				hsvColor = winrt::XamlToolkit::WinUI::HsvColor{
 					.H = channelValue,
 					.S = IsSaturationValueMaxForced() ? 1.0 : hsvColor.S,
 					.V = IsSaturationValueMaxForced() ? 1.0 : hsvColor.V,
@@ -147,8 +145,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			{
 				auto channelValue = std::clamp(sliderPercent * 1.0, 0.0, 1.0);
 
-				hsvColor = winrt::XamlToolkit::WinUI::HsvColor
-				{
+				hsvColor = winrt::XamlToolkit::WinUI::HsvColor{
 					.H = hsvColor.H,
 					.S = channelValue,
 					.V = IsSaturationValueMaxForced() ? 1.0 : hsvColor.V,
@@ -161,8 +158,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			{
 				auto channelValue = std::clamp(sliderPercent * 1.0, 0.0, 1.0);
 
-				hsvColor = winrt::XamlToolkit::WinUI::HsvColor
-				{
+				hsvColor = winrt::XamlToolkit::WinUI::HsvColor{
 					.H = hsvColor.H,
 					.S = IsSaturationValueMaxForced() ? 1.0 : hsvColor.S,
 					.V = channelValue,
@@ -183,8 +179,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			if (IsAlphaMaxForced() &&
 				ColorChannel() != ColorChannel::Alpha)
 			{
-				rgbColor = winrt::Windows::UI::Color
-				{
+				rgbColor = winrt::Windows::UI::Color{
 					.A = 255,
 					.R = rgbColor.R,
 					.G = rgbColor.G,
@@ -197,8 +192,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			switch (ColorChannel())
 			{
 			case ColorChannel::Channel1:
-				rgbColor = winrt::Windows::UI::Color
-				{
+				rgbColor = winrt::Windows::UI::Color{
 					.A = rgbColor.A,
 					.R = channelValue,
 					.G = rgbColor.G,
@@ -207,8 +201,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 				};
 				break;
 			case ColorChannel::Channel2:
-				rgbColor = winrt::Windows::UI::Color
-				{
+				rgbColor = winrt::Windows::UI::Color{
 					.A = rgbColor.A,
 					.R = rgbColor.R,
 					.G = channelValue,
@@ -216,8 +209,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 				};
 				break;
 			case ColorChannel::Channel3:
-				rgbColor = winrt::Windows::UI::Color
-				{
+				rgbColor = winrt::Windows::UI::Color{
 					.A = rgbColor.A,
 					.R = rgbColor.R,
 					.G = rgbColor.G,

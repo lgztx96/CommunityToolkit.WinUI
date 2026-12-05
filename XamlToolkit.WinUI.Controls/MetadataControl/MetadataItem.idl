@@ -1,19 +1,38 @@
 namespace XamlToolkit.WinUI.Controls
 {
+	/// <summary>
+	/// An item to display in <see cref="MetadataControl"/>.
+	/// </summary>
 	[webhosthidden]
 	runtimeclass MetadataItem
 	{
+		/// <summary>Initializes a new instance of the MetadataItem class.</summary>
 		MetadataItem();
 
+		/// <summary>
+		/// Gets or sets the label of the item.
+		/// </summary>
 		[noexcept]
 		String Label;
 
+		/// <summary>
+		/// Gets or sets the automation name that will be set on the item.
+		/// If not set, <see cref="Label"/> will be used.
+		/// </summary>
 		[noexcept]
 		String AccessibleLabel;
 
+		/// <summary>
+		/// Gets or sets the command associated to the item.
+		/// If null, the item will be displayed as a text field.
+		/// If set, the item will be displayed as an hyperlink.
+		/// </summary>
 		[noexcept]
 		Microsoft.UI.Xaml.Input.ICommand Command;
 
+		/// <summary>
+		/// Gets or sets the parameter that will be provided to the <see cref="Command"/>.
+		/// </summary>
 		[noexcept]
 		Object CommandParameter;
 	};

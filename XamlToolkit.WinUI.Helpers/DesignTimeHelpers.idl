@@ -1,12 +1,24 @@
 namespace XamlToolkit.WinUI.Helpers
 {
+    /// <summary>
+    /// Class used to provide helpers for design time
+    /// </summary>
     [webhosthidden]
     static runtimeclass DesignTimeHelpers
     {
+        /// <summary>
+        /// Gets a value indicating whether app is running in the Legacy Designer
+        /// </summary>
         static Boolean IsRunningInLegacyDesignerMode();
 
+        /// <summary>
+        /// Gets a value indicating whether app is running in the Enhanced Designer
+        /// </summary>
         static Boolean IsRunningInEnhancedDesignerMode();
 
+        /// <summary>
+        /// Gets a value indicating whether app is not running in the Designer
+        /// </summary>
         static Boolean IsRunningInApplicationRuntimeMode();
     }
 }

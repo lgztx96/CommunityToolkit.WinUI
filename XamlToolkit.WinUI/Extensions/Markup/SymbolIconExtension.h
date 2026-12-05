@@ -11,28 +11,28 @@
 
 namespace winrt
 {
-    using namespace Windows::Foundation;
-    using namespace Microsoft::UI::Xaml;
-    using namespace Microsoft::UI::Xaml::Controls;
+	using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
 }
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-    struct SymbolIconExtension : SymbolIconExtensionT<SymbolIconExtension, implementation::TextIconExtension>
-    {
-        SymbolIconExtension() = default;
+	struct SymbolIconExtension : SymbolIconExtensionT<SymbolIconExtension, implementation::TextIconExtension>
+	{
+		SymbolIconExtension() = default;
 
-        wil::single_threaded_rw_property<winrt::Symbol> Symbol;
+		wil::single_threaded_rw_property<winrt::Symbol> Symbol;
 
-        winrt::IInspectable ProvideValue() const;
+		winrt::IInspectable ProvideValue() const;
 
-        winrt::IInspectable ProvideValue(winrt::IXamlServiceProvider const& provider);
-    };
+		winrt::IInspectable ProvideValue(winrt::IXamlServiceProvider const& provider);
+	};
 }
 
 namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
-    struct SymbolIconExtension : SymbolIconExtensionT<SymbolIconExtension, implementation::SymbolIconExtension>
-    {
-    };
+	struct SymbolIconExtension : SymbolIconExtensionT<SymbolIconExtension, implementation::SymbolIconExtension>
+	{
+	};
 }

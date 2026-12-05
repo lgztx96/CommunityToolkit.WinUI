@@ -12,59 +12,59 @@
 
 namespace winrt
 {
-    using namespace ::winrt::Microsoft::UI::Xaml;
-    using namespace ::winrt::Windows::Foundation;
+	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Windows::Foundation;
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-    struct StartTransitionAction : StartTransitionActionT<StartTransitionAction>
-    {
-        StartTransitionAction() = default;
+	struct StartTransitionAction : StartTransitionActionT<StartTransitionAction>
+	{
+		StartTransitionAction() = default;
 
-        static const wil::single_threaded_property<winrt::DependencyProperty> TransitionProperty;
+		static const wil::single_threaded_property<winrt::DependencyProperty> TransitionProperty;
 
-        winrt::XamlToolkit::Labs::WinUI::TransitionHelper Transition() const
-        {
-            return GetValue(TransitionProperty()).try_as<winrt::XamlToolkit::Labs::WinUI::TransitionHelper>();
-        }
+		winrt::XamlToolkit::Labs::WinUI::TransitionHelper Transition() const
+		{
+			return GetValue(TransitionProperty()).try_as<winrt::XamlToolkit::Labs::WinUI::TransitionHelper>();
+		}
 
-        void Transition(winrt::XamlToolkit::Labs::WinUI::TransitionHelper const& value)
-        {
-            SetValue(TransitionProperty(), value);
-        }
+		void Transition(winrt::XamlToolkit::Labs::WinUI::TransitionHelper const& value)
+		{
+			SetValue(TransitionProperty(), value);
+		}
 
-        winrt::FrameworkElement Source() const
-        {
-            return _source.get();
-        }
+		winrt::FrameworkElement Source() const
+		{
+			return _source.get();
+		}
 
-        void Source(winrt::FrameworkElement const& value)
-        {
-            _source = value;
-        }
+		void Source(winrt::FrameworkElement const& value)
+		{
+			_source = value;
+		}
 
-        winrt::FrameworkElement Target() const
-        {
-            return _target.get();
-        }
+		winrt::FrameworkElement Target() const
+		{
+			return _target.get();
+		}
 
-        void Target(winrt::FrameworkElement const& value)
-        {
-            _target = value;
-        }
+		void Target(winrt::FrameworkElement const& value)
+		{
+			_target = value;
+		}
 
-        winrt::IInspectable Execute(winrt::IInspectable const& sender, winrt::IInspectable const& parameter) const;
+		winrt::IInspectable Execute(winrt::IInspectable const& sender, winrt::IInspectable const& parameter) const;
 
-    private:
-        winrt::weak_ref<winrt::FrameworkElement> _source{ nullptr };
-        winrt::weak_ref<winrt::FrameworkElement> _target{ nullptr };
-    };
+	private:
+		winrt::weak_ref<winrt::FrameworkElement> _source{ nullptr };
+		winrt::weak_ref<winrt::FrameworkElement> _target{ nullptr };
+	};
 }
 
 namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
-    struct StartTransitionAction : StartTransitionActionT<StartTransitionAction, implementation::StartTransitionAction>
-    {
-    };
+	struct StartTransitionAction : StartTransitionActionT<StartTransitionAction, implementation::StartTransitionAction>
+	{
+	};
 }
