@@ -93,6 +93,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		if (_containerCanvas)
 		{
 			_containerCanvas.SizeChanged(_canvasSizeChangedToken);
+			_containerCanvas.PointerEntered(_canvasPointerEnteredToken);
 			_containerCanvas.PointerPressed(_canvasPointerPressedToken);
 			_containerCanvas.PointerMoved(_canvasPointerMovedToken);
 			_containerCanvas.PointerReleased(_canvasPointerReleasedToken);

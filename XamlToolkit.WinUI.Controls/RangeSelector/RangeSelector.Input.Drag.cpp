@@ -79,12 +79,6 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			DetachToolTip();
 		}
 
-		if (_containerCanvas && _isCanvasPointerCaptured)
-		{
-			_isCanvasPointerCaptured = false;
-			_containerCanvas.ReleasePointerCaptures();
-		}
-
 		winrt::VisualStateManager::GoToState(*this, NormalState, true);
 	}
 

@@ -103,6 +103,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void RangeSelector::ContainerCanvas_PointerPressed([[maybe_unused]] winrt::IInspectable const& sender, winrt::PointerRoutedEventArgs const& e)
 	{
+		if (!e.GetCurrentPoint(_containerCanvas).Properties().IsLeftButtonPressed())
+		{
+			return;
+		}
+
+		e.Handled(true);
+
 		_pointerManipulatingMin = false;
 		_pointerManipulatingMax = false;
 
