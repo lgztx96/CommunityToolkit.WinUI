@@ -189,6 +189,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		void ContainerCanvas_PointerMoved(winrt::IInspectable const& sender, winrt::PointerRoutedEventArgs const& e);
 
 		void ContainerCanvas_PointerPressed(winrt::IInspectable const& sender, winrt::PointerRoutedEventArgs const& e);
+
+		void ContainerCanvas_PointerCaptureLost(winrt::IInspectable const& sender, [[maybe_unused]] winrt::PointerRoutedEventArgs const& e);
+
+		void Thumb_PointerCaptureLost([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::PointerRoutedEventArgs const& e);
+
+		void ResetPointerManipulation();
 #pragma endregion
 
 #pragma region Key Events
@@ -229,7 +235,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void AttachToolTip(winrt::Thumb const& thumb);
 
-		void DetachToolTip(winrt::Thumb const& thumb);
+		void DetachToolTip();
 
 	private:
 		winrt::DispatcherQueueTimer _keyDebounceTimer = winrt::DispatcherQueue::GetForCurrentThread().CreateTimer();
@@ -244,6 +250,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		bool _maxSet{ false };
 		bool _pointerManipulatingMin{ false };
 		bool _pointerManipulatingMax{ false };
+		bool _isCanvasPointerCaptured{ false };
 		double _absolutePosition{ 0.0 };
 		winrt::ToolTip _toolTip{ nullptr };
 		winrt::TextBlock _toolTipText{ nullptr };
@@ -255,12 +262,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::event_token _minThumbDragStartedToken;
 		winrt::event_token _minThumbKeyDownToken;
 		winrt::event_token _minThumbKeyUpToken;
+		winrt::event_token _minThumbPointerCaptureLostToken;
 
 		winrt::event_token _maxThumbDragCompletedToken;
 		winrt::event_token _maxThumbDragDeltaToken;
 		winrt::event_token _maxThumbDragStartedToken;
 		winrt::event_token _maxThumbKeyDownToken;
 		winrt::event_token _maxThumbKeyUpToken;
+		winrt::event_token _maxThumbPointerCaptureLostToken;
 
 		winrt::event_token _canvasSizeChangedToken;
 		winrt::event_token _canvasPointerEnteredToken;
@@ -268,6 +277,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::event_token _canvasPointerMovedToken;
 		winrt::event_token _canvasPointerReleasedToken;
 		winrt::event_token _canvasPointerExitedToken;
+		winrt::event_token _canvasPointerCaptureLostToken;
 
 		winrt::event<winrt::DragStartedEventHandler> _thumbDragStarted;
 		winrt::event<winrt::DragCompletedEventHandler> _thumbDragCompleted;

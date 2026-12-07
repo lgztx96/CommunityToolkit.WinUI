@@ -77,6 +77,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_minThumb.DragStarted(_minThumbDragStartedToken);
 			_minThumb.KeyUp(_minThumbKeyUpToken);
 			_minThumb.KeyDown(_minThumbKeyDownToken);
+			_minThumb.PointerCaptureLost(_minThumbPointerCaptureLostToken);
 		}
 
 		if (_maxThumb)
@@ -86,6 +87,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_maxThumb.DragStarted(_maxThumbDragStartedToken);
 			_maxThumb.KeyUp(_maxThumbKeyUpToken);
 			_maxThumb.KeyDown(_maxThumbKeyDownToken);
+			_maxThumb.PointerCaptureLost(_maxThumbPointerCaptureLostToken);
 		}
 
 		if (_containerCanvas)
@@ -95,6 +97,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_containerCanvas.PointerMoved(_canvasPointerMovedToken);
 			_containerCanvas.PointerReleased(_canvasPointerReleasedToken);
 			_containerCanvas.PointerExited(_canvasPointerExitedToken);
+			_containerCanvas.PointerCaptureLost(_canvasPointerCaptureLostToken);
 		}
 
 		// Need to make sure the values can be set in XAML and don't overwrite each other
@@ -113,6 +116,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_minThumbDragStartedToken = _minThumb.DragStarted({ this, &RangeSelector::MinThumb_DragStarted });
 			_minThumbKeyDownToken = _minThumb.KeyDown({ this, &RangeSelector::MinThumb_KeyDown });
 			_minThumbKeyUpToken = _minThumb.KeyUp({ this, &RangeSelector::Thumb_KeyUp });
+			_minThumbPointerCaptureLostToken = _minThumb.PointerCaptureLost({ this, &RangeSelector::Thumb_PointerCaptureLost });
 		}
 
 		if (_maxThumb)
@@ -122,6 +126,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_maxThumbDragStartedToken = _maxThumb.DragStarted({ this, &RangeSelector::MaxThumb_DragStarted });
 			_maxThumbKeyDownToken = _maxThumb.KeyDown({ this, &RangeSelector::MaxThumb_KeyDown });
 			_maxThumbKeyUpToken = _maxThumb.KeyUp({ this, &RangeSelector::Thumb_KeyUp });
+			_maxThumbPointerCaptureLostToken = _maxThumb.PointerCaptureLost({ this, &RangeSelector::Thumb_PointerCaptureLost });
 		}
 
 		if (_containerCanvas)
@@ -131,7 +136,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_canvasPointerPressedToken = _containerCanvas.PointerPressed({ this, &RangeSelector::ContainerCanvas_PointerPressed });
 			_canvasPointerMovedToken = _containerCanvas.PointerMoved({ this, &RangeSelector::ContainerCanvas_PointerMoved });
 			_canvasPointerReleasedToken = _containerCanvas.PointerReleased({ this, &RangeSelector::ContainerCanvas_PointerReleased });
-			//_canvasPointerExitedToken = _containerCanvas.PointerExited({ this, &RangeSelector::ContainerCanvas_PointerExited });
+			_canvasPointerExitedToken = _containerCanvas.PointerExited({ this, &RangeSelector::ContainerCanvas_PointerExited });
+			_canvasPointerCaptureLostToken = _containerCanvas.PointerCaptureLost({ this, &RangeSelector::ContainerCanvas_PointerCaptureLost });
 		}
 
 		winrt::VisualStateManager::GoToState(*this, IsEnabled() ? NormalState : DisabledState, false);
@@ -573,6 +579,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		if (_toolTip)
 		{
+			DetachToolTip();
+
 			winrt::ToolTipService::SetToolTip(thumb, _toolTip);
 			auto placement = IsHorizontal() ? winrt::PlacementMode::Top : winrt::PlacementMode::Left;
 			winrt::ToolTipService::SetPlacement(thumb, placement);
@@ -581,13 +589,33 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 	}
 
-	void RangeSelector::DetachToolTip(winrt::Thumb const& thumb)
+	void RangeSelector::DetachToolTip()
 	{
 		if (_toolTip)
 		{
 			_toolTip.IsOpen(false);
-			winrt::ToolTipService::SetToolTip(thumb, nullptr);
+
+			if (_minThumb)
+			{
+				winrt::ToolTipService::SetToolTip(_minThumb, nullptr);
+			}
+
+			if (_maxThumb)
+			{
+				winrt::ToolTipService::SetToolTip(_maxThumb, nullptr);
+			}
 		}
+	}
+
+	void RangeSelector::ResetPointerManipulation()
+	{
+		_pointerManipulatingMin = false;
+		_pointerManipulatingMax = false;
+
+		DetachToolTip();
+
+		SyncThumbs();
+		winrt::VisualStateManager::GoToState(*this, NormalState, false);
 	}
 
 	void RangeSelector::UpdateToolTip(winrt::Thumb const& thumb, double newValue)

@@ -37,6 +37,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void RangeSelector::MinThumb_DragStarted([[maybe_unused]] winrt::IInspectable const& sender, winrt::DragStartedEventArgs const& e)
 	{
+		_pointerManipulatingMin = false;
+		_pointerManipulatingMax = false;
+
 		OnThumbDragStarted(e);
 		if (_minThumb)
 		{
@@ -46,6 +49,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void RangeSelector::MaxThumb_DragStarted([[maybe_unused]] winrt::IInspectable const& sender, winrt::DragStartedEventArgs const& e)
 	{
+		_pointerManipulatingMin = false;
+		_pointerManipulatingMax = false;
+
 		OnThumbDragStarted(e);
 		if (_maxThumb)
 		{
@@ -63,11 +69,20 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		OnValueChanged(*args);
 
+		_pointerManipulatingMin = false;
+		_pointerManipulatingMax = false;
+
 		SyncThumbs();
 
 		if (_toolTip)
 		{
-			DetachToolTip(sender.as<winrt::Thumb>());
+			DetachToolTip();
+		}
+
+		if (_containerCanvas && _isCanvasPointerCaptured)
+		{
+			_isCanvasPointerCaptured = false;
+			_containerCanvas.ReleasePointerCaptures();
 		}
 
 		winrt::VisualStateManager::GoToState(*this, NormalState, true);
