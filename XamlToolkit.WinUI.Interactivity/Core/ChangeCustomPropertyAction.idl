@@ -7,6 +7,7 @@ namespace XamlToolkit.WinUI.Interactivity
     /// to a specified value when invoked.
     /// </summary>
     [webhosthidden]
+	[contentproperty("Value")]
     runtimeclass ChangeCustomPropertyAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
     {
         /// <summary>Initializes a new instance of the ChangeCustomPropertyAction class.</summary>
