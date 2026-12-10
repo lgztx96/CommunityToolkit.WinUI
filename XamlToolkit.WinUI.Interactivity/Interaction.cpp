@@ -29,7 +29,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		const auto value = element.GetValue(BehaviorTrackerProperty());
 		if (!value)
 		{
-			return nullptr;
+			const auto tracker = winrt::make_self<BehaviorTracker>();
+			element.SetValue(BehaviorTrackerProperty(), *tracker);
+			return tracker;
 		}
 
 		return winrt::get_self<BehaviorTracker>(value)->get_strong();
@@ -45,28 +47,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		auto behaviors = obj.GetValue(BehaviorsProperty()).try_as<winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection>();
 		if (!behaviors)
 		{
+			// The Loaded and Unloaded handlers are registered when the property changes
 			behaviors = winrt::make<winrt::XamlToolkit::WinUI::Interactivity::implementation::BehaviorCollection>();
 			obj.SetValue(BehaviorsProperty(), behaviors);
-
-			if (const auto frameworkElement = obj.try_as<winrt::FrameworkElement>())
-			{
-				auto tracker = GetBehaviorTracker(frameworkElement);
-				if (!tracker)
-				{
-					tracker = winrt::make_self<BehaviorTracker>();
-					frameworkElement.SetValue(BehaviorTrackerProperty(), *tracker);
-				}
-
-				if (!tracker->loadedToken)
-				{
-					tracker->loadedToken = frameworkElement.Loaded(&Interaction::FrameworkElement_Loaded);
-				}
-
-				if (frameworkElement.IsLoaded())
-				{
-					FrameworkElement_Loaded(frameworkElement, nullptr);
-				}
-			}
 		}
 
 		return behaviors;
@@ -121,7 +104,26 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 			oldCollection.Detach();
 		}
 
-		if (newCollection && sender)
+		// The handlers are registered for every collection (not only the ones created by GetBehaviors) and before attaching
+		// the behaviors, so that the handlers of the behaviors always run after the ones here when the element is loaded.
+		// They are only added or removed when the element gets or loses its first collection: removing the last handler
+		// and adding it back would unregister and register the event again, which queues a new Loaded event.
+		if (const auto frameworkElement = sender.try_as<winrt::FrameworkElement>())
+		{
+			const auto tracker = GetBehaviorTracker(frameworkElement);
+			if (oldCollection == nullptr)
+			{
+				tracker->loadedToken = frameworkElement.Loaded(&Interaction::FrameworkElement_Loaded);
+				tracker->unloadedToken = frameworkElement.Unloaded(&Interaction::FrameworkElement_Unloaded);
+			}
+			else if (newCollection == nullptr)
+			{
+				frameworkElement.Loaded(tracker->loadedToken);
+				frameworkElement.Unloaded(tracker->unloadedToken);
+			}
+		}
+
+		if (newCollection)
 		{
 			newCollection.Attach(sender);
 		}
@@ -133,13 +135,12 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	{
 		if (const auto frameworkElement = sender.try_as<winrt::FrameworkElement>())
 		{
-			GetBehaviors(frameworkElement).Attach(frameworkElement);
-
-			if (const auto tracker = GetBehaviorTracker(frameworkElement))
+			if (const auto behaviors = frameworkElement.GetValue(BehaviorsProperty())
+										   .try_as<winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection>())
 			{
-				if (!tracker->unloadedToken)
+				if (!behaviors.AssociatedObject())
 				{
-					tracker->unloadedToken = frameworkElement.Unloaded(&Interaction::FrameworkElement_Unloaded);
+					behaviors.Attach(frameworkElement);
 				}
 			}
 		}
@@ -151,19 +152,13 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	{
 		if (const auto frameworkElement = sender.try_as<winrt::FrameworkElement>())
 		{
-			if (const auto tracker = GetBehaviorTracker(frameworkElement))
-			{
-				if (tracker->unloadedToken)
-				{
-					frameworkElement.Unloaded(tracker->unloadedToken);
-					tracker->unloadedToken = { 0 };
-				}
-			}
-
 			if (const auto behaviors = frameworkElement.GetValue(BehaviorsProperty())
 										   .try_as<winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection>())
 			{
-				behaviors.Detach();
+				if (!frameworkElement.IsLoaded() && behaviors.AssociatedObject() == frameworkElement)
+				{
+					behaviors.Detach();
+				}
 			}
 		}
 	}

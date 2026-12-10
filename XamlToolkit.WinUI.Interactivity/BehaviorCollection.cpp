@@ -68,7 +68,6 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 			}
 		}
 
-		_oldCollection.clear();
 		_associatedObject = nullptr;
 	}
 
