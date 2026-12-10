@@ -3,7 +3,6 @@
 #include "Predicates.h"
 
 #if defined(__INTELLISENSE__) || !defined(WINRT_IMPORT_MODULE)
-#include <vector>
 #include <generator>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.UI.Xaml.Interop.h>
@@ -63,8 +62,8 @@ namespace winrt::XamlToolkit::WinUI
 			return FindChild<winrt::FrameworkElement>(element, predicateByType);
 		}
 
-		template<typename T, IPredicate<T> TPredicate>
-		static T FindChild(winrt::FrameworkElement element, TPredicate&& predicate)
+		template<typename T, std::predicate<T> F>
+		static T FindChild(winrt::FrameworkElement element, F&& predicate)
 			requires winrt::derived_from<T, winrt::FrameworkElement>
 		{
 			// Jump label to manually optimize the tail recursive paths for elements with a single
@@ -240,8 +239,8 @@ namespace winrt::XamlToolkit::WinUI
 			return FindChild(element, type);
 		}
 
-		template<typename T, IPredicate<T> TPredicate>
-		static T FindChildOrSelf(winrt::FrameworkElement const& element, TPredicate&& predicate)
+		template<typename T, std::predicate<T> F>
+		static T FindChildOrSelf(winrt::FrameworkElement const& element, F&& predicate)
 			requires winrt::derived_from<T, winrt::FrameworkElement>
 		{
 			if (auto result = element.try_as<T>(); result && predicate(result))
@@ -378,8 +377,8 @@ namespace winrt::XamlToolkit::WinUI
 			return FindParent<winrt::FrameworkElement>(element, predicateByType);
 		}
 
-		template<typename T, IPredicate<T> TPredicate>
-		static T FindParent(winrt::FrameworkElement element, TPredicate&& predicate)
+		template<typename T, std::predicate<T> F>
+		static T FindParent(winrt::FrameworkElement element, F&& predicate)
 			requires winrt::derived_from<T, winrt::FrameworkElement>
 		{
 			while (true)
@@ -432,8 +431,8 @@ namespace winrt::XamlToolkit::WinUI
 			return FindParent(element, type);
 		}
 
-		template<typename T, IPredicate<T> TPredicate>
-		static T FindParentOrSelf(winrt::FrameworkElement const& element, TPredicate&& predicate)
+		template<typename T, std::predicate<T> F>
+		static T FindParentOrSelf(winrt::FrameworkElement const& element, F&& predicate)
 			requires winrt::derived_from<T, winrt::FrameworkElement>
 		{
 			if (auto result = element.try_as<T>(); result && predicate(result))
