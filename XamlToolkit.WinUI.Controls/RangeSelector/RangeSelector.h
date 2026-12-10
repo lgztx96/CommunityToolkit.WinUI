@@ -218,20 +218,24 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void Thumb_DragCompleted(winrt::IInspectable const& sender, winrt::DragCompletedEventArgs const& e);
 
-		double DragLength() const;
+		double TrackLength() const;
 
-		double DragThumb(winrt::Thumb const& thumb, double min, double max, double nextPos);
+		double DragThumb(winrt::Thumb const& thumb, double min, double max, double nextPos, double trackLength);
+
+		bool UpdateMinRangeFromPosition(double position, double trackLength);
+
+		bool UpdateMaxRangeFromPosition(double position, double trackLength);
 
 		void Thumb_DragStarted(winrt::Thumb const& thumb);
 #pragma endregion
 
 		void Debounce();
 
-		bool IsHorizontal() const;
-
 		double GetPointerAxisPosition(winrt::PointerRoutedEventArgs const& e) const;
 
-		void UpdateToolTip(winrt::Thumb const& thumb, double newValue);
+		void UpdateToolTip(winrt::Thumb const& thumb, double newValue, bool updateText);
+
+		void UpdateToolTipPlacementRect(winrt::Thumb const& thumb);
 
 		void AttachToolTip(winrt::Thumb const& thumb);
 
@@ -251,9 +255,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		bool _pointerManipulatingMin{ false };
 		bool _pointerManipulatingMax{ false };
 		bool _isCanvasPointerCaptured{ false };
+		bool _isHorizontal{ true };
 		double _absolutePosition{ 0.0 };
 		winrt::ToolTip _toolTip{ nullptr };
 		winrt::TextBlock _toolTipText{ nullptr };
+		winrt::Windows::Foundation::Rect _toolTipAnchorRect{ 0, 0, 0, 0 };
+		winrt::Windows::Foundation::Rect _toolTipPlacementRect{ 0, 0, 0, 0 };
+		bool _toolTipPlacementValid{ false };
 
 		winrt::event_token _isEnabledChangedToken;
 
