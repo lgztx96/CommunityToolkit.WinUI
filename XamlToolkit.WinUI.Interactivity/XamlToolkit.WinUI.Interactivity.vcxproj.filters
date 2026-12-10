@@ -288,4 +288,8 @@
       <Filter>Resources\pt-BR</Filter>
     </PRIResource>
   </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="$(MSBuildThisFileDirectory)wil\natvis\wil.natvis" />
+    <Natvis Include="$(MSBuildThisFileDirectory)wil\natvis\wil.natstepfilter" />
+  </ItemGroup>
 </Project>

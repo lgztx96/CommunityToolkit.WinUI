@@ -519,4 +519,8 @@
     </Midl>
   </ItemGroup>
   <!-- Natvis -->
+  <ItemGroup>
+    <Natvis Include="$(MSBuildThisFileDirectory)wil\natvis\wil.natvis" />
+    <Natvis Include="$(MSBuildThisFileDirectory)wil\natvis\wil.natstepfilter" />
+  </ItemGroup>
 </Project>

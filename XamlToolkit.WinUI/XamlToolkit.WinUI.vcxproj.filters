@@ -262,4 +262,8 @@
       <Filter>Triggers</Filter>
     </Midl>
   </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="$(MSBuildThisFileDirectory)wil\natvis\wil.natvis" />
+    <Natvis Include="$(MSBuildThisFileDirectory)wil\natvis\wil.natstepfilter" />
+  </ItemGroup>
 </Project>
