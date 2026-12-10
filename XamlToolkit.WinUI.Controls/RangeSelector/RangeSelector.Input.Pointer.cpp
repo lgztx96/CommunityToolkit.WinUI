@@ -26,15 +26,15 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			return;
 		}
 
-		double dragLength = DragLength();
-		if (dragLength <= 0.0)
+		double trackLength = TrackLength();
+		if (trackLength <= 0.0)
 		{
 			ResetPointerManipulation();
 			return;
 		}
 
 		double position = GetPointerAxisPosition(e);
-		double percent = IsHorizontal() ? (position / dragLength) : (1.0 - position / dragLength);
+		double percent = _isHorizontal ? (position / trackLength) : (1.0 - position / trackLength);
 		double normalizedPosition = Minimum() + percent * (Maximum() - Minimum());
 
 		if (_pointerManipulatingMin)
@@ -58,12 +58,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		const bool wasManipulatingMin = std::exchange(_pointerManipulatingMin, false);
 		const bool wasManipulatingMax = std::exchange(_pointerManipulatingMax, false);
 
-		double dragLength = DragLength();
-		if (dragLength > 0.0)
+		double trackLength = TrackLength();
+		if (trackLength > 0.0)
 		{
 			double position = GetPointerAxisPosition(e);
-			position = std::clamp(std::max<double>(0.0, position), 0.0, dragLength);
-			double percent = IsHorizontal() ? (position / dragLength) : (1.0 - position / dragLength);
+			position = std::clamp(std::max<double>(0.0, position), 0.0, trackLength);
+			double percent = _isHorizontal ? (position / trackLength) : (1.0 - position / trackLength);
 			double normalizedPosition = Minimum() + percent * (Maximum() - Minimum());
 
 			if (wasManipulatingMin)
@@ -95,18 +95,20 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_pointerManipulatingMin)
 		{
-			RangeStart(DragThumb(_minThumb, 0, DragLength(), position));
+			const double trackLength = TrackLength();
+			const bool valueChanged = UpdateMinRangeFromPosition(position, trackLength);
 			if (_toolTip)
 			{
-				UpdateToolTip(_minThumb, RangeStart());
+				UpdateToolTip(_minThumb, RangeStart(), valueChanged);
 			}
 		}
 		else if (_pointerManipulatingMax)
 		{
-			RangeEnd(DragThumb(_maxThumb, 0, DragLength(), position));
+			const double trackLength = TrackLength();
+			const bool valueChanged = UpdateMaxRangeFromPosition(position, trackLength);
 			if (_toolTip)
 			{
-				UpdateToolTip(_maxThumb, RangeEnd());
+				UpdateToolTip(_maxThumb, RangeEnd(), valueChanged);
 			}
 		}
 	}
@@ -118,8 +120,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			return;
 		}
 
-		double dragLength = DragLength();
-		if (dragLength <= 0.0)
+		double trackLength = TrackLength();
+		if (trackLength <= 0.0)
 		{
 			return;
 		}
@@ -132,12 +134,16 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		_isCanvasPointerCaptured = _containerCanvas.CapturePointer(e.Pointer());
 
 		double position = GetPointerAxisPosition(e);
-		position = std::clamp(std::max<double>(0.0, position), 0.0, dragLength);
-		double percent = IsHorizontal() ? (position / dragLength) : (1.0 - position / dragLength);
-		double normalizedPosition = Minimum() + percent * (Maximum() - Minimum());
+		position = std::clamp(std::max<double>(0.0, position), 0.0, trackLength);
+		double percent = _isHorizontal ? (position / trackLength) : (1.0 - position / trackLength);
+		const double minimum = Minimum();
+		const double maximum = Maximum();
+		double normalizedPosition = minimum + percent * (maximum - minimum);
 
-		double upperValueDiff = std::abs(RangeEnd() - normalizedPosition);
-		double lowerValueDiff = std::abs(RangeStart() - normalizedPosition);
+		const double rangeStart = RangeStart();
+		const double rangeEnd = RangeEnd();
+		double upperValueDiff = std::abs(rangeEnd - normalizedPosition);
+		double lowerValueDiff = std::abs(rangeStart - normalizedPosition);
 
 		if (upperValueDiff < lowerValueDiff)
 		{
