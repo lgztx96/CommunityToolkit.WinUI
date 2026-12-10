@@ -26,8 +26,15 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			return;
 		}
 
+		double dragLength = DragLength();
+		if (dragLength <= 0.0)
+		{
+			ResetPointerManipulation();
+			return;
+		}
+
 		double position = GetPointerAxisPosition(e);
-		double percent = IsHorizontal() ? (position / DragLength()) : (1.0 - position / DragLength());
+		double percent = IsHorizontal() ? (position / dragLength) : (1.0 - position / dragLength);
 		double normalizedPosition = Minimum() + percent * (Maximum() - Minimum());
 
 		if (_pointerManipulatingMin)
@@ -51,21 +58,24 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		const bool wasManipulatingMin = std::exchange(_pointerManipulatingMin, false);
 		const bool wasManipulatingMax = std::exchange(_pointerManipulatingMax, false);
 
-		double position = GetPointerAxisPosition(e);
 		double dragLength = DragLength();
-		position = std::clamp(std::max<double>(0.0, position), 0.0, std::max<double>(0.0, dragLength));
-		double percent = IsHorizontal() ? (position / dragLength) : (1.0 - position / dragLength);
-		double normalizedPosition = Minimum() + percent * (Maximum() - Minimum());
+		if (dragLength > 0.0)
+		{
+			double position = GetPointerAxisPosition(e);
+			position = std::clamp(std::max<double>(0.0, position), 0.0, dragLength);
+			double percent = IsHorizontal() ? (position / dragLength) : (1.0 - position / dragLength);
+			double normalizedPosition = Minimum() + percent * (Maximum() - Minimum());
 
-		if (wasManipulatingMin)
-		{
-			auto args = winrt::make_self<RangeChangedEventArgs>(RangeStart(), normalizedPosition, RangeSelectorProperty::MinimumValue);
-			OnValueChanged(*args);
-		}
-		else if (wasManipulatingMax)
-		{
-			auto args = winrt::make_self<RangeChangedEventArgs>(RangeEnd(), normalizedPosition, RangeSelectorProperty::MaximumValue);
-			OnValueChanged(*args);
+			if (wasManipulatingMin)
+			{
+				auto args = winrt::make_self<RangeChangedEventArgs>(RangeStart(), normalizedPosition, RangeSelectorProperty::MinimumValue);
+				OnValueChanged(*args);
+			}
+			else if (wasManipulatingMax)
+			{
+				auto args = winrt::make_self<RangeChangedEventArgs>(RangeEnd(), normalizedPosition, RangeSelectorProperty::MaximumValue);
+				OnValueChanged(*args);
+			}
 		}
 
 		SyncThumbs();
@@ -93,9 +103,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 		else if (_pointerManipulatingMax)
 		{
+			RangeEnd(DragThumb(_maxThumb, 0, DragLength(), position));
 			if (_toolTip)
 			{
-				RangeEnd(DragThumb(_maxThumb, 0, DragLength(), position));
 				UpdateToolTip(_maxThumb, RangeEnd());
 			}
 		}
@@ -108,6 +118,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			return;
 		}
 
+		double dragLength = DragLength();
+		if (dragLength <= 0.0)
+		{
+			return;
+		}
+
 		e.Handled(true);
 
 		_pointerManipulatingMin = false;
@@ -116,8 +132,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		_isCanvasPointerCaptured = _containerCanvas.CapturePointer(e.Pointer());
 
 		double position = GetPointerAxisPosition(e);
-		double dragLength = DragLength();
-		position = std::clamp(std::max<double>(0.0, position), 0.0, std::max<double>(0.0, dragLength));
+		position = std::clamp(std::max<double>(0.0, position), 0.0, dragLength);
 		double percent = IsHorizontal() ? (position / dragLength) : (1.0 - position / dragLength);
 		double normalizedPosition = Minimum() + percent * (Maximum() - Minimum());
 

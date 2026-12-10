@@ -234,6 +234,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		auto maximum = Maximum();
 		auto stepFrequency = StepFrequency();
 
+		if (!std::isfinite(stepFrequency) || stepFrequency <= 0.0)
+		{
+			return rangeValue;
+		}
+
 		double newValue = minimum + ((static_cast<int>(std::round((rangeValue - minimum) / stepFrequency))) * stepFrequency);
 
 		if (newValue < minimum)
@@ -264,16 +269,25 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		auto rangeEnd = RangeEnd();
 
 		double relativeStart, relativeEnd;
+		const double range = maximum - minimum;
 
-		if (IsHorizontal())
+		if (range > 0.0)
 		{
-			relativeStart = ((rangeStart - minimum) / (maximum - minimum)) * dragLength;
-			relativeEnd = ((rangeEnd - minimum) / (maximum - minimum)) * dragLength;
+			if (IsHorizontal())
+			{
+				relativeStart = ((rangeStart - minimum) / range) * dragLength;
+				relativeEnd = ((rangeEnd - minimum) / range) * dragLength;
+			}
+			else
+			{
+				relativeStart = (1.0 - (rangeStart - minimum) / range) * dragLength;
+				relativeEnd = (1.0 - (rangeEnd - minimum) / range) * dragLength;
+			}
 		}
 		else
 		{
-			relativeStart = (1.0 - (rangeStart - minimum) / (maximum - minimum)) * dragLength;
-			relativeEnd = (1.0 - (rangeEnd - minimum) / (maximum - minimum)) * dragLength;
+			relativeStart = 0.0;
+			relativeEnd = 0.0;
 		}
 
 		if (IsHorizontal())
