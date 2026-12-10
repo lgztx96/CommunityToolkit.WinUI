@@ -37,6 +37,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void RangeSelector::MinThumb_DragStarted([[maybe_unused]] winrt::IInspectable const& sender, winrt::DragStartedEventArgs const& e)
 	{
+		_pointerManipulatingMin = false;
+		_pointerManipulatingMax = false;
+
 		OnThumbDragStarted(e);
 		if (_minThumb)
 		{
@@ -46,6 +49,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void RangeSelector::MaxThumb_DragStarted([[maybe_unused]] winrt::IInspectable const& sender, winrt::DragStartedEventArgs const& e)
 	{
+		_pointerManipulatingMin = false;
+		_pointerManipulatingMax = false;
+
 		OnThumbDragStarted(e);
 		if (_maxThumb)
 		{
@@ -63,11 +69,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		OnValueChanged(*args);
 
+		_pointerManipulatingMin = false;
+		_pointerManipulatingMax = false;
+
 		SyncThumbs();
 
 		if (_toolTip)
 		{
-			DetachToolTip(sender.as<winrt::Thumb>());
+			DetachToolTip();
 		}
 
 		winrt::VisualStateManager::GoToState(*this, NormalState, true);
@@ -77,16 +86,22 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		if (IsHorizontal())
 		{
-			return _containerCanvas.ActualWidth() - _minThumb.ActualWidth();
+			return std::max(0.0, _containerCanvas.ActualWidth() - _minThumb.ActualWidth());
 		}
 		else
 		{
-			return _containerCanvas.ActualHeight() - _minThumb.ActualHeight();
+			return std::max(0.0, _containerCanvas.ActualHeight() - _minThumb.ActualHeight());
 		}
 	}
 
 	double RangeSelector::DragThumb(winrt::Thumb const& thumb, double min, double max, double nextPos)
 	{
+		double dragLength = DragLength();
+		if (dragLength <= 0.0)
+		{
+			return thumb == _minThumb ? RangeStart() : RangeEnd();
+		}
+
 		nextPos = std::max<double>(min, nextPos);
 		nextPos = std::min<double>(max, nextPos);
 
@@ -99,7 +114,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::Canvas::SetTop(thumb, nextPos);
 		}
 
-		double percent = IsHorizontal() ? (nextPos / DragLength()) : (1.0 - nextPos / DragLength());
+		double percent = IsHorizontal() ? (nextPos / dragLength) : (1.0 - nextPos / dragLength);
 
 		return Minimum() + percent * (Maximum() - Minimum());
 	}

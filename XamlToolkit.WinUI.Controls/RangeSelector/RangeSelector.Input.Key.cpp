@@ -39,6 +39,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		const bool isRtl = FlowDirection() == winrt::FlowDirection::RightToLeft;
 		const double step = StepFrequency();
 
+		if (!std::isfinite(step) || step <= 0.0)
+		{
+			return 0;
+		}
+
 		switch (key)
 		{
 		case Left:
