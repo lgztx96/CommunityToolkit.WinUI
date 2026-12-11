@@ -2,13 +2,16 @@
 
 #include "Primitives.ColorPickerSlider.g.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.UI.h>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Xaml.Media.h>
+#include <winrt/XamlToolkit.WinUI.Controls.h>
 #include <wil/wistd_type_traits.h>
 #include <wil/cppwinrt_authoring.h>
+#else
+import winrt.XamlToolkit.WinUI.Controls;
 #endif
 
 namespace winrt
@@ -19,8 +22,6 @@ namespace winrt
 	using namespace ::winrt::Microsoft::UI::Xaml::Media;
 	using namespace ::winrt::XamlToolkit::WinUI::Controls;
 }
-
-import winrt.XamlToolkit.WinUI.Controls;
 
 namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 {
