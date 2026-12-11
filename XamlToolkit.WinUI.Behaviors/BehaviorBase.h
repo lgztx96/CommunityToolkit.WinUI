@@ -61,7 +61,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors
 
 			HandleAttach();
 
-			if (auto frameworkElement = AssociatedObject().try_as<winrt::FrameworkElement>())
+			if (auto frameworkElement = AssociatedObject().template try_as<winrt::FrameworkElement>())
 			{
 				_loadedRevoker = frameworkElement.Loaded(winrt::auto_revoke, { this, &BehaviorBase::HandleAssociatedObjectLoaded });
 				_unloadedRevoker = frameworkElement.Unloaded(winrt::auto_revoke, { this, &BehaviorBase::HandleAssociatedObjectUnloaded });
