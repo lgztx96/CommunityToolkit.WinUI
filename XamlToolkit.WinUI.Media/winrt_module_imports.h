@@ -25,6 +25,7 @@
 #include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
 #include <winrt/Windows.Graphics.Effects.h>
 #include <winrt/Windows.UI.h>
+#include <winrt/XamlToolkit.WinUI.Animations.h>
 #include <wil/cppwinrt.h>
 #include <wil/cppwinrt_helpers.h>
 #else

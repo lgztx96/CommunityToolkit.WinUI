@@ -14,6 +14,7 @@
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
 
+#include <winrt/XamlToolkit.WinUI.h>
 #include <wil/cppwinrt.h>
 #include <wil/cppwinrt_helpers.h>
 #else
