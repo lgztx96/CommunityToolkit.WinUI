@@ -1,8 +1,12 @@
 #pragma once
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(WINRT_IMPORT_MODULE)
 #include <string_view>
 #include <winrt/Windows.Foundation.h>
+#else
+import std;
+import winrt_base;
+import winrt.Windows.Foundation;
 #endif
 
 template<typename TValue>
