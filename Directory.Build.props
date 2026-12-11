@@ -14,6 +14,13 @@
 		</ClCompile>
 	</ItemDefinitionGroup>
 
+	<!-- WinRT projection mode: use module imports instead of textual headers -->
+	<ItemDefinitionGroup>
+		<ClCompile>
+			<PreprocessorDefinitions>USE_WINRT_MODULES;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+		</ClCompile>
+	</ItemDefinitionGroup>
+
 	<!-- WIL: third-party headers -->
 	<ItemDefinitionGroup>
 		<ClCompile>
