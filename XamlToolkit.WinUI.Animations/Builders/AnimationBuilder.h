@@ -878,6 +878,11 @@ namespace winrt::XamlToolkit::WinUI::Animations
 	};
 }
 
+// These must precede PropertyBuilders (included by Default.h): MSVC defers
+// the non-dependent lookup that Clang performs at definition time.
+#include "NormalizedKeyFrameAnimationBuilder{T}.Composition.h"
+#include "TimedKeyFrameAnimationBuilder{T}.Composition.h"
+
 #include "AnimationBuilder.Default.h"
 #include "AnimationBuilder.External.h"
 #include "AnimationBuilder.Factories.h"
