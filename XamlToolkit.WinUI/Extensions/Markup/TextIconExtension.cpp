@@ -7,6 +7,10 @@
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
+	// Out-of-line definition: an inline thread_local member would emit a TLS
+	// init function in every TU and MinGW's ld rejects the duplicates.
+	thread_local winrt::FontFamily TextIconExtension::symbolThemeFontFamily{ nullptr };
+
 	winrt::FontFamily TextIconExtension::SymbolThemeFontFamily()
 	{
 		if (!symbolThemeFontFamily)
