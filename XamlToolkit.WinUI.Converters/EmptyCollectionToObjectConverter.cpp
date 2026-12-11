@@ -13,7 +13,6 @@
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Microsoft.UI.Xaml.Interop.h>
 #else
-import winrt.Microsoft.UI.Xaml.Interop;
 #endif
 
 namespace winrt

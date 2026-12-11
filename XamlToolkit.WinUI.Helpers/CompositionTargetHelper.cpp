@@ -12,7 +12,6 @@
 #include <wil/cppwinrt_helpers.h>
 #include <wil/resource.h>
 #else
-import winrt.Microsoft.UI.Dispatching;
 #endif
 
 namespace winrt

@@ -9,9 +9,6 @@
 #include <winrt/Microsoft.UI.Dispatching.h>
 #include <winrt/Microsoft.UI.Windowing.h>
 #else
-import winrt.Microsoft.UI.Content;
-import winrt.Microsoft.UI.Dispatching;
-import winrt.Microsoft.UI.Windowing;
 #endif
 
 namespace winrt

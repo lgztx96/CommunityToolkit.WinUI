@@ -11,9 +11,6 @@
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
 #include <winrt/Microsoft.UI.Xaml.Media.h>
 #else
-import winrt.Microsoft.UI.Xaml.Data;
-import winrt.Microsoft.UI.Xaml.Markup;
-import winrt.Microsoft.UI.Xaml.Media;
 #endif
 
 namespace winrt
