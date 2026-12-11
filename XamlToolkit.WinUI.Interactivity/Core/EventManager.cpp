@@ -17,12 +17,12 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	[](winrt::Windows::Foundation::IInspectable const& sender, winrt::event_token token) { sender.as<type>().event_name(token); }
 
 #define ADD_DESCRIPTION(event_name, type, args_type)                                                                            \
-	EventManager::AddDescription(L#event_name, [](winrt::Windows::Foundation::IInspectable const& sender, Action const& action) \
+	EventManager::AddDescription(L"" #event_name, [](winrt::Windows::Foundation::IInspectable const& sender, Action const& action) \
 	{ return sender.as<type>().event_name([action](auto&&, args_type const& e) { action(e); }); },                              \
 								 UNREGISTER_EVENT(event_name, type))
 
 #define ADD_DESCRIPTION_NOARGS(event_name, type)                                                                                \
-	EventManager::AddDescription(L#event_name, [](winrt::Windows::Foundation::IInspectable const& sender, Action const& action) \
+	EventManager::AddDescription(L"" #event_name, [](winrt::Windows::Foundation::IInspectable const& sender, Action const& action) \
 	{ return sender.as<type>().event_name([action](auto&&, auto&&) { action(nullptr); }); },                                    \
 								 UNREGISTER_EVENT(event_name, type))
 
