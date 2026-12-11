@@ -5,6 +5,9 @@
       <UniqueIdentifier>accd3aa8-1ba0-4223-9bbe-0c431709210b</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tga;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Diagnostics">
+      <UniqueIdentifier>{6b1f4c2a-8d3e-4a57-9c04-2f7e5d1b8a63}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Generated Files">
       <UniqueIdentifier>{926ab91d-31b4-48c3-b9a4-e681349f27f0}</UniqueIdentifier>
     </Filter>
@@ -110,6 +113,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Diagnostics\ToolkitProfilerTracing.h">
+      <Filter>Diagnostics</Filter>
+    </ClInclude>
     <ClInclude Include="pch.h" />
     <ClInclude Include="Triggers\ControlSizeTrigger.h">
       <Filter>Triggers</Filter>
@@ -156,7 +162,6 @@
     <ClInclude Include="Extensions\Markup\OnDeviceExtension.h">
       <Filter>Extensions\Markup</Filter>
     </ClInclude>
-    <ClInclude Include="common.h" />
     <ClInclude Include="Extensions\Tree\DependencyObjectExtensions.h">
       <Filter>Extensions\Tree</Filter>
     </ClInclude>

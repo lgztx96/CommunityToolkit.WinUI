@@ -4,7 +4,7 @@
 #if __has_include("IncrementalUpdateBehavior.g.cpp")
 #include "IncrementalUpdateBehavior.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 #
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {

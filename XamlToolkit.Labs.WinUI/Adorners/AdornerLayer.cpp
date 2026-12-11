@@ -7,9 +7,9 @@
 #if __has_include("AdornerLayer.g.cpp")
 #include "AdornerLayer.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 #include "AdornerDecorator.h"
-#include "../XamlToolkit.WinUI/common.h"
+#include <xtk/DependencyObjectExtensions.h>
 #include "Adorner.h"
 #include "Helpers/FrameworkElementExtensions.WaitUntilLoaded.h"
 

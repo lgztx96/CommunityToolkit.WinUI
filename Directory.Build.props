@@ -11,7 +11,20 @@
 	<ItemDefinitionGroup>
 		<ClCompile>
 			<LanguageStandard>stdcpp23</LanguageStandard>
+		</ClCompile>
+	</ItemDefinitionGroup>
+
+	<!-- WIL: third-party headers -->
+	<ItemDefinitionGroup>
+		<ClCompile>
 			<AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)wil\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+		</ClCompile>
+	</ItemDefinitionGroup>
+
+	<!-- Toolkit shared headers, resolved as <xtk/...> -->
+	<ItemDefinitionGroup>
+		<ClCompile>
+			<AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
 		</ClCompile>
 	</ItemDefinitionGroup>
 

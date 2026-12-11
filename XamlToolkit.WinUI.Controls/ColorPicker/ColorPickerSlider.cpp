@@ -7,7 +7,7 @@
 #if __has_include("Primitives.ColorPickerSlider.g.cpp")
 #include "Primitives.ColorPickerSlider.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 #include "ColorPickerRenderingHelpers.h"
 
 namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation

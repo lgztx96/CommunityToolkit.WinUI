@@ -12,9 +12,6 @@
     <Filter Include="Themes">
       <UniqueIdentifier>{784c3e52-fb0d-493f-baec-8ac506eeec14}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Diagnostics">
-      <UniqueIdentifier>{5b2d7c41-9e13-4a6f-8c07-2d4f6a91b3e8}</UniqueIdentifier>
-    </Filter>
     <Filter Include="OpacityMaskView">
       <UniqueIdentifier>{484709ad-47e5-446c-8af8-5e8602717e67}</UniqueIdentifier>
     </Filter>
@@ -202,9 +199,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
-    <ClInclude Include="Diagnostics\ToolkitProfilerTracing.h">
-      <Filter>Diagnostics</Filter>
-    </ClInclude>
     <ClInclude Include="ControlHelpers.h" />
     <ClInclude Include="Adorners\ResizeElement\Thumb\TargetControlResizedEventArgs.h">
       <Filter>Adorners\ResizeElement\Thumb</Filter>

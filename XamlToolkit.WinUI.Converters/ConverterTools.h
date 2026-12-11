@@ -7,7 +7,7 @@
 #include <winrt/Windows.UI.Xaml.Interop.h>
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
 #endif
-#include "../XamlToolkit.WinUI/Extensions/Foundation/EqualsHelper.h"
+#include <xtk/EqualsHelper.h>
 
 namespace winrt
 {

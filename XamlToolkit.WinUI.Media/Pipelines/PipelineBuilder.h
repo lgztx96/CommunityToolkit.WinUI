@@ -7,7 +7,6 @@
 #include "Pipelines.PipelineBuilder.g.h"
 #include "PipelineBuilderImpl.h"
 
-#include "../XamlToolkit.WinUI/common.h"
 #ifdef __INTELLISENSE__
 #include <winrt/Windows.UI.h>
 #include <winrt/Windows.Foundation.h>

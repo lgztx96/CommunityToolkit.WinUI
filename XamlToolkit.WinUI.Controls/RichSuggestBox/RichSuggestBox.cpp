@@ -8,8 +8,8 @@
 #if __has_include("RichSuggestBox.g.cpp")
 #include "RichSuggestBox.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
-#include "../../XamlToolkit.WinUI/common.h"
+#include <xtk/ToolkitProfilerTracing.h>
+#include <xtk/DependencyObjectExtensions.h>
 
 namespace winrt
 {

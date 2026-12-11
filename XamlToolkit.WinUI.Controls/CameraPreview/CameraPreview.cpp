@@ -4,7 +4,7 @@
 #if __has_include("CameraPreview.g.cpp")
 #include "CameraPreview.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 #include "PreviewFailedEventArgs.h"
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

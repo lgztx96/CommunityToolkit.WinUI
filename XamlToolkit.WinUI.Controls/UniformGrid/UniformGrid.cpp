@@ -10,7 +10,7 @@
 #if __has_include("UniformGrid.g.cpp")
 #include "UniformGrid.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {

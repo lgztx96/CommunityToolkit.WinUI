@@ -5,7 +5,7 @@
 #if __has_include("ViewportBehavior.g.cpp")
 #include "ViewportBehavior.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 {

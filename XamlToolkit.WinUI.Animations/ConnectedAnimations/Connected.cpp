@@ -4,7 +4,7 @@
 #if __has_include("Connected.g.cpp")
 #include "Connected.g.cpp"
 #endif
-#include "../../XamlToolkit.WinUI/common.h"
+#include <xtk/DependencyObjectExtensions.h>
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {

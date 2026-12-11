@@ -4,7 +4,7 @@
 #if __has_include("BehaviorCollection.g.cpp")
 #include "BehaviorCollection.g.cpp"
 #endif
-#include "Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 #include "Core/ResourceHelper.h"
 

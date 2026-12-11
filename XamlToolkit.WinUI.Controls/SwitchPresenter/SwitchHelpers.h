@@ -6,7 +6,7 @@
 #include <winrt/XamlToolkit.WinUI.Controls.h>
 #include <ranges>
 #endif
-#include "../../XamlToolkit.WinUI/Extensions/Foundation/EqualsHelper.h"
+#include <xtk/EqualsHelper.h>
 
 namespace winrt
 {

@@ -7,7 +7,7 @@
 #if __has_include("EventTriggerBehavior.g.cpp")
 #include "EventTriggerBehavior.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {

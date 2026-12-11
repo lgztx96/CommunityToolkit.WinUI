@@ -4,7 +4,7 @@
 #if __has_include("ActionCollection.g.cpp")
 #include "ActionCollection.g.cpp"
 #endif
-#include "Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 #include "Core/ResourceHelper.h"
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation

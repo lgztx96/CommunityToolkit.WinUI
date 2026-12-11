@@ -4,7 +4,7 @@
 #if __has_include("SettingsExpander.g.cpp")
 #include "SettingsExpander.g.cpp"
 #endif
-#include "../../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 #include "SettingsExpanderAutomationPeer.h"
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation

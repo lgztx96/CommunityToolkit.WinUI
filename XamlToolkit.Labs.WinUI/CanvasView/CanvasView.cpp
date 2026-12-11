@@ -4,7 +4,7 @@
 #if __has_include("CanvasView.g.cpp")
 #include "CanvasView.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 #ifdef __INTELLISENSE__
 #include <winrt/Microsoft.UI.Xaml.Data.h>

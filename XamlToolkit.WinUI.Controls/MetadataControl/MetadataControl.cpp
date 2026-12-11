@@ -10,7 +10,7 @@
 #if __has_include("MetadataControl.g.cpp")
 #include "MetadataControl.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt
 {

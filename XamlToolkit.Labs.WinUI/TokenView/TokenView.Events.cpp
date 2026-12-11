@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "winrt_module_imports.h"
-#include "../XamlToolkit.WinUI/common.h"
+#include <xtk/DependencyObjectExtensions.h>
 #include "TokenItemRemovingEventArgs.h"
 #include "TokenView.h"
 

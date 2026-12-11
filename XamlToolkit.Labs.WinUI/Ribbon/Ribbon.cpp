@@ -4,7 +4,7 @@
 #if __has_include("Ribbon.g.cpp")
 #include "Ribbon.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {

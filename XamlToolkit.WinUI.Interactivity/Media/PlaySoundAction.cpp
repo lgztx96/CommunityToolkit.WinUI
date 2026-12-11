@@ -7,7 +7,7 @@
 #if __has_include("PlaySoundAction.g.cpp")
 #include "PlaySoundAction.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace
 {

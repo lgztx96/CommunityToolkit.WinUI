@@ -1,7 +1,7 @@
 #pragma once
 
 #include "AttachedCardShadow.g.h"
-#include "../XamlToolkit.WinUI/common.h"
+#include <xtk/TypedResourceKey.h>
 
 #ifdef __INTELLISENSE__
 #include <winrt/Windows.Foundation.h>

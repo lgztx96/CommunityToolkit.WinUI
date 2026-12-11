@@ -5,7 +5,7 @@
 #if __has_include("Adorner.g.cpp")
 #include "Adorner.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {

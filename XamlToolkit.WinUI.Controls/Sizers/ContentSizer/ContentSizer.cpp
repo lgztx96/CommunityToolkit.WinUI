@@ -4,8 +4,8 @@
 #if __has_include("ContentSizer.g.cpp")
 #include "ContentSizer.g.cpp"
 #endif
-#include "../../Diagnostics/ToolkitProfilerTracing.h"
-#include "../XamlToolkit.WinUI/common.h"
+#include <xtk/ToolkitProfilerTracing.h>
+#include <xtk/DependencyObjectExtensions.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
