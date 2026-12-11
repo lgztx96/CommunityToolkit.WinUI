@@ -8,8 +8,6 @@
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Numerics.h>
 #include <winrt/Microsoft.UI.Xaml.Media.Animation.h>
-#else
-import winrt.Microsoft.UI.Xaml.Media.Animation;
 #endif
 
 namespace winrt

@@ -11,7 +11,6 @@
 #include <winrt/Microsoft.UI.Composition.h>
 #else
 import std;
-import winrt.Microsoft.UI.Composition;
 #endif
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation

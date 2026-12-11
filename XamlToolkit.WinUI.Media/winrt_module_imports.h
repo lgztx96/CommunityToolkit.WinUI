@@ -18,6 +18,13 @@
 #include <winrt/Microsoft.Graphics.Canvas.Effects.h>
 #include <winrt/Microsoft.Graphics.Canvas.Geometry.h>
 
+#include <winrt/Microsoft.Graphics.Canvas.Text.h>
+#include <winrt/Microsoft.Graphics.Canvas.UI.Composition.h>
+#include <winrt/Microsoft.Graphics.DirectX.h>
+#include <winrt/Microsoft.UI.Xaml.Media.h>
+#include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
+#include <winrt/Windows.Graphics.Effects.h>
+#include <winrt/Windows.UI.h>
 #include <wil/cppwinrt.h>
 #include <wil/cppwinrt_helpers.h>
 #else
@@ -41,6 +48,13 @@ import winrt.Microsoft.Graphics.Canvas.Geometry;
 
 import winrt.XamlToolkit.WinUI.Animations;
 
+import winrt.Microsoft.Graphics.Canvas.Text;
+import winrt.Microsoft.Graphics.Canvas.UI.Composition;
+import winrt.Microsoft.Graphics.DirectX;
+import winrt.Microsoft.UI.Xaml.Media;
+import winrt.Microsoft.UI.Xaml.Media.Imaging;
+import winrt.Windows.Graphics.Effects;
+import winrt.Windows.UI;
 #include <wil_cppwinrt_module.h>
 
 #endif

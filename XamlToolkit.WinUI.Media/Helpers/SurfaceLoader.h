@@ -19,16 +19,6 @@
 #include <memory>
 #include <functional>
 #else
-import winrt.Windows.UI;
-import winrt.Windows.Foundation;
-import winrt.Windows.Foundation.Numerics;
-import winrt.Microsoft.UI.Xaml;
-import winrt.Microsoft.UI.Xaml.Hosting;
-import winrt.Microsoft.UI.Composition;
-import winrt.Microsoft.Graphics.Canvas;
-import winrt.Microsoft.Graphics.DirectX;
-import winrt.Microsoft.Graphics.Canvas.Text;
-import winrt.Microsoft.Graphics.Canvas.UI.Composition;
 import winrt.XamlToolkit.WinUI.Media;
 #endif
 

@@ -15,9 +15,7 @@
 #include <wil/cppwinrt_authoring.h>
 #else
 import std;
-import winrt.Windows.Foundation;
 import winrt.XamlToolkit.WinUI.Animations;
-import winrt.Microsoft.UI.Xaml.Media.Animation;
 #endif
 
 namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation

@@ -8,9 +8,6 @@
 #include <winrt/Microsoft.UI.Xaml.h>
 #else
 import std;
-import winrt.Windows.Foundation;
-import winrt.Windows.UI.Xaml.Interop;
-import winrt.Microsoft.UI.Xaml;
 #endif
 
 namespace winrt

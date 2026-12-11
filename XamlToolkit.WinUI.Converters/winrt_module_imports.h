@@ -12,6 +12,8 @@
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
 
+#include <winrt/Microsoft.UI.h>
+#include <winrt/Microsoft.UI.Xaml.Interop.h>
 #include <wil/cppwinrt.h>
 #include <wil/cppwinrt_helpers.h>
 #else
@@ -28,6 +30,7 @@ import winrt.Microsoft.UI;
 import winrt.Microsoft.UI.Xaml;
 import winrt.Microsoft.UI.Xaml.Markup;
 
+import winrt.Microsoft.UI.Xaml.Interop;
 #include <wil_cppwinrt_module.h>
 
 #endif

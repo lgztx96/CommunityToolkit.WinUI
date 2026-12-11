@@ -12,7 +12,6 @@
 #include <wil/cppwinrt_authoring.h>
 #endif
 
-import winrt.Windows.UI;
 import winrt.XamlToolkit.WinUI.Media.Pipelines;
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation

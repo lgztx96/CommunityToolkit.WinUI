@@ -10,12 +10,6 @@
 #include <winrt/Microsoft.UI.Xaml.Hosting.h>
 #include <functional>
 #include <wil/resource.h>
-#else
-import winrt.Windows.Foundation;
-import winrt.Windows.Foundation.Numerics;
-import winrt.Microsoft.UI.Composition;
-import winrt.Microsoft.UI.Xaml;
-import winrt.Microsoft.UI.Xaml.Hosting;
 #endif
 
 namespace winrt

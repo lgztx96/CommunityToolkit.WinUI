@@ -13,10 +13,6 @@
 #include <winrt/XamlToolkit.WinUI.Animations.h>
 #else
 import std;
-import winrt.Windows.Foundation;
-import winrt.Windows.Foundation.Collections;
-import winrt.Microsoft.UI.Xaml;
-import winrt.Microsoft.UI.Composition;
 import winrt.XamlToolkit.WinUI.Animations;
 #endif
 #include <xtk/Animations/AnimationBuilder.h>

@@ -28,6 +28,9 @@
 #include <winrt/XamlToolkit.WinUI.Controls.h>
 #include <winrt/XamlToolkit.WinUI.Animations.h>
 
+#include <winrt/Microsoft.UI.Xaml.Automation.Peers.h>
+#include <winrt/Microsoft.UI.Xaml.Data.h>
+#include <winrt/Microsoft.UI.Xaml.Input.h>
 #include <wil/cppwinrt.h>
 #include <wil/cppwinrt_helpers.h>
 #else
@@ -59,5 +62,8 @@ import winrt.XamlToolkit.WinUI.Helpers;
 import winrt.XamlToolkit.WinUI.Controls;
 import winrt.XamlToolkit.WinUI.Animations;
 
+import winrt.Microsoft.UI.Xaml.Automation.Peers;
+import winrt.Microsoft.UI.Xaml.Data;
+import winrt.Microsoft.UI.Xaml.Input;
 #include <wil_cppwinrt_module.h>
 #endif

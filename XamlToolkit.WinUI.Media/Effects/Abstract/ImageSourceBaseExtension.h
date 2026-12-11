@@ -12,7 +12,6 @@
 #include <wil/wistd_type_traits.h>
 #include <wil/cppwinrt_authoring.h>
 #else
-import winrt.Windows.Foundation;
 import winrt.XamlToolkit.WinUI.Media;
 #endif
 

@@ -10,13 +10,6 @@
 #include <winrt/Microsoft.Graphics.Canvas.UI.Composition.h>
 #include <winrt/Microsoft.UI.Composition.h>
 #include <winrt/Windows.Graphics.DirectX.h>
-#else
-import winrt.Windows.Foundation;
-import winrt.Windows.Foundation.Numerics;
-import winrt.Microsoft.Graphics.Canvas;
-import winrt.Microsoft.Graphics.DirectX;
-import winrt.Microsoft.Graphics.Canvas.UI.Composition;
-import winrt.Microsoft.UI.Composition;
 #endif
 
 namespace winrt

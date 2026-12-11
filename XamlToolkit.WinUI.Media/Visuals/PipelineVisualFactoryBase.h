@@ -14,10 +14,6 @@
 #include <winrt/Microsoft.UI.Composition.h>
 
 #else
-import winrt.Windows.Foundation;
-import winrt.Microsoft.UI.Xaml;
-import winrt.Microsoft.UI.Xaml.Hosting;
-import winrt.Microsoft.UI.Composition;
 import winrt.XamlToolkit.WinUI.Media.Pipelines;
 #endif
 

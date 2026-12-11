@@ -32,6 +32,14 @@
 #include <winrt/XamlToolkit.WinUI.Converters.h>
 #include <winrt/XamlToolkit.WinUI.Helpers.h>
 
+#include <winrt/Microsoft.Graphics.Canvas.h>
+#include <winrt/Microsoft.Graphics.Canvas.Effects.h>
+#include <winrt/Microsoft.Graphics.Canvas.Geometry.h>
+#include <winrt/Microsoft.UI.Content.h>
+#include <winrt/Microsoft.UI.Windowing.h>
+#include <winrt/Microsoft.UI.Xaml.Media.h>
+#include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
+#include <winrt/Windows.Storage.Streams.h>
 #include <wil/cppwinrt.h>
 #include <wil/cppwinrt_helpers.h>
 #else
@@ -66,5 +74,13 @@ import winrt.XamlToolkit.WinUI;
 import winrt.XamlToolkit.WinUI.Converters;
 import winrt.XamlToolkit.WinUI.Helpers;
 
+import winrt.Microsoft.Graphics.Canvas;
+import winrt.Microsoft.Graphics.Canvas.Effects;
+import winrt.Microsoft.Graphics.Canvas.Geometry;
+import winrt.Microsoft.UI.Content;
+import winrt.Microsoft.UI.Windowing;
+import winrt.Microsoft.UI.Xaml.Media;
+import winrt.Microsoft.UI.Xaml.Media.Imaging;
+import winrt.Windows.Storage.Streams;
 #include <wil_cppwinrt_module.h>
 #endif

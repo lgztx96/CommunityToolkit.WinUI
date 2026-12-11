@@ -22,6 +22,7 @@
 #include <winrt/Windows.Networking.Connectivity.h>
 #include <winrt/Microsoft.UI.Dispatching.h>
 
+#include <winrt/Microsoft.UI.Xaml.Media.h>
 #include <wil/cppwinrt.h>
 #include <wil/cppwinrt_helpers.h>
 #include <wil/wistd_type_traits.h>
@@ -49,6 +50,7 @@ import winrt.Windows.ApplicationModel.DataTransfer;
 import winrt.Windows.Networking.Connectivity;
 import winrt.Microsoft.UI.Dispatching;
 
+import winrt.Microsoft.UI.Xaml.Media;
 #include <wil_cppwinrt_module.h>
 
 #endif
