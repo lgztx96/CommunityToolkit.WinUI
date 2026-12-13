@@ -21,3 +21,5 @@
 #include <stdexcept>
 
 #include <DirectXMath.h>
+#include <numbers>
+#include <ranges>

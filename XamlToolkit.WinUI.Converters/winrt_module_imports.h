@@ -1,6 +1,7 @@
 #pragma once
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
+#include <unknwn.h>
 // Include headers directly for IntelliSense type resolution
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>
@@ -10,12 +11,15 @@
 
 #include <winrt/Microsoft.Windows.ApplicationModel.Resources.h>
 #include <winrt/Microsoft.UI.Xaml.h>
+#include <winrt/Microsoft.UI.Xaml.Input.h>
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
 
 #include <winrt/Microsoft.UI.h>
 #include <winrt/Microsoft.UI.Xaml.Interop.h>
 #include <wil/cppwinrt.h>
 #include <wil/cppwinrt_helpers.h>
+#include <wil/cppwinrt_authoring.h>
+#include <wil/resource.h>
 #else
 #define WINRT_IMPORT_MODULE
 // WinRT namespace modules
@@ -31,6 +35,6 @@ import winrt.Microsoft.UI.Xaml;
 import winrt.Microsoft.UI.Xaml.Markup;
 
 import winrt.Microsoft.UI.Xaml.Interop;
-#include <wil_cppwinrt_module.h>
-
 #endif
+
+#include <wil_cppwinrt_module.h>

@@ -15,3 +15,6 @@
 #include <algorithm>
 #include <iterator>
 #include <string_view>
+#include <memory>
+#include <numbers>
+#include <ranges>

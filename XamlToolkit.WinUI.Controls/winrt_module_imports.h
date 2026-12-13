@@ -1,6 +1,7 @@
 #pragma once
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
+#include <unknwn.h>
 
 // Include headers directly for IntelliSense type resolution
 #include <winrt/Windows.Foundation.h>
@@ -16,8 +17,10 @@
 
 #include <winrt/Microsoft.UI.h>
 #include <winrt/Microsoft.UI.Dispatching.h>
+#include <winrt/Microsoft.UI.Input.h>
 #include <winrt/Microsoft.UI.Text.h>
 #include <winrt/Microsoft.UI.Xaml.h>
+#include <winrt/Microsoft.UI.Xaml.Input.h>
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
 #include <winrt/Microsoft.UI.Xaml.Controls.Primitives.h>
 #include <winrt/Microsoft.UI.Xaml.Controls.AnimatedVisuals.h>
@@ -42,7 +45,10 @@
 #include <winrt/Windows.Storage.Streams.h>
 #include <wil/cppwinrt.h>
 #include <wil/cppwinrt_helpers.h>
+#include <wil/cppwinrt_authoring.h>
+#include <wil/resource.h>
 #else
+import std;
 // WinRT namespace modules
 #define WINRT_IMPORT_MODULE
 import winrt.Windows.Foundation;
@@ -58,6 +64,7 @@ import winrt.Windows.Media.Playback;
 
 import winrt.Microsoft.UI;
 import winrt.Microsoft.UI.Dispatching;
+import winrt.Microsoft.UI.Input;
 import winrt.Microsoft.UI.Text;
 import winrt.Microsoft.UI.Xaml;
 import winrt.Microsoft.UI.Xaml.Controls;
@@ -82,5 +89,6 @@ import winrt.Microsoft.UI.Windowing;
 import winrt.Microsoft.UI.Xaml.Media;
 import winrt.Microsoft.UI.Xaml.Media.Imaging;
 import winrt.Windows.Storage.Streams;
-#include <wil_cppwinrt_module.h>
 #endif
+
+#include <wil_cppwinrt_module.h>

@@ -3,6 +3,13 @@
 #pragma warning(push)
 #pragma warning(disable : 4348)
 
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
+#include <winrt/Windows.Foundation.h>
+#include <winrt/Windows.Foundation.Collections.h>
+#include <winrt/Windows.System.h>
+#include <winrt/Windows.UI.Core.h>
+#else
+import std;
 import winrt_base;
 import winrt.Windows.Foundation;
 import winrt.Windows.Foundation.Collections;
@@ -15,6 +22,7 @@ import winrt.Windows.UI.Core;
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.System.h>
 #include <winrt/Windows.UI.Core.h>
+#endif
 
 #include <wil/cppwinrt.h>
 #include <wil/cppwinrt_helpers.h>

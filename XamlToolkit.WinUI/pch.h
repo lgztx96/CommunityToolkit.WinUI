@@ -19,5 +19,7 @@
 #include <iterator>
 #include <memory>
 #include <regex>
+#include <numbers>
+#include <ranges>
 #include <string>
 #include <string_view>

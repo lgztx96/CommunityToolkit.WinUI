@@ -1,6 +1,7 @@
 #pragma once
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
+#include <unknwn.h>
 // Include headers directly for IntelliSense type resolution
 #include <winrt/Windows.Media.h>
 #include <winrt/Windows.Foundation.h>
@@ -10,6 +11,7 @@
 
 #include <winrt/Microsoft.UI.Dispatching.h>
 #include <winrt/Microsoft.UI.Xaml.h>
+#include <winrt/Microsoft.UI.Xaml.Input.h>
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
 #include <winrt/Windows.Media.Playback.h>
@@ -17,6 +19,8 @@
 
 #include <wil/cppwinrt.h>
 #include <wil/cppwinrt_helpers.h>
+#include <wil/cppwinrt_authoring.h>
+#include <wil/resource.h>
 #else
 #define WINRT_IMPORT_MODULE
 // WinRT namespace modules
@@ -33,5 +37,6 @@ import winrt.Microsoft.UI.Xaml.Markup;
 import winrt.Windows.Media.Playback;
 import winrt.Microsoft.Windows.ApplicationModel.Resources;
 
-#include <wil_cppwinrt_module.h>
 #endif
+
+#include <wil_cppwinrt_module.h>
