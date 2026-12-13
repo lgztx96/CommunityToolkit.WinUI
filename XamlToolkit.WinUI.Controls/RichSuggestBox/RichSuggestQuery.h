@@ -1,10 +1,10 @@
 #pragma once
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Microsoft.UI.Text.h>
 #include <optional>
-#include <ppl.h>
+#include <stop_token>
 #endif
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
@@ -19,6 +19,6 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		winrt::Microsoft::UI::Text::ITextRange Range{ nullptr };
 
-		std::optional<concurrency::cancellation_token_source> CancellationTokenSource;
+		std::optional<std::stop_source> CancellationTokenSource;
 	};
 }

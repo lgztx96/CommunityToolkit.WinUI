@@ -109,13 +109,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		auto token = co_await winrt::get_cancellation_token();
 
-		token.callback([tokenSource = *_currentAnimationCancellationTokenSource]
-		{ tokenSource.cancel(); });
+		token.callback([tokenSource = *_currentAnimationCancellationTokenSource]() mutable
+		{ tokenSource.request_stop(); });
 
 		auto animationCancelToken = _currentAnimationCancellationTokenSource->get_token();
 
 		co_await AnimateControlsImpAsync(reversed ? ReverseDuration() : Duration(), reversed, animationCancelToken, source, target);
-		if (animationCancelToken.is_canceled())
+		if (animationCancelToken.stop_requested())
 		{
 			co_return;
 		}
@@ -124,7 +124,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		RestoreState(!reversed);
 	}
 
-	winrt::IAsyncAction TransitionHelper::AnimateControlsImpAsync(winrt::TimeSpan duration, bool reversed, concurrency::cancellation_token token, winrt::FrameworkElement source, winrt::FrameworkElement target)
+	winrt::IAsyncAction TransitionHelper::AnimateControlsImpAsync(winrt::TimeSpan duration, bool reversed, std::stop_token token, winrt::FrameworkElement source, winrt::FrameworkElement target)
 	{
 		if (!_currentAnimationGroupController.has_value())
 		{
@@ -398,7 +398,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	winrt::IAsyncAction TransitionHelper::AnimateIndependentElements(
 		std::span<winrt::UIElement> elements,
 		bool isShow,
-		concurrency::cancellation_token token,
+		std::stop_token token,
 		std::optional<winrt::TimeSpan> startTime,
 		winrt::XamlToolkit::WinUI::Animations::EasingType easingType,
 		winrt::EasingMode easingMode) const

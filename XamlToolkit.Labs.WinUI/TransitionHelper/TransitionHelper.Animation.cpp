@@ -184,7 +184,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	}
 
 	winrt::IAsyncAction TransitionHelper::KeyFrameAnimationGroupController::StartAsync(
-		concurrency::cancellation_token token, std::optional<winrt::TimeSpan> duration)
+		std::stop_token token, std::optional<winrt::TimeSpan> duration)
 	{
 		auto start = LastStopProgress;
 		bool isInterruptedAnimation = start.has_value();
@@ -199,7 +199,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	}
 
 	winrt::IAsyncAction TransitionHelper::KeyFrameAnimationGroupController::ReverseAsync(
-		concurrency::cancellation_token token, bool inverseEasingFunction, std::optional<winrt::TimeSpan> duration)
+		std::stop_token token, bool inverseEasingFunction, std::optional<winrt::TimeSpan> duration)
 	{
 		std::optional<float> start;
 		if (LastStopProgress.has_value())
@@ -219,7 +219,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	}
 
 	winrt::IAsyncAction TransitionHelper::KeyFrameAnimationGroupController::AnimateAsync(
-		bool reversed, bool useReversedKeyframes, concurrency::cancellation_token token,
+		bool reversed, bool useReversedKeyframes, std::stop_token token,
 		bool inverseEasingFunction, std::optional<winrt::TimeSpan> duration, std::optional<float> startProgress)
 	{
 		if (_animationFactories.empty()) co_return;
@@ -236,7 +236,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		CurrentDirection = reversed ? winrt::AnimationDirection::Reverse : winrt::AnimationDirection::Normal;
 		_lastInverseEasingFunction = inverseEasingFunction;
 
-		auto stopCb = token.register_callback([this, reversed, duration, animationStartTime, &compositionAnimations]()
+		[[maybe_unused]] std::stop_callback stopCb(token, [this, reversed, duration, animationStartTime, &compositionAnimations]()
 		{
 			for (const auto& [target, path] : compositionAnimations)
 			{

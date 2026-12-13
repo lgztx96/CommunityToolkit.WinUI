@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "winrt_module_imports.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <ranges>
 #include <vector>
 #endif
@@ -52,10 +52,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 
 			auto keysToDelete = _tokens | std::views::filter([](const auto& pair)
-			{ return !pair.second.Active(); }) |
-								std::views::transform([](const auto& pair)
-			{ return pair.first; }) |
-								std::ranges::to<std::vector>();
+			{
+				return !pair.second.Active();
+			}) | std::views::transform([](const auto& pair)
+			{
+				return pair.first;
+			}) | std::ranges::to<std::vector>();
 			for (const auto& key : keysToDelete)
 			{
 				_tokens.erase(key);
@@ -232,9 +234,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		if (const auto currentQuery = _currentQuery)
 		{
-			if (const auto& tokenSource = currentQuery->CancellationTokenSource)
+			if (auto tokenSource = currentQuery->CancellationTokenSource)
 			{
-				tokenSource->cancel();
+				tokenSource->request_stop();
 			}
 		}
 
@@ -297,7 +299,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		ExpandSelectionOnPartialTokenSelect(selection, range);
 	}
 
-	winrt::fire_and_forget RichSuggestBox::RichEditBox_SelectionChanged(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e)
+	winrt::fire_and_forget RichSuggestBox::RichEditBox_SelectionChanged([[maybe_unused]] winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e)
 	{
 		SelectionChanged.invoke(*this, e);
 
@@ -319,7 +321,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		ShowSuggestionsPopup(false);
 	}
 
-	winrt::fire_and_forget RichSuggestBox::RichEditBox_ProcessKeyboardAccelerators(winrt::UIElement const& sender, winrt::ProcessKeyboardAcceleratorEventArgs const& args)
+	winrt::fire_and_forget RichSuggestBox::RichEditBox_ProcessKeyboardAccelerators([[maybe_unused]] winrt::UIElement const& sender, winrt::ProcessKeyboardAcceleratorEventArgs const& args)
 	{
 		auto itemsList = _suggestionsList.Items();
 		if (!_suggestionPopup.IsOpen() || itemsList == nullptr || itemsList.Size() == 0)
@@ -367,10 +369,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			args.Handled(true);
 			ShowSuggestionsPopup(false);
 			break;
+
+		default:
+			break;
 		}
 	}
 
-	winrt::fire_and_forget RichSuggestBox::RichEditBox_PreviewKeyDown(winrt::IInspectable const& sender, winrt::KeyRoutedEventArgs const& e)
+	winrt::fire_and_forget RichSuggestBox::RichEditBox_PreviewKeyDown([[maybe_unused]] winrt::IInspectable const& sender, winrt::KeyRoutedEventArgs const& e)
 	{
 		if (e.Key() == winrt::VirtualKey::Tab && _suggestionPopup.IsOpen())
 		{
@@ -407,7 +412,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		_textCompositionActive = true;
 	}
 
-	winrt::fire_and_forget RichSuggestBox::RichEditBox_TextCompositionChanged(winrt::RichEditBox const& sender, winrt::TextCompositionChangedEventArgs const& args)
+	winrt::fire_and_forget RichSuggestBox::RichEditBox_TextCompositionChanged([[maybe_unused]] winrt::RichEditBox const& sender, winrt::TextCompositionChangedEventArgs const& args)
 	{
 		auto startIndex = args.StartIndex();
 		auto range = TextDocument().GetRange(startIndex == 0 ? 0 : startIndex - 1, startIndex + args.Length());
@@ -425,7 +430,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		UpdatePopupOffset();
 	}
 
-	winrt::fire_and_forget RichSuggestBox::RichEditBox_Paste(winrt::IInspectable const& sender, winrt::TextControlPasteEventArgs const& e)
+	winrt::fire_and_forget RichSuggestBox::RichEditBox_Paste([[maybe_unused]] winrt::IInspectable const& sender, winrt::TextControlPasteEventArgs const& e)
 	{
 		Paste.invoke(*this, e);
 

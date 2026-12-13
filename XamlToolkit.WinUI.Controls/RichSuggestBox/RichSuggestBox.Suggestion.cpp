@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "winrt_module_imports.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <limits>
 #endif
 #include "RichSuggestBox.h"
@@ -32,12 +32,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		auto previousTokenSource = currentQuery ? currentQuery->CancellationTokenSource : std::nullopt;
 		if (previousTokenSource)
 		{
-			previousTokenSource->cancel();
+			previousTokenSource->request_stop();
 		}
 
 		if (queryFound)
 		{
-			concurrency::cancellation_token_source tokenSource;
+			std::stop_source tokenSource;
 			_currentQuery = std::make_shared<RichSuggestQuery>();
 			_currentQuery->Prefix = prefix;
 			_currentQuery->QueryText = query;
@@ -55,7 +55,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				{
 					_suggestionRequested(*this, *eventArgs);
 					auto action{ eventArgs->wait_for_deferrals() };
-					cancellationToken.register_callback([action]()
+					std::stop_callback stopCallback(cancellationToken, [action]()
 					{ action.Cancel(); });
 					co_await action;
 				}
@@ -65,7 +65,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				}
 			}
 
-			if (!eventArgs->Cancel() && !cancellationToken.is_canceled())
+			if (!eventArgs->Cancel() && !cancellationToken.stop_requested())
 			{
 				_suggestionChoice = 0;
 				bool hasItems = false;

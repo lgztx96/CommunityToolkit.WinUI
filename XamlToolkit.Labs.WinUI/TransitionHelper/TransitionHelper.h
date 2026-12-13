@@ -2,7 +2,7 @@
 
 #include "TransitionHelper.g.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.Foundation.Numerics.h>
@@ -17,7 +17,7 @@
 #include <vector>
 #include <optional>
 #include <queue>
-#include <ppl.h>
+#include <stop_token>
 #endif
 
 namespace winrt
@@ -191,11 +191,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				(AddAnimationFor(target, std::forward<T>(factories)), ...);
 			}
 
-			winrt::IAsyncAction StartAsync(concurrency::cancellation_token token, std::optional<winrt::TimeSpan> duration);
-			winrt::IAsyncAction ReverseAsync(concurrency::cancellation_token token, bool inverseEasingFunction, std::optional<winrt::TimeSpan> duration);
+			winrt::IAsyncAction StartAsync(std::stop_token token, std::optional<winrt::TimeSpan> duration);
+			winrt::IAsyncAction ReverseAsync(std::stop_token token, bool inverseEasingFunction, std::optional<winrt::TimeSpan> duration);
 
 		private:
-			winrt::IAsyncAction AnimateAsync(bool reversed, bool useReversedKeyframes, concurrency::cancellation_token token, bool inverseEasingFunction, std::optional<winrt::TimeSpan> duration, std::optional<float> startProgress);
+			winrt::IAsyncAction AnimateAsync(bool reversed, bool useReversedKeyframes, std::stop_token token, bool inverseEasingFunction, std::optional<winrt::TimeSpan> duration, std::optional<float> startProgress);
 			winrt::IAsyncAction StartAnimation(winrt::UIElement const& element, bool reversed, bool useReversedKeyframes, bool inverseEasingFunction, std::optional<winrt::TimeSpan> duration, std::optional<float> startProgress, std::vector<std::pair<winrt::CompositionObject, winrt::hstring>>& compositionAnimations);
 
 			struct UIElementHash
@@ -253,7 +253,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		winrt::IAsyncAction InitControlsStateAsync(winrt::FrameworkElement const& source, winrt::FrameworkElement const& target, bool forceUpdateAnimatedElements = false);
 		winrt::IAsyncAction InitControlStateAsync(winrt::FrameworkElement element);
 		winrt::IAsyncAction AnimateControlsAsync(bool reversed, bool forceUpdateAnimatedElements);
-		winrt::IAsyncAction AnimateControlsImpAsync(winrt::TimeSpan duration, bool reversed, concurrency::cancellation_token token, winrt::FrameworkElement source, winrt::FrameworkElement target);
+		winrt::IAsyncAction AnimateControlsImpAsync(winrt::TimeSpan duration, bool reversed, std::stop_token token, winrt::FrameworkElement source, winrt::FrameworkElement target);
 
 		void BuildConnectedAnimationController(
 			KeyFrameAnimationGroupController& controller,
@@ -269,7 +269,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		winrt::IAsyncAction AnimateIndependentElements(
 			std::span<winrt::UIElement> elements,
 			bool isShow,
-			concurrency::cancellation_token token,
+			std::stop_token token,
 			std::optional<winrt::TimeSpan> startTime,
 			winrt::XamlToolkit::WinUI::Animations::EasingType easingType,
 			winrt::EasingMode easingMode) const;
@@ -418,7 +418,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		std::optional<AnimatedElements<winrt::UIElement>> _resolvedSourceAnimatedElements;
 		std::optional<AnimatedElements<winrt::UIElement>> _resolvedTargetAnimatedElements;
 
-		std::optional<concurrency::cancellation_token_source> _currentAnimationCancellationTokenSource;
+		std::optional<std::stop_source> _currentAnimationCancellationTokenSource;
 		std::optional<KeyFrameAnimationGroupController> _currentAnimationGroupController;
 		bool _isTargetState{};
 	};

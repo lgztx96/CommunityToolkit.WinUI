@@ -46,7 +46,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		if (_currentAnimationCancellationTokenSource.has_value())
 		{
-			_currentAnimationCancellationTokenSource->cancel();
+			_currentAnimationCancellationTokenSource->request_stop();
 			_currentAnimationCancellationTokenSource.reset();
 		}
 	}
