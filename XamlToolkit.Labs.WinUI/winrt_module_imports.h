@@ -39,6 +39,7 @@
 #include <wil/cppwinrt_authoring.h>
 #include <wil/resource.h>
 #else
+import std;
 #define WINRT_IMPORT_MODULE
 // WinRT namespace modules
 import winrt.Windows.Foundation;
@@ -46,17 +47,20 @@ import winrt.Windows.Foundation.Collections;
 import winrt.Windows.Foundation.Metadata;
 import winrt.Windows.Foundation.Numerics;
 import winrt.Windows.UI;
+import winrt.Windows.UI.Input;
 import winrt.Windows.UI.Xaml.Interop;
 import winrt.Windows.Graphics.Imaging;
 
 import winrt.Microsoft.UI;
 import winrt.Microsoft.UI.Composition;
 import winrt.Microsoft.UI.Dispatching;
+import winrt.Microsoft.UI.Input;
 import winrt.Microsoft.UI.Text;
 import winrt.Microsoft.UI.Xaml;
 import winrt.Microsoft.UI.Xaml.Media;
 import winrt.Microsoft.UI.Xaml.Controls;
 import winrt.Microsoft.UI.Xaml.Hosting;
+import winrt.Microsoft.UI.Xaml.Interop;
 import winrt.Microsoft.UI.Xaml.Markup;
 import winrt.Microsoft.UI.Xaml.Shapes;
 import winrt.Microsoft.UI.Xaml.XamlTypeInfo;

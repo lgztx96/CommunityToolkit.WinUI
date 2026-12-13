@@ -33,6 +33,7 @@
 #include <wil/cppwinrt_authoring.h>
 #include <wil/resource.h>
 #else
+import std;
 #define WINRT_IMPORT_MODULE
 // WinRT namespace modules
 import winrt.Windows.Foundation;
