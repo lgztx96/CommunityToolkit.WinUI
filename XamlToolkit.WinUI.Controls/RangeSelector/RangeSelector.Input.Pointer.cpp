@@ -15,8 +15,26 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void RangeSelector::ContainerCanvas_PointerExited([[maybe_unused]] winrt::IInspectable const& sender, winrt::PointerRoutedEventArgs const& e)
 	{
+		if (_isCanvasPointerCaptured)
+		{
+			return;
+		}
+
+		if (!_pointerManipulatingMin && !_pointerManipulatingMax)
+		{
+			winrt::VisualStateManager::GoToState(*this, NormalState, false);
+			return;
+		}
+
+		double trackLength = TrackLength();
+		if (trackLength <= 0.0)
+		{
+			ResetPointerManipulation();
+			return;
+		}
+
 		double position = GetPointerAxisPosition(e);
-		double percent = IsHorizontal() ? (position / DragLength()) : (1.0 - position / DragLength());
+		double percent = _isHorizontal ? (position / trackLength) : (1.0 - position / trackLength);
 		double normalizedPosition = Minimum() + percent * (Maximum() - Minimum());
 
 		if (_pointerManipulatingMin)
@@ -32,43 +50,43 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			OnValueChanged(*args);
 		}
 
-		if (_toolTip)
-		{
-			_toolTip.IsOpen(false);
-		}
-
-		winrt::VisualStateManager::GoToState(*this, NormalState, false);
+		ResetPointerManipulation();
 	}
 
 	void RangeSelector::ContainerCanvas_PointerReleased([[maybe_unused]] winrt::IInspectable const& sender, winrt::PointerRoutedEventArgs const& e)
 	{
-		double position = GetPointerAxisPosition(e);
-		double dragLength = DragLength();
-		position = std::clamp(std::max<double>(0.0, position), 0.0, std::max<double>(0.0, dragLength));
-		double percent = IsHorizontal() ? (position / dragLength) : (1.0 - position / dragLength);
-		double normalizedPosition = Minimum() + percent * (Maximum() - Minimum());
+		const bool wasManipulatingMin = std::exchange(_pointerManipulatingMin, false);
+		const bool wasManipulatingMax = std::exchange(_pointerManipulatingMax, false);
 
-		if (_pointerManipulatingMin)
+		double trackLength = TrackLength();
+		if (trackLength > 0.0)
 		{
-			_pointerManipulatingMin = false;
-			auto args = winrt::make_self<RangeChangedEventArgs>(RangeStart(), normalizedPosition, RangeSelectorProperty::MinimumValue);
-			OnValueChanged(*args);
-			DetachToolTip(_minThumb);
-		}
-		else if (_pointerManipulatingMax)
-		{
-			_pointerManipulatingMax = false;
-			auto args = winrt::make_self<RangeChangedEventArgs>(RangeEnd(), normalizedPosition, RangeSelectorProperty::MaximumValue);
-			OnValueChanged(*args);
-			DetachToolTip(_maxThumb);
+			double position = GetPointerAxisPosition(e);
+			position = std::clamp(std::max<double>(0.0, position), 0.0, trackLength);
+			double percent = _isHorizontal ? (position / trackLength) : (1.0 - position / trackLength);
+			double normalizedPosition = Minimum() + percent * (Maximum() - Minimum());
+
+			if (wasManipulatingMin)
+			{
+				auto args = winrt::make_self<RangeChangedEventArgs>(RangeStart(), normalizedPosition, RangeSelectorProperty::MinimumValue);
+				OnValueChanged(*args);
+			}
+			else if (wasManipulatingMax)
+			{
+				auto args = winrt::make_self<RangeChangedEventArgs>(RangeEnd(), normalizedPosition, RangeSelectorProperty::MaximumValue);
+				OnValueChanged(*args);
+			}
 		}
 
 		SyncThumbs();
 
-		if (_toolTip)
+		if (_containerCanvas && _isCanvasPointerCaptured)
 		{
-			_toolTip.IsOpen(false);
+			_containerCanvas.ReleasePointerCapture(e.Pointer());
+			_isCanvasPointerCaptured = false;
 		}
+
+		DetachToolTip();
 	}
 
 	void RangeSelector::ContainerCanvas_PointerMoved([[maybe_unused]] winrt::IInspectable const& sender, winrt::PointerRoutedEventArgs const& e)
@@ -77,32 +95,55 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_pointerManipulatingMin)
 		{
-			RangeStart(DragThumb(_minThumb, 0, DragLength(), position));
+			const double trackLength = TrackLength();
+			const bool valueChanged = UpdateMinRangeFromPosition(position, trackLength);
 			if (_toolTip)
 			{
-				UpdateToolTip(_minThumb, RangeStart());
+				UpdateToolTip(_minThumb, RangeStart(), valueChanged);
 			}
 		}
 		else if (_pointerManipulatingMax)
 		{
-			if (_toolTipText)
+			const double trackLength = TrackLength();
+			const bool valueChanged = UpdateMaxRangeFromPosition(position, trackLength);
+			if (_toolTip)
 			{
-				RangeEnd(DragThumb(_maxThumb, 0, DragLength(), position));
-				UpdateToolTip(_maxThumb, RangeEnd());
+				UpdateToolTip(_maxThumb, RangeEnd(), valueChanged);
 			}
 		}
 	}
 
 	void RangeSelector::ContainerCanvas_PointerPressed([[maybe_unused]] winrt::IInspectable const& sender, winrt::PointerRoutedEventArgs const& e)
 	{
-		double position = GetPointerAxisPosition(e);
-		double dragLength = DragLength();
-		position = std::clamp(std::max<double>(0.0, position), 0.0, std::max<double>(0.0, dragLength));
-		double percent = IsHorizontal() ? (position / dragLength) : (1.0 - position / dragLength);
-		double normalizedPosition = Minimum() + percent * (Maximum() - Minimum());
+		if (!e.GetCurrentPoint(_containerCanvas).Properties().IsLeftButtonPressed())
+		{
+			return;
+		}
 
-		double upperValueDiff = std::abs(RangeEnd() - normalizedPosition);
-		double lowerValueDiff = std::abs(RangeStart() - normalizedPosition);
+		double trackLength = TrackLength();
+		if (trackLength <= 0.0)
+		{
+			return;
+		}
+
+		e.Handled(true);
+
+		_pointerManipulatingMin = false;
+		_pointerManipulatingMax = false;
+
+		_isCanvasPointerCaptured = _containerCanvas.CapturePointer(e.Pointer());
+
+		double position = GetPointerAxisPosition(e);
+		position = std::clamp(std::max<double>(0.0, position), 0.0, trackLength);
+		double percent = _isHorizontal ? (position / trackLength) : (1.0 - position / trackLength);
+		const double minimum = Minimum();
+		const double maximum = Maximum();
+		double normalizedPosition = minimum + percent * (maximum - minimum);
+
+		const double rangeStart = RangeStart();
+		const double rangeEnd = RangeEnd();
+		double upperValueDiff = std::abs(rangeEnd - normalizedPosition);
+		double lowerValueDiff = std::abs(rangeStart - normalizedPosition);
 
 		if (upperValueDiff < lowerValueDiff)
 		{
@@ -124,5 +165,34 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 
 		SyncThumbs();
+	}
+
+	void RangeSelector::ContainerCanvas_PointerCaptureLost([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::PointerRoutedEventArgs const& e)
+	{
+		const bool needsReset = _pointerManipulatingMin || _pointerManipulatingMax || (_toolTip && _toolTip.IsOpen());
+
+		_isCanvasPointerCaptured = false;
+
+		if (needsReset)
+		{
+			ResetPointerManipulation();
+		}
+	}
+
+	void RangeSelector::Thumb_PointerCaptureLost([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::PointerRoutedEventArgs const& e)
+	{
+		auto thumb = sender.as<winrt::Thumb>();
+		if (thumb != _minThumb && thumb != _maxThumb)
+		{
+			return;
+		}
+
+		const bool toolTipOpen = _toolTip && _toolTip.IsOpen();
+		if (!_pointerManipulatingMin && !_pointerManipulatingMax && !toolTipOpen)
+		{
+			return;
+		}
+
+		ResetPointerManipulation();
 	}
 }

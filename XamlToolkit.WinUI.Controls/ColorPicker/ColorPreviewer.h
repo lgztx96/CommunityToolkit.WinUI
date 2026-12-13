@@ -78,12 +78,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 
 		bool eventsConnected = false;
 
-		winrt::Border CheckeredBackgroundBorder;
+		winrt::Border CheckeredBackgroundBorder{ nullptr };
 
-		winrt::Border N1PreviewBorder;
-		winrt::Border N2PreviewBorder;
-		winrt::Border P1PreviewBorder;
-		winrt::Border P2PreviewBorder;
+		winrt::Border N1PreviewBorder{ nullptr };
+		winrt::Border N2PreviewBorder{ nullptr };
+		winrt::Border P1PreviewBorder{ nullptr };
+		winrt::Border P2PreviewBorder{ nullptr };
 
 		winrt::event_token checkeredLoadedToken;
 		winrt::event_token n1PointerPressedToken;

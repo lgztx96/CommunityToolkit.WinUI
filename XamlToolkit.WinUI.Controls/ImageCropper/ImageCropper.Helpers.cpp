@@ -7,9 +7,6 @@
 #include <algorithm>
 #include <cmath>
 #else
-import winrt.Microsoft.Graphics.Canvas;
-import winrt.Microsoft.Graphics.Canvas.Effects;
-import winrt.Microsoft.Graphics.Canvas.Geometry;
 #endif
 #include "ImageCropper.h"
 

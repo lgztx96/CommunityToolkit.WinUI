@@ -1,6 +1,6 @@
 #pragma once
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 
 // Include headers directly for IntelliSense type resolution
 #include <winrt/Windows.Foundation.h>
@@ -17,6 +17,8 @@
 
 #include <winrt/XamlToolkit.WinUI.h>
 
+#include <winrt/Microsoft.UI.Composition.Interactions.h>
+#include <winrt/Microsoft.UI.Dispatching.h>
 #include <wil/cppwinrt.h>
 #include <wil/cppwinrt_helpers.h>
 #else
@@ -36,5 +38,7 @@ import winrt.Microsoft.UI.Xaml.Media.Animation;
 
 import winrt.XamlToolkit.WinUI;
 
+import winrt.Microsoft.UI.Composition.Interactions;
+import winrt.Microsoft.UI.Dispatching;
 #include <wil_cppwinrt_module.h>
 #endif

@@ -4,8 +4,6 @@
 #include <winrt/Windows.Foundation.h>
 #include <winrt/XamlToolkit.Labs.WinUI.h>
 #include <winrt/Microsoft.UI.Xaml.Automation.Peers.h>
-#else
-import winrt.Microsoft.UI.Xaml.Automation.Peers;
 #endif
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation

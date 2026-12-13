@@ -22,8 +22,6 @@
 #include <winrt/Microsoft.UI.Composition.Interactions.h>
 #include <type_traits>
 #include <concepts>
-#else
-import winrt.Microsoft.UI.Composition.Interactions;
 #endif
 
 namespace winrt

@@ -4,7 +4,7 @@
 #if __has_include("TokenItem.g.cpp")
 #include "TokenItem.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 #include "TokenItemRemovingEventArgs.h"
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation

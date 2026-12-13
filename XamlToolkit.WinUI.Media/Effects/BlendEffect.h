@@ -15,9 +15,6 @@
 #include <wil/wistd_type_traits.h>
 #include <wil/cppwinrt_authoring.h>
 #else
-import winrt.Windows.Foundation.Collections;
-import winrt.Microsoft.UI.Composition;
-import winrt.Microsoft.Graphics.Canvas.Effects;
 import winrt.XamlToolkit.WinUI.Media;
 import winrt.XamlToolkit.WinUI.Media.Pipelines;
 #endif

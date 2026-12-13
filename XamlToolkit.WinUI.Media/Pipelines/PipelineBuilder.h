@@ -7,16 +7,12 @@
 #include "Pipelines.PipelineBuilder.g.h"
 #include "PipelineBuilderImpl.h"
 
-#include "../XamlToolkit.WinUI/common.h"
 #ifdef __INTELLISENSE__
 #include <winrt/Windows.UI.h>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Microsoft.UI.Composition.h>
 #include <winrt/XamlToolkit.WinUI.Media.Pipelines.h>
 #else
-import winrt.Windows.UI;
-import winrt.Windows.Foundation;
-import winrt.Microsoft.UI.Composition;
 import winrt.XamlToolkit.WinUI.Media.Pipelines;
 #endif
 

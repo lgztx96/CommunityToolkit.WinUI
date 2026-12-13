@@ -9,7 +9,7 @@
 #if __has_include("LayoutTransformControl.g.cpp")
 #include "LayoutTransformControl.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt
 {

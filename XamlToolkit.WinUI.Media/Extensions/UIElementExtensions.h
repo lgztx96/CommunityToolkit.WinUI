@@ -12,12 +12,6 @@
 #include <winrt/Microsoft.UI.Composition.h>
 #include <wil/wistd_type_traits.h>
 #include <wil/cppwinrt_authoring.h>
-#else
-import winrt.Windows.Foundation;
-import winrt.Windows.Foundation.Numerics;
-import winrt.Microsoft.UI.Xaml;
-import winrt.Microsoft.UI.Composition;
-import winrt.Microsoft.UI.Xaml.Hosting;
 #endif
 
 namespace winrt

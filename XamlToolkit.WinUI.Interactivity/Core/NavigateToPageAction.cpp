@@ -5,7 +5,7 @@
 #if __has_include("NavigateToPageAction.g.cpp")
 #include "NavigateToPageAction.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {

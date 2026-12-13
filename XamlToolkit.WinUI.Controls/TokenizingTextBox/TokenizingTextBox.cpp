@@ -10,13 +10,13 @@
 #if __has_include("TokenizingTextBox.g.cpp")
 #include "TokenizingTextBox.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 #include "TokenizingTextBoxItem.h"
 #include "PretokenStringContainer.h"
 #include "TokenizingTextBoxAutomationPeer.h"
 #include "TokenItemAddingEventArgs.h"
 #include "TokenItemRemovingEventArgs.h"
-#include "../XamlToolkit.WinUI/common.h"
+#include <xtk/DependencyObjectExtensions.h>
 #include "StringExtensions.h"
 #include "../SettingsControls/Helpers/ControlHelper.h"
 

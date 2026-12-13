@@ -19,9 +19,6 @@
 #include <unordered_map>
 #else
 import winrt.XamlToolkit.WinUI.Media;
-import winrt.Windows.UI;
-import winrt.Windows.Graphics.Effects;
-import winrt.Microsoft.UI.Composition;
 #endif
 
 namespace winrt

@@ -19,9 +19,6 @@
 #include <wil/cppwinrt_authoring.h>
 #include <string_view>
 #include <vector>
-#else
-import winrt.Microsoft.Graphics.Canvas;
-import winrt.Microsoft.Graphics.Canvas.Geometry;
 #endif
 
 namespace winrt

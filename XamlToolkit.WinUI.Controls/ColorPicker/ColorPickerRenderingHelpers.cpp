@@ -10,8 +10,6 @@
 #include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
 #include <winrt/XamlToolkit.WinUI.Helpers.h>
 #else
-import winrt.Windows.Storage.Streams;
-import winrt.Microsoft.UI.Xaml.Media.Imaging;
 import winrt.XamlToolkit.WinUI.Helpers;
 #endif
 

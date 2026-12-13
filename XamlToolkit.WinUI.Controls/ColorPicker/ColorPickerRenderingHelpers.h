@@ -19,12 +19,6 @@
 #include <vector>
 #else
 import std;
-import winrt.Windows.Foundation;
-import winrt.Windows.Foundation.Collections;
-import winrt.Windows.UI;
-import winrt.Microsoft.UI.Xaml;
-import winrt.Microsoft.UI.Xaml.Controls;
-import winrt.Microsoft.UI.Xaml.Media;
 import winrt.XamlToolkit.WinUI;
 import winrt.XamlToolkit.WinUI.Controls;
 #endif

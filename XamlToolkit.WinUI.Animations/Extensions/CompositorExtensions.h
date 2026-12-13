@@ -2,11 +2,16 @@
 
 #include "AnimationExtensions.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(WINRT_IMPORT_MODULE)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Numerics.h>
 #include <winrt/Microsoft.UI.Composition.h>
 #include <winrt/XamlToolkit.WinUI.Animations.h>
+#else
+import winrt.Windows.Foundation;
+import winrt.Windows.Foundation.Numerics;
+import winrt.Microsoft.UI.Composition;
+import winrt.XamlToolkit.WinUI.Animations;
 #endif
 
 namespace winrt

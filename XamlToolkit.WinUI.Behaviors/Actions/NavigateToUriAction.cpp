@@ -4,7 +4,7 @@
 #if __has_include("NavigateToUriAction.g.cpp")
 #include "NavigateToUriAction.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 #ifdef __INTELLISENSE__
 #include <winrt/Windows.System.h>

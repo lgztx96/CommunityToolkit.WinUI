@@ -5,7 +5,7 @@
 #if __has_include("StickyHeaderBehavior.g.cpp")
 #include "StickyHeaderBehavior.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 {

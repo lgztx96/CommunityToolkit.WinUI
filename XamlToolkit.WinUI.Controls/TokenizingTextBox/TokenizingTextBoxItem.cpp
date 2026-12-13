@@ -4,8 +4,9 @@
 #if __has_include("TokenizingTextBoxItem.g.cpp")
 #include "TokenizingTextBoxItem.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
-#include "../XamlToolkit.WinUI/common.h"
+#include <xtk/ToolkitProfilerTracing.h>
+#include <xtk/DependencyObjectExtensions.h>
+#include <xtk/FrameworkElementExtensions.h>
 #include "TokenizingTextBox.h"
 #include "StringExtensions.h"
 

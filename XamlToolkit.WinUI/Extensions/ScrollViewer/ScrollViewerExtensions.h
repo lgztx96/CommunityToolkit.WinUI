@@ -6,10 +6,6 @@
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.UI.Xaml.Interop.h>
 #include <winrt/Microsoft.UI.Xaml.h>
-#else
-import winrt.Windows.Foundation;
-import winrt.Windows.UI.Xaml.Interop;
-import winrt.Microsoft.UI.Xaml;
 #endif
 
 namespace winrt

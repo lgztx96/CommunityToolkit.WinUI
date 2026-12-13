@@ -13,14 +13,10 @@
 #include <winrt/XamlToolkit.WinUI.Animations.h>
 #else
 import std;
-import winrt.Windows.Foundation;
-import winrt.Windows.Foundation.Collections;
-import winrt.Microsoft.UI.Xaml;
-import winrt.Microsoft.UI.Composition;
 import winrt.XamlToolkit.WinUI.Animations;
 #endif
-#include "../../XamlToolkit.WinUI.Animations/Builders/AnimationBuilder.h"
-#include "../../XamlToolkit.WinUI.Animations/Xaml/Interfaces/ITimeline.h"
+#include <xtk/Animations/AnimationBuilder.h>
+#include <xtk/Animations/ITimeline.h>
 
 namespace winrt
 {

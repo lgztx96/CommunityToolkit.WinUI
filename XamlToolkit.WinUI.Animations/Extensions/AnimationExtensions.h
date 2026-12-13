@@ -3,7 +3,7 @@
 #include "../Enums/Axis.h"
 #include "../Enums/Side.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(WINRT_IMPORT_MODULE)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Numerics.h>
 #include <winrt/XamlToolkit.WinUI.Animations.h>
@@ -13,6 +13,12 @@
 #include <tuple>
 #include <unordered_map>
 #include <cwchar>
+#else
+import std;
+import winrt.Windows.Foundation;
+import winrt.Windows.Foundation.Numerics;
+import winrt.XamlToolkit.WinUI.Animations;
+import winrt.Microsoft.UI.Xaml.Media.Animation;
 #endif
 
 namespace winrt

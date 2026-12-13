@@ -9,11 +9,6 @@
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
 #include <wil/wistd_type_traits.h>
 #include <wil/cppwinrt_authoring.h>
-#else
-import winrt.Windows.Foundation;
-import winrt.Microsoft.UI.Xaml;
-import winrt.Microsoft.UI.Xaml.Input;
-import winrt.Microsoft.UI.Xaml.Controls;
 #endif
 
 namespace winrt

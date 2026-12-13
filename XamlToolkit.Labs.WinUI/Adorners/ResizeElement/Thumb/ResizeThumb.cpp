@@ -7,9 +7,14 @@
 #if __has_include("ResizeThumb.g.cpp")
 #include "ResizeThumb.g.cpp"
 #endif
-#include "../../../Diagnostics/ToolkitProfilerTracing.h"
-#include "../XamlToolkit.WinUI/common.h"
+#include <xtk/ToolkitProfilerTracing.h>
+#include <xtk/DependencyObjectExtensions.h>
 #include "TargetControlResizedEventArgs.h"
+
+namespace winrt
+{
+	using namespace ::winrt::Microsoft::UI::Xaml::Controls;
+}
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {

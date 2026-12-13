@@ -4,7 +4,7 @@
 #if __has_include("TokenView.g.cpp")
 #include "TokenView.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 #include "../ControlHelpers.h"
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation

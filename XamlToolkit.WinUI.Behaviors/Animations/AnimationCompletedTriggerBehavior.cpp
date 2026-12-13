@@ -4,7 +4,7 @@
 #if __has_include("AnimationCompletedTriggerBehavior.g.cpp")
 #include "AnimationCompletedTriggerBehavior.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 {

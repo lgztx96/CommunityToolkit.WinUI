@@ -9,7 +9,7 @@
 #if __has_include("RadialGauge.g.cpp")
 #include "RadialGauge.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 #include "RadialGaugeAutomationPeer.h"
 
 namespace winrt

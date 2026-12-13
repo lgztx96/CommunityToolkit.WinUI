@@ -9,8 +9,8 @@
 #if __has_include("DataRow.g.cpp")
 #include "DataRow.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
-#include "../../XamlToolkit.WinUI/common.h"
+#include <xtk/ToolkitProfilerTracing.h>
+#include <xtk/DependencyObjectExtensions.h>
 #include "DataTable.h"
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation

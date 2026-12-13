@@ -1,8 +1,8 @@
 #include "pch.h"
 #include "winrt_module_imports.h"
 #include "TransitionHelper.h"
-#include "../XamlToolkit.WinUI.Animations/Extensions/AnimationExtensions.h"
-#include "../XamlToolkit.WinUI.Animations/Extensions/CompositorExtensions.h"
+#include <xtk/Animations/AnimationExtensions.h>
+#include <xtk/Animations/CompositorExtensions.h>
 
 namespace winrt
 {

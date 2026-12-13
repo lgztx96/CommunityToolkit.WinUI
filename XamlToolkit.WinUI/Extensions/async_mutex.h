@@ -1,12 +1,13 @@
 #pragma once
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(WINRT_IMPORT_MODULE)
 #include <wil/resource.h>
 #include <coroutine>
 #include <utility>
 #include <cassert>
 #else
 import std;
+#include <wil/resource.h>
 #endif
 
 namespace winrt

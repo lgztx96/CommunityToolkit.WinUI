@@ -4,7 +4,7 @@
 #if __has_include("ColorPicker.g.cpp")
 #include "ColorPicker.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 #include "ColorToHexConverter.h"
 #include "ColorPickerRenderingHelpers.h"

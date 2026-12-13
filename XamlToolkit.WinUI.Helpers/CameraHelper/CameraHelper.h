@@ -1,7 +1,7 @@
 #pragma once
 
 #include "CameraHelper.g.h"
-#include "../../XamlToolkit.WinUI/common.h"
+#include <xtk/async_mutex.h>
 #ifdef __INTELLISENSE__
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>

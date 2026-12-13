@@ -11,7 +11,6 @@
 #include <functional>
 #else
 import std;
-import winrt.Microsoft.UI.Composition;
 #endif
 
 namespace winrt

@@ -14,7 +14,6 @@
 #include <wil/cppwinrt_authoring.h>
 #else
 import std;
-import winrt.Windows.UI;
 import winrt.XamlToolkit.WinUI.Media.Pipelines;
 #endif
 

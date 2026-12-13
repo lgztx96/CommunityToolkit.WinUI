@@ -4,7 +4,7 @@
 #if __has_include("OpacityMaskView.g.cpp")
 #include "OpacityMaskView.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt
 {

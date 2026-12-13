@@ -29,3 +29,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 			std::optional<winrt::EasingMode> easingModeHint = std::nullopt) = 0;
 	};
 }
+
+#if defined(__MINGW32__)
+// MinGW's MIDL_INTERFACE drops the IID; register it for __uuidof.
+__CRT_UUID_DECL(winrt::XamlToolkit::WinUI::Animations::implementation::IAttachedTimeline,
+	0xF84C9A72, 0x31E5, 0x4D6B, 0xB2, 0xF1, 0x9C, 0x7E, 0x4A, 0x58, 0xD3, 0xF6)
+#endif

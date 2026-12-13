@@ -9,7 +9,7 @@
 #if __has_include("RangeSelector.g.cpp")
 #include "RangeSelector.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
@@ -77,6 +77,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_minThumb.DragStarted(_minThumbDragStartedToken);
 			_minThumb.KeyUp(_minThumbKeyUpToken);
 			_minThumb.KeyDown(_minThumbKeyDownToken);
+			_minThumb.PointerCaptureLost(_minThumbPointerCaptureLostToken);
 		}
 
 		if (_maxThumb)
@@ -86,15 +87,18 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_maxThumb.DragStarted(_maxThumbDragStartedToken);
 			_maxThumb.KeyUp(_maxThumbKeyUpToken);
 			_maxThumb.KeyDown(_maxThumbKeyDownToken);
+			_maxThumb.PointerCaptureLost(_maxThumbPointerCaptureLostToken);
 		}
 
 		if (_containerCanvas)
 		{
 			_containerCanvas.SizeChanged(_canvasSizeChangedToken);
+			_containerCanvas.PointerEntered(_canvasPointerEnteredToken);
 			_containerCanvas.PointerPressed(_canvasPointerPressedToken);
 			_containerCanvas.PointerMoved(_canvasPointerMovedToken);
 			_containerCanvas.PointerReleased(_canvasPointerReleasedToken);
 			_containerCanvas.PointerExited(_canvasPointerExitedToken);
+			_containerCanvas.PointerCaptureLost(_canvasPointerCaptureLostToken);
 		}
 
 		// Need to make sure the values can be set in XAML and don't overwrite each other
@@ -113,6 +117,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_minThumbDragStartedToken = _minThumb.DragStarted({ this, &RangeSelector::MinThumb_DragStarted });
 			_minThumbKeyDownToken = _minThumb.KeyDown({ this, &RangeSelector::MinThumb_KeyDown });
 			_minThumbKeyUpToken = _minThumb.KeyUp({ this, &RangeSelector::Thumb_KeyUp });
+			_minThumbPointerCaptureLostToken = _minThumb.PointerCaptureLost({ this, &RangeSelector::Thumb_PointerCaptureLost });
 		}
 
 		if (_maxThumb)
@@ -122,6 +127,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_maxThumbDragStartedToken = _maxThumb.DragStarted({ this, &RangeSelector::MaxThumb_DragStarted });
 			_maxThumbKeyDownToken = _maxThumb.KeyDown({ this, &RangeSelector::MaxThumb_KeyDown });
 			_maxThumbKeyUpToken = _maxThumb.KeyUp({ this, &RangeSelector::Thumb_KeyUp });
+			_maxThumbPointerCaptureLostToken = _maxThumb.PointerCaptureLost({ this, &RangeSelector::Thumb_PointerCaptureLost });
 		}
 
 		if (_containerCanvas)
@@ -131,12 +137,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_canvasPointerPressedToken = _containerCanvas.PointerPressed({ this, &RangeSelector::ContainerCanvas_PointerPressed });
 			_canvasPointerMovedToken = _containerCanvas.PointerMoved({ this, &RangeSelector::ContainerCanvas_PointerMoved });
 			_canvasPointerReleasedToken = _containerCanvas.PointerReleased({ this, &RangeSelector::ContainerCanvas_PointerReleased });
-			//_canvasPointerExitedToken = _containerCanvas.PointerExited({ this, &RangeSelector::ContainerCanvas_PointerExited });
+			_canvasPointerExitedToken = _containerCanvas.PointerExited({ this, &RangeSelector::ContainerCanvas_PointerExited });
+			_canvasPointerCaptureLostToken = _containerCanvas.PointerCaptureLost({ this, &RangeSelector::ContainerCanvas_PointerCaptureLost });
 		}
 
 		winrt::VisualStateManager::GoToState(*this, IsEnabled() ? NormalState : DisabledState, false);
 
-		winrt::VisualStateManager::GoToState(*this, IsHorizontal() ? HorizontalState : VerticalState, true);
+		winrt::VisualStateManager::GoToState(*this, _isHorizontal ? HorizontalState : VerticalState, true);
 
 		_isEnabledChangedToken = IsEnabledChanged({ this, &RangeSelector::RangeSelector_IsEnabledChanged });
 
@@ -213,12 +220,22 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void RangeSelector::RangeMinToStepFrequency()
 	{
-		RangeStart(MoveToStepFrequency(RangeStart()));
+		const double rangeStart = RangeStart();
+		const double steppedValue = MoveToStepFrequency(rangeStart);
+		if (steppedValue != rangeStart)
+		{
+			RangeStart(steppedValue);
+		}
 	}
 
 	void RangeSelector::RangeMaxToStepFrequency()
 	{
-		RangeEnd(MoveToStepFrequency(RangeEnd()));
+		const double rangeEnd = RangeEnd();
+		const double steppedValue = MoveToStepFrequency(rangeEnd);
+		if (steppedValue != rangeEnd)
+		{
+			RangeEnd(steppedValue);
+		}
 	}
 
 	double RangeSelector::MoveToStepFrequency(double rangeValue) const
@@ -226,6 +243,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		auto minimum = Minimum();
 		auto maximum = Maximum();
 		auto stepFrequency = StepFrequency();
+
+		if (!std::isfinite(stepFrequency) || stepFrequency <= 0.0)
+		{
+			return rangeValue;
+		}
 
 		double newValue = minimum + ((static_cast<int>(std::round((rangeValue - minimum) / stepFrequency))) * stepFrequency);
 
@@ -250,34 +272,61 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			return;
 		}
 
-		auto minimum = Minimum();
-		auto maximum = Maximum();
-		auto dragLength = DragLength();
-		auto rangeStart = RangeStart();
-		auto rangeEnd = RangeEnd();
+		const bool isHorizontal = _isHorizontal;
+		const auto minimum = Minimum();
+		const auto maximum = Maximum();
+		const auto trackLength = TrackLength();
+		const auto rangeStart = RangeStart();
+		const auto rangeEnd = RangeEnd();
 
 		double relativeStart, relativeEnd;
+		const double range = maximum - minimum;
 
-		if (IsHorizontal())
+		if (range > 0.0)
 		{
-			relativeStart = ((rangeStart - minimum) / (maximum - minimum)) * dragLength;
-			relativeEnd = ((rangeEnd - minimum) / (maximum - minimum)) * dragLength;
+			if (isHorizontal)
+			{
+				relativeStart = ((rangeStart - minimum) / range) * trackLength;
+				relativeEnd = ((rangeEnd - minimum) / range) * trackLength;
+			}
+			else
+			{
+				relativeStart = (1.0 - (rangeStart - minimum) / range) * trackLength;
+				relativeEnd = (1.0 - (rangeEnd - minimum) / range) * trackLength;
+			}
 		}
 		else
 		{
-			relativeStart = (1.0 - (rangeStart - minimum) / (maximum - minimum)) * dragLength;
-			relativeEnd = (1.0 - (rangeEnd - minimum) / (maximum - minimum)) * dragLength;
+			relativeStart = 0.0;
+			relativeEnd = 0.0;
 		}
 
-		if (IsHorizontal())
+		const bool draggingMin = _pointerManipulatingMin || (_minThumb && _minThumb.IsDragging());
+		const bool draggingMax = _pointerManipulatingMax || (_maxThumb && _maxThumb.IsDragging());
+
+		if (isHorizontal)
 		{
-			winrt::Canvas::SetLeft(_minThumb, relativeStart);
-			winrt::Canvas::SetLeft(_maxThumb, relativeEnd);
+			if (!draggingMin)
+			{
+				winrt::Canvas::SetLeft(_minThumb, relativeStart);
+			}
+
+			if (!draggingMax)
+			{
+				winrt::Canvas::SetLeft(_maxThumb, relativeEnd);
+			}
 		}
 		else
 		{
-			winrt::Canvas::SetTop(_minThumb, relativeStart);
-			winrt::Canvas::SetTop(_maxThumb, relativeEnd);
+			if (!draggingMin)
+			{
+				winrt::Canvas::SetTop(_minThumb, relativeStart);
+			}
+
+			if (!draggingMax)
+			{
+				winrt::Canvas::SetTop(_maxThumb, relativeEnd);
+			}
 		}
 
 		if (fromMinKeyDown || fromMaxKeyDown)
@@ -285,14 +334,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			const auto& activeThumb = fromMinKeyDown ? _minThumb : _maxThumb;
 			double initialPos = fromMinKeyDown ? relativeStart : relativeEnd;
 
-			double otherPos = IsHorizontal()
+			double otherPos = isHorizontal
 								  ? (fromMinKeyDown ? winrt::Canvas::GetLeft(_maxThumb) : winrt::Canvas::GetLeft(_minThumb))
 								  : (fromMinKeyDown ? winrt::Canvas::GetTop(_maxThumb) : winrt::Canvas::GetTop(_minThumb));
 
 			double dragMin = fromMinKeyDown ? 0.0 : otherPos;
-			double dragMax = fromMinKeyDown ? otherPos : dragLength;
+			double dragMax = fromMinKeyDown ? otherPos : trackLength;
 
-			DragThumb(activeThumb, dragMin, dragMax, initialPos);
+			DragThumb(activeThumb, dragMin, dragMax, initialPos, trackLength);
 		}
 
 		SyncActiveRectangle();
@@ -315,7 +364,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			return;
 		}
 
-		if (IsHorizontal())
+		if (_isHorizontal)
 		{
 			auto minLeft = winrt::Canvas::GetLeft(_minThumb);
 			auto maxLeft = winrt::Canvas::GetLeft(_maxThumb);
@@ -451,8 +500,6 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				rangeSelector->RangeStart(maximum);
 			}
 
-			rangeSelector->SyncActiveRectangle();
-
 			// If the new value is greater than the old max, move the max also
 			if (newValue > rangeSelector->RangeEnd())
 			{
@@ -495,8 +542,6 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			{
 				rangeSelector->RangeEnd(maximum);
 			}
-
-			rangeSelector->SyncActiveRectangle();
 
 			// If the new max is less than the old minimum then move the minimum
 			if (newValue < rangeSelector->RangeStart())
@@ -551,6 +596,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 
 			bool isHorizontal = newValue == winrt::Orientation::Horizontal;
+			rangeSelector->_isHorizontal = isHorizontal;
 
 			winrt::VisualStateManager::GoToState(control, isHorizontal ? HorizontalState : VerticalState, false);
 
@@ -558,59 +604,121 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 	}
 
-	bool RangeSelector::IsHorizontal() const
-	{
-		return Orientation() == winrt::Orientation::Horizontal;
-	}
-
 	double RangeSelector::GetPointerAxisPosition(winrt::PointerRoutedEventArgs const& e) const
 	{
 		auto point = e.GetCurrentPoint(_containerCanvas).Position();
-		return IsHorizontal() ? point.X : point.Y;
+		return _isHorizontal ? point.X : point.Y;
 	}
 
 	void RangeSelector::AttachToolTip(winrt::Thumb const& thumb)
 	{
-		if (_toolTip)
+		if (!_toolTip || !_containerCanvas)
 		{
-			winrt::ToolTipService::SetToolTip(thumb, _toolTip);
-			auto placement = IsHorizontal() ? winrt::PlacementMode::Top : winrt::PlacementMode::Left;
-			winrt::ToolTipService::SetPlacement(thumb, placement);
-
-			_toolTip.IsOpen(true);
+			return;
 		}
-	}
 
-	void RangeSelector::DetachToolTip(winrt::Thumb const& thumb)
-	{
-		if (_toolTip)
+		DetachToolTip();
+
+		_toolTipAnchorRect = thumb.TransformToVisual(_containerCanvas)
+								 .TransformBounds(winrt::Windows::Foundation::Rect{ 0, 0, static_cast<float>(thumb.ActualWidth()), static_cast<float>(thumb.ActualHeight()) });
+
+		winrt::ToolTipService::SetToolTip(_containerCanvas, _toolTip);
+		auto placement = _isHorizontal ? winrt::PlacementMode::Top : winrt::PlacementMode::Left;
+		winrt::ToolTipService::SetPlacement(_containerCanvas, placement);
+
+		if (_isHorizontal)
 		{
-			_toolTip.IsOpen(false);
-			winrt::ToolTipService::SetToolTip(thumb, nullptr);
-		}
-	}
-
-	void RangeSelector::UpdateToolTip(winrt::Thumb const& thumb, double newValue)
-	{
-		_toolTipText.Text(winrt::format(L"{:.2f}", newValue));
-
-		_toolTip.Measure(winrt::Windows::Foundation::Size{ std::numeric_limits<float>::infinity(), std::numeric_limits<float>::infinity() });
-		auto desiredSize = _toolTip.DesiredSize();
-
-		auto isHorizontal = IsHorizontal();
-		double position = isHorizontal
-							  ? winrt::Canvas::GetLeft(thumb) + (thumb.ActualWidth() / 2.0)
-							  : winrt::Canvas::GetTop(thumb) + (thumb.ActualHeight() / 2.0);
-
-		if (isHorizontal)
-		{
-			_toolTip.HorizontalOffset(position - desiredSize.Width / 2.0);
+			_toolTip.HorizontalOffset(0);
 			_toolTip.VerticalOffset(DefaultMouseOffset);
 		}
 		else
 		{
 			_toolTip.HorizontalOffset(DefaultMouseOffset);
-			_toolTip.VerticalOffset(position - desiredSize.Height / 2.0);
+			_toolTip.VerticalOffset(0);
 		}
+
+		UpdateToolTipPlacementRect(thumb);
+		_toolTip.IsOpen(true);
+	}
+
+	void RangeSelector::DetachToolTip()
+	{
+		if (_toolTip)
+		{
+			if (_containerCanvas)
+			{
+				winrt::ToolTipService::SetToolTip(_containerCanvas, nullptr);
+			}
+
+			_toolTipPlacementValid = false;
+			_toolTip.IsOpen(false);
+
+			if (_minThumb)
+			{
+				winrt::ToolTipService::SetToolTip(_minThumb, nullptr);
+			}
+
+			if (_maxThumb)
+			{
+				winrt::ToolTipService::SetToolTip(_maxThumb, nullptr);
+			}
+		}
+	}
+
+	void RangeSelector::ResetPointerManipulation()
+	{
+		_pointerManipulatingMin = false;
+		_pointerManipulatingMax = false;
+
+		DetachToolTip();
+
+		SyncThumbs();
+		winrt::VisualStateManager::GoToState(*this, NormalState, false);
+	}
+
+	void RangeSelector::UpdateToolTipPlacementRect(winrt::Thumb const& thumb)
+	{
+		if (!_toolTip || !_containerCanvas)
+		{
+			return;
+		}
+
+		auto rect = _toolTipAnchorRect;
+		if (_isHorizontal)
+		{
+			rect.X = static_cast<float>(winrt::Canvas::GetLeft(thumb));
+		}
+		else
+		{
+			rect.Y = static_cast<float>(winrt::Canvas::GetTop(thumb));
+		}
+
+		if (_toolTipPlacementValid &&
+			rect.X == _toolTipPlacementRect.X &&
+			rect.Y == _toolTipPlacementRect.Y &&
+			rect.Width == _toolTipPlacementRect.Width &&
+			rect.Height == _toolTipPlacementRect.Height)
+		{
+			return;
+		}
+
+		_toolTipPlacementRect = rect;
+		_toolTipPlacementValid = true;
+		_toolTip.PlacementRect(winrt::box_value(rect).as<winrt::Windows::Foundation::IReference<winrt::Windows::Foundation::Rect>>());
+	}
+
+	void RangeSelector::UpdateToolTip(winrt::Thumb const& thumb, double newValue, bool updateText)
+	{
+		if (updateText)
+		{
+			const auto text = winrt::format(L"{:.2f}", newValue);
+			if (text != _toolTipText.Text())
+			{
+				_toolTipText.Text(text);
+				_toolTip.Measure(winrt::Windows::Foundation::Size{ std::numeric_limits<float>::infinity(), std::numeric_limits<float>::infinity() });
+			}
+		}
+
+		UpdateToolTipPlacementRect(thumb);
 	}
 }

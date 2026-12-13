@@ -8,7 +8,7 @@
 #if __has_include("WrapPanel2.g.cpp")
 #include "WrapPanel2.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {

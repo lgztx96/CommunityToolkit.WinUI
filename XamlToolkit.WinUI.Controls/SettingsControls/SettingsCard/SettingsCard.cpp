@@ -4,7 +4,7 @@
 #if __has_include("SettingsCard.g.cpp")
 #include "SettingsCard.g.cpp"
 #endif
-#include "../../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {

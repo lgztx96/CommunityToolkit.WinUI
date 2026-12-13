@@ -3,8 +3,6 @@
 #include "Predicates.h"
 
 #if defined(__INTELLISENSE__) || !defined(WINRT_IMPORT_MODULE)
-#include <functional>
-#include <vector>
 #include <generator>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.UI.Xaml.Interop.h>
@@ -31,8 +29,8 @@ namespace winrt::XamlToolkit::WinUI
 	class DependencyObjectEx
 	{
 	public:
-		template<typename T, IPredicate<T> TPredicate>
-		static T FindDescendant(winrt::DependencyObject const& element, TPredicate&& predicate)
+		template<typename T, std::predicate<T> F>
+		static T FindDescendant(winrt::DependencyObject const& element, F&& predicate)
 			requires winrt::derived_from<T, winrt::DependencyObject>
 		{
 			int childrenCount = winrt::VisualTreeHelper::GetChildrenCount(element);
@@ -110,8 +108,8 @@ namespace winrt::XamlToolkit::WinUI
 			return FindDescendant(element, type);
 		}
 
-		template<typename T, IPredicate<T> TPredicate>
-		static T FindDescendantOrSelf(winrt::DependencyObject const& element, TPredicate&& predicate)
+		template<typename T, std::predicate<T> F>
+		static T FindDescendantOrSelf(winrt::DependencyObject const& element, F&& predicate)
 			requires winrt::derived_from<T, winrt::DependencyObject>
 		{
 			if (auto result = element.try_as<T>(); result && predicate(result))
@@ -139,8 +137,8 @@ namespace winrt::XamlToolkit::WinUI
 			}
 		}
 
-		template<typename T, IPredicate<T> TPredicate>
-		static T FindAscendant(winrt::DependencyObject element, TPredicate&& predicate)
+		template<typename T, std::predicate<T> F>
+		static T FindAscendant(winrt::DependencyObject element, F&& predicate)
 			requires winrt::derived_from<T, winrt::DependencyObject>
 		{
 			while (true)
@@ -216,8 +214,8 @@ namespace winrt::XamlToolkit::WinUI
 			return FindAscendant(element, type);
 		}
 
-		template<typename T, IPredicate<T> TPredicate>
-		static T FindAscendantOrSelf(winrt::DependencyObject const& element, TPredicate&& predicate)
+		template<typename T, std::predicate<T> F>
+		static T FindAscendantOrSelf(winrt::DependencyObject const& element, F&& predicate)
 			requires winrt::derived_from<T, winrt::DependencyObject>
 		{
 			if (auto result = element.try_as<T>(); result && predicate(result))

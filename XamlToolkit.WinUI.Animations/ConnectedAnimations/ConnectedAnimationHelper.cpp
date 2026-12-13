@@ -4,7 +4,6 @@
 #include <memory>
 #include <winrt/Microsoft.UI.Dispatching.h>
 #else
-import winrt.Microsoft.UI.Dispatching;
 #endif
 #include "ConnectedAnimationHelper.h"
 #include "Connected.h"

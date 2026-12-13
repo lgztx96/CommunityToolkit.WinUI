@@ -7,8 +7,8 @@
 #if __has_include("DockPanel.g.cpp")
 #include "DockPanel.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
-#include "../XamlToolkit.WinUI/common.h"
+#include <xtk/ToolkitProfilerTracing.h>
+#include <xtk/FrameworkElementExtensions.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {

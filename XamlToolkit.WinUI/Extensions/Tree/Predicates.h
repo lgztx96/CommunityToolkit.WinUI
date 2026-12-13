@@ -2,16 +2,12 @@
 
 #if defined(__INTELLISENSE__) || !defined(WINRT_IMPORT_MODULE)
 #include <concepts>
-#include <functional>
 #include <string_view>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.UI.Xaml.Interop.h>
 #include <winrt/Microsoft.UI.Xaml.h>
 #else
 import std;
-import winrt.Windows.Foundation;
-import winrt.Windows.UI.Xaml.Interop;
-import winrt.Microsoft.UI.Xaml;
 #endif
 
 namespace winrt
@@ -36,12 +32,6 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI
 {
-	template<class F, typename Ret, class... Args>
-	concept Callable = std::invocable<F, Args...> && std::same_as<Ret, std::invoke_result_t<F, Args...>>;
-
-	template<typename T, typename Arg>
-	concept IPredicate = Callable<T, bool, Arg>;
-
 	struct PredicateByName
 	{
 		std::wstring_view name;

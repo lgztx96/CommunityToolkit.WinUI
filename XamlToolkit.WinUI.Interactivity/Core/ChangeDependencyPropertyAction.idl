@@ -6,6 +6,7 @@ namespace XamlToolkit.WinUI.Interactivity
     /// An action that changes a specified dependency property to a specified value when invoked.
     /// </summary>
     [webhosthidden]
+	[contentproperty("Value")]
     runtimeclass ChangeDependencyPropertyAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
     {
         /// <summary>Initializes a new instance of the ChangeDependencyPropertyAction class.</summary>

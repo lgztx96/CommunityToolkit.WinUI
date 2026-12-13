@@ -4,7 +4,7 @@
 #if __has_include("StopAnimationAction.g.cpp")
 #include "StopAnimationAction.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 {

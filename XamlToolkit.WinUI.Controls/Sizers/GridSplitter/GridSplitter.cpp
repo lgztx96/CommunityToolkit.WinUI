@@ -7,7 +7,7 @@
 #if __has_include("GridSplitter.g.cpp")
 #include "GridSplitter.g.cpp"
 #endif
-#include "../../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {

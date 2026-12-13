@@ -6,7 +6,6 @@
 #include <winrt/Windows.Foundation.h>
 #else
 import std;
-import winrt.Windows.Foundation;
 #endif
 
 namespace winrt::XamlToolkit::WinUI::Media

@@ -6,8 +6,6 @@
 
 #ifdef __INTELLISENSE__
 #include <winrt/Microsoft.UI.Composition.Interactions.h>
-#else
-import winrt.Microsoft.UI.Composition.Interactions;
 #endif
 
 namespace winrt::XamlToolkit::WinUI::Animations::Expressions

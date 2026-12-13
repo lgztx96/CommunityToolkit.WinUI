@@ -8,8 +8,6 @@
 #include <winrt/XamlToolkit.WinUI.Controls.h>
 #else
 import std;
-import winrt.Windows.UI;
-import winrt.Microsoft.UI;
 import winrt.XamlToolkit.WinUI.Controls;
 #endif
 

@@ -35,7 +35,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 			winrt::DependencyProperty::Register(
 				L"Target",
 				winrt::xaml_typename<winrt::XamlToolkit::WinUI::IAttachedShadow>(),
-				winrt::xaml_typename<traits_type::class_type>(),
+				winrt::xaml_typename<typename traits_type::class_type>(),
 				winrt::PropertyMetadata(nullptr));
 
 		/// <summary>

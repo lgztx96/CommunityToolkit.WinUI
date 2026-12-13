@@ -4,7 +4,7 @@
 #if __has_include("Shimmer.g.cpp")
 #include "Shimmer.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 #ifdef __INTELLISENSE__
 #include <winrt/XamlToolkit.WinUI.h>

@@ -5,7 +5,7 @@
 #if __has_include("ChangeCustomPropertyAction.g.cpp")
 #include "ChangeCustomPropertyAction.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {

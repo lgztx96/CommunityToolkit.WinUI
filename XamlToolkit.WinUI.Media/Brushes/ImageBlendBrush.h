@@ -11,10 +11,6 @@
 #include <winrt/Microsoft.UI.Xaml.Media.h>
 #include <wil/wistd_type_traits.h>
 #include <wil/cppwinrt_authoring.h>
-#else
-import winrt.Microsoft.UI.Xaml;
-import winrt.Microsoft.UI.Xaml.Media;
-import winrt.Microsoft.UI.Composition;
 #endif
 
 namespace winrt

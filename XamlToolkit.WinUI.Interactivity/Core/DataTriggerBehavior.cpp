@@ -7,7 +7,7 @@
 #if __has_include("DataTriggerBehavior.g.cpp")
 #include "DataTriggerBehavior.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt
 {

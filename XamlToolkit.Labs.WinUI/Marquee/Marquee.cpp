@@ -9,7 +9,7 @@
 #if __has_include("Marquee.g.cpp")
 #include "Marquee.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {

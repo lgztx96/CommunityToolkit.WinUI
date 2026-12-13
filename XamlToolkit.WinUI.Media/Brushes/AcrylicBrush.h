@@ -11,10 +11,6 @@
 #include <wil/cppwinrt_authoring.h>
 #else
 import std;
-import winrt.Windows.Foundation;
-import winrt.Windows.UI;
-import winrt.Microsoft.UI.Xaml;
-import winrt.Microsoft.UI.Composition;
 #endif
 
 namespace winrt

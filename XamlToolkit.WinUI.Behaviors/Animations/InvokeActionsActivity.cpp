@@ -4,7 +4,7 @@
 #if __has_include("InvokeActionsActivity.g.cpp")
 #include "InvokeActionsActivity.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 {

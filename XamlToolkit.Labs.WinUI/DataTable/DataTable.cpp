@@ -10,7 +10,7 @@
 #if __has_include("DataTable.g.cpp")
 #include "DataTable.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {

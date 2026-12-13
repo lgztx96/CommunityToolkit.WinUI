@@ -7,7 +7,7 @@
 #if __has_include("Primitives.ColorPreviewer.g.cpp")
 #include "Primitives.ColorPreviewer.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 #include "ColorPickerRenderingHelpers.h"
 #include "AccentColorConverter.h"
 

@@ -12,7 +12,6 @@
 #include <winrt/Microsoft.UI.h>
 #else
 import std;
-import winrt.Microsoft.UI;
 #endif
 #include "ColorHelper.h"
 #if __has_include("ColorHelper.g.cpp")

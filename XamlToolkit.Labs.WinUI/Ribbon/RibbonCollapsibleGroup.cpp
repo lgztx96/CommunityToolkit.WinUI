@@ -7,7 +7,7 @@
 #if __has_include("RibbonCollapsibleGroup.g.cpp")
 #include "RibbonCollapsibleGroup.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 #include "DoubleVector.h"
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation

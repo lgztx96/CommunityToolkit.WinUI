@@ -4,7 +4,7 @@
 #if __has_include("SwitchPresenter.g.cpp")
 #include "SwitchPresenter.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 #include "SwitchHelpers.h"
 #include "CaseCollection.h"
 

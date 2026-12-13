@@ -4,7 +4,7 @@
 #if __has_include("ColorPickerButton.g.cpp")
 #include "ColorPickerButton.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 #include "ColorPickerRenderingHelpers.h"
 #include "ColorPicker.h"
 

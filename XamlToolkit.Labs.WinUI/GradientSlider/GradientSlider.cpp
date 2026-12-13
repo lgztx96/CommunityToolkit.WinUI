@@ -11,7 +11,7 @@
 #if __has_include("GradientSlider.g.cpp")
 #include "GradientSlider.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {

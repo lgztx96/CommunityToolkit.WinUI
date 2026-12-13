@@ -9,6 +9,11 @@
 #include "BackdropGammaTransferBrush.g.cpp"
 #endif
 
+namespace winrt
+{
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
+}
+
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
 	// Alpha channel properties

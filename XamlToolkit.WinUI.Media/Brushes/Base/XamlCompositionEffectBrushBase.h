@@ -6,12 +6,11 @@
 
 #include "XamlCompositionEffectBrushBase.g.h"
 #include "../../Pipelines/PipelineBuilder.h"
-#include "../XamlToolkit.WinUI/common.h"
+#include <xtk/async_mutex.h>
 #ifdef __INTELLISENSE__
 #include <winrt/Microsoft.UI.Composition.h>
 #else
 import std;
-import winrt.Microsoft.UI.Composition;
 #endif
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation

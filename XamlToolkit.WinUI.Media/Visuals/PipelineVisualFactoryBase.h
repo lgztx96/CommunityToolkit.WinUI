@@ -14,10 +14,6 @@
 #include <winrt/Microsoft.UI.Composition.h>
 
 #else
-import winrt.Windows.Foundation;
-import winrt.Microsoft.UI.Xaml;
-import winrt.Microsoft.UI.Xaml.Hosting;
-import winrt.Microsoft.UI.Composition;
 import winrt.XamlToolkit.WinUI.Media.Pipelines;
 #endif
 
@@ -25,6 +21,7 @@ namespace winrt
 {
 	using namespace ::winrt::Windows::Foundation;
 	using namespace ::winrt::Microsoft::UI::Xaml;
+	using namespace ::winrt::Microsoft::UI::Xaml::Media;
 	using namespace ::winrt::Microsoft::UI::Composition;
 	using namespace ::winrt::Microsoft::UI::Xaml::Hosting;
 }

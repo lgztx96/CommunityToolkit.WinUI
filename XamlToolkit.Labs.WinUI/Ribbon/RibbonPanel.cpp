@@ -10,7 +10,7 @@
 #if __has_include("RibbonPanel.g.cpp")
 #include "RibbonPanel.g.cpp"
 #endif
-#include "../Diagnostics/ToolkitProfilerTracing.h"
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
