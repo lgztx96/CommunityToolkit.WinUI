@@ -32,7 +32,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	{
 		ClipAnimation() = default;
 
-		winrt::hstring ExplicitTarget() const noexcept
+		winrt::hstring ExplicitTarget() const noexcept override
 		{
 			return L"";
 		}

@@ -24,9 +24,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		wil::single_threaded_rw_property<winrt::Symbol> Symbol;
 
-		winrt::IInspectable ProvideValue() const;
+		winrt::IInspectable ProvideValue() const override;
 
-		winrt::IInspectable ProvideValue(winrt::IXamlServiceProvider const& provider);
+		winrt::IInspectable ProvideValue(winrt::IXamlServiceProvider const& provider) const override;
 	};
 }
 

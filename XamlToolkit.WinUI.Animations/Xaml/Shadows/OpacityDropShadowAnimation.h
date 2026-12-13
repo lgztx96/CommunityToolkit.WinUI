@@ -25,6 +25,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct OpacityDropShadowAnimation : OpacityDropShadowAnimationT<OpacityDropShadowAnimation, ShadowAnimationBase<OpacityDropShadowAnimationTraits>, IAttachedTimeline>
 	{
+		using ShadowAnimationBase<OpacityDropShadowAnimationTraits>::AppendToBuilder;
 		winrt::hstring ExplicitTarget() const noexcept;
 
 		winrt::XamlToolkit::WinUI::Animations::AnimationBuilder& AppendToBuilder(

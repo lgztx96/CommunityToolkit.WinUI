@@ -30,6 +30,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct OffsetDropShadowAnimation : OffsetDropShadowAnimationT<OffsetDropShadowAnimation, ShadowAnimationBase<OffsetDropShadowAnimationTraits>, IAttachedTimeline>
 	{
+		using ShadowAnimationBase<OffsetDropShadowAnimationTraits>::AppendToBuilder;
 		winrt::hstring ExplicitTarget() const noexcept;
 
 		winrt::XamlToolkit::WinUI::Animations::AnimationBuilder& AppendToBuilder(

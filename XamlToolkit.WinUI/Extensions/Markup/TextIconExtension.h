@@ -43,9 +43,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		wil::single_threaded_rw_property<bool> MirroredWhenRightToLeft;
 
-		virtual winrt::IInspectable ProvideValue();
+		virtual winrt::IInspectable ProvideValue() const;
 
-		virtual winrt::IInspectable ProvideValue(winrt::IXamlServiceProvider const& provider);
+		virtual winrt::IInspectable ProvideValue(winrt::IXamlServiceProvider const& provider) const;
 	};
 }
 

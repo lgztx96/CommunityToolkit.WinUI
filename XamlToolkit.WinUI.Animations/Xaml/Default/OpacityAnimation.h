@@ -27,7 +27,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	/// </summary>
 	struct OpacityAnimation : OpacityAnimationT<OpacityAnimation, ImplicitAnimationBase<OpacityAnimationTraits>>
 	{
-		winrt::hstring ExplicitTarget() const noexcept
+		winrt::hstring ExplicitTarget() const noexcept override
 		{
 			return L"Opacity";
 		}

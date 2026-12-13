@@ -33,7 +33,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	/// </summary>
 	struct TranslationAnimation : TranslationAnimationT<TranslationAnimation, ImplicitAnimationBase<TranslationAnimationTraits>>
 	{
-		winrt::hstring ExplicitTarget() const noexcept
+		winrt::hstring ExplicitTarget() const noexcept override
 		{
 			return L"Translation";
 		}

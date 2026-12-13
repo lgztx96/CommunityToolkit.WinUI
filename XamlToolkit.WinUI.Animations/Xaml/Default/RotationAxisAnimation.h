@@ -30,7 +30,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct RotationAxisAnimation : RotationAxisAnimationT<RotationAxisAnimation, ImplicitAnimationBase<RotationAxisAnimationTraits>>
 	{
-		winrt::hstring ExplicitTarget() const noexcept
+		winrt::hstring ExplicitTarget() const noexcept override
 		{
 			return L"RotationAxis";
 		}

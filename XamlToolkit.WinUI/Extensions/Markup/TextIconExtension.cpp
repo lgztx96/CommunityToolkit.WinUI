@@ -21,12 +21,12 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		return symbolThemeFontFamily;
 	}
 
-	winrt::IInspectable TextIconExtension::ProvideValue()
+	winrt::IInspectable TextIconExtension::ProvideValue() const
 	{
 		return nullptr;
 	}
 
-	winrt::IInspectable TextIconExtension::ProvideValue([[maybe_unused]] winrt::IXamlServiceProvider const& provider)
+	winrt::IInspectable TextIconExtension::ProvideValue([[maybe_unused]] winrt::IXamlServiceProvider const& provider) const
 	{
 		return ProvideValue();
 	}

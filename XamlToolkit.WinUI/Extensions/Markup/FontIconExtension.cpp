@@ -41,7 +41,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		return fontIcon;
 	}
 
-	winrt::IInspectable FontIconExtension::ProvideValue([[maybe_unused]] winrt::IXamlServiceProvider const& provider)
+	winrt::IInspectable FontIconExtension::ProvideValue([[maybe_unused]] winrt::IXamlServiceProvider const& provider) const
 	{
 		return ProvideValue();
 	}

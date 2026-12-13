@@ -1,7 +1,7 @@
 #pragma once
 
 #include "AnimationBuilder.h"
-#include "interfaces/IPropertyAnimationBuilder{T}.h"
+#include "Interfaces/IPropertyAnimationBuilder{T}.h"
 #include "NormalizedKeyFrameAnimationBuilder{T}.Xaml.h"
 #include "TimedKeyFrameAnimationBuilder{T}.Xaml.h"
 

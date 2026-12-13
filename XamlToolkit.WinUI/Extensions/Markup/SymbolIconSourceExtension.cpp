@@ -33,7 +33,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		return fontIcon;
 	}
 
-	winrt::IInspectable SymbolIconSourceExtension::ProvideValue([[maybe_unused]] winrt::IXamlServiceProvider const& provider)
+	winrt::IInspectable SymbolIconSourceExtension::ProvideValue([[maybe_unused]] winrt::IXamlServiceProvider const& provider) const
 	{
 		return ProvideValue();
 	}
