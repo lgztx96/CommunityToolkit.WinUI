@@ -41,7 +41,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	public:
 		StaggeredLayoutState() noexcept
-			: _columnWidth(0.0), _rowSpacing(0.0), _lastAverageHeight(0.0), _context(nullptr)
+			: _context(nullptr), _lastAverageHeight(0.0), _columnWidth(0.0), _rowSpacing(0.0)
 		{
 		}
 

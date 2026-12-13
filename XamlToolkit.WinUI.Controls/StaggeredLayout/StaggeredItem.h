@@ -15,6 +15,6 @@ namespace winrt::XamlToolkit::WinUI::Controls
 		wil::single_threaded_rw_property<int> Index;
 		wil::single_threaded_rw_property<winrt::Microsoft::UI::Xaml::UIElement> Element;
 
-		StaggeredItem(int index) : Index(index), Height(0.0), Top(0.0), Element{ nullptr } {}
+		StaggeredItem(int index) : Height(0.0), Top(0.0), Index(index), Element{ nullptr } {}
 	};
 }
