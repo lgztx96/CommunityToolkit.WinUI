@@ -1,5 +1,4 @@
-#pragma once
-
+#include "pch.h"
 #include "StoryboardAnimations.h"
 #include "winrt_module_imports.h"
 
