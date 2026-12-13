@@ -3,7 +3,7 @@
 #include "TokenizingTextBox.g.h"
 #include "InterspersedObservableVector.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.System.h>
 #include <winrt/Windows.UI.Core.h>
@@ -254,7 +254,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void ClearAllTextSelections(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& ignoreItem);
 
-		bool SelectNewItem(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& item, int increment, std::function<bool(int)> testFunc);
+		bool SelectNewItem(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& item, int increment, std::function<bool(int)> const& testFunc);
 
 		winrt::IAsyncAction TokenizingTextBoxItem_ClearAllAction(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& sender, winrt::RoutedEventArgs const& args);
 

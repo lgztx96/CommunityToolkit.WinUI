@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "winrt_module_imports.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <memory>
 #endif
 #include "AdornerLayer.h"
@@ -75,7 +75,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		}
 	}
 
-	winrt::IAsyncAction AdornerLayer::XamlPropertyFrameworkElement_Loaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e)
+	winrt::IAsyncAction AdornerLayer::XamlPropertyFrameworkElement_Loaded(winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
 		if (auto fe = sender.try_as<winrt::FrameworkElement>())
 		{

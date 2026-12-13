@@ -25,7 +25,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		SetValue(SourceProperty(), winrt::box_value(value));
 	}
 
-	winrt::IAsyncOperation<winrt::IRandomAccessStream> UrlColorSource::GetPixelDataAsync(int requestedSamples)
+	winrt::IAsyncOperation<winrt::IRandomAccessStream> UrlColorSource::GetPixelDataAsync([[maybe_unused]] int requestedSamples)
 	{
 		// Ensure the source is populated
 		auto source = Source();

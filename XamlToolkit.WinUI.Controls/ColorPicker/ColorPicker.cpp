@@ -695,6 +695,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					ColorSpectrumThirdDimensionSlider.Value(value);
 					break;
 				}
+				default:
+					break;
 				}
 			}
 
@@ -1259,7 +1261,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	/// <summary>
 	/// Event handler to draw checkered backgrounds on-demand as controls are loaded.
 	/// </summary>
-	winrt::fire_and_forget ColorPicker::CheckeredBackgroundBorder_Loaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e)
+	winrt::fire_and_forget ColorPicker::CheckeredBackgroundBorder_Loaded(winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
 		if (const auto border = sender.try_as<winrt::Border>())
 		{

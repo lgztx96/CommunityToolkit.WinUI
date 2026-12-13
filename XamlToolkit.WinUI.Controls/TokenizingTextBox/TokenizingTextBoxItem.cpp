@@ -101,6 +101,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				ClearAllAction.invoke(*this, e);
 				break;
 			}
+			default:
+				break;
 			}
 		}
 	}
@@ -411,7 +413,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		};
 
 		// local function for clearing selection on interaction with text box
-		auto AutoSuggestTextBox_TextChangingAsync = [this](winrt::TextBox const& o, winrt::TextBoxTextChangingEventArgs const& args) -> winrt::IAsyncAction
+		auto AutoSuggestTextBox_TextChangingAsync = [this]([[maybe_unused]] winrt::TextBox const& o, [[maybe_unused]] winrt::TextBoxTextChangingEventArgs const& args) -> winrt::IAsyncAction
 		{
 			auto owner = OwnerAsImpl(Owner());
 			// remove any selected tokens.
@@ -511,7 +513,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		if (auto maxTokensCounter = DependencyObjectEx::FindDescendant(_autoSuggestBox, PART_TokensCounter).try_as<winrt::TextBlock>())
 		{
 			auto owner = ttbi.Owner();
-			auto OnTokenCountChanged = [=](Controls::TokenizingTextBox const& ttb, [[maybe_unused]] winrt::IInspectable const& value = nullptr)
+			auto OnTokenCountChanged = [=, this](winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox const& ttb,
+												 [[maybe_unused]] winrt::IInspectable const& value = nullptr)
 			{
 				if (auto itemsSource = ttb.ItemsSource().try_as<InterspersedObservableVector>())
 				{

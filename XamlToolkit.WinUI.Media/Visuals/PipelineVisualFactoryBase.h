@@ -7,7 +7,7 @@
 #include "PipelineVisualFactoryBase.g.h"
 #include "AttachedVisualFactoryBase.h"
 #include "../Pipelines/PipelineBuilder.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Xaml.Hosting.h>
@@ -38,7 +38,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 		/// <summary>
 		/// Creates a <see cref="Visual"/> to attach to the target element.
 		/// </summary>
-		winrt::IAsyncOperation<winrt::Visual> GetAttachedVisualAsync(winrt::UIElement const& element) override
+		winrt::IAsyncOperation<winrt::Visual> GetAttachedVisualAsync([[maybe_unused]] winrt::UIElement const& element) override
 		{
 			auto compositor = winrt::CompositionTarget::GetCompositorForCurrentThread();
 			auto visual = compositor.CreateSpriteVisual();

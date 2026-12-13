@@ -24,7 +24,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		SetValue(SourceProperty(), value);
 	}
 
-	winrt::IAsyncOperation<winrt::IRandomAccessStream> StreamColorSource::GetPixelDataAsync(int requestedSamples)
+	winrt::IAsyncOperation<winrt::IRandomAccessStream> StreamColorSource::GetPixelDataAsync([[maybe_unused]] int requestedSamples)
 	{
 		auto decoder = co_await winrt::BitmapDecoder::CreateAsync(Source());
 		auto pixelData = co_await decoder.GetPixelDataAsync();

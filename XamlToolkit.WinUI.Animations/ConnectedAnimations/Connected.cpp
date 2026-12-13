@@ -149,7 +149,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 		const auto props = GetPageConnectedAnimationProperties(page);
 
-		ConnectedAnimationProperties animation{ .Key = key, .Element = element };
+		ConnectedAnimationProperties animation{ key, element, {} };
 		props->insert_or_assign(key, animation);
 
 		if (anchors)
@@ -222,7 +222,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		auto it = props->find(key);
 		if (it == props->end())
 		{
-			ConnectedAnimationProperties value{ .Key = key };
+			ConnectedAnimationProperties value{ .Key = key, .ListAnimProperties = {} };
 			it = props->emplace(key, value).first;
 		}
 

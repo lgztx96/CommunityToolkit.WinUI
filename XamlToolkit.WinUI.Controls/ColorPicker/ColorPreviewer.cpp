@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "winrt_module_imports.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <string>
 #endif
 #include "ColorPreviewer.h"
@@ -154,7 +154,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 		ColorChangeRequested.invoke(*this, color);
 	}
 
-	winrt::fire_and_forget ColorPreviewer::CheckeredBackgroundBorder_Loaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e)
+	winrt::fire_and_forget ColorPreviewer::CheckeredBackgroundBorder_Loaded(winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
 		if (const auto border = sender.try_as<winrt::Border>())
 		{

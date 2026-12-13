@@ -189,6 +189,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		case winrt::VirtualKey::Delete:
 			e.Handled(RemoveItem());
 			break;
+		default:
+			break;
 		}
 	}
 }

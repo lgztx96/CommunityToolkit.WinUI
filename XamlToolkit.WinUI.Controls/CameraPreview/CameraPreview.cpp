@@ -115,7 +115,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		SetUIControls(result);
 	}
 
-	winrt::IAsyncAction CameraPreview::FrameSourceGroupButton_ClickAsync(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e)
+	winrt::IAsyncAction CameraPreview::FrameSourceGroupButton_ClickAsync([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
 		const auto oldGroup = CameraHelper.FrameSourceGroup();
 		const auto groups = wil::to_vector(_frameSourceGroups);

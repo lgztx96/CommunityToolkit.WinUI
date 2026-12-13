@@ -5,7 +5,7 @@
 #pragma once
 #include "pch.h"
 #include "winrt_module_imports.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Storage.Streams.h>
 #include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
 #include <winrt/XamlToolkit.WinUI.Helpers.h>
@@ -58,13 +58,11 @@ namespace winrt::XamlToolkit::WinUI::Controls
 		winrt::IVector<std::uint8_t> bgraCheckeredPixelData{ nullptr };
 		winrt::Color baseRgbColor{ winrt::Colors::White() };
 		winrt::Color rgbColor{};
-		int bgraPixelDataHeight;
 		int bgraPixelDataWidth;
 
 		// Allocate the buffer
 		// BGRA formatted color channels 1 byte each (4 bytes in a pixel)
 		bgraPixelData.resize(static_cast<size_t>(width) * static_cast<size_t>(height) * 4);
-		bgraPixelDataHeight = height * 4;
 		bgraPixelDataWidth = width * 4;
 
 		if (isAlphaMaxForced && channel != ColorChannel::Alpha)
@@ -95,6 +93,8 @@ namespace winrt::XamlToolkit::WinUI::Controls
 				break;
 			case ColorChannel::Channel3:
 				baseHsvColor = HsvColor(baseHsvColor.H, 1.0, baseHsvColor.V, baseHsvColor.A);
+				break;
+			default:
 				break;
 			}
 		}

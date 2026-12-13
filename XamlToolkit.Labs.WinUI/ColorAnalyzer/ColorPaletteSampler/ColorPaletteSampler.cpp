@@ -84,9 +84,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		_palette = winrt::single_threaded_vector(std::move(colorData));
 
 		// Invoke palette updated event from the UI thread
-		dispatcherQueue.TryEnqueue([=]()
+		dispatcherQueue.TryEnqueue([strongThis]()
 		{
-			PaletteUpdated.invoke(*this, nullptr);
+			strongThis->PaletteUpdated.invoke(*strongThis, nullptr);
 		});
 	}
 

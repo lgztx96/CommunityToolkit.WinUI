@@ -5,7 +5,7 @@
 #pragma once
 
 #include "AttachedVisualFactoryBase.g.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Composition.h>
@@ -25,7 +25,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 		/// </summary>
 		/// <param name="element">The target <see cref="UIElement"/> the visual will be attached to.</param>
 		/// <returns>A <see cref="Visual"/> instance that the caller will attach to the target element.</returns>
-		virtual winrt::Windows::Foundation::IAsyncOperation<winrt::Microsoft::UI::Composition::Visual> GetAttachedVisualAsync(winrt::Microsoft::UI::Xaml::UIElement const& element)
+		virtual winrt::Windows::Foundation::IAsyncOperation<winrt::Microsoft::UI::Composition::Visual> GetAttachedVisualAsync([[maybe_unused]] winrt::Microsoft::UI::Xaml::UIElement const& element)
 		{
 			co_return nullptr;
 		}

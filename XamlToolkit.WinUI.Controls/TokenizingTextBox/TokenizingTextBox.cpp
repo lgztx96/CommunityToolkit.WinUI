@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "winrt_module_imports.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
 #include <memory>
 #include <string>
@@ -229,6 +229,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			FocusPrimaryAutoSuggestBox();
 			break;
 		}
+		default:
+			break;
 		}
 	}
 
@@ -251,7 +253,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 	}
 
-	winrt::IAsyncAction TokenizingTextBox::TokenizingTextBox_PreviewKeyDown(winrt::IInspectable const& sender, winrt::KeyRoutedEventArgs e)
+	winrt::IAsyncAction TokenizingTextBox::TokenizingTextBox_PreviewKeyDown([[maybe_unused]] winrt::IInspectable const& sender, winrt::KeyRoutedEventArgs e)
 	{
 		e.Handled(co_await OnTokenizingTextBoxPreviewKeyDown(e.Key()));
 	}
@@ -299,6 +301,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 
 			break;
+
+		default:
+			break;
 		}
 
 		co_return false;
@@ -339,7 +344,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		TextChanged.invoke(sender, args);
 	}
 
-	winrt::IAsyncAction TokenizingTextBox::TokenizingTextBox_CharacterReceived(winrt::UIElement const& sender, winrt::CharacterReceivedRoutedEventArgs const& args)
+	winrt::IAsyncAction TokenizingTextBox::TokenizingTextBox_CharacterReceived([[maybe_unused]] winrt::UIElement const& sender, winrt::CharacterReceivedRoutedEventArgs const& args)
 	{
 		auto strongThis = get_strong();
 		auto dispatcherQueue = DispatcherQueue();

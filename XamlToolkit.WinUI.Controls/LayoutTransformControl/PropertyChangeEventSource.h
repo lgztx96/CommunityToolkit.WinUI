@@ -1,6 +1,6 @@
 #pragma once
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <wil/wistd_type_traits.h>
 #include <wil/cppwinrt_authoring.h>
@@ -43,7 +43,7 @@ namespace winrt::XamlToolkit::WinUI::Controls
 
 		TPropertyType Value() const { return winrt::unbox_value<TPropertyType>(_source.GetValue(_property)); }
 
-		void Value(TPropertyType const& value) { _source.SetValue(winrt::box_value(_property)); }
+		void Value(TPropertyType const& value) { _source.SetValue(_property, winrt::box_value(value)); }
 
 		void Unregister()
 		{

@@ -4,9 +4,10 @@
 #if __has_include("ListViewExtensions.g.cpp")
 #include "ListViewExtensions.g.cpp"
 #endif
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <memory>
 #include <wil/resource.h>
+#include <winrt/Microsoft.UI.Xaml.Controls.Primitives.h>
 #endif
 #include "../Tree/DependencyObjectExtensions.h"
 
@@ -213,6 +214,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		case winrt::ListViewSelectionMode::Extended:
 			list.DeselectRange(winrt::ItemIndexRange(0, list.Items().Size()));
 			break;
+		default:
+			break;
 		}
 	}
 
@@ -229,6 +232,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		case winrt::ListViewSelectionMode::Multiple:
 		case winrt::ListViewSelectionMode::Extended:
 			list.SelectRange(winrt::ItemIndexRange(0, list.Items().Size()));
+			break;
+		default:
 			break;
 		}
 	}

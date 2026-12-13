@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "winrt_module_imports.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.System.h>
 #include <memory>
 #endif
@@ -109,6 +109,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 
 			e.Handled(true);
+			break;
+		default:
 			break;
 		}
 	}

@@ -7,7 +7,7 @@
 #include "TileSourceExtension.g.h"
 #include "../Abstract/ImageSourceBaseExtension.h"
 #include "../Pipelines/PipelineBuilder.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <wil/wistd_type_traits.h>
@@ -24,7 +24,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	{
 		TileSourceExtension() = default;
 
-		winrt::Windows::Foundation::IInspectable ProvideValue() const
+		winrt::Windows::Foundation::IInspectable ProvideValue() override
 		{
 			const auto& uri = Uri();
 			if (!uri)
@@ -34,7 +34,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 			return Pipelines::PipelineBuilder::FromTiles(uri, DpiMode(), CacheMode());
 		}
 
-		winrt::Windows::Foundation::IInspectable ProvideValue([[maybe_unused]] winrt::Microsoft::UI::Xaml::IXamlServiceProvider const& provider) const
+		winrt::Windows::Foundation::IInspectable ProvideValue([[maybe_unused]] winrt::Microsoft::UI::Xaml::IXamlServiceProvider const& provider) override
 		{
 			return ProvideValue();
 		}

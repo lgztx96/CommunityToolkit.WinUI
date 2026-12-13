@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "winrt_module_imports.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <cstdlib>
 #include <string>
 #include <tuple>
@@ -135,32 +135,35 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void TokenizingTextBox::SelectAllTokensAndText()
 	{
-		std::ignore = _dispatcherQueue.TryEnqueue(winrt::Microsoft::UI::Dispatching::DispatcherQueuePriority::Normal, [=]()
+		std::ignore = _dispatcherQueue.TryEnqueue(winrt::Microsoft::UI::Dispatching::DispatcherQueuePriority::Normal, [weakThis = get_weak()]()
 		{
-			ListViewExtensions::SelectAllSafe(*this);
-
-			// need to synchronize the select all and the focus behavior on the text box
-			// because there is no way to identify that the focus has been set from this point
-			// to avoid instantly clearing the selection of tokens
-			this->PauseTokenClearOnFocus = true;
-
-			for (const auto& item : wil::to_vector(Items()))
+			if (auto strongThis = weakThis.get())
 			{
-				if (item.try_as<ITokenStringContainer>())
+				ListViewExtensions::SelectAllSafe(*strongThis);
+
+				// need to synchronize the select all and the focus behavior on the text box
+				// because there is no way to identify that the focus has been set from this point
+				// to avoid instantly clearing the selection of tokens
+				strongThis->PauseTokenClearOnFocus = true;
+
+				for (const auto& item : wil::to_vector(strongThis->Items()))
 				{
-					// grab any selected text
-					if (auto pretoken = ContainerFromItem(item).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
+					if (item.try_as<ITokenStringContainer>())
 					{
-						auto self = winrt::get_self<TokenizingTextBoxItem>(pretoken);
-						self->_autoSuggestTextBox.SelectionStart(0);
-						self->_autoSuggestTextBox.SelectionLength(self->_autoSuggestTextBox.Text().size());
+						// grab any selected text
+						if (auto pretoken = strongThis->ContainerFromItem(item).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
+						{
+							auto self = winrt::get_self<TokenizingTextBoxItem>(pretoken);
+							self->_autoSuggestTextBox.SelectionStart(0);
+							self->_autoSuggestTextBox.SelectionLength(self->_autoSuggestTextBox.Text().size());
+						}
 					}
 				}
-			}
 
-			if (auto container = ContainerFromIndex(Items().Size() - 1).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
-			{
-				container.Focus(winrt::FocusState::Programmatic);
+				if (auto container = strongThis->ContainerFromIndex(strongThis->Items().Size() - 1).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
+				{
+					container.Focus(winrt::FocusState::Programmatic);
+				}
 			}
 		});
 	}
@@ -202,7 +205,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{ return i < static_cast<int>(Items().Size()) - 1; });
 	}
 
-	bool TokenizingTextBox::SelectNewItem(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& item, int increment, std::function<bool(int)> testFunc)
+	bool TokenizingTextBox::SelectNewItem(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& item, int increment, std::function<bool(int)> const& testFunc)
 	{
 		bool returnVal = false;
 
@@ -224,7 +227,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		return returnVal;
 	}
 
-	winrt::IAsyncAction TokenizingTextBox::TokenizingTextBoxItem_ClearAllAction(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& sender, winrt::RoutedEventArgs const& args)
+	winrt::IAsyncAction TokenizingTextBox::TokenizingTextBoxItem_ClearAllAction(
+		[[maybe_unused]] winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& args)
 	{
 		auto strongThis = get_strong();
 
@@ -251,7 +255,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 	}
 
-	winrt::IAsyncAction TokenizingTextBox::TokenizingTextBoxItem_ClearClicked(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& sender, winrt::RoutedEventArgs const& args)
+	winrt::IAsyncAction TokenizingTextBox::TokenizingTextBoxItem_ClearClicked(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& args)
 	{
 		co_await RemoveTokenAsync(sender, nullptr);
 	}

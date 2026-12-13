@@ -3,7 +3,7 @@
 #include "ResizeElementAdorner.g.h"
 #include "../Adorner.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Xaml.Input.h>
@@ -40,7 +40,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			return base_type::AdornedElement().try_as<winrt::FrameworkElement>();
 		}
 
-		void OnApplyTemplate();
+		void OnApplyTemplate() override;
 
 		void OnAttached() override;
 
