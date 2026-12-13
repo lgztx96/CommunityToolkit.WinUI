@@ -52,6 +52,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 
 			break;
+
+			default:
+				break;
 		}
 	}
 

@@ -282,6 +282,8 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 					}
 				}
 			}
+			default:
+				break;
 			}
 		}
 
@@ -362,6 +364,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 
 			case winrt::PropertyType::Size:
 				return winrt::xaml_typename<winrt::Size>();
+
+			default:
+				break;
 			}
 		}
 
