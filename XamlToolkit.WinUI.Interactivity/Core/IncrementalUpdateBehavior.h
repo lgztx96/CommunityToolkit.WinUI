@@ -3,7 +3,7 @@
 #include "IncrementalUpdateBehavior.g.h"
 #include "../Behavior.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <map>
 #include <memory>
 #include <vector>

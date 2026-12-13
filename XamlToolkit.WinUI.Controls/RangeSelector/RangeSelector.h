@@ -3,7 +3,7 @@
 #include "RangeChangedEventArgs.h"
 #include "RangeSelector.g.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Dispatching.h>
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Input.h>

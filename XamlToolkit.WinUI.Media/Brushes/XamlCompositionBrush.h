@@ -6,7 +6,7 @@
 
 #include "XamlCompositionBrush.g.h"
 #include "Base/XamlCompositionEffectBrushBase.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/XamlToolkit.WinUI.Media.h>
 #include <winrt/XamlToolkit.WinUI.Media.Pipelines.h>
 #include <wil/wistd_type_traits.h>

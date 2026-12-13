@@ -6,13 +6,13 @@
 #endif
 #include <xtk/ToolkitProfilerTracing.h>
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/XamlToolkit.WinUI.h>
 #endif
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	Shimmer::Shimmer() : _animationStarted(false), _initialized(false)
+	Shimmer::Shimmer() : _initialized(false), _animationStarted(false)
 	{
 		DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
 		Loaded({ this, &Shimmer::OnLoaded });

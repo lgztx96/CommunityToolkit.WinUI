@@ -2,9 +2,11 @@
 
 #include "FrameEventArgs.g.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <semaphore>
 #include <winrt/Windows.Media.h>
+#else
+import std;
 #endif
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation

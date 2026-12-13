@@ -3,7 +3,7 @@
 #include "DoubleToVisibilityConverter.g.h"
 #include "DoubleToObjectConverter.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
 #endif
 

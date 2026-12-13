@@ -9,7 +9,7 @@
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	Adorner::Adorner() : _adornedElement(nullptr), AdornerLayer(nullptr)
+	Adorner::Adorner() : AdornerLayer(nullptr), _adornedElement(nullptr)
 	{
 		DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
 		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());

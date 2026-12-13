@@ -5,7 +5,7 @@
 #include "FrameEventArgs.g.cpp"
 #endif
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Graphics.Imaging.h>
 #endif
 

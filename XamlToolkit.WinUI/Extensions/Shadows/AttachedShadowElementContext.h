@@ -3,7 +3,7 @@
 #include "AttachedShadowElementContext.g.h"
 #include "TypedResourceKey.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <map>
 #include <optional>
 #include <winrt/Windows.Foundation.h>

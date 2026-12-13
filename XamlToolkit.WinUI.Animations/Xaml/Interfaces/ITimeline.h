@@ -3,8 +3,9 @@
 // See the LICENSE file in the project root for more information.
 #pragma once
 #include "../../Builders/AnimationBuilder.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <rpcndr.h>
+#include <unknwn.h>
 #endif
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation

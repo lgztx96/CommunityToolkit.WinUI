@@ -4,7 +4,7 @@
 #include "../Interfaces/IAttachedTimeline.h"
 #include "../Builders/NormalizedKeyFrameAnimationBuilder{T}.Composition.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Microsoft.UI.Composition.h>
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -43,7 +43,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		/// </summary>
 		winrt::XamlToolkit::WinUI::IAttachedShadow Target() const
 		{
-			return Animation::GetValue(TargetProperty()).try_as<winrt::XamlToolkit::WinUI::IAttachedShadow>();
+			return Animation::GetValue(TargetProperty()).template try_as<winrt::XamlToolkit::WinUI::IAttachedShadow>();
 		}
 
 		/// <summary>

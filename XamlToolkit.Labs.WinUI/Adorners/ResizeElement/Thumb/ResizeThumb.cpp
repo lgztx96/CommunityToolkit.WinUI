@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "winrt_module_imports.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <cmath>
 #endif
 #include "ResizeThumb.h"

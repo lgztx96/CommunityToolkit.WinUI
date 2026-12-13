@@ -4,6 +4,9 @@
 #if __has_include("UserHandPreferenceStateTrigger.g.cpp")
 #include "UserHandPreferenceStateTrigger.g.cpp"
 #endif
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
+#include <winrt/Windows.UI.ViewManagement.h>
+#endif
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {

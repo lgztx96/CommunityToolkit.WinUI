@@ -92,5 +92,4 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		// Unlock the original color updates
 		_selfUpdate = false;
 	}
-
 }

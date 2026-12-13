@@ -5,7 +5,7 @@
 #include "RegexStateTrigger.g.cpp"
 #endif
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <regex>
 #endif
 

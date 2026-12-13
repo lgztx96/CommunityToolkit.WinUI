@@ -4,7 +4,7 @@
 #include "../ExpressionNodes/ExpressionNodeType.h"
 #include "../ExpressionForward.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Microsoft.UI.Composition.h>
 #include <optional>

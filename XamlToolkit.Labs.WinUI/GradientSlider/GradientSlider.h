@@ -2,7 +2,7 @@
 
 #include "GradientSlider.g.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Input.h>
 #include <winrt/Microsoft.UI.Xaml.Input.h>
 #include <winrt/Microsoft.UI.Xaml.Media.h>
@@ -11,7 +11,8 @@
 #include <wil/cppwinrt_authoring.h>
 #include <string_view>
 #include <map>
-else import winrt.XamlToolkit.Labs.WinUI;
+#else
+import winrt.XamlToolkit.Labs.WinUI;
 #endif
 
 namespace winrt

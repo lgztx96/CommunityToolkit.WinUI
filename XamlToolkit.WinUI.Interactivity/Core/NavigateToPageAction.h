@@ -3,7 +3,7 @@
 #include "NavigateToPageAction.g.h"
 #include "../Utility/IVisualTreeHelper.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <memory>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Microsoft.UI.Xaml.h>

@@ -1,7 +1,7 @@
 #pragma once
 #include "pch.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.Numerics.h>
 #include <queue>
 #include <span>
@@ -142,10 +142,10 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			int minPoints)
 			: Points(points),
 			  Weights(weights),
-			  Epsilon2(epsilon * epsilon),
-			  MinPoints(minPoints),
 			  ClusterId(0),
-			  PointClusterIds(points.size(), Unclassified)
+			  PointClusterIds(points.size(), Unclassified),
+			  Epsilon2(epsilon * epsilon),
+			  MinPoints(minPoints)
 		{
 		}
 

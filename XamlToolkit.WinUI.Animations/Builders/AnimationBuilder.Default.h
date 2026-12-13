@@ -4,7 +4,7 @@
 #include "AnimationBuilder.PropertyBuilders.h"
 #include "AnimationBuilder.Factories.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Numerics.h>
 #include <winrt/Microsoft.UI.Xaml.Media.Animation.h>
@@ -13,8 +13,6 @@
 #else
 import winrt.XamlToolkit.WinUI.Animations;
 #endif
-
-#include <Windowsnumerics.h>
 
 namespace winrt
 {

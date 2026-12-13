@@ -3,7 +3,7 @@
 #include "StyleExtensions.g.h"
 #include "ResourceDictionaryExtensions.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <wil/wistd_type_traits.h>
 #include <wil/cppwinrt_authoring.h>
@@ -37,6 +37,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		static const wil::single_threaded_property<winrt::DependencyProperty> ResourcesProperty;
 	};
 }
+
+#if defined(__MINGW32__)
+__CRT_UUID_DECL(winrt::XamlToolkit::WinUI::Controls::implementation::IStyleExtensionResourceDictionary,
+	0xBE6759D0, 0x57BA, 0x4F6E, 0xA8, 0x53, 0x78, 0x33, 0x00, 0x6B, 0xC6, 0x0D)
+#endif
 
 namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {

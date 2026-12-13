@@ -2,7 +2,7 @@
 
 #include "Activity.g.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <wil/wistd_type_traits.h>
@@ -19,7 +19,6 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
 	struct Activity : ActivityT<Activity>
 	{
-	public:
 		Activity() = default;
 
 		winrt::IReference<winrt::TimeSpan> Delay() const;

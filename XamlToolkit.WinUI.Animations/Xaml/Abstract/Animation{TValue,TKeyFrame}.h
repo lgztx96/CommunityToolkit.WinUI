@@ -5,7 +5,7 @@
 #include "../Builders/NormalizedKeyFrameAnimationBuilder{T}.Composition.h"
 #include "../Builders/NormalizedKeyFrameAnimationBuilder{T}.Xaml.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -109,7 +109,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		/// </summary>
 		winrt::IVector<keyframe_type> KeyFrames()
 		{
-			auto keyFrames = GetValue(KeyFramesProperty()).try_as<winrt::IVector<keyframe_type>>();
+			auto keyFrames = GetValue(KeyFramesProperty()).template try_as<winrt::IVector<keyframe_type>>();
 
 			if (!keyFrames)
 			{

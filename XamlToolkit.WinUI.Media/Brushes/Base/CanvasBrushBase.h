@@ -5,7 +5,7 @@
 #pragma once
 
 #include "CanvasBrushBase.g.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.Graphics.Canvas.h>
 #include <winrt/Microsoft.Graphics.Canvas.UI.Composition.h>
 #include <winrt/Microsoft.UI.Composition.h>

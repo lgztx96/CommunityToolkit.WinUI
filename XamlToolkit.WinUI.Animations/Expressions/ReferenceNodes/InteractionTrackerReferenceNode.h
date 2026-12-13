@@ -4,8 +4,10 @@
 #include "../ExpressionNodes/ScalarNode.h"
 #include "../ExpressionNodes/Vector3Node.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Composition.Interactions.h>
+#else
+import winrt.Microsoft.UI.Composition.Interactions;
 #endif
 
 namespace winrt::XamlToolkit::WinUI::Animations::Expressions

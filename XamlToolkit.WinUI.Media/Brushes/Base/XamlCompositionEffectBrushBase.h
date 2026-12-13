@@ -7,7 +7,7 @@
 #include "XamlCompositionEffectBrushBase.g.h"
 #include "../../Pipelines/PipelineBuilder.h"
 #include <xtk/async_mutex.h>
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Composition.h>
 #else
 import std;

@@ -1,7 +1,7 @@
 #pragma once
 #include "../Extensions/AnimationExtensions.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/XamlToolkit.WinUI.Animations.h>
 #include <winrt/Microsoft.UI.Xaml.Media.Animation.h>
 #endif

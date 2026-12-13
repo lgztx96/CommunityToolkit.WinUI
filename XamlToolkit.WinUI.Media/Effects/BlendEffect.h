@@ -6,7 +6,7 @@
 
 #include "BlendEffect.g.h"
 #include "Abstract/PipelineEffect.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Microsoft.UI.Composition.h>
 #include <winrt/Microsoft.Graphics.Canvas.Effects.h>

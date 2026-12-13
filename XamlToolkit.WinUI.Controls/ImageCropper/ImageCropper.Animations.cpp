@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "winrt_module_imports.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <chrono>
 #endif
 #include "ImageCropper.h"
@@ -84,6 +84,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	std::vector<winrt::DiscreteObjectKeyFrame> ImageCropper::GetRectKeyframes(winrt::Rect from, winrt::Rect to, winrt::TimeSpan duration)
 	{
+		using namespace std::chrono_literals;
+
 		std::vector<winrt::DiscreteObjectKeyFrame> rectKeyframes;
 		auto step = 10ms;
 		auto startPointFrom = winrt::Point(from.X, from.Y);

@@ -2,7 +2,7 @@
 
 #include "Adorner.g.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <wil/wistd_type_traits.h>
@@ -18,6 +18,8 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
+	struct AdornerLayer;
+
 	struct Adorner : AdornerT<Adorner>
 	{
 		friend struct AdornerLayer;

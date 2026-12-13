@@ -6,7 +6,7 @@
 #endif
 #include <xtk/ToolkitProfilerTracing.h>
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.System.h>
 #endif
 

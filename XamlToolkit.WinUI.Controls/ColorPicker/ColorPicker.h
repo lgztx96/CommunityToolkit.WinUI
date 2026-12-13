@@ -2,7 +2,7 @@
 
 #include "ColorPicker.g.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
 #include <chrono>
 #include <cmath>

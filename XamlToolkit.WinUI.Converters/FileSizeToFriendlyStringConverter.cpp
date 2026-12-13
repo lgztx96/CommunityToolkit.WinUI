@@ -4,7 +4,7 @@
 
 #include "pch.h"
 #include "winrt_module_imports.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <array>
 #endif
 #include "FileSizeToFriendlyStringConverter.h"

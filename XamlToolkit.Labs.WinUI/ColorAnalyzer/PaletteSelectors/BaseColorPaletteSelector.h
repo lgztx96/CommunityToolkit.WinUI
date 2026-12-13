@@ -5,7 +5,7 @@
 #include "../ColorExtensions.h"
 #include "ColorPaletteSelectorExtensions.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.UI.h>
 #include <algorithm>

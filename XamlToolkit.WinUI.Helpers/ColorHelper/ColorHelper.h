@@ -2,13 +2,10 @@
 
 #include "ColorHelper.g.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <string_view>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.UI.h>
-#else
-import std;
-import winrt.XamlToolkit.WinUI;
 #endif
 
 namespace winrt

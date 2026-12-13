@@ -3,7 +3,7 @@
 #include "RichSuggestBox.h"
 #include "../SettingsControls/Helpers/ControlHelper.h"
 #include <winrt/Microsoft.UI.Interop.h>
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.Graphics.Display.h>
 #include <winrt/Microsoft.UI.Content.h>
 #include <winrt/Microsoft.UI.Dispatching.h>

@@ -4,7 +4,7 @@
 #include "AttachedShadowElementContext.h"
 #include "Extensions/Text/StringExtensions.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <unordered_map>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>

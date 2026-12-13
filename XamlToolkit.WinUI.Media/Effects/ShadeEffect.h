@@ -6,7 +6,7 @@
 
 #include "ShadeEffect.g.h"
 #include "Abstract/PipelineEffect.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
 #include <winrt/Windows.UI.h>
 #include <winrt/XamlToolkit.WinUI.Media.Pipelines.h>

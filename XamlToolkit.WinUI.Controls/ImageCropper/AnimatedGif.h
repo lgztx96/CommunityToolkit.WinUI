@@ -4,7 +4,7 @@
 // of WIC plumbing: frames are indexed, composite onto a canvas, and are re-encoded with their delays,
 // disposal and transparency.
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Storage.Streams.h>
 #endif

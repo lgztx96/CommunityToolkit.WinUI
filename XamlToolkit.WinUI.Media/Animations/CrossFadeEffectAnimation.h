@@ -7,7 +7,7 @@
 #include "Animations.CrossFadeEffectAnimation.g.h"
 #include "EffectAnimationBase.h"
 #include "../Effects/CrossFadeEffect.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/XamlToolkit.WinUI.Animations.h>
 #include <winrt/Microsoft.UI.Xaml.Media.Animation.h>

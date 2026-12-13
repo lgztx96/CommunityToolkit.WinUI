@@ -1,6 +1,6 @@
 #pragma once
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/XamlToolkit.Labs.WinUI.h>
 #include <winrt/Microsoft.UI.Xaml.Automation.Peers.h>

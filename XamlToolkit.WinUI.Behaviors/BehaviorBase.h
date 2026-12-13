@@ -2,7 +2,7 @@
 
 #include "Behavior.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Xaml.Input.h>
@@ -33,7 +33,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors
 	{
 		T AssociatedObject() const noexcept
 		{
-			return Behavior::AssociatedObject().try_as<T>();
+			return Behavior::AssociatedObject().template try_as<T>();
 		}
 
 	protected:

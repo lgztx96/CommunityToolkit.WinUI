@@ -2,7 +2,7 @@
 
 #include "CompositionTargetHelper.g.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #endif
 

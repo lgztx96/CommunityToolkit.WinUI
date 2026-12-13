@@ -6,7 +6,7 @@
 
 #include "CompositionObjectCache.h"
 #include <xtk/async_mutex.h>
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.UI.h>
 #include <winrt/Microsoft.UI.Composition.h>
 #include <winrt/Microsoft.Graphics.Canvas.h>

@@ -4,7 +4,7 @@
 #include "ExpressionNodeType.h"
 #include "ValueKeywordKind.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Numerics.h>
 #include <winrt/Windows.UI.h>
@@ -16,6 +16,11 @@
 #include <set>
 #include <concepts>
 #include <functional>
+#else
+import std;
+import winrt.Windows.UI;
+import winrt.Windows.Foundation.Numerics;
+import winrt.Microsoft.UI.Composition;
 #endif
 
 namespace winrt

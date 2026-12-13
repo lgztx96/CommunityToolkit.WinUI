@@ -2,8 +2,9 @@
 #include "winrt_module_imports.h"
 #include "TextBoxExtensions.h"
 #include "SurfaceDialOptions.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
+#include <winrt/Microsoft.UI.Xaml.Input.h>
 #endif
 
 namespace winrt::XamlToolkit::WinUI::implementation

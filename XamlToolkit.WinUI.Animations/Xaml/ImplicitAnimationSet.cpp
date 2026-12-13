@@ -6,7 +6,7 @@
 #endif
 #include "Abstract/Animation.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include "Xaml/Interfaces/IImplicitTimeline.h"
 #endif
 

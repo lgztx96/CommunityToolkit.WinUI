@@ -5,7 +5,7 @@
 #pragma once
 #include "PipelineEffect.g.h"
 #include "../Pipelines/PipelineBuilder.h"
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Composition.h>
 #include <winrt/XamlToolkit.WinUI.Media.Pipelines.h>
 #include <wil/wistd_type_traits.h>

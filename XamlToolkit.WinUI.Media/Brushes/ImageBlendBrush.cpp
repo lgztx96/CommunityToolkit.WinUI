@@ -8,7 +8,7 @@
 #if __has_include("ImageBlendBrush.g.cpp")
 #include "ImageBlendBrush.g.cpp"
 #endif
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
 #include <winrt/Microsoft.Graphics.Canvas.Effects.h>
 #include <winrt/Windows.Graphics.Effects.h>

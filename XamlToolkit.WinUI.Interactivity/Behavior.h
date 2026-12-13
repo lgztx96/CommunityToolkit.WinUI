@@ -3,7 +3,7 @@
 #include "Behavior.g.h"
 #include "Core/ResourceHelper.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.ApplicationModel.h>
 #include <winrt/Microsoft.UI.Xaml.h>

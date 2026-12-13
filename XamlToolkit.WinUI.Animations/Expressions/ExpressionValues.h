@@ -22,7 +22,7 @@
 #include "ReferenceNodes/SurfaceBrushReferenceNode.h"
 #include "ReferenceNodes/VisualReferenceNode.h"
 
-#ifdef __INTELLISENSE__
+#if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Numerics.h>
 #endif
