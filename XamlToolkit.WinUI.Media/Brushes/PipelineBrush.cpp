@@ -38,7 +38,8 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
 	Pipelines::PipelineBuilder PipelineBrush::OnPipelineRequested()
 	{
-		auto builder = Source() ? Source() : Pipelines::PipelineBuilder::FromBackdrop();
+	    const auto source = Source();
+		auto builder = source ? source : Pipelines::PipelineBuilder::FromBackdrop();
 
 		for (const auto& effect : wil::batched_range(Effects()))
 		{

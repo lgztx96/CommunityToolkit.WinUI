@@ -142,10 +142,8 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
 	void ImageBlendBrush::OnConnected()
 	{
-		auto compositor = winrt::CompositionTarget::GetCompositorForCurrentThread();
-
 		// Delay creating composition resources until they're required.
-		if (CompositionBrush() == nullptr && Source())
+		if (CompositionBrush() == nullptr)
 		{
 			auto bitmap = Source().try_as<winrt::BitmapImage>();
 			if (!bitmap)
@@ -155,6 +153,8 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
 			// Use LoadedImageSurface API to get ICompositionSurface from image uri
 			_surface = winrt::LoadedImageSurface::StartLoadFromUri(bitmap.UriSource());
+
+			auto compositor = winrt::CompositionTarget::GetCompositorForCurrentThread();
 
 			// Load Surface onto SurfaceBrush
 			_surfaceBrush = compositor.CreateSurfaceBrush(_surface);

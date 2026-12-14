@@ -80,5 +80,4 @@ namespace winrt::XamlToolkit::WinUI::Behaviors
 	private:
 		winrt::weak_ref<winrt::DependencyObject> _associatedObject{ nullptr };
 	};
-
 }
