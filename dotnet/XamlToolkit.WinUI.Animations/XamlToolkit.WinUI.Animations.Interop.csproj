@@ -19,7 +19,17 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\XamlToolkit.WinUI.Animations\XamlToolkit.WinUI.Animations.vcxproj" />
 		<ProjectReference Include="..\XamlToolkit.WinUI\XamlToolkit.WinUI.Interop.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="XamlToolkit.WinUI.Animations">
+			<HintPath>$(ToolkitWinmdRoot)\XamlToolkit.WinUI.Animations\XamlToolkit.WinUI.Animations.winmd</HintPath>
+			<IsWinMDFile>true</IsWinMDFile>
+		</Reference>
+		<Reference Include="XamlToolkit.WinUI">
+			<HintPath>$(ToolkitWinmdRoot)\XamlToolkit.WinUI\XamlToolkit.WinUI.winmd</HintPath>
+			<IsWinMDFile>true</IsWinMDFile>
+		</Reference>
 	</ItemGroup>
 </Project>

@@ -24,8 +24,22 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\XamlToolkit.WinUI.Media\XamlToolkit.WinUI.Media.vcxproj" />
 		<ProjectReference Include="..\XamlToolkit.WinUI\XamlToolkit.WinUI.Interop.csproj" />
 		<ProjectReference Include="..\XamlToolkit.WinUI.Animations\XamlToolkit.WinUI.Animations.Interop.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="XamlToolkit.WinUI.Media">
+			<HintPath>$(ToolkitWinmdRoot)\XamlToolkit.WinUI.Media\XamlToolkit.WinUI.Media.winmd</HintPath>
+			<IsWinMDFile>true</IsWinMDFile>
+		</Reference>
+		<Reference Include="XamlToolkit.WinUI">
+			<HintPath>$(ToolkitWinmdRoot)\XamlToolkit.WinUI\XamlToolkit.WinUI.winmd</HintPath>
+			<IsWinMDFile>true</IsWinMDFile>
+		</Reference>
+		<Reference Include="XamlToolkit.WinUI.Animations">
+			<HintPath>$(ToolkitWinmdRoot)\XamlToolkit.WinUI.Animations\XamlToolkit.WinUI.Animations.winmd</HintPath>
+			<IsWinMDFile>true</IsWinMDFile>
+		</Reference>
 	</ItemGroup>
 </Project>

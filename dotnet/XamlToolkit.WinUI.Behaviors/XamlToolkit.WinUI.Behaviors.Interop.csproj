@@ -19,9 +19,27 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\XamlToolkit.WinUI.Behaviors\XamlToolkit.WinUI.Behaviors.vcxproj" />
 		<ProjectReference Include="..\XamlToolkit.WinUI\XamlToolkit.WinUI.Interop.csproj" />
 		<ProjectReference Include="..\XamlToolkit.WinUI.Interactivity\XamlToolkit.WinUI.Interactivity.Interop.csproj" />
 		<ProjectReference Include="..\XamlToolkit.WinUI.Animations\XamlToolkit.WinUI.Animations.Interop.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="XamlToolkit.WinUI.Behaviors">
+			<HintPath>$(ToolkitWinmdRoot)\XamlToolkit.WinUI.Behaviors\XamlToolkit.WinUI.Behaviors.winmd</HintPath>
+			<IsWinMDFile>true</IsWinMDFile>
+		</Reference>
+		<Reference Include="XamlToolkit.WinUI">
+			<HintPath>$(ToolkitWinmdRoot)\XamlToolkit.WinUI\XamlToolkit.WinUI.winmd</HintPath>
+			<IsWinMDFile>true</IsWinMDFile>
+		</Reference>
+		<Reference Include="XamlToolkit.WinUI.Interactivity">
+			<HintPath>$(ToolkitWinmdRoot)\XamlToolkit.WinUI.Interactivity\XamlToolkit.WinUI.Interactivity.winmd</HintPath>
+			<IsWinMDFile>true</IsWinMDFile>
+		</Reference>
+		<Reference Include="XamlToolkit.WinUI.Animations">
+			<HintPath>$(ToolkitWinmdRoot)\XamlToolkit.WinUI.Animations\XamlToolkit.WinUI.Animations.winmd</HintPath>
+			<IsWinMDFile>true</IsWinMDFile>
+		</Reference>
 	</ItemGroup>
 </Project>
