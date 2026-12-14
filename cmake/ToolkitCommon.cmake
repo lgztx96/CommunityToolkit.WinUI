@@ -1,0 +1,13 @@
+function(toolkit_json_escape out_var value)
+    string(REPLACE "\\" "\\\\" _value "${value}")
+    string(REPLACE "\"" "\\\"" _value "${_value}")
+    string(REPLACE "\r" "\\r" _value "${_value}")
+    string(REPLACE "\n" "\\n" _value "${_value}")
+    string(REPLACE "\t" "\\t" _value "${_value}")
+    set(${out_var} "${_value}" PARENT_SCOPE)
+endfunction()
+
+function(toolkit_windows_path out_var value)
+    string(REPLACE "/" "\\" _value "${value}")
+    set(${out_var} "${_value}" PARENT_SCOPE)
+endfunction()
