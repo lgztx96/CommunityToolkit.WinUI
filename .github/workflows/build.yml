@@ -1,4 +1,3 @@
-﻿
 name: Build XamlToolkit.WinUI
 
 on:
@@ -13,11 +12,15 @@ jobs:
     runs-on: windows-2025-vs2026
 
     strategy:
+      fail-fast: false
       matrix:
-        arch: [ x86, x64, arm64 ]
-
-    env:
-      SOLUTION_FILE: XamlToolkit.WinUI.slnx
+        include:
+          - arch: x86
+            preset: win32-release
+          - arch: x64
+            preset: x64-release
+          - arch: arm64
+            preset: arm64-release
 
     steps:
       - name: Checkout source
@@ -31,26 +34,37 @@ jobs:
           arch: ${{ matrix.arch }}
 
       - name: Restore NuGet packages
-        working-directory: ${{ env.GITHUB_WORKSPACE }}
-        run: msbuild -t:restore ${{ env.SOLUTION_FILE }}
+        run: dotnet restore restore.csproj --nologo
 
-      - name: Build solution
+      - name: Configure and build
+        shell: pwsh
         run: |
-          msbuild ${{ env.SOLUTION_FILE }} `
-          /p:Configuration=Release `
-          /p:Platform=${{ matrix.arch }} `
-          /m
+          cmake --preset ${{ matrix.preset }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build --preset ${{ matrix.preset }}
+          exit $LASTEXITCODE
 
       - name: Package artifacts
         shell: pwsh
         run: |
-          mkdir package
-          if ("${{ matrix.arch }}" -eq "x86") {
-            $outputPath = "Release"
-          } else {
-            $outputPath = "${{ matrix.arch }}\Release"
+          $stage = Join-Path 'package' '${{ matrix.arch }}'
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          $buildRoot = Join-Path 'build' '${{ matrix.preset }}'
+          Get-ChildItem $buildRoot -Directory -Filter 'XamlToolkit.*' | ForEach-Object {
+            $name = $_.Name
+            $dll = Join-Path $_.FullName ($name + '.dll')
+            if (-not (Test-Path $dll)) { return }
+            $dest = Join-Path $stage $name
+            New-Item -ItemType Directory -Force $dest | Out-Null
+            Copy-Item $dll $dest
+            foreach ($ext in @('.winmd', '.pri')) {
+              $file = Join-Path $_.FullName ($name + $ext)
+              if (Test-Path $file) { Copy-Item $file $dest }
+            }
+            $resources = Join-Path $_.FullName $name
+            if (Test-Path $resources) { Copy-Item $resources $dest -Recurse }
           }
-          Compress-Archive -Path "$outputPath\*" -DestinationPath "package/XamlToolkit.WinUI-${{ matrix.arch }}.zip"
+          Compress-Archive -Path "$stage\*" -DestinationPath "package/XamlToolkit.WinUI-${{ matrix.arch }}.zip" -Force
 
       - name: Upload artifacts to GitHub Release
         uses: softprops/action-gh-release@v2
