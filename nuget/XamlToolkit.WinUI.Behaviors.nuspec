@@ -27,11 +27,11 @@
 		<file target="build\native\XamlToolkit.WinUI.Behaviors.Native.targets"                          src="XamlToolkit.WinUI.Behaviors.Native.targets" />
 		<file target="build\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Behaviors.Native.targets"      src="XamlToolkit.WinUI.Behaviors.Managed.targets" />
 
-		<file target="lib\native\XamlToolkit.WinUI.Behaviors.winmd"                              src="..\x64\Release\XamlToolkit.WinUI.Behaviors\XamlToolkit.WinUI.Behaviors.winmd" />
+		<file target="lib\native\XamlToolkit.WinUI.Behaviors.winmd"                              src="..\build\x64-release\XamlToolkit.WinUI.Behaviors\XamlToolkit.WinUI.Behaviors.winmd" />
 
-		<file target="runtimes\win-x86\native\XamlToolkit.WinUI.Behaviors.dll"                   src="..\Release\XamlToolkit.WinUI.Behaviors\XamlToolkit.WinUI.Behaviors.dll" />
-		<file target="runtimes\win-x64\native\XamlToolkit.WinUI.Behaviors.dll"                   src="..\x64\Release\XamlToolkit.WinUI.Behaviors\XamlToolkit.WinUI.Behaviors.dll" />
-		<file target="runtimes\win-arm64\native\XamlToolkit.WinUI.Behaviors.dll"                 src="..\arm64\Release\XamlToolkit.WinUI.Behaviors\XamlToolkit.WinUI.Behaviors.dll" />
+		<file target="runtimes\win-x86\native\XamlToolkit.WinUI.Behaviors.dll"                   src="..\build\win32-release\XamlToolkit.WinUI.Behaviors\XamlToolkit.WinUI.Behaviors.dll" />
+		<file target="runtimes\win-x64\native\XamlToolkit.WinUI.Behaviors.dll"                   src="..\build\x64-release\XamlToolkit.WinUI.Behaviors\XamlToolkit.WinUI.Behaviors.dll" />
+		<file target="runtimes\win-arm64\native\XamlToolkit.WinUI.Behaviors.dll"                 src="..\build\arm64-release\XamlToolkit.WinUI.Behaviors\XamlToolkit.WinUI.Behaviors.dll" />
 
 		<file target="lib\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Behaviors.Interop.dll" src="..\dotnet\XamlToolkit.WinUI.Behaviors\bin\Release\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Behaviors.Interop.dll" />
 		<file target="lib\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Behaviors.Interop.xml" src="..\dotnet\XamlToolkit.WinUI.Behaviors\XamlToolkit.WinUI.Behaviors.Interop.xml" />
