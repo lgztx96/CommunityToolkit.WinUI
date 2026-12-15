@@ -145,12 +145,12 @@ namespace winrt::XamlToolkit::WinUI::Animations
 
 			if (comma != std::wstring_view::npos)
 			{
-				x = wcstof(str.data(), nullptr);
-				y = wcstof(str.data() + comma + 1, nullptr);
+				x = wcstof(value.c_str(), nullptr);
+				y = wcstof(value.c_str() + comma + 1, nullptr);
 			}
 			else
 			{
-				x = wcstof(str.data(), nullptr);
+				x = wcstof(value.c_str(), nullptr);
 				y = x;
 			}
 
@@ -176,18 +176,18 @@ namespace winrt::XamlToolkit::WinUI::Animations
 
 			if (comma1 != std::wstring_view::npos && comma2 != std::wstring_view::npos)
 			{
-				x = wcstof(str.data(), nullptr);
-				y = wcstof(str.data() + comma1 + 1, nullptr);
-				z = wcstof(str.data() + comma2 + 1, nullptr);
+				x = wcstof(value.c_str(), nullptr);
+				y = wcstof(value.c_str() + comma1 + 1, nullptr);
+				z = wcstof(value.c_str() + comma2 + 1, nullptr);
 			}
 			else if (comma1 != std::wstring_view::npos)
 			{
-				x = wcstof(str.data(), nullptr);
-				y = wcstof(str.data() + comma1 + 1, nullptr);
+				x = wcstof(value.c_str(), nullptr);
+				y = wcstof(value.c_str() + comma1 + 1, nullptr);
 			}
 			else
 			{
-				x = wcstof(str.data(), nullptr);
+				x = wcstof(value.c_str(), nullptr);
 				y = x;
 				z = x;
 			}
@@ -217,25 +217,25 @@ namespace winrt::XamlToolkit::WinUI::Animations
 
 			if (comma3 != std::wstring_view::npos)
 			{
-				x = wcstof(str.data(), nullptr);
-				y = wcstof(str.data() + comma1 + 1, nullptr);
-				z = wcstof(str.data() + comma2 + 1, nullptr);
-				w = wcstof(str.data() + comma3 + 1, nullptr);
+				x = wcstof(value.c_str(), nullptr);
+				y = wcstof(value.c_str() + comma1 + 1, nullptr);
+				z = wcstof(value.c_str() + comma2 + 1, nullptr);
+				w = wcstof(value.c_str() + comma3 + 1, nullptr);
 			}
 			else if (comma2 != std::wstring_view::npos)
 			{
-				x = wcstof(str.data(), nullptr);
-				y = wcstof(str.data() + comma1 + 1, nullptr);
-				z = wcstof(str.data() + comma2 + 1, nullptr);
+				x = wcstof(value.c_str(), nullptr);
+				y = wcstof(value.c_str() + comma1 + 1, nullptr);
+				z = wcstof(value.c_str() + comma2 + 1, nullptr);
 			}
 			else if (comma1 != std::wstring_view::npos)
 			{
-				x = wcstof(str.data(), nullptr);
-				y = wcstof(str.data() + comma1 + 1, nullptr);
+				x = wcstof(value.c_str(), nullptr);
+				y = wcstof(value.c_str() + comma1 + 1, nullptr);
 			}
 			else
 			{
-				x = wcstof(str.data(), nullptr);
+				x = wcstof(value.c_str(), nullptr);
 				y = x;
 				z = x;
 				w = x;
@@ -266,25 +266,25 @@ namespace winrt::XamlToolkit::WinUI::Animations
 
 			if (comma3 != std::wstring_view::npos)
 			{
-				x = wcstof(str.data(), nullptr);
-				y = wcstof(str.data() + comma1 + 1, nullptr);
-				z = wcstof(str.data() + comma2 + 1, nullptr);
-				w = wcstof(str.data() + comma3 + 1, nullptr);
+				x = wcstof(value.c_str(), nullptr);
+				y = wcstof(value.c_str() + comma1 + 1, nullptr);
+				z = wcstof(value.c_str() + comma2 + 1, nullptr);
+				w = wcstof(value.c_str() + comma3 + 1, nullptr);
 			}
 			else if (comma2 != std::wstring_view::npos)
 			{
-				x = wcstof(str.data(), nullptr);
-				y = wcstof(str.data() + comma1 + 1, nullptr);
-				z = wcstof(str.data() + comma2 + 1, nullptr);
+				x = wcstof(value.c_str(), nullptr);
+				y = wcstof(value.c_str() + comma1 + 1, nullptr);
+				z = wcstof(value.c_str() + comma2 + 1, nullptr);
 			}
 			else if (comma1 != std::wstring_view::npos)
 			{
-				x = wcstof(str.data(), nullptr);
-				y = wcstof(str.data() + comma1 + 1, nullptr);
+				x = wcstof(value.c_str(), nullptr);
+				y = wcstof(value.c_str() + comma1 + 1, nullptr);
 			}
 			else
 			{
-				x = wcstof(str.data(), nullptr);
+				x = wcstof(value.c_str(), nullptr);
 			}
 
 			return winrt::quaternion{ x, y, z, w };

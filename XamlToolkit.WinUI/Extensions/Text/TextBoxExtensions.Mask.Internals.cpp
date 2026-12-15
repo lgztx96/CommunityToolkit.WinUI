@@ -147,7 +147,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 				// an exception should be throw if the regex is not valid
 				try
 				{
-					std::wregex testRegex(value.begin(), value.end());
+					[[maybe_unused]] std::wregex testRegex(value.begin(), value.end());
 				}
 				catch (...)
 				{

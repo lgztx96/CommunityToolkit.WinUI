@@ -291,7 +291,8 @@ namespace winrt::XamlToolkit::WinUI::Controls
 
 		co_await winrt::resume_background();
 
-		std::vector<std::uint8_t> bgraPixelData(width * height * 4);
+		std::vector<std::uint8_t> bgraPixelData(
+			static_cast<std::size_t>(width) * static_cast<std::size_t>(height) * 4);
 		size_t pixelDataIndex = 0;
 
 		for (int y = 0; y < height; y++)

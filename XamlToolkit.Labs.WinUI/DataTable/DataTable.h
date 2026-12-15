@@ -33,7 +33,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		void ColumnResized();
 
 		//// TODO: Would we want this named 'Spacing' instead if we support an Orientation in the future for columns being items instead of rows?
-		bool ColumnSpacing() const;
+		double ColumnSpacing() const;
 		void ColumnSpacing(double value);
 
 		static const wil::single_threaded_property<winrt::DependencyProperty> ColumnSpacingProperty;

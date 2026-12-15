@@ -435,9 +435,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		auto self = winrt::get_self<Marquee>(control);
 
-		auto newBehavior = e.NewValue().try_as<MarqueeBehavior>();
+		auto newBehavior = e.NewValue().as<MarqueeBehavior>();
 
-		winrt::VisualStateManager::GoToState(control, GetVisualStateName(*newBehavior), true);
+		winrt::VisualStateManager::GoToState(control, GetVisualStateName(newBehavior), true);
 
 		// It is always impossible to perform an on the fly behavior change.
 		self->UpdateMarquee(false);
@@ -456,12 +456,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		}
 
 		auto self = winrt::get_self<Marquee>(control);
-		auto oldDirection = e.OldValue().try_as<MarqueeDirection>();
-		auto newDirection = e.NewValue().try_as<MarqueeDirection>();
+		auto oldDirection = e.OldValue().as<MarqueeDirection>();
+		auto newDirection = e.NewValue().as<MarqueeDirection>();
 		bool oldAxisX = oldDirection == MarqueeDirection::Left || oldDirection == MarqueeDirection::Right;
 		bool newAxisX = newDirection == MarqueeDirection::Left || newDirection == MarqueeDirection::Right;
 
-		winrt::VisualStateManager::GoToState(control, GetVisualStateName(*newDirection), true);
+		winrt::VisualStateManager::GoToState(control, GetVisualStateName(newDirection), true);
 
 		// If the axis changed we cannot update the animation on the fly.
 		// Otherwise, the animation can be updated and resumed seamlessly

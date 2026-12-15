@@ -20,6 +20,11 @@ namespace winrt::XamlToolkit::WinUI
 		return text;
 	}
 
+	static float ToFloat(std::wstring_view text)
+	{
+		return std::wcstof(text.data(), nullptr); // NOLINT(bugprone-suspicious-stringview-data-usage)
+	}
+
 	winrt::float2 ToVector2(std::wstring_view text)
 	{
 		if (text.empty())
@@ -30,25 +35,23 @@ namespace winrt::XamlToolkit::WinUI
 		text = Unbracket(text);
 		if (text.find(',') == std::wstring_view::npos)
 		{
-			float result = std::wcstof(text.data(), nullptr);
-
-			return winrt::float2{ result };
+			return winrt::float2{ ToFloat(text) };
 		}
 		else
 		{
-			auto vec = std::views::split(text, L","sv) | std::views::transform([](auto&& range)
+			auto vec = std::views::split(text, L","sv) |
+					   std::views::transform([](auto&& range)
 			{ return std::wstring_view(range); }) |
 					   std::ranges::to<std::vector>();
 
 			if (vec.size() == 2)
 			{
-				float result2 = std::wcstof(vec[0].data(), nullptr);
-				float result3 = std::wcstof(vec[1].data(), nullptr);
-				return winrt::float2(result2, result3);
+				return winrt::float2(ToFloat(vec[0]), ToFloat(vec[1]));
 			}
 		}
 
-		throw winrt::hresult_invalid_argument(winrt::format(L"Cannot convert {} to Vector3. Use the format \"float, float\"", text));
+		throw winrt::hresult_invalid_argument(
+			winrt::format(L"Cannot convert {} to Vector2. Use the format \"float, float\"", text));
 	}
 
 	winrt::float3 ToVector3(std::wstring_view text)
@@ -61,22 +64,18 @@ namespace winrt::XamlToolkit::WinUI
 		text = Unbracket(text);
 		if (text.find(',') == std::wstring_view::npos)
 		{
-			float result = std::wcstof(text.data(), nullptr);
-
-			return winrt::float3{ result };
+			return winrt::float3{ ToFloat(text) };
 		}
 		else
 		{
-			auto vec = std::views::split(text, L","sv) | std::views::transform([](auto&& range)
+			auto vec = std::views::split(text, L","sv) |
+					   std::views::transform([](auto&& range)
 			{ return std::wstring_view(range); }) |
 					   std::ranges::to<std::vector>();
 
 			if (vec.size() == 3)
 			{
-				float result2 = std::wcstof(vec[0].data(), nullptr);
-				float result3 = std::wcstof(vec[1].data(), nullptr);
-				float result4 = std::wcstof(vec[2].data(), nullptr);
-				return winrt::float3(result2, result3, result4);
+				return winrt::float3(ToFloat(vec[0]), ToFloat(vec[1]), ToFloat(vec[2]));
 			}
 			else if (vec.size() == 2)
 			{
@@ -84,7 +83,8 @@ namespace winrt::XamlToolkit::WinUI
 			}
 		}
 
-		throw winrt::hresult_invalid_argument(winrt::format(L"Cannot convert {} to Vector3. Use the format \"float, float\"", text));
+		throw winrt::hresult_invalid_argument(
+			winrt::format(L"Cannot convert {} to Vector3. Use the format \"float, float\" or \"float, float, float\"", text));
 	}
 
 	winrt::hstring ToString(winrt::float2 const& value)

@@ -356,7 +356,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 				if (clipResult.has_value())
 				{
-					for (auto& cf : Clip(winrt::float4{}, easingFactory, clipResult.value(), std::nullopt, duration))
+					for (auto& cf : Clip(winrt::float4{}, easingFactory, clipResult, std::nullopt, duration))
 					{
 						controller.AddAnimationFor(element, std::make_unique<ClipScalarAnimationFactory>(cf));
 					}
@@ -590,7 +590,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		return {
 			sourceToClip.has_value() ? std::optional{ Clip(sourceToClip.value(), easingFactory, std::nullopt, std::nullopt, duration) } : std::nullopt,
-			targetFromClip.has_value() ? std::optional{ Clip(winrt::float4{}, easingFactory, targetFromClip.value(), std::nullopt, duration) } : std::nullopt
+			targetFromClip.has_value() ? std::optional{ Clip(winrt::float4{}, easingFactory, targetFromClip, std::nullopt, duration) } : std::nullopt
 		};
 	}
 }

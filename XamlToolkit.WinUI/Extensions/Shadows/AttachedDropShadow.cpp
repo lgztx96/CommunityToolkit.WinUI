@@ -133,9 +133,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		{
 			element.LayoutUpdated(contextSelf->_layoutUpdatedToken);
 
-			if (contextSelf->VisibilityToken().has_value())
+			if (const auto token = contextSelf->VisibilityToken())
 			{
-				element.UnregisterPropertyChangedCallback(winrt::UIElement::VisibilityProperty(), contextSelf->VisibilityToken.value());
+				element.UnregisterPropertyChangedCallback(winrt::UIElement::VisibilityProperty(), token.value());
 				contextSelf->VisibilityToken(std::nullopt);
 			}
 		}
