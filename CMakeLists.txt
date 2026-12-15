@@ -16,7 +16,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_SCAN_FOR_MODULES ON)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-if(MSVC)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC"
+        OR CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
     # Hybrid CRT: static vcruntime/STL, dynamic UCRT.  The objects carry
     # /DEFAULTLIB:libucrt*.lib; replace it with the UCRT import library.
     add_link_options(
@@ -24,6 +25,11 @@ if(MSVC)
         "$<$<CONFIG:Debug>:/DEFAULTLIB:ucrtd.lib>"
         "$<$<CONFIG:Release>:/NODEFAULTLIB:libucrt.lib>"
         "$<$<CONFIG:Release>:/DEFAULTLIB:ucrt.lib>")
+elseif(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+    # clang++ drives lld-link; -Wl forwards the same linker options.
+    add_link_options(
+        "$<$<CONFIG:Debug>:-Wl,/NODEFAULTLIB:libucrtd.lib,/DEFAULTLIB:ucrtd.lib>"
+        "$<$<CONFIG:Release>:-Wl,/NODEFAULTLIB:libucrt.lib,/DEFAULTLIB:ucrt.lib>")
 endif()
 
 option(TOOLKIT_ALLOW_EXPERIMENTAL_MODULES
