@@ -1,0 +1,25 @@
+---
+Checks: >
+  bugprone-*,
+  clang-analyzer-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-crtp-constructor-accessibility,
+  -bugprone-invalid-enum-default-initialization,
+  -bugprone-reserved-identifier,
+  -bugprone-macro-parentheses,
+  -bugprone-suspicious-include,
+  -bugprone-throwing-static-initialization,
+  -bugprone-std-exception-baseclass,
+  -bugprone-branch-clone,
+  -bugprone-exception-escape,
+  -bugprone-signed-bitwise,
+  -bugprone-derived-method-shadowing-base-method,
+  -bugprone-empty-catch,
+  -bugprone-float-loop-counter,
+  -bugprone-narrowing-conversions,
+  -bugprone-unchecked-optional-access,
+  -clang-analyzer-osx.*,
+  -clang-analyzer-unix.*,
+HeaderFilterRegex: '.*[\\/](XamlToolkit[^\\/]*|include|cmake)[\\/].*'
+ExcludeHeaderFilterRegex: '.*[\\/](build|wil|packages)[\\/].*|.*[\\/](Generated Files|codegen)[\\/].*'
+FormatStyle: none
