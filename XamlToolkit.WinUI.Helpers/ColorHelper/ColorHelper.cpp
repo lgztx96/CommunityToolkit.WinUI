@@ -66,12 +66,12 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 
 	static inline uint32_t to_uint32(std::wstring_view s, int base = 10)
 	{
-		return static_cast<uint32_t>(std::wcstoul(s.data(), nullptr, base));
+		return static_cast<uint32_t>(std::wcstoul(s.data(), nullptr, base)); // NOLINT(bugprone-suspicious-stringview-data-usage)
 	};
 
 	static inline uint16_t to_uint16(std::wstring_view s, int base = 10)
 	{
-		return static_cast<uint16_t>(std::wcstoul(s.data(), nullptr, base));
+		return static_cast<uint16_t>(std::wcstoul(s.data(), nullptr, base)); // NOLINT(bugprone-suspicious-stringview-data-usage)
 	};
 
 	static inline double to_double(std::wstring_view s)

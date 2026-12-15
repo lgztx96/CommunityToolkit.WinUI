@@ -54,7 +54,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		}
 	}
 
-	bool DataTable::ColumnSpacing() const
+	double DataTable::ColumnSpacing() const
 	{
 		return winrt::unbox_value<double>(GetValue(ColumnSpacingProperty()));
 	}
