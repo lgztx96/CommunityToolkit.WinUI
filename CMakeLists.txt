@@ -16,6 +16,16 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_SCAN_FOR_MODULES ON)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
+if(MSVC)
+    # Hybrid CRT: static vcruntime/STL, dynamic UCRT.  The objects carry
+    # /DEFAULTLIB:libucrt*.lib; replace it with the UCRT import library.
+    add_link_options(
+        "$<$<CONFIG:Debug>:/NODEFAULTLIB:libucrtd.lib>"
+        "$<$<CONFIG:Debug>:/DEFAULTLIB:ucrtd.lib>"
+        "$<$<CONFIG:Release>:/NODEFAULTLIB:libucrt.lib>"
+        "$<$<CONFIG:Release>:/DEFAULTLIB:ucrt.lib>")
+endif()
+
 option(TOOLKIT_ALLOW_EXPERIMENTAL_MODULES
     "Allow TOOLKIT_PROJECTION_MODE=MODULES with a non-MSVC compiler" OFF)
 set(TOOLKIT_PROJECTION_MODE "AUTO" CACHE STRING
