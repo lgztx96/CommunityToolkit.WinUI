@@ -64,7 +64,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		static constexpr double Degrees2Radians = std::numbers::pi / 180;
 
 		// High-contrast accessibility
-		static inline winrt::XamlToolkit::WinUI::Helpers::ThemeListener ThemeListener;
+		winrt::XamlToolkit::WinUI::Helpers::ThemeListener ThemeListener;
 		winrt::SolidColorBrush _needleBrush{ nullptr };
 		winrt::SolidColorBrush _needleBorderBrush{ nullptr };
 		winrt::Brush _trailBrush{ nullptr };
