@@ -12,12 +12,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct TokenItemRemovingEventArgs : TokenItemRemovingEventArgsT<TokenItemRemovingEventArgs>
 	{
-		TokenItemRemovingEventArgs() = default;
+		TokenItemRemovingEventArgs();
 
 		TokenItemRemovingEventArgs(
 			winrt::Windows::Foundation::IInspectable const& item,
-			winrt::XamlToolkit::Labs::WinUI::TokenItem const& tokenItem)
-			: Item(item), TokenItem(tokenItem) {};
+			winrt::XamlToolkit::Labs::WinUI::TokenItem const& tokenItem);
+
+		~TokenItemRemovingEventArgs();
 
 		wil::single_threaded_property<winrt::Windows::Foundation::IInspectable> Item{ nullptr };
 

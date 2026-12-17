@@ -5,10 +5,14 @@
 #if __has_include("AttachedShadowElementContext.g.cpp")
 #include "AttachedShadowElementContext.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	AttachedShadowElementContext::AttachedShadowElementContext() : _isConnected(false), _element{ nullptr } {}
+	AttachedShadowElementContext::AttachedShadowElementContext() : _isConnected(false), _element{ nullptr }
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
 	AttachedShadowElementContext::AttachedShadowElementContext(AttachedShadowBase const* parent, winrt::FrameworkElement const& element)
 		: _parentImpl{ parent }, _isConnected(false), _element{ nullptr }
@@ -23,6 +27,13 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		_loadedToken = element.Loaded({ get_weak(), &AttachedShadowElementContext::OnElementLoaded });
 		_unloadedToken = element.Unloaded({ get_weak(), &AttachedShadowElementContext::OnElementUnloaded });
 		Initialize();
+
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	AttachedShadowElementContext::~AttachedShadowElementContext()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	winrt::XamlToolkit::WinUI::AttachedShadowBase AttachedShadowElementContext::Parent() const noexcept

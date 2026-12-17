@@ -19,7 +19,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	struct StartAnimationActivity : StartAnimationActivityT<StartAnimationActivity, Activity>
 	{
 	public:
-		StartAnimationActivity() = default;
+		StartAnimationActivity();
+
+		~StartAnimationActivity();
 
 		winrt::XamlToolkit::WinUI::Animations::AnimationSet Animation() const
 		{

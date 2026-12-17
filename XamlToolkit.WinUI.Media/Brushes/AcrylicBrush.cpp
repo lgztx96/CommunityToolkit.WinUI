@@ -8,9 +8,20 @@
 #if __has_include("AcrylicBrush.g.cpp")
 #include "AcrylicBrush.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	AcrylicBrush::AcrylicBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	AcrylicBrush::~AcrylicBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> AcrylicBrush::BlurAmountProperty =
 		winrt::DependencyProperty::Register(
 			L"BlurAmount",

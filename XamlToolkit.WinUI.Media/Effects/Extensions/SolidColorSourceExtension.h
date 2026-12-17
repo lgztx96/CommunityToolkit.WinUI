@@ -20,7 +20,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct SolidColorSourceExtension : SolidColorSourceExtensionT<SolidColorSourceExtension>
 	{
-		SolidColorSourceExtension() = default;
+		SolidColorSourceExtension();
+
+		~SolidColorSourceExtension();
 
 		/// <summary>
 		/// Gets or sets the color to display

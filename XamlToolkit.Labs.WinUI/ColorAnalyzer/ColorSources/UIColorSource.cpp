@@ -8,9 +8,20 @@
 #if __has_include("UIColorSource.g.cpp")
 #include "UIColorSource.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
+	UIColorSource::UIColorSource()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	UIColorSource::~UIColorSource()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> UIColorSource::SourceProperty =
 		winrt::DependencyProperty::Register(
 			L"Source",

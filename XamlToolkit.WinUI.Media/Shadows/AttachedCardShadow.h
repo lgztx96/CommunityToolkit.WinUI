@@ -66,7 +66,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
 		static constexpr TypedResourceKey<CompositionVisualSurface> VisualSurfaceResourceKey{ L"VisualSurface" };
 
-		AttachedCardShadow() = default;
+		AttachedCardShadow();
+
+		~AttachedCardShadow();
 
 		static inline const wil::single_threaded_property<winrt::DependencyProperty> CornerRadiusProperty =
 			winrt::DependencyProperty::Register(

@@ -4,6 +4,7 @@
 #if __has_include("RegexStateTrigger.g.cpp")
 #include "RegexStateTrigger.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <regex>
@@ -14,6 +15,13 @@ namespace winrt::XamlToolkit::WinUI::implementation
 	RegexStateTrigger::RegexStateTrigger()
 	{
 		UpdateTrigger();
+
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	RegexStateTrigger::~RegexStateTrigger()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	const wil::single_threaded_property<winrt::DependencyProperty> RegexStateTrigger::ValueProperty =

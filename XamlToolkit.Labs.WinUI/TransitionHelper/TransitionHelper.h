@@ -50,7 +50,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		using WeakAnimatedElements = AnimatedElements<winrt::weak_ref<winrt::UIElement>>;
 
-		TransitionHelper() = default;
+		TransitionHelper();
+
+		~TransitionHelper();
 
 		winrt::XamlToolkit::Labs::WinUI::TransitionConfig DefaultConfig() const;
 

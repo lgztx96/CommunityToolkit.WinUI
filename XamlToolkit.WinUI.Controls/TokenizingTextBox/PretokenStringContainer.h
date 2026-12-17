@@ -27,7 +27,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		wil::single_threaded_property<bool> IsLast;
 
-		PretokenStringContainer(bool isLast = false) : IsLast(isLast) {}
+		PretokenStringContainer(bool isLast = false);
+
+		~PretokenStringContainer();
 
 		winrt::hstring ToString() const;
 	};

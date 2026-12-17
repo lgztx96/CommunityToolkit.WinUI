@@ -21,7 +21,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <remarks>This effect maps to the Win2D InvertEffect effect</remarks>
 	struct InvertEffect : InvertEffectT<InvertEffect, implementation::PipelineEffect>
 	{
-		InvertEffect() = default;
+		InvertEffect();
+
+		~InvertEffect();
 
 		Pipelines::PipelineBuilder AppendToBuilder(Pipelines::PipelineBuilder const& builder) override
 		{

@@ -24,7 +24,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	struct AnimationDictionary : AnimationDictionaryT<AnimationDictionary, winrt::IVectorView<winrt::XamlToolkit::WinUI::Animations::AnimationSet>>,
 								 winrt::vector_view_base<AnimationDictionary, winrt::XamlToolkit::WinUI::Animations::AnimationSet>
 	{
-		AnimationDictionary() = default;
+		AnimationDictionary();
+
+		~AnimationDictionary();
 
 		auto& get_container() const noexcept
 		{

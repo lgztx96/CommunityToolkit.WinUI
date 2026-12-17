@@ -14,7 +14,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	struct ThicknessKeyFrame : ThicknessKeyFrameT<ThicknessKeyFrame, KeyFrameBase<winrt::IReference<winrt::Thickness>, winrt::Thickness>>
 	{
 	public:
-		ThicknessKeyFrame() = default;
+		ThicknessKeyFrame();
+
+		~ThicknessKeyFrame();
 
 		winrt::IReference<winrt::Thickness> Value() const
 		{

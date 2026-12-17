@@ -20,7 +20,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// </summary>
 	struct FileSizeToFriendlyStringConverter : FileSizeToFriendlyStringConverterT<FileSizeToFriendlyStringConverter>
 	{
-		FileSizeToFriendlyStringConverter() = default;
+		FileSizeToFriendlyStringConverter();
+
+		~FileSizeToFriendlyStringConverter();
 
 		/// <summary>
 		/// Convert a file size in bytes to a human-readable string.

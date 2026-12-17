@@ -19,7 +19,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct OnDeviceExtension : OnDeviceExtensionT<OnDeviceExtension>
 	{
-		OnDeviceExtension() = default;
+		OnDeviceExtension();
+
+		~OnDeviceExtension();
 
 		wil::single_threaded_rw_property<winrt::IInspectable> Default{ nullptr };
 		wil::single_threaded_rw_property<winrt::IInspectable> Desktop{ nullptr };

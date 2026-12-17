@@ -22,7 +22,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// </summary>
 	struct Behavior : BehaviorT<Behavior>
 	{
-		Behavior() = default;
+		Behavior();
+
+		~Behavior();
 
 		/// <summary>
 		/// Gets the <see cref="DependencyObject"/> to which the behavior is attached.

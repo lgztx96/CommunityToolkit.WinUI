@@ -4,9 +4,20 @@
 #if __has_include("OnDeviceExtension.g.cpp")
 #include "OnDeviceExtension.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
+	OnDeviceExtension::OnDeviceExtension()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	OnDeviceExtension::~OnDeviceExtension()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::IInspectable OnDeviceExtension::ProvideValue() const
 	{
 		auto deviceFamily = winrt::Windows::System::Profile::AnalyticsInfo::VersionInfo().DeviceFamily();

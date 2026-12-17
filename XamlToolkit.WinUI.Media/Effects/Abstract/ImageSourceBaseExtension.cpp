@@ -8,9 +8,20 @@
 #if __has_include("ImageSourceBaseExtension.g.cpp")
 #include "ImageSourceBaseExtension.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	ImageSourceBaseExtension::ImageSourceBaseExtension()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	ImageSourceBaseExtension::~ImageSourceBaseExtension()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::Windows::Foundation::IInspectable ImageSourceBaseExtension::ProvideValue()
 	{
 		return nullptr;

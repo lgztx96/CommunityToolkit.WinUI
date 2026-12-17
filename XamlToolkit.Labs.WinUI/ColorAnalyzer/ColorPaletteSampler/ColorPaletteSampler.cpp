@@ -4,6 +4,7 @@
 #if __has_include("ColorPaletteSampler.g.cpp")
 #include "ColorPaletteSampler.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "ColorPaletteSampler.DBScan.h"
 #include "../ColorExtensions.h"
 
@@ -12,6 +13,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	ColorPaletteSampler::ColorPaletteSampler()
 	{
 		PaletteSelectors(winrt::single_threaded_vector<ColorPaletteSelector>());
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	ColorPaletteSampler::~ColorPaletteSampler()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	void ColorPaletteSampler::UpdatePalette()

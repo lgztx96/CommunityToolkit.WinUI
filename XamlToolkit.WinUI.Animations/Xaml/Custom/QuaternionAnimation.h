@@ -31,6 +31,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct QuaternionAnimation : QuaternionAnimationT<QuaternionAnimation, CustomAnimationBase<QuaternionAnimationTraits>>
 	{
+		QuaternionAnimation();
+
+		~QuaternionAnimation();
 	};
 }
 

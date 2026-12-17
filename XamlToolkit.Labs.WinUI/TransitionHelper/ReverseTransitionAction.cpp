@@ -5,9 +5,20 @@
 #if __has_include("ReverseTransitionAction.g.cpp")
 #include "ReverseTransitionAction.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
+	ReverseTransitionAction::ReverseTransitionAction()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	ReverseTransitionAction::~ReverseTransitionAction()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> ReverseTransitionAction::TransitionProperty =
 		winrt::DependencyProperty::Register(
 			L"Transition",

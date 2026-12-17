@@ -4,9 +4,20 @@
 #if __has_include("ThicknessKeyFrame.g.cpp")
 #include "ThicknessKeyFrame.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
+	ThicknessKeyFrame::ThicknessKeyFrame()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	ThicknessKeyFrame::~ThicknessKeyFrame()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> ThicknessKeyFrame::ValueProperty =
 		winrt::DependencyProperty::Register(
 			L"Value",

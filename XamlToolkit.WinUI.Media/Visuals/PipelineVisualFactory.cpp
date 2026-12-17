@@ -8,9 +8,20 @@
 #if __has_include("PipelineVisualFactory.g.cpp")
 #include "PipelineVisualFactory.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	PipelineVisualFactory::PipelineVisualFactory()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	PipelineVisualFactory::~PipelineVisualFactory()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> PipelineVisualFactory::EffectsProperty =
 		winrt::DependencyProperty::Register(
 			L"Effects",

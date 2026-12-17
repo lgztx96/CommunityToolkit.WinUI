@@ -4,6 +4,7 @@
 #if __has_include("FrameEventArgs.g.cpp")
 #include "FrameEventArgs.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Graphics.Imaging.h>
@@ -11,6 +12,16 @@
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 {
+	FrameEventArgs::FrameEventArgs()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	FrameEventArgs::~FrameEventArgs()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::Windows::Media::VideoFrame FrameEventArgs::VideoFrame()
 	{
 		_semaphore.acquire();

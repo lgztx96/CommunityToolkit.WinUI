@@ -25,7 +25,9 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 {
 	struct CameraHelper : CameraHelperT<CameraHelper>
 	{
-		CameraHelper() = default;
+		CameraHelper();
+
+		~CameraHelper();
 
 		static winrt::fire_and_forget final_release(std::unique_ptr<CameraHelper> self);
 

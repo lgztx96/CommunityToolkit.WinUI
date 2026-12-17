@@ -7,9 +7,20 @@
 #if __has_include("CanvasLayout.g.cpp")
 #include "CanvasLayout.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
+	CanvasLayout::CanvasLayout()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	CanvasLayout::~CanvasLayout()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::Size CanvasLayout::MeasureOverride(winrt::VirtualizingLayoutContext const& context, [[maybe_unused]] winrt::Size availableSize)
 	{
 		int maxWidth = 0;

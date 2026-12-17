@@ -26,7 +26,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct TilesBrush : TilesBrushT<TilesBrush, XamlCompositionEffectBrushBase>
 	{
-		TilesBrush() = default;
+		TilesBrush();
+
+		~TilesBrush();
 
 		winrt::Uri TextureUri() const;
 		void TextureUri(winrt::Uri const& value);

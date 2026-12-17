@@ -22,7 +22,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct ColorPaletteSelector : ColorPaletteSelectorT<ColorPaletteSelector>
 	{
-		ColorPaletteSelector() = default;
+		ColorPaletteSelector();
+
+		~ColorPaletteSelector();
 
 		static const wil::single_threaded_property<winrt::DependencyProperty> SelectedColorsProperty;
 

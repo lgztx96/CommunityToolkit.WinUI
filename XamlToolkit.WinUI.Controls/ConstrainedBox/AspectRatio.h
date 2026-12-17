@@ -18,9 +18,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		double Value() const noexcept { return Width / Height; }
 
-		AspectRatio(double width, double height) : Width(width), Height(height) {}
+		AspectRatio(double width, double height);
 
-		AspectRatio(double ratio) : Width(ratio), Height(1) {}
+		AspectRatio(double ratio);
+
+		~AspectRatio();
 
 		operator double() const { return Value(); }
 

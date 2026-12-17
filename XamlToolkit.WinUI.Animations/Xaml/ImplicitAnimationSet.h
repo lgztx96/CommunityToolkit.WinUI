@@ -25,6 +25,8 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	{
 		ImplicitAnimationSet();
 
+		~ImplicitAnimationSet();
+
 		winrt::weak_ref<winrt::UIElement> ParentReference() const noexcept;
 		void ParentReference(winrt::weak_ref<winrt::UIElement> const& value) noexcept;
 

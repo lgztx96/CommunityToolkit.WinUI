@@ -5,9 +5,20 @@
 #if __has_include("Trigger.g.cpp")
 #include "Trigger.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {
+	Trigger::Trigger()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	Trigger::~Trigger()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> Trigger::ActionsProperty =
 		winrt::DependencyProperty::Register(
 			L"Actions",

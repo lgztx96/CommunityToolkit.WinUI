@@ -8,9 +8,20 @@
 #if __has_include("BackdropSepiaBrush.g.cpp")
 #include "BackdropSepiaBrush.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	BackdropSepiaBrush::BackdropSepiaBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	BackdropSepiaBrush::~BackdropSepiaBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> BackdropSepiaBrush::IntensityProperty =
 		winrt::DependencyProperty::Register(
 			L"Intensity",

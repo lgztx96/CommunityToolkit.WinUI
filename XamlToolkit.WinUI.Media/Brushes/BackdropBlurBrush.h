@@ -24,7 +24,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct BackdropBlurBrush : BackdropBlurBrushT<BackdropBlurBrush, XamlCompositionEffectBrushBase>
 	{
-		BackdropBlurBrush() = default;
+		BackdropBlurBrush();
+
+		~BackdropBlurBrush();
 
 		double Amount() const;
 		void Amount(double value);

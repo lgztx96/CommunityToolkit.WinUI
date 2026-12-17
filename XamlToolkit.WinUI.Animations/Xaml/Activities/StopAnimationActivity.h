@@ -19,7 +19,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	struct StopAnimationActivity : StopAnimationActivityT<StopAnimationActivity, Activity>
 	{
 	public:
-		StopAnimationActivity() = default;
+		StopAnimationActivity();
+
+		~StopAnimationActivity();
 
 		winrt::XamlToolkit::WinUI::Animations::AnimationSet Animation() const
 		{

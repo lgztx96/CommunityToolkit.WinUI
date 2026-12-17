@@ -16,7 +16,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct ColorWeightPaletteSelector : ColorWeightPaletteSelectorT<ColorWeightPaletteSelector, implementation::ColorPaletteSelector>
 	{
-		ColorWeightPaletteSelector() = default;
+		ColorWeightPaletteSelector();
+
+		~ColorWeightPaletteSelector();
 
 		void SelectColors(winrt::Windows::Foundation::Collections::IIterable<PaletteColor> const& palette) override
 		{

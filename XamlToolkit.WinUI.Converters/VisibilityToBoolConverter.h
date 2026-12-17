@@ -22,7 +22,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// </summary>
 	struct VisibilityToBoolConverter : VisibilityToBoolConverterT<VisibilityToBoolConverter>
 	{
-		VisibilityToBoolConverter() = default;
+		VisibilityToBoolConverter();
+
+		~VisibilityToBoolConverter();
 
 		/// <summary>
 		/// Convert a Visibility value to boolean.

@@ -25,7 +25,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct UIColorSource : UIColorSourceT<UIColorSource, implementation::ColorSource>
 	{
-		UIColorSource() = default;
+		UIColorSource();
+
+		~UIColorSource();
 
 		static const wil::single_threaded_property<winrt::DependencyProperty> SourceProperty;
 

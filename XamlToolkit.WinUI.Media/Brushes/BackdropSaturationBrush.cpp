@@ -8,9 +8,20 @@
 #if __has_include("BackdropSaturationBrush.g.cpp")
 #include "BackdropSaturationBrush.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	BackdropSaturationBrush::BackdropSaturationBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	BackdropSaturationBrush::~BackdropSaturationBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> BackdropSaturationBrush::SaturationProperty =
 		winrt::DependencyProperty::Register(
 			L"Saturation",

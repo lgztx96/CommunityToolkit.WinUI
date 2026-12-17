@@ -35,7 +35,9 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 
 	struct OpacityEffectAnimation : OpacityEffectAnimationT<OpacityEffectAnimation, ITimeline>, EffectAnimationBase<OpacityEffectAnimationTraits>
 	{
-		OpacityEffectAnimation() = default;
+		OpacityEffectAnimation();
+
+		~OpacityEffectAnimation();
 
 		AnimationBuilder& AppendToBuilder(
 			AnimationBuilder& builder,

@@ -30,7 +30,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	/// </summary>
 	struct ClipAnimation : ClipAnimationT<ClipAnimation, AnimationBase<ClipAnimationTraits>>
 	{
-		ClipAnimation() = default;
+		ClipAnimation();
+
+		~ClipAnimation();
 
 		winrt::hstring ExplicitTarget() const noexcept override
 		{

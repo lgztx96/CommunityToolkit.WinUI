@@ -6,7 +6,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct CaseCollection : CaseCollectionT<CaseCollection>
 	{
-		CaseCollection() = default;
+		CaseCollection();
+
+		~CaseCollection();
 	};
 }
 

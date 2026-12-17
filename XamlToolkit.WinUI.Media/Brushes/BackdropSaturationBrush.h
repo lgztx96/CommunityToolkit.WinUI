@@ -24,7 +24,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct BackdropSaturationBrush : BackdropSaturationBrushT<BackdropSaturationBrush, XamlCompositionEffectBrushBase>
 	{
-		BackdropSaturationBrush() = default;
+		BackdropSaturationBrush();
+
+		~BackdropSaturationBrush();
 
 		double Saturation() const;
 		void Saturation(double value);

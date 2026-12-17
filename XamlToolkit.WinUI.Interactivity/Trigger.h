@@ -23,7 +23,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// </summary>
 	struct Trigger : TriggerT<Trigger, winrt::XamlToolkit::WinUI::Interactivity::implementation::Behavior>
 	{
-		Trigger() = default;
+		Trigger();
+
+		~Trigger();
 
 		/// <summary>
 		/// Identifies the <seealso cref="Actions"/> dependency property.

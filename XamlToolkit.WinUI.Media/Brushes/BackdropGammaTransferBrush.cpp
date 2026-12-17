@@ -8,6 +8,7 @@
 #if __has_include("BackdropGammaTransferBrush.g.cpp")
 #include "BackdropGammaTransferBrush.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt
 {
@@ -16,6 +17,16 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	BackdropGammaTransferBrush::BackdropGammaTransferBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	BackdropGammaTransferBrush::~BackdropGammaTransferBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	// Alpha channel properties
 	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::AlphaAmplitudeProperty =
 		winrt::DependencyProperty::Register(

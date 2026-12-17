@@ -24,6 +24,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct ScalarAnimation : ScalarAnimationT<ScalarAnimation, CustomAnimationBase<ScalarAnimationTraits>>
 	{
+		ScalarAnimation();
+
+		~ScalarAnimation();
 	};
 }
 

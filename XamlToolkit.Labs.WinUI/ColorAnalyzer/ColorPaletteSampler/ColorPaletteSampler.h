@@ -27,6 +27,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	{
 		ColorPaletteSampler();
 
+		~ColorPaletteSampler();
+
 		void UpdatePalette();
 
 		winrt::IAsyncAction UpdatePaletteAsync();

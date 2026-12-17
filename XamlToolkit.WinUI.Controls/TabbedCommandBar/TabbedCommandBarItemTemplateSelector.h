@@ -19,6 +19,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct TabbedCommandBarItemTemplateSelector : TabbedCommandBarItemTemplateSelectorT<TabbedCommandBarItemTemplateSelector>
 	{
+		TabbedCommandBarItemTemplateSelector();
+
+		~TabbedCommandBarItemTemplateSelector();
+
 		wil::single_threaded_rw_property<winrt::DataTemplate> Normal{ nullptr };
 
 		wil::single_threaded_rw_property<winrt::DataTemplate> Contextual{ nullptr };

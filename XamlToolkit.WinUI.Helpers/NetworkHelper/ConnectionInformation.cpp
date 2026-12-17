@@ -4,6 +4,7 @@
 #if __has_include("ConnectionInformation.g.cpp")
 #include "ConnectionInformation.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt
 {
@@ -14,6 +15,16 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 {
+	ConnectionInformation::ConnectionInformation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	ConnectionInformation::~ConnectionInformation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	// Updates the current object based on profile passed.
 	void ConnectionInformation::UpdateConnectionInformation(winrt::Windows::Networking::Connectivity::ConnectionProfile const& profile)
 	{

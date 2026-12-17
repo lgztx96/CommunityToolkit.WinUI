@@ -5,9 +5,20 @@
 #if __has_include("IsNotEqualStateTrigger.g.cpp")
 #include "IsNotEqualStateTrigger.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
+	IsNotEqualStateTrigger::IsNotEqualStateTrigger()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	IsNotEqualStateTrigger::~IsNotEqualStateTrigger()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> IsNotEqualStateTrigger::ValueProperty =
 		winrt::DependencyProperty::Register(
 			L"Value",

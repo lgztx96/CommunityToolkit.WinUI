@@ -8,8 +8,17 @@
 #if __has_include("OpacityEffect.g.cpp")
 #include "OpacityEffect.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	OpacityEffect::OpacityEffect()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
+	OpacityEffect::~OpacityEffect()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

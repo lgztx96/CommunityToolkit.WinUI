@@ -30,6 +30,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 	{
 		UserHandPreferenceStateTrigger();
 
+		~UserHandPreferenceStateTrigger();
+
 		winrt::HandPreference HandPreference() const { return winrt::unbox_value<winrt::HandPreference>(GetValue(HandPreferenceProperty())); }
 		void HandPreference(winrt::HandPreference const& value) const { SetValue(HandPreferenceProperty(), winrt::box_value(value)); }
 

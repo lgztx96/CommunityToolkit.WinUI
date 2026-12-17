@@ -28,7 +28,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct AttachedShadowBase : AttachedShadowBaseT<AttachedShadowBase>
 	{
-		AttachedShadowBase() = default;
+		AttachedShadowBase();
+
+		~AttachedShadowBase();
 
 		static const wil::single_threaded_property<winrt::DependencyProperty> ShadowElementContextProperty;
 

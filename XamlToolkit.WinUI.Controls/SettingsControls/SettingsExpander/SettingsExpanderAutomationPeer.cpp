@@ -4,12 +4,24 @@
 #if __has_include("SettingsExpanderAutomationPeer.g.cpp")
 #include "SettingsExpanderAutomationPeer.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
+	SettingsExpanderAutomationPeer::SettingsExpanderAutomationPeer()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
 	SettingsExpanderAutomationPeer::SettingsExpanderAutomationPeer(owner_type const& owner)
 		: SettingsExpanderAutomationPeerT<SettingsExpanderAutomationPeer>(owner)
 	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	SettingsExpanderAutomationPeer::~SettingsExpanderAutomationPeer()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	winrt::AutomationControlType SettingsExpanderAutomationPeer::GetAutomationControlTypeCore()

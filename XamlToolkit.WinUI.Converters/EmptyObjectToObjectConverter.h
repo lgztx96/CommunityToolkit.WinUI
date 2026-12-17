@@ -25,7 +25,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// </summary>
 	struct EmptyObjectToObjectConverter : EmptyObjectToObjectConverterT<EmptyObjectToObjectConverter>
 	{
-		EmptyObjectToObjectConverter() = default;
+		EmptyObjectToObjectConverter();
+
+		~EmptyObjectToObjectConverter();
 
 		/// <summary>
 		/// Gets or sets the value to be returned when the object is neither null nor empty.

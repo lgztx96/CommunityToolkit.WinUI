@@ -35,7 +35,9 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 
 	struct SaturationEffectAnimation : SaturationEffectAnimationT<SaturationEffectAnimation, ITimeline>, EffectAnimationBase<SaturationEffectAnimationTraits>
 	{
-		SaturationEffectAnimation() = default;
+		SaturationEffectAnimation();
+
+		~SaturationEffectAnimation();
 
 		AnimationBuilder& AppendToBuilder(
 			AnimationBuilder& builder,

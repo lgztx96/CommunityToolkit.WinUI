@@ -30,6 +30,10 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	/// </summary>
 	struct AnimationSet : AnimationSetT<AnimationSet, winrt::cloaked<winrt::XamlToolkit::WinUI::Animations::IAnimationSetOwner>>
 	{
+		AnimationSet();
+
+		~AnimationSet();
+
 		struct ExecutionContext
 		{
 			winrt::IAsyncAction operation{ nullptr };

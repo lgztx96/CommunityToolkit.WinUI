@@ -20,7 +20,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// </summary>
 	struct StringFormatConverter : StringFormatConverterT<StringFormatConverter>
 	{
-		StringFormatConverter() = default;
+		StringFormatConverter();
+
+		~StringFormatConverter();
 
 		/// <summary>
 		/// Return the formatted string version of the source object.

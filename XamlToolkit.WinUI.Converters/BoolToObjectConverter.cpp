@@ -4,10 +4,21 @@
 #if __has_include("BoolToObjectConverter.g.cpp")
 #include "BoolToObjectConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "ConverterTools.h"
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
+	BoolToObjectConverter::BoolToObjectConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	BoolToObjectConverter::~BoolToObjectConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> BoolToObjectConverter::TrueValueProperty =
 		winrt::DependencyProperty::Register(
 			L"TrueValue",

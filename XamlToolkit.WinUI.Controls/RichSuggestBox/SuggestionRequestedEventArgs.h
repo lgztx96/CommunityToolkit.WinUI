@@ -12,7 +12,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct SuggestionRequestedEventArgs : SuggestionRequestedEventArgsT<SuggestionRequestedEventArgs>, winrt::deferrable_event_args<SuggestionRequestedEventArgs>
 	{
-		SuggestionRequestedEventArgs() = default;
+		SuggestionRequestedEventArgs();
+
+		~SuggestionRequestedEventArgs();
 
 		wil::single_threaded_rw_property<winrt::hstring> Prefix;
 

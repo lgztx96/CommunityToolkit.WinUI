@@ -42,6 +42,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		SizerBase();
 
+		~SizerBase();
+
 		virtual void OnLoaded([[maybe_unused]] winrt::RoutedEventArgs const& e) {}
 
 		virtual void OnDragStarting() {}

@@ -13,7 +13,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct RichSuggestToken : RichSuggestTokenT<RichSuggestToken>, wil::notify_property_changed_base<RichSuggestToken>
 	{
-		RichSuggestToken() = default;
+		RichSuggestToken();
+
+		~RichSuggestToken();
 
 		wil::single_threaded_property<winrt::guid> Id;
 
@@ -29,7 +31,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		wil::single_threaded_rw_property<bool> Active;
 
-		RichSuggestToken(winrt::guid const& id, winrt::hstring const& displayText) : Id(id), DisplayText(displayText) {}
+		RichSuggestToken(winrt::guid const& id, winrt::hstring const& displayText);
 
 		void UpdateTextRange(winrt::Microsoft::UI::Text::ITextRange const& range);
 

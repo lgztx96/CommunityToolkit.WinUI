@@ -4,10 +4,21 @@
 #if __has_include("StartAnimationActivity.g.cpp")
 #include "StartAnimationActivity.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "../AnimationSet.h"
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
+	StartAnimationActivity::StartAnimationActivity()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	StartAnimationActivity::~StartAnimationActivity()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> StartAnimationActivity::AnimationProperty =
 		winrt::DependencyProperty::Register(
 			L"Animation",

@@ -17,10 +17,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct SizerAutomationPeer : SizerAutomationPeerT<SizerAutomationPeer>
 	{
-		SizerAutomationPeer(winrt::XamlToolkit::WinUI::Controls::SizerBase const& owner)
-			: SizerAutomationPeerT<SizerAutomationPeer>(owner)
-		{
-		}
+		SizerAutomationPeer(winrt::XamlToolkit::WinUI::Controls::SizerBase const& owner);
+
+		~SizerAutomationPeer();
 
 		winrt::XamlToolkit::WinUI::Controls::SizerBase OwningSizer() const;
 

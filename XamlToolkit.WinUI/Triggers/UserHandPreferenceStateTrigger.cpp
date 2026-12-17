@@ -4,6 +4,7 @@
 #if __has_include("UserHandPreferenceStateTrigger.g.cpp")
 #include "UserHandPreferenceStateTrigger.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.UI.ViewManagement.h>
 #endif
@@ -21,6 +22,13 @@ namespace winrt::XamlToolkit::WinUI::implementation
 	{
 		winrt::UISettings settings;
 		_handPreference = settings.HandPreference();
+
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	UserHandPreferenceStateTrigger::~UserHandPreferenceStateTrigger()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	void UserHandPreferenceStateTrigger::OnHandPreferencePropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)

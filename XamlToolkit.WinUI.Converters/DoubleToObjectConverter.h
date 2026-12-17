@@ -28,7 +28,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// </summary>
 	struct DoubleToObjectConverter : DoubleToObjectConverterT<DoubleToObjectConverter>
 	{
-		DoubleToObjectConverter() = default;
+		DoubleToObjectConverter();
+
+		~DoubleToObjectConverter();
 
 		/// <summary>
 		/// Gets or sets the value to be returned when the expression is true.

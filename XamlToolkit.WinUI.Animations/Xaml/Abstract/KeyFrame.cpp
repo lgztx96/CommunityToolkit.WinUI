@@ -4,9 +4,20 @@
 #if __has_include("KeyFrame.g.cpp")
 #include "KeyFrame.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
+	KeyFrame::KeyFrame()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	KeyFrame::~KeyFrame()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> KeyFrame::KeyProperty =
 		winrt::DependencyProperty::Register(
 			L"Key",

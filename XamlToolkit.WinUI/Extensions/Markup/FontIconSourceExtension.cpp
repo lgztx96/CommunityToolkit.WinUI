@@ -4,9 +4,20 @@
 #if __has_include("FontIconSourceExtension.g.cpp")
 #include "FontIconSourceExtension.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
+	FontIconSourceExtension::FontIconSourceExtension()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	FontIconSourceExtension::~FontIconSourceExtension()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::IInspectable FontIconSourceExtension::ProvideValue() const
 	{
 		const auto glyph = Glyph();

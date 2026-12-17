@@ -11,7 +11,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct Case : CaseT<Case>
 	{
-		Case() = default;
+		Case();
+
+		~Case();
 
 		winrt::Windows::Foundation::IInspectable Content() const
 		{

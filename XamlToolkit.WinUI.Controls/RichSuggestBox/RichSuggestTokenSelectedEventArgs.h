@@ -13,9 +13,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct RichSuggestTokenSelectedEventArgs : RichSuggestTokenSelectedEventArgsT<RichSuggestTokenSelectedEventArgs>
 	{
-		RichSuggestTokenSelectedEventArgs() = default;
+		RichSuggestTokenSelectedEventArgs();
 
-		RichSuggestTokenSelectedEventArgs(winrt::XamlToolkit::WinUI::Controls::RichSuggestToken const& token, winrt::Microsoft::UI::Text::ITextRange const& range) : Token(token), Range(range) {}
+		RichSuggestTokenSelectedEventArgs(winrt::XamlToolkit::WinUI::Controls::RichSuggestToken const& token, winrt::Microsoft::UI::Text::ITextRange const& range);
+
+		~RichSuggestTokenSelectedEventArgs();
 
 		wil::single_threaded_rw_property<winrt::XamlToolkit::WinUI::Controls::RichSuggestToken> Token;
 

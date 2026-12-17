@@ -24,7 +24,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct BackdropGammaTransferBrush : BackdropGammaTransferBrushT<BackdropGammaTransferBrush, XamlCompositionEffectBrushBase>
 	{
-		BackdropGammaTransferBrush() = default;
+		BackdropGammaTransferBrush();
+
+		~BackdropGammaTransferBrush();
 
 		// Alpha channel
 		double AlphaAmplitude() const;

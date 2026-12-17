@@ -24,7 +24,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct StreamColorSource : StreamColorSourceT<StreamColorSource, implementation::ColorSource>
 	{
-		StreamColorSource() = default;
+		StreamColorSource();
+
+		~StreamColorSource();
 
 		static const wil::single_threaded_property<winrt::DependencyProperty> SourceProperty;
 

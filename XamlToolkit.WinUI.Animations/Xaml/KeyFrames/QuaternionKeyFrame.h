@@ -15,7 +15,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	struct QuaternionKeyFrame : QuaternionKeyFrameT<QuaternionKeyFrame, KeyFrameBase<winrt::hstring, winrt::quaternion>>
 	{
 	public:
-		QuaternionKeyFrame() = default;
+		QuaternionKeyFrame();
+
+		~QuaternionKeyFrame();
 
 		winrt::hstring Value() const
 		{

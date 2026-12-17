@@ -8,9 +8,20 @@
 #if __has_include("VisibilityToBoolConverter.g.cpp")
 #include "VisibilityToBoolConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
+	VisibilityToBoolConverter::VisibilityToBoolConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	VisibilityToBoolConverter::~VisibilityToBoolConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::IInspectable VisibilityToBoolConverter::Convert(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
 	{
 		auto visibility = winrt::unbox_value_or<winrt::Visibility>(value, winrt::Visibility::Collapsed);

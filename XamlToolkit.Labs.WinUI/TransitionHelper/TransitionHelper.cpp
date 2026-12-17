@@ -5,9 +5,20 @@
 #if __has_include("TransitionHelper.g.cpp")
 #include "TransitionHelper.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
+	TransitionHelper::TransitionHelper()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	TransitionHelper::~TransitionHelper()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::XamlToolkit::Labs::WinUI::TransitionConfig TransitionHelper::DefaultConfig() const
 	{
 		auto config = winrt::make<implementation::TransitionConfig>();

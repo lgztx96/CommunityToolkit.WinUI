@@ -24,7 +24,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct ImageSourceExtension : ImageSourceExtensionT<ImageSourceExtension, ImageSourceBaseExtension>
 	{
-		ImageSourceExtension() = default;
+		ImageSourceExtension();
+
+		~ImageSourceExtension();
 
 		winrt::Windows::Foundation::IInspectable ProvideValue() override
 		{

@@ -19,7 +19,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct SymbolIconSourceExtension : SymbolIconSourceExtensionT<SymbolIconSourceExtension, implementation::TextIconExtension>
 	{
-		SymbolIconSourceExtension() = default;
+		SymbolIconSourceExtension();
+
+		~SymbolIconSourceExtension();
 
 		wil::single_threaded_rw_property<winrt::Symbol> Symbol;
 

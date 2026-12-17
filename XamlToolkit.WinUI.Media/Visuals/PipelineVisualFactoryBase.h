@@ -33,7 +33,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct PipelineVisualFactoryBase : PipelineVisualFactoryBaseT<PipelineVisualFactoryBase, AttachedVisualFactoryBase>
 	{
-		PipelineVisualFactoryBase() = default;
+		PipelineVisualFactoryBase();
+
+		~PipelineVisualFactoryBase();
 
 		/// <summary>
 		/// Creates a <see cref="Visual"/> to attach to the target element.

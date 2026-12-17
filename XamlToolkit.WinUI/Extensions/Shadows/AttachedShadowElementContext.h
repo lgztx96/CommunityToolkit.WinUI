@@ -54,6 +54,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		AttachedShadowElementContext(AttachedShadowBase const* parent, winrt::FrameworkElement const& element);
 
+		~AttachedShadowElementContext();
+
 		void DisconnectFromElement();
 
 		void CreateResources();

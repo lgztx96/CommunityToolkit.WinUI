@@ -29,7 +29,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	struct AnimationScope : AnimationScopeT<AnimationScope, ITimeline>
 	{
 	public:
-		AnimationScope() = default;
+		AnimationScope();
+
+		~AnimationScope();
 
 		/// <summary>
 		/// Gets or sets the optional initial delay for the animation.

@@ -8,6 +8,7 @@
 #if __has_include("CanvasBrushBase.g.cpp")
 #include "CanvasBrushBase.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt
 {
@@ -18,6 +19,16 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	CanvasBrushBase::CanvasBrushBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	CanvasBrushBase::~CanvasBrushBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	void CanvasBrushBase::OnConnected()
 	{
 		// Unregister previous device events if any

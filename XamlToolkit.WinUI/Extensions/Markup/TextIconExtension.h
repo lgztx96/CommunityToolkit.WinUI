@@ -27,7 +27,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		static thread_local winrt::FontFamily symbolThemeFontFamily;
 
 	public:
-		TextIconExtension() = default;
+		TextIconExtension();
+
+		~TextIconExtension();
 
 		wil::single_threaded_rw_property<double> FontSize;
 

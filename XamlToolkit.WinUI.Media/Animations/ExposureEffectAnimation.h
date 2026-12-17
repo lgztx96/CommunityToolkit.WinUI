@@ -35,7 +35,9 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 
 	struct ExposureEffectAnimation : ExposureEffectAnimationT<ExposureEffectAnimation, ITimeline>, EffectAnimationBase<ExposureEffectAnimationTraits>
 	{
-		ExposureEffectAnimation() = default;
+		ExposureEffectAnimation();
+
+		~ExposureEffectAnimation();
 
 		AnimationBuilder& AppendToBuilder(
 			AnimationBuilder& builder,

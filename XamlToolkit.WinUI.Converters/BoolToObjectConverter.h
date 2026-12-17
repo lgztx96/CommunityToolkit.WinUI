@@ -21,7 +21,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
 	struct BoolToObjectConverter : BoolToObjectConverterT<BoolToObjectConverter>
 	{
-		BoolToObjectConverter() = default;
+		BoolToObjectConverter();
+
+		~BoolToObjectConverter();
 
 		winrt::IInspectable TrueValue() const;
 		void TrueValue(winrt::IInspectable const& value);

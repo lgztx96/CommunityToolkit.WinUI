@@ -19,7 +19,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct CornerRadiusConverter : CornerRadiusConverterT<CornerRadiusConverter>
 	{
-		CornerRadiusConverter() = default;
+		CornerRadiusConverter();
+
+		~CornerRadiusConverter();
 
 		winrt::IInspectable Convert(winrt::IInspectable const& value, winrt::TypeName const& targetType, winrt::IInspectable const& parameter, winrt::hstring const& language);
 

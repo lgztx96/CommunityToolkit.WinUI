@@ -24,7 +24,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <remarks>This effect maps to the Win2D OpacityEffect effect</remarks>
 	struct OpacityEffect : OpacityEffectT<OpacityEffect, implementation::PipelineEffect>
 	{
-		OpacityEffect() = default;
+		OpacityEffect();
+
+		~OpacityEffect();
 
 		/// <summary>
 		/// Gets or sets the opacity value to apply to the background (defaults to 1, should be in the [0, 1] range).

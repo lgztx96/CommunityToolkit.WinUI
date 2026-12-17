@@ -4,6 +4,7 @@
 #if __has_include("CameraHelper.g.cpp")
 #include "CameraHelper.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "FrameEventArgs.h"
 
 namespace winrt
@@ -15,6 +16,16 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 {
+	CameraHelper::CameraHelper()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	CameraHelper::~CameraHelper()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::fire_and_forget CameraHelper::final_release(std::unique_ptr<CameraHelper> self)
 	{
 		co_await self->CleanUpAsync();

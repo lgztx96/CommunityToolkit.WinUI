@@ -15,7 +15,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	struct Vector3KeyFrame : Vector3KeyFrameT<Vector3KeyFrame, KeyFrameBase<winrt::hstring, winrt::float3>>
 	{
 	public:
-		Vector3KeyFrame() = default;
+		Vector3KeyFrame();
+
+		~Vector3KeyFrame();
 
 		winrt::hstring Value() const
 		{

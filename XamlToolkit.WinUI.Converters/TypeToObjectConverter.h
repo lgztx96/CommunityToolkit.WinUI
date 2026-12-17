@@ -24,7 +24,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// </summary>
 	struct TypeToObjectConverter : TypeToObjectConverterT<TypeToObjectConverter>
 	{
-		TypeToObjectConverter() = default;
+		TypeToObjectConverter();
+
+		~TypeToObjectConverter();
 
 		/// <summary>
 		/// Gets or sets the value to be returned when the type of the provided value matches Type.

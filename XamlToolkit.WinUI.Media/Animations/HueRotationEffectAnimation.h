@@ -35,7 +35,9 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 
 	struct HueRotationEffectAnimation : HueRotationEffectAnimationT<HueRotationEffectAnimation, ITimeline>, EffectAnimationBase<HueRotationEffectAnimationTraits>
 	{
-		HueRotationEffectAnimation() = default;
+		HueRotationEffectAnimation();
+
+		~HueRotationEffectAnimation();
 
 		AnimationBuilder& AppendToBuilder(
 			AnimationBuilder& builder,

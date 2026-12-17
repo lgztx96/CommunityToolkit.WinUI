@@ -19,7 +19,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
 	struct Activity : ActivityT<Activity>
 	{
-		Activity() = default;
+		Activity();
+
+		~Activity();
 
 		winrt::IReference<winrt::TimeSpan> Delay() const;
 		void Delay(winrt::IReference<winrt::TimeSpan> const& value);

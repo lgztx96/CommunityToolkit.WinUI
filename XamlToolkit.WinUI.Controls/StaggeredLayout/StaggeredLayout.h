@@ -28,7 +28,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	struct StaggeredLayout : StaggeredLayoutT<StaggeredLayout>
 	{
 	public:
-		StaggeredLayout() = default;
+		StaggeredLayout();
+
+		~StaggeredLayout();
 
 		double DesiredColumnWidth() const;
 		void DesiredColumnWidth(double value);

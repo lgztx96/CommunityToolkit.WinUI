@@ -23,10 +23,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct TokenizingTextBoxAutomationPeer : TokenizingTextBoxAutomationPeerT<TokenizingTextBoxAutomationPeer>
 	{
-		TokenizingTextBoxAutomationPeer(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox const& owner)
-			: TokenizingTextBoxAutomationPeerT<TokenizingTextBoxAutomationPeer>(owner)
-		{
-		}
+		TokenizingTextBoxAutomationPeer(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox const& owner);
+
+		~TokenizingTextBoxAutomationPeer();
 
 	public:
 		bool IsReadOnly() const { return !OwningTokenizingTextBox().IsEnabled(); }

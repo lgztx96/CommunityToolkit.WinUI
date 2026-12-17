@@ -23,10 +23,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	struct RadialGaugeAutomationPeer : RadialGaugeAutomationPeerT<RadialGaugeAutomationPeer>
 	{
-		RadialGaugeAutomationPeer(owner_type const& owner)
-			: RadialGaugeAutomationPeerT<RadialGaugeAutomationPeer>(owner)
-		{
-		}
+		RadialGaugeAutomationPeer(owner_type const& owner);
+
+		~RadialGaugeAutomationPeer();
 
 		bool IsReadOnly() { return !Owner().as<owner_type>().IsInteractive(); }
 

@@ -8,9 +8,20 @@
 #if __has_include("BackdropInvertBrush.g.cpp")
 #include "BackdropInvertBrush.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	BackdropInvertBrush::BackdropInvertBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	BackdropInvertBrush::~BackdropInvertBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	Pipelines::PipelineBuilder BackdropInvertBrush::OnPipelineRequested()
 	{
 		return Pipelines::PipelineBuilder::FromBackdrop().Invert();

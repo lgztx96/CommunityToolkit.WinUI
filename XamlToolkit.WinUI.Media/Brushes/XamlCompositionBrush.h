@@ -23,8 +23,11 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct XamlCompositionBrush : XamlCompositionBrushT<XamlCompositionBrush, XamlCompositionEffectBrushBase>
 	{
-		XamlCompositionBrush() = default;
+		XamlCompositionBrush();
+
 		XamlCompositionBrush(Pipelines::PipelineBuilder const& pipeline);
+
+		~XamlCompositionBrush();
 
 		wil::single_threaded_property<Pipelines::PipelineBuilder> Pipeline;
 

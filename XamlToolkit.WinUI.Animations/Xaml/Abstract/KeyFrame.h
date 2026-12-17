@@ -25,7 +25,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	struct KeyFrame : KeyFrameT<KeyFrame>
 	{
 	public:
-		KeyFrame() = default;
+		KeyFrame();
+
+		~KeyFrame();
 
 		/// <summary>
 		/// Gets or sets the key time for the current keyframe. This is a normalized

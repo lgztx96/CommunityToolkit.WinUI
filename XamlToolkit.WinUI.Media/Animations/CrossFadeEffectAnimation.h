@@ -35,7 +35,9 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 
 	struct CrossFadeEffectAnimation : CrossFadeEffectAnimationT<CrossFadeEffectAnimation, ITimeline>, EffectAnimationBase<CrossFadeEffectAnimationTraits>
 	{
-		CrossFadeEffectAnimation() = default;
+		CrossFadeEffectAnimation();
+
+		~CrossFadeEffectAnimation();
 
 		AnimationBuilder& AppendToBuilder(
 			AnimationBuilder& builder,

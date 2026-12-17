@@ -31,7 +31,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct ControlSizeTrigger : ControlSizeTriggerT<ControlSizeTrigger, ::IReferenceTrackerExtension>
 	{
-		ControlSizeTrigger() = default;
+		ControlSizeTrigger();
+
+		~ControlSizeTrigger();
 
 		static winrt::fire_and_forget final_release(std::unique_ptr<ControlSizeTrigger> self);
 

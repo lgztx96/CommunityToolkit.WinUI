@@ -8,9 +8,25 @@
 #if __has_include("AspectRatio.g.cpp")
 #include "AspectRatio.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
+	AspectRatio::AspectRatio(double width, double height) : Width(width), Height(height)
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	AspectRatio::AspectRatio(double ratio) : Width(ratio), Height(1)
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	AspectRatio::~AspectRatio()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::XamlToolkit::WinUI::Controls::AspectRatio AspectRatio::ConvertToAspectRatio(winrt::hstring const& rawString)
 	{
 		using std::string_view_literals::operator""sv;

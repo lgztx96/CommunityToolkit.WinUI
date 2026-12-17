@@ -17,7 +17,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct SurfaceDialOptions : SurfaceDialOptionsT<SurfaceDialOptions>
 	{
-		SurfaceDialOptions() = default;
+		SurfaceDialOptions();
+
+		~SurfaceDialOptions();
 
 		static winrt::XamlToolkit::WinUI::SurfaceDialOptions Default();
 

@@ -30,6 +30,10 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct CenterPointAnimation : CenterPointAnimationT<CenterPointAnimation, ImplicitAnimationBase<CenterPointAnimationTraits>>
 	{
+		CenterPointAnimation();
+
+		~CenterPointAnimation();
+
 		winrt::hstring ExplicitTarget() const noexcept override
 		{
 			return L"CenterPoint";

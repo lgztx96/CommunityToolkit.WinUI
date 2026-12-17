@@ -10,11 +10,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct DoubleVector : DoubleVectorT<DoubleVector, winrt::Windows::Foundation::Collections::IVectorView<double>>, winrt::vector_base<DoubleVector, double>
 	{
-		DoubleVector() = default;
+		DoubleVector();
 
 		DoubleVector(winrt::Windows::Foundation::Collections::IIterable<double> const& values);
 
-		DoubleVector(std::vector<double>&& values) : _values(values) {}
+		DoubleVector(std::vector<double>&& values);
+
+		~DoubleVector();
 
 		auto& get_container() const noexcept
 		{

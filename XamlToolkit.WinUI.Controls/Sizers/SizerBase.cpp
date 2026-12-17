@@ -7,6 +7,7 @@
 #if __has_include("SizerBase.g.cpp")
 #include "SizerBase.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
@@ -48,6 +49,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	SizerBase::SizerBase()
 	{
 		DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	SizerBase::~SizerBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	void SizerBase::OnApplyTemplate()

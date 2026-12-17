@@ -19,7 +19,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct ReverseTransitionAction : ReverseTransitionActionT<ReverseTransitionAction>
 	{
-		ReverseTransitionAction() = default;
+		ReverseTransitionAction();
+
+		~ReverseTransitionAction();
 
 		static const wil::single_threaded_property<winrt::DependencyProperty> TransitionProperty;
 

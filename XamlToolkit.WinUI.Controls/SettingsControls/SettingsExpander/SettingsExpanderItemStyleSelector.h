@@ -18,7 +18,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct SettingsExpanderItemStyleSelector : SettingsExpanderItemStyleSelectorT<SettingsExpanderItemStyleSelector>
 	{
-		SettingsExpanderItemStyleSelector() = default;
+		SettingsExpanderItemStyleSelector();
+
+		~SettingsExpanderItemStyleSelector();
 
 		wil::single_threaded_rw_property<winrt::Style> DefaultStyle{ nullptr };
 

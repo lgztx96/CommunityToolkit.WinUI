@@ -25,6 +25,10 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct ColorDropShadowAnimation : ColorDropShadowAnimationT<ColorDropShadowAnimation, ShadowAnimationBase<ColorDropShadowAnimationTraits>, IAttachedTimeline>
 	{
+		ColorDropShadowAnimation();
+
+		~ColorDropShadowAnimation();
+
 		using ShadowAnimationBase<ColorDropShadowAnimationTraits>::AppendToBuilder;
 		winrt::hstring ExplicitTarget() const noexcept;
 

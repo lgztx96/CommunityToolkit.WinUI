@@ -35,7 +35,9 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 
 	struct ColorEffectAnimation : ColorEffectAnimationT<ColorEffectAnimation, ITimeline>, EffectAnimationBase<ColorEffectAnimationTraits>
 	{
-		ColorEffectAnimation() = default;
+		ColorEffectAnimation();
+
+		~ColorEffectAnimation();
 
 		AnimationBuilder& AppendToBuilder(
 			AnimationBuilder& builder,

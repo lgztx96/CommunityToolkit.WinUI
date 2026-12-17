@@ -4,9 +4,20 @@
 #if __has_include("AttachedShadowBase.g.cpp")
 #include "AttachedShadowBase.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
+	AttachedShadowBase::AttachedShadowBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	AttachedShadowBase::~AttachedShadowBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> AttachedShadowBase::ShadowElementContextProperty =
 		winrt::DependencyProperty::RegisterAttached(
 			L"ShadowElementContext",

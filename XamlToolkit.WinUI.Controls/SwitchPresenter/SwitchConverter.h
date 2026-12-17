@@ -22,6 +22,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		SwitchConverter();
 
+		~SwitchConverter();
+
 		winrt::XamlToolkit::WinUI::Controls::CaseCollection SwitchCases() const
 		{
 			return GetValue(SwitchCasesProperty())

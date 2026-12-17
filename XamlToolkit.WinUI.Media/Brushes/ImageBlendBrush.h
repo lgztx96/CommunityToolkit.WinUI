@@ -27,7 +27,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct ImageBlendBrush : ImageBlendBrushT<ImageBlendBrush>
 	{
-		ImageBlendBrush() = default;
+		ImageBlendBrush();
+
+		~ImageBlendBrush();
 
 		winrt::ImageSource Source() const;
 		void Source(winrt::ImageSource const& value);

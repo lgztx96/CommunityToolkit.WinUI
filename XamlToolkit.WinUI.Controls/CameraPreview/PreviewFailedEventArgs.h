@@ -11,9 +11,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct PreviewFailedEventArgs : PreviewFailedEventArgsT<PreviewFailedEventArgs>
 	{
-		PreviewFailedEventArgs() = default;
+		PreviewFailedEventArgs();
 
-		PreviewFailedEventArgs(winrt::hstring const& error) : Error(error) {}
+		PreviewFailedEventArgs(winrt::hstring const& error);
+
+		~PreviewFailedEventArgs();
 
 		wil::single_threaded_property<winrt::hstring> Error;
 	};

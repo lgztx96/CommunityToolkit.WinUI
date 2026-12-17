@@ -27,7 +27,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct UrlColorSource : UrlColorSourceT<UrlColorSource, implementation::ColorSource>
 	{
-		UrlColorSource() = default;
+		UrlColorSource();
+
+		~UrlColorSource();
 
 		static const wil::single_threaded_property<winrt::DependencyProperty> SourceProperty;
 

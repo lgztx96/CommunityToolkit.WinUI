@@ -19,7 +19,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct ColorToHexConverter : ColorToHexConverterT<ColorToHexConverter>
 	{
-		ColorToHexConverter() = default;
+		ColorToHexConverter();
+
+		~ColorToHexConverter();
 
 		winrt::IInspectable Convert(winrt::IInspectable const& value, winrt::TypeName targetType, winrt::IInspectable const& parameter, winrt::hstring const& language);
 

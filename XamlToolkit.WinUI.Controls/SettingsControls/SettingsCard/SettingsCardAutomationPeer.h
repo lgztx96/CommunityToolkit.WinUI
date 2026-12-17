@@ -25,6 +25,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		SettingsCardAutomationPeer(owner_type const& owner);
 
+		~SettingsCardAutomationPeer();
+
 		winrt::AutomationControlType GetAutomationControlTypeCore();
 
 		winrt::hstring GetClassNameCore();

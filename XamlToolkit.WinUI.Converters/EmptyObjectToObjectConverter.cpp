@@ -8,10 +8,21 @@
 #if __has_include("EmptyObjectToObjectConverter.g.cpp")
 #include "EmptyObjectToObjectConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "ConverterTools.h"
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
+	EmptyObjectToObjectConverter::EmptyObjectToObjectConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	EmptyObjectToObjectConverter::~EmptyObjectToObjectConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::IInspectable EmptyObjectToObjectConverter::NotEmptyValue() const
 	{
 		return GetValue(NotEmptyValueProperty());

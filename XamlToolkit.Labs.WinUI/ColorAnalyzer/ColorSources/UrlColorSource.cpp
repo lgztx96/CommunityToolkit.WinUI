@@ -5,9 +5,20 @@
 #if __has_include("UrlColorSource.g.cpp")
 #include "UrlColorSource.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
+	UrlColorSource::UrlColorSource()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	UrlColorSource::~UrlColorSource()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> UrlColorSource::SourceProperty =
 		winrt::DependencyProperty::Register(
 			L"Source",

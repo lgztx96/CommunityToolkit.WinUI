@@ -39,6 +39,8 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 
 		ThemeListener(winrt::DispatcherQueue const& dispatcherQueue);
 
+		~ThemeListener();
+
 		void OnThemePropertyChangedAsync();
 
 		winrt::hstring CurrentThemeName();

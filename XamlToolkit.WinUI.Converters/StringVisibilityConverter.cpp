@@ -8,7 +8,19 @@
 #if __has_include("StringVisibilityConverter.g.cpp")
 #include "StringVisibilityConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
+	StringVisibilityConverter::StringVisibilityConverter()
+	{
+		NotEmptyValue(winrt::box_value(winrt::Visibility::Visible));
+		EmptyValue(winrt::box_value(winrt::Visibility::Collapsed));
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	StringVisibilityConverter::~StringVisibilityConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

@@ -24,7 +24,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct ShadeEffect : ShadeEffectT<ShadeEffect, implementation::PipelineEffect>
 	{
-		ShadeEffect() = default;
+		ShadeEffect();
+
+		~ShadeEffect();
 
 		/// <summary>
 		/// Gets or sets the color to use

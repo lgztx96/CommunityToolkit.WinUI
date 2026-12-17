@@ -14,6 +14,7 @@
 #if __has_include("StaggeredLayout.g.cpp")
 #include "StaggeredLayout.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "StaggeredItem.h"
 
 #ifdef min
@@ -26,6 +27,16 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
+	StaggeredLayout::StaggeredLayout()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	StaggeredLayout::~StaggeredLayout()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	void StaggeredLayout::ColumnSpacing(double value)
 	{
 		SetValue(ColumnSpacingProperty(), winrt::box_value(value));

@@ -34,6 +34,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 	{
 		IsNullOrEmptyStateTrigger();
 
+		~IsNullOrEmptyStateTrigger();
+
 		winrt::IInspectable Value() const { return GetValue(ValueProperty()); }
 		void Value(winrt::IInspectable const& value) const { SetValue(ValueProperty(), value); }
 

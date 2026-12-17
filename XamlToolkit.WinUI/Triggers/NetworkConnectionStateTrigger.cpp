@@ -4,6 +4,7 @@
 #if __has_include("NetworkConnectionStateTrigger.g.cpp")
 #include "NetworkConnectionStateTrigger.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
@@ -17,10 +18,13 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		} });
 
 		UpdateState();
+
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
 	}
 
 	NetworkConnectionStateTrigger::~NetworkConnectionStateTrigger()
 	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 		winrt::NetworkInformation::NetworkStatusChanged(_networkStatusChangedToken);
 	}
 

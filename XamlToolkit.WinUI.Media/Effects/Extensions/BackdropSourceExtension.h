@@ -23,7 +23,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct BackdropSourceExtension : BackdropSourceExtensionT<BackdropSourceExtension>
 	{
-		BackdropSourceExtension() = default;
+		BackdropSourceExtension();
+
+		~BackdropSourceExtension();
 
 		winrt::Windows::Foundation::IInspectable ProvideValue() const
 		{

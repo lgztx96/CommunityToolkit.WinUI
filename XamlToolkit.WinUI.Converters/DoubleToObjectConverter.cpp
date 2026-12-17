@@ -8,10 +8,21 @@
 #if __has_include("DoubleToObjectConverter.g.cpp")
 #include "DoubleToObjectConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "ConverterTools.h"
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
+	DoubleToObjectConverter::DoubleToObjectConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	DoubleToObjectConverter::~DoubleToObjectConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::IInspectable DoubleToObjectConverter::TrueValue() const
 	{
 		return GetValue(TrueValueProperty());

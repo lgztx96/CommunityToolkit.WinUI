@@ -23,6 +23,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct SegmentedMarginConverter : SegmentedMarginConverterT<SegmentedMarginConverter>
 	{
+		SegmentedMarginConverter();
+
+		~SegmentedMarginConverter();
+
 		static const wil::single_threaded_property<winrt::DependencyProperty> LeftItemMarginProperty;
 
 		winrt::Thickness LeftItemMargin() const { return winrt::unbox_value<winrt::Thickness>(GetValue(LeftItemMarginProperty())); }

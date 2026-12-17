@@ -4,10 +4,21 @@
 #if __has_include("StopAnimationActivity.g.cpp")
 #include "StopAnimationActivity.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "../AnimationSet.h"
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
+	StopAnimationActivity::StopAnimationActivity()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	StopAnimationActivity::~StopAnimationActivity()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> StopAnimationActivity::AnimationProperty =
 		winrt::DependencyProperty::Register(
 			L"Animation",

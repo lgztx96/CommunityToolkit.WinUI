@@ -25,6 +25,10 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct AttachedDropShadow : AttachedDropShadowT<AttachedDropShadow, implementation::AttachedShadowBase>
 	{
+		AttachedDropShadow();
+
+		~AttachedDropShadow();
+
 	private:
 		static constexpr float MaxBlurRadius = 72;
 

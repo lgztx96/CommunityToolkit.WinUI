@@ -16,7 +16,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct AccentColorPaletteSelector : AccentColorPaletteSelectorT<AccentColorPaletteSelector, implementation::ColorPaletteSelector>
 	{
-		AccentColorPaletteSelector() = default;
+		AccentColorPaletteSelector();
+
+		~AccentColorPaletteSelector();
 
 		void SelectColors(winrt::Windows::Foundation::Collections::IIterable<PaletteColor> const& palette) override
 		{

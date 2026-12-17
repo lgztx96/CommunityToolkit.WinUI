@@ -8,9 +8,20 @@
 #if __has_include("BackdropBlurBrush.g.cpp")
 #include "BackdropBlurBrush.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	BackdropBlurBrush::BackdropBlurBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	BackdropBlurBrush::~BackdropBlurBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> BackdropBlurBrush::AmountProperty =
 		winrt::DependencyProperty::Register(
 			L"Amount",

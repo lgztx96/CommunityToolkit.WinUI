@@ -12,7 +12,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct NullableBoolExtension : NullableBoolExtensionT<NullableBoolExtension>
 	{
-		NullableBoolExtension() = default;
+		NullableBoolExtension();
+
+		~NullableBoolExtension();
 
 		wil::single_threaded_rw_property<bool> Value{ false };
 

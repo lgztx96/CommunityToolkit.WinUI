@@ -33,7 +33,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <remarks>This effect maps to the Win2D CrossFadeEffect effect</remarks>
 	struct CrossFadeEffect : CrossFadeEffectT<CrossFadeEffect, implementation::PipelineEffect>
 	{
-		CrossFadeEffect() = default;
+		CrossFadeEffect();
+
+		~CrossFadeEffect();
 
 		/// <summary>
 		/// Gets or sets the input to merge with the current instance (defaults to a <see cref="BackdropSourceExtension"/> with <see cref="Windows.UI.Xaml.Media.AcrylicBackgroundSource.Backdrop"/> source).

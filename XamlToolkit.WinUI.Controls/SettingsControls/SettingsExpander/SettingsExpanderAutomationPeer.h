@@ -21,9 +21,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		using owner_type = winrt::XamlToolkit::WinUI::Controls::SettingsExpander;
 
-		SettingsExpanderAutomationPeer() = default;
+		SettingsExpanderAutomationPeer();
 
 		SettingsExpanderAutomationPeer(owner_type const& owner);
+
+		~SettingsExpanderAutomationPeer();
 
 		winrt::AutomationControlType GetAutomationControlTypeCore();
 

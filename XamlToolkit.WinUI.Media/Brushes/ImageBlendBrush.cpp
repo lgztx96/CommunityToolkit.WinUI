@@ -8,6 +8,7 @@
 #if __has_include("ImageBlendBrush.g.cpp")
 #include "ImageBlendBrush.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
 #include <winrt/Microsoft.Graphics.Canvas.Effects.h>
@@ -24,6 +25,16 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	ImageBlendBrush::ImageBlendBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	ImageBlendBrush::~ImageBlendBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> ImageBlendBrush::SourceProperty =
 		winrt::DependencyProperty::Register(
 			L"Source",

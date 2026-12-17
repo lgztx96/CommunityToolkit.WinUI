@@ -22,7 +22,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct ImageSourceBaseExtension : ImageSourceBaseExtensionT<ImageSourceBaseExtension>
 	{
-		ImageSourceBaseExtension() = default;
+		ImageSourceBaseExtension();
+
+		~ImageSourceBaseExtension();
 
 		/// <summary>
 		/// Gets or sets the Uri for the image to load

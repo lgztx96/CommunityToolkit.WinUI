@@ -24,7 +24,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct BackdropSepiaBrush : BackdropSepiaBrushT<BackdropSepiaBrush, XamlCompositionEffectBrushBase>
 	{
-		BackdropSepiaBrush() = default;
+		BackdropSepiaBrush();
+
+		~BackdropSepiaBrush();
 
 		double Intensity() const;
 		void Intensity(double value);

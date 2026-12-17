@@ -16,7 +16,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct BaseColorPaletteSelector : BaseColorPaletteSelectorT<BaseColorPaletteSelector, implementation::ColorPaletteSelector>
 	{
-		BaseColorPaletteSelector() = default;
+		BaseColorPaletteSelector();
+
+		~BaseColorPaletteSelector();
 
 		void SelectColors(winrt::Windows::Foundation::Collections::IIterable<PaletteColor> const& palette) override
 		{

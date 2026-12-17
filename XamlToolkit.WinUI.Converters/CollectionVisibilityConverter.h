@@ -19,11 +19,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// </summary>
 	struct CollectionVisibilityConverter : CollectionVisibilityConverterT<CollectionVisibilityConverter, EmptyCollectionToObjectConverter>
 	{
-		CollectionVisibilityConverter()
-		{
-			NotEmptyValue(winrt::box_value(winrt::Visibility::Visible));
-			EmptyValue(winrt::box_value(winrt::Visibility::Collapsed));
-		}
+		CollectionVisibilityConverter();
+
+		~CollectionVisibilityConverter();
 	};
 }
 

@@ -35,7 +35,9 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 
 	struct SepiaEffectAnimation : SepiaEffectAnimationT<SepiaEffectAnimation, ITimeline>, EffectAnimationBase<SepiaEffectAnimationTraits>
 	{
-		SepiaEffectAnimation() = default;
+		SepiaEffectAnimation();
+
+		~SepiaEffectAnimation();
 
 		AnimationBuilder& AppendToBuilder(
 			AnimationBuilder& builder,

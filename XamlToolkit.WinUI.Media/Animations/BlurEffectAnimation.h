@@ -35,7 +35,9 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 
 	struct BlurEffectAnimation : BlurEffectAnimationT<BlurEffectAnimation, ITimeline>, EffectAnimationBase<BlurEffectAnimationTraits>
 	{
-		BlurEffectAnimation() = default;
+		BlurEffectAnimation();
+
+		~BlurEffectAnimation();
 
 		AnimationBuilder& AppendToBuilder(
 			AnimationBuilder& builder,

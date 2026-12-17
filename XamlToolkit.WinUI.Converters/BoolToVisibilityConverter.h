@@ -16,11 +16,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
 	struct BoolToVisibilityConverter : BoolToVisibilityConverterT<BoolToVisibilityConverter, BoolToObjectConverter>
 	{
-		BoolToVisibilityConverter()
-		{
-			TrueValue(winrt::box_value(winrt::Visibility::Visible));
-			FalseValue(winrt::box_value(winrt::Visibility::Collapsed));
-		}
+		BoolToVisibilityConverter();
+
+		~BoolToVisibilityConverter();
 	};
 }
 

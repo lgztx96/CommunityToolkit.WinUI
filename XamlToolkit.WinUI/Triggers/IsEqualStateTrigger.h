@@ -28,7 +28,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct IsEqualStateTrigger : IsEqualStateTriggerT<IsEqualStateTrigger, ::IReferenceTrackerExtension>
 	{
-		IsEqualStateTrigger() = default;
+		IsEqualStateTrigger();
+
+		~IsEqualStateTrigger();
 
 		void UpdateTrigger();
 

@@ -8,9 +8,20 @@
 #if __has_include("EmptyStringToObjectConverter.g.cpp")
 #include "EmptyStringToObjectConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
+	EmptyStringToObjectConverter::EmptyStringToObjectConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	EmptyStringToObjectConverter::~EmptyStringToObjectConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	bool EmptyStringToObjectConverter::CheckValueIsEmpty(winrt::IInspectable const& value) const noexcept
 	{
 		if (!value)

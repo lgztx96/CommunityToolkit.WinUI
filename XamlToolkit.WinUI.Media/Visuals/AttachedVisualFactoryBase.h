@@ -18,7 +18,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct AttachedVisualFactoryBase : AttachedVisualFactoryBaseT<AttachedVisualFactoryBase>
 	{
-		AttachedVisualFactoryBase() = default;
+		AttachedVisualFactoryBase();
+
+		~AttachedVisualFactoryBase();
 
 		/// <summary>
 		/// Creates a <see cref="Visual"/> to attach to the target element.

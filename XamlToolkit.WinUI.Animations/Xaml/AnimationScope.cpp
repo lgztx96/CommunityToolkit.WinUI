@@ -4,12 +4,23 @@
 #if __has_include("AnimationScope.g.cpp")
 #include "AnimationScope.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "Interfaces/ITimeline.h"
 #include "Interfaces/IAttachedTimeline.h"
 #include "Abstract/Animation.h"
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
+	AnimationScope::AnimationScope()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	AnimationScope::~AnimationScope()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> AnimationScope::DelayProperty =
 		winrt::DependencyProperty::Register(
 			L"Delay",

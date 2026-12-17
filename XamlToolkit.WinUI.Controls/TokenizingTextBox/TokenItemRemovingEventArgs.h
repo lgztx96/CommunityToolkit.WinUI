@@ -12,9 +12,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct TokenItemRemovingEventArgs : TokenItemRemovingEventArgsT<TokenItemRemovingEventArgs>, winrt::deferrable_event_args<TokenItemRemovingEventArgs>
 	{
-		TokenItemRemovingEventArgs() = default;
+		TokenItemRemovingEventArgs();
 
-		TokenItemRemovingEventArgs(winrt::Windows::Foundation::IInspectable const& item, winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& token) : Item(item), Token(token) {}
+		TokenItemRemovingEventArgs(winrt::Windows::Foundation::IInspectable const& item, winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem const& token);
+
+		~TokenItemRemovingEventArgs();
 
 		wil::single_threaded_property<winrt::Windows::Foundation::IInspectable> Item;
 

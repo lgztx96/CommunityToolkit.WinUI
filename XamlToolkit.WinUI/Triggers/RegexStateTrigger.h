@@ -30,6 +30,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 	{
 		RegexStateTrigger();
 
+		~RegexStateTrigger();
+
 		winrt::hstring Value() const { return winrt::unbox_value_or<winrt::hstring>(GetValue(ValueProperty()), L""); }
 		void Value(winrt::hstring const& value) const { SetValue(ValueProperty(), winrt::box_value(value)); }
 

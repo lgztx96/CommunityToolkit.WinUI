@@ -19,7 +19,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct TokenizingTextBoxStyleSelector : TokenizingTextBoxStyleSelectorT<TokenizingTextBoxStyleSelector>
 	{
-		TokenizingTextBoxStyleSelector() = default;
+		TokenizingTextBoxStyleSelector();
+
+		~TokenizingTextBoxStyleSelector();
 
 		wil::single_threaded_rw_property<winrt::Style> TokenStyle;
 

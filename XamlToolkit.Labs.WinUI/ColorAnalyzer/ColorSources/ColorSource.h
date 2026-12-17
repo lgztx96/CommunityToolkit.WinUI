@@ -19,7 +19,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct ColorSource : ColorSourceT<ColorSource>
 	{
-		ColorSource() = default;
+		ColorSource();
+
+		~ColorSource();
 
 		wil::untyped_event<winrt::IInspectable> SourceUpdated;
 

@@ -20,7 +20,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct StartTransitionAction : StartTransitionActionT<StartTransitionAction>
 	{
-		StartTransitionAction() = default;
+		StartTransitionAction();
+
+		~StartTransitionAction();
 
 		static const wil::single_threaded_property<winrt::DependencyProperty> TransitionProperty;
 

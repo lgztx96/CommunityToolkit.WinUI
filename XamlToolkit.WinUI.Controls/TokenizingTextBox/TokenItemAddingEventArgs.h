@@ -12,9 +12,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct TokenItemAddingEventArgs : TokenItemAddingEventArgsT<TokenItemAddingEventArgs>, winrt::deferrable_event_args<TokenItemAddingEventArgs>
 	{
-		TokenItemAddingEventArgs() = default;
+		TokenItemAddingEventArgs();
 
-		TokenItemAddingEventArgs(winrt::hstring const& token) : TokenText(token) {};
+		TokenItemAddingEventArgs(winrt::hstring const& token);
+
+		~TokenItemAddingEventArgs();
 
 		wil::single_threaded_rw_property<winrt::hstring> TokenText;
 

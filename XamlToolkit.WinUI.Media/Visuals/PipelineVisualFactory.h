@@ -31,7 +31,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct PipelineVisualFactory : PipelineVisualFactoryT<PipelineVisualFactory, PipelineVisualFactoryBase>
 	{
-		PipelineVisualFactory() = default;
+		PipelineVisualFactory();
+
+		~PipelineVisualFactory();
 
 		/// <summary>
 		/// Gets or sets the source for the current pipeline.

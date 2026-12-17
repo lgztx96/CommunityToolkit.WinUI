@@ -4,9 +4,20 @@
 #if __has_include("ColorKeyFrame.g.cpp")
 #include "ColorKeyFrame.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
+	ColorKeyFrame::ColorKeyFrame()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	ColorKeyFrame::~ColorKeyFrame()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> ColorKeyFrame::ValueProperty =
 		winrt::DependencyProperty::Register(
 			L"Value",

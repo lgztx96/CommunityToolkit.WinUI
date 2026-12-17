@@ -27,7 +27,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct CanvasBrushBase : CanvasBrushBaseT<CanvasBrushBase>
 	{
-		CanvasBrushBase() = default;
+		CanvasBrushBase();
+
+		~CanvasBrushBase();
 
 		/// <summary>
 		/// Gets or sets the internal surface render width.  Modify during construction.

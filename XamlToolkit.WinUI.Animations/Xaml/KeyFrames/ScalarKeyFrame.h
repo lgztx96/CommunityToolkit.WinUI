@@ -14,7 +14,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	struct ScalarKeyFrame : ScalarKeyFrameT<ScalarKeyFrame, KeyFrameBase<winrt::IReference<double>, double>>
 	{
 	public:
-		ScalarKeyFrame() = default;
+		ScalarKeyFrame();
+
+		~ScalarKeyFrame();
 
 		winrt::IReference<double> Value() const
 		{

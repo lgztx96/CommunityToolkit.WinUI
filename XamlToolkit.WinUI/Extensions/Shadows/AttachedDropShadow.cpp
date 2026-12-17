@@ -8,6 +8,7 @@
 #if __has_include("AttachedDropShadow.g.cpp")
 #include "AttachedDropShadow.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt
 {
@@ -17,6 +18,16 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
+	AttachedDropShadow::AttachedDropShadow()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	AttachedDropShadow::~AttachedDropShadow()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	static inline bool Contains(winrt::VisualCollection const& collection, winrt::Visual const& visual)
 	{
 		return std::ranges::any_of(collection, [&](const auto& item)

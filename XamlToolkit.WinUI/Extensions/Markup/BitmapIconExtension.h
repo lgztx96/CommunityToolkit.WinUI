@@ -19,7 +19,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct BitmapIconExtension : BitmapIconExtensionT<BitmapIconExtension>
 	{
-		BitmapIconExtension() = default;
+		BitmapIconExtension();
+
+		~BitmapIconExtension();
 
 		wil::single_threaded_rw_property<winrt::Uri> Source{ nullptr };
 

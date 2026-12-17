@@ -22,7 +22,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct CanvasLayout : CanvasLayoutT<CanvasLayout>
 	{
-		CanvasLayout() = default;
+		CanvasLayout();
+
+		~CanvasLayout();
 
 #pragma region Layout
 		winrt::Size MeasureOverride(winrt::VirtualizingLayoutContext const& context, winrt::Size availableSize);

@@ -4,9 +4,20 @@
 #if __has_include("Animation.g.cpp")
 #include "Animation.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
+	Animation::Animation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	Animation::~Animation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> Animation::DelayProperty =
 		winrt::DependencyProperty::Register(
 			L"Delay",

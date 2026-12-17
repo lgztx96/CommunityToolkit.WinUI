@@ -11,9 +11,20 @@
 #if __has_include("FileSizeToFriendlyStringConverter.g.cpp")
 #include "FileSizeToFriendlyStringConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
+	FileSizeToFriendlyStringConverter::FileSizeToFriendlyStringConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	FileSizeToFriendlyStringConverter::~FileSizeToFriendlyStringConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::IInspectable FileSizeToFriendlyStringConverter::Convert(winrt::IInspectable const& value, [[maybe_unused]] TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
 	{
 		if (auto size = value.try_as<int64_t>())

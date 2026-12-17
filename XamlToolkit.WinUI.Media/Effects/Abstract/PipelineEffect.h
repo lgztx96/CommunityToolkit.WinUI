@@ -21,7 +21,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct PipelineEffect : PipelineEffectT<PipelineEffect>
 	{
-		PipelineEffect() = default;
+		PipelineEffect();
+
+		~PipelineEffect();
 
 		/// <summary>
 		/// Gets the current CompositionBrush instance, if one is in use.

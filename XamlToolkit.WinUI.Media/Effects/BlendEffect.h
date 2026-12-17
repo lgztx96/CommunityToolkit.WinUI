@@ -34,7 +34,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <remarks>This effect maps to the Win2D BlendEffect effect</remarks>
 	struct BlendEffect : BlendEffectT<BlendEffect, implementation::PipelineEffect>
 	{
-		BlendEffect() = default;
+		BlendEffect();
+
+		~BlendEffect();
 
 		wil::single_threaded_rw_property<Pipelines::PipelineBuilder> Source{ nullptr };
 

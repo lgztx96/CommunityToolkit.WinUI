@@ -28,7 +28,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct AcrylicBrush : AcrylicBrushT<AcrylicBrush, XamlCompositionEffectBrushBase>
 	{
-		AcrylicBrush() = default;
+		AcrylicBrush();
+
+		~AcrylicBrush();
 
 		double BlurAmount() const;
 		void BlurAmount(double value);

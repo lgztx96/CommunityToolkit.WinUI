@@ -28,7 +28,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	struct Animation : AnimationT<Animation, ITimeline>
 	{
 	public:
-		Animation() = default;
+		Animation();
+
+		~Animation();
 
 		/// <summary>
 		/// Gets or sets the initial delay before the animation starts.

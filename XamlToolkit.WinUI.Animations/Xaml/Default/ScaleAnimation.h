@@ -30,6 +30,10 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct ScaleAnimation : ScaleAnimationT<ScaleAnimation, ImplicitAnimationBase<ScaleAnimationTraits>>
 	{
+		ScaleAnimation();
+
+		~ScaleAnimation();
+
 		winrt::hstring ExplicitTarget() const noexcept override
 		{
 			return L"Scale";

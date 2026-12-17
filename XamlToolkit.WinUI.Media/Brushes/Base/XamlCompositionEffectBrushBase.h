@@ -20,7 +20,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct XamlCompositionEffectBrushBase : XamlCompositionEffectBrushBaseT<XamlCompositionEffectBrushBase>
 	{
-		XamlCompositionEffectBrushBase() = default;
+		XamlCompositionEffectBrushBase();
+
+		~XamlCompositionEffectBrushBase();
 
 		bool IsEnabled() const noexcept { return _isEnabled; }
 		void IsEnabled(bool value);

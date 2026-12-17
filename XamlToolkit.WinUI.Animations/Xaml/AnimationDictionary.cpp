@@ -4,10 +4,21 @@
 #if __has_include("AnimationDictionary.g.cpp")
 #include "AnimationDictionary.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "Xaml/AnimationSet.h"
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
+	AnimationDictionary::AnimationDictionary()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	AnimationDictionary::~AnimationDictionary()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	void AnimationDictionary::Parent(winrt::UIElement const& value)
 	{
 		parent = value;

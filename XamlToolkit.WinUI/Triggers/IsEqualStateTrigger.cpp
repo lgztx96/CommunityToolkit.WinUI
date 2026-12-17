@@ -4,11 +4,22 @@
 #if __has_include("IsEqualStateTrigger.g.cpp")
 #include "IsEqualStateTrigger.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 #include "../Extensions/Foundation/EqualsHelper.h"
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
+	IsEqualStateTrigger::IsEqualStateTrigger()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	IsEqualStateTrigger::~IsEqualStateTrigger()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	const wil::single_threaded_property<winrt::DependencyProperty> IsEqualStateTrigger::ValueProperty =
 		winrt::DependencyProperty::Register(
 			L"Value",
