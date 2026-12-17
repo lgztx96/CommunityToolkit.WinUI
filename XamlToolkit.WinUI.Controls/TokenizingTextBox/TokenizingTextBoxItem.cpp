@@ -15,7 +15,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	static inline winrt::com_ptr<implementation::TokenizingTextBox> OwnerAsImpl(
 		winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox const& value)
 	{
-		return winrt::get_self<implementation::TokenizingTextBox>(value)->get_strong();
+		if (value)
+		{
+			return winrt::get_self<implementation::TokenizingTextBox>(value)->get_strong();
+		}
+		
+		return nullptr;
 	}
 
 	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBoxItem::ClearButtonStyleProperty =
@@ -178,6 +183,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 
 		auto owner = Owner();
+		if (!owner)
+		{
+			return;
+		}
 
 		if (property == TokenizingTextBox::AutoSuggestBoxStyleProperty())
 		{
@@ -251,6 +260,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	winrt::IAsyncAction TokenizingTextBoxItem::AutoSuggestBox_QuerySubmitted(winrt::AutoSuggestBox sender, winrt::AutoSuggestBoxQuerySubmittedEventArgs const& args)
 	{
 		auto owner = OwnerAsImpl(Owner());
+		if (!owner)
+		{
+			co_return;
+		}
 		owner->RaiseQuerySubmitted(sender, args);
 
 		winrt::IInspectable chosenItem{ nullptr };
@@ -279,6 +292,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void TokenizingTextBoxItem::AutoSuggestBox_SuggestionChosen(winrt::AutoSuggestBox const& sender, winrt::AutoSuggestBoxSuggestionChosenEventArgs const& args) const
 	{
 		auto owner = OwnerAsImpl(Owner());
+		if (!owner)
+		{
+			return;
+		}
 		owner->RaiseSuggestionChosen(sender, args);
 	}
 
@@ -313,6 +330,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		auto text = sender.Text();
 		auto owner = OwnerAsImpl(Owner());
+		if (!owner)
+		{
+			return;
+		}
 
 		if (text != owner->Text())
 		{
@@ -380,6 +401,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void TokenizingTextBoxItem::AutoSuggestBox_GotFocus([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e) const
 	{
 		auto owner = OwnerAsImpl(Owner());
+		if (!owner)
+		{
+			return;
+		}
 
 		// Verify if the usual behavior of clearing token selection is required
 		if (owner->PauseTokenClearOnFocus == false && !TokenizingTextBox::IsShiftPressed())
@@ -403,6 +428,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		auto AutoSuggestTextBox_SelectionChanged = [this]([[maybe_unused]] winrt::IInspectable const& box, [[maybe_unused]] winrt::RoutedEventArgs const& args)
 		{
 			auto owner = OwnerAsImpl(Owner());
+			if (!owner)
+			{
+				return;
+			}
 			if (!(IsAllSelected() || TokenizingTextBox::IsShiftPressed() || owner->IsClearingForClick))
 			{
 				owner->DeselectAllTokensAndText(*this);
@@ -416,6 +445,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		auto AutoSuggestTextBox_TextChangingAsync = [this]([[maybe_unused]] winrt::TextBox const& o, [[maybe_unused]] winrt::TextBoxTextChangingEventArgs const& args) -> winrt::IAsyncAction
 		{
 			auto owner = OwnerAsImpl(Owner());
+			if (!owner)
+			{
+				co_return;
+			}
 			// remove any selected tokens.
 			if (owner->SelectedItems().Size() > 1)
 			{
@@ -470,6 +503,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				_autoSuggestTextBox.SelectionLength() == 0)
 			{
 				auto owner = OwnerAsImpl(Owner());
+				if (!owner)
+				{
+					return;
+				}
 				if (owner->SelectPreviousItem(*this))
 				{
 					if (!TokenizingTextBox::IsShiftPressed())
@@ -488,6 +525,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			if (_isSelectedFocusOnLastCharacter || _autoSuggestTextBox.SelectionLength() == 0)
 			{
 				auto owner = OwnerAsImpl(Owner());
+				if (!owner)
+				{
+					return;
+				}
 				if (owner->SelectNextItem(*this))
 				{
 					if (!TokenizingTextBox::IsShiftPressed())
@@ -503,6 +544,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		else if (key == winrt::VirtualKey::A && TokenizingTextBox::IsControlPressed())
 		{
 			auto owner = OwnerAsImpl(Owner());
+			if (!owner)
+			{
+				return;
+			}
 			// Need to provide this shortcut from the textbox only, as ListViewBase will do it for us on token.
 			owner->SelectAllTokensAndText();
 		}
@@ -516,9 +561,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			auto OnTokenCountChanged = [=, this](winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox const& ttb,
 												 [[maybe_unused]] winrt::IInspectable const& value = nullptr)
 			{
-				if (auto itemsSource = ttb.ItemsSource().try_as<InterspersedObservableVector>())
+				if (auto itemsSource = ttb.ItemsSource().try_as<winrt::XamlToolkit::WinUI::Controls::InterspersedObservableVector>())
 				{
-					auto currentTokens = itemsSource->ItemsSource().Size();
+					auto currentTokens = itemsSource.ItemsSource().Size();
 					auto maxTokens = ttb.MaximumTokens();
 
 					maxTokensCounter.Text(winrt::format(L"{}/{}", currentTokens, maxTokens));
@@ -535,8 +580,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				}
 			};
 
-			owner.TokenItemAdded(ttbi._tokenItemAddedToken);
-			owner.TokenItemRemoved(ttbi._tokenItemRemovedToken);
+			if (owner)
+			{
+				owner.TokenItemAdded(ttbi._tokenItemAddedToken);
+				owner.TokenItemRemoved(ttbi._tokenItemRemovedToken);
+			}
 
 			if (auto str = Content().try_as<ITokenStringContainer>();
 				str && str.IsLast() && owner && owner.ReadLocalValue(TokenizingTextBox::MaximumTokensProperty()) != winrt::DependencyProperty::UnsetValue())
@@ -557,7 +605,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		if (auto queryButton = DependencyObjectEx::FindDescendant(_autoSuggestBox, QueryButton).try_as<winrt::Button>())
 		{
-			if (Owner().QueryIcon())
+			if (const auto owner = Owner(); owner && owner.QueryIcon())
 			{
 				queryButton.Visibility(winrt::Visibility::Visible);
 			}

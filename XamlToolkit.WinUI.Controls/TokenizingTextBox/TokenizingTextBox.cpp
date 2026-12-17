@@ -177,7 +177,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void TokenizingTextBox::ItemsSource_PropertyChanged([[maybe_unused]] winrt::DependencyObject const& sender, [[maybe_unused]] winrt::DependencyProperty const& dp)
 	{
 		// If we're given a different ItemsSource, we need to wrap that collection in our helper class.
-		if (auto itemsSource = ItemsSource(); itemsSource && !itemsSource.try_as<InterspersedObservableVector>())
+		if (auto itemsSource = ItemsSource(); itemsSource && !itemsSource.try_as<winrt::XamlToolkit::WinUI::Controls::InterspersedObservableVector>())
 		{
 			_innerItemsSource = winrt::make<InterspersedObservableVector>(itemsSource);
 			int32_t maximumTokens = MaximumTokens();

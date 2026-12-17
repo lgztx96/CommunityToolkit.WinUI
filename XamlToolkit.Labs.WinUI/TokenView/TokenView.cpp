@@ -57,7 +57,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 	bool TokenView::IsItemItsOwnContainerOverride(winrt::IInspectable const& item)
 	{
-		return static_cast<bool>(item.try_as<TokenItem>());
+		return static_cast<bool>(item.try_as<winrt::XamlToolkit::Labs::WinUI::TokenItem>());
 	}
 
 	void TokenView::OnApplyTemplate()
