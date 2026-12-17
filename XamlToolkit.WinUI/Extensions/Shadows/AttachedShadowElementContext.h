@@ -23,8 +23,12 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
+	struct AttachedShadowBase;
+
 	struct AttachedShadowElementContext : AttachedShadowElementContextT<AttachedShadowElementContext>
 	{
+		AttachedShadowBase const* _parentImpl{ nullptr };
+
 		bool _isConnected;
 		std::map<winrt::hstring, winrt::IInspectable, std::less<>> _resources;
 		winrt::event_token _sizeChangedToken;
@@ -34,7 +38,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		wil::single_threaded_rw_property<std::optional<uint64_t>> VisibilityToken;
 
-		wil::single_threaded_property<winrt::XamlToolkit::WinUI::AttachedShadowBase> Parent{ nullptr };
+		winrt::XamlToolkit::WinUI::AttachedShadowBase Parent() const noexcept;
 
 		winrt::weak_ref<winrt::FrameworkElement> _element;
 
@@ -48,7 +52,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		AttachedShadowElementContext();
 
-		AttachedShadowElementContext(winrt::XamlToolkit::WinUI::AttachedShadowBase const& parent, winrt::FrameworkElement const& element);
+		AttachedShadowElementContext(AttachedShadowBase const* parent, winrt::FrameworkElement const& element);
 
 		void DisconnectFromElement();
 
