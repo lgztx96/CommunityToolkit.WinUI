@@ -10,8 +10,12 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	winrt::com_ptr<AncestorTracker> FrameworkElementExtensions::GetAncestorTracker(winrt::FrameworkElement const& element)
 	{
-		auto value = element.GetValue(AncestorTrackerProperty());
-		return winrt::get_self<AncestorTracker>(value)->get_strong();
+		if (auto value = element.GetValue(AncestorTrackerProperty()))
+		{
+			return winrt::get_self<AncestorTracker>(value)->get_strong();
+		}
+
+		return nullptr;
 	}
 
 	winrt::IInspectable FrameworkElementExtensions::GetAncestor(winrt::DependencyObject const& obj)
