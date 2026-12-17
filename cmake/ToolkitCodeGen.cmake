@@ -1,5 +1,4 @@
 include("${CMAKE_CURRENT_LIST_DIR}/ToolkitCommon.cmake")
-include("${CMAKE_CURRENT_LIST_DIR}/ToolkitPatches.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/ToolkitWinRT.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/ToolkitIdl.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/ToolkitXaml.cmake")

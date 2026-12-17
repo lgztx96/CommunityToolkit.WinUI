@@ -110,7 +110,6 @@ if(NOT TOOLKIT_WINRT_HEADERS)
 endif()
 
 # Components implement classic COM interfaces (e.g. IAttachedTimeline).
-# Generated module interfaces still need <guiddef.h> in their own GMF.
 add_compile_definitions(WINRT_ENABLE_LEGACY_COM)
 
 include_directories("${TOOLKIT_CMAKE_DIR}")

@@ -53,10 +53,6 @@ function(toolkit_cppwinrt_modules target)
     endif()
 
     target_include_directories(${target} PUBLIC "${ARG_OUTPUT_DIR}")
-    foreach(_file IN LISTS _ixx_files)
-        toolkit_patch_guiddefs("${_file}")
-    endforeach()
-    toolkit_patch_guiddefs("${ARG_OUTPUT_DIR}/module.g.cpp")
 
     target_sources(${target} PUBLIC
         FILE_SET CXX_MODULES
@@ -127,7 +123,6 @@ function(toolkit_cppwinrt_component target)
     target_include_directories(${target} PUBLIC "${ARG_OUTPUT_DIR}")
 
     if(NOT ARG_HEADER_ONLY)
-        # Compile only the component's own namespace modules.
         file(GLOB _ixx_files
             "${ARG_OUTPUT_DIR}/winrt/winrt.${ARG_COMPONENT_NAME}.ixx"
             "${ARG_OUTPUT_DIR}/winrt/winrt.${ARG_COMPONENT_NAME}.*.ixx")
@@ -135,10 +130,6 @@ function(toolkit_cppwinrt_component target)
             message(FATAL_ERROR
                 "cppwinrt did not produce component module interfaces in ${ARG_OUTPUT_DIR}/winrt")
         endif()
-        foreach(_file IN LISTS _ixx_files)
-            toolkit_patch_guiddefs("${_file}")
-        endforeach()
-
         set(_base_dirs "${ARG_OUTPUT_DIR}/winrt")
 
         target_sources(${target} PUBLIC
@@ -146,8 +137,6 @@ function(toolkit_cppwinrt_component target)
             BASE_DIRS ${_base_dirs}
             FILES ${_ixx_files})
     endif()
-
-    toolkit_patch_guiddefs("${ARG_OUTPUT_DIR}/module.g.cpp")
 
     if(ARG_FASTABI)
         target_link_libraries(${target} PRIVATE "${TOOLKIT_CPPWINRT_FAST_FORWARDER_LIB}")
@@ -218,9 +207,4 @@ function(toolkit_cppwinrt_dependency_headers target)
         endif()
         set(${ARG_MODULE_IXX_VAR} "${_module_ixx}" PARENT_SCOPE)
     endif()
-
-    file(GLOB _dep_ixx "${ARG_OUTPUT_DIR}/winrt/*.ixx")
-    foreach(_file IN LISTS _dep_ixx)
-        toolkit_patch_guiddefs("${_file}")
-    endforeach()
 endfunction()
