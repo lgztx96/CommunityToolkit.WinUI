@@ -3,6 +3,8 @@
 #include "ResizeThumb.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -26,7 +28,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	using CursorEnum = winrt::Microsoft::UI::Input::InputSystemCursorShape;
 
-	struct ResizeThumb : ResizeThumbT<ResizeThumb>
+	struct ResizeThumb : ReferenceTracker<ResizeThumb, ResizeThumbT>
 	{
 		ResizeThumb();
 
@@ -40,7 +42,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		void OnManipulationDelta(winrt::ManipulationDeltaRoutedEventArgs const& e);
 
-		wil::typed_event<winrt::XamlToolkit::Labs::WinUI::ResizeThumb, ITargetControlResizedEventArgs> TargetControlResized;
+		xtk::typed_event<winrt::XamlToolkit::Labs::WinUI::ResizeThumb, ITargetControlResizedEventArgs> TargetControlResized{ this };
 
 #pragma region Properties
 		ResizeDirection Direction() const;

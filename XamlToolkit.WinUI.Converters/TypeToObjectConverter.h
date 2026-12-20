@@ -3,6 +3,7 @@
 #include "TypeToObjectConverter.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -24,7 +25,7 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// <summary>
 	/// This class returns an object or another, depending on whether the type of the provided value matches another provided Type.
 	/// </summary>
-	struct TypeToObjectConverter : TypeToObjectConverterT<TypeToObjectConverter>
+	struct TypeToObjectConverter : ReferenceTracker<TypeToObjectConverter, TypeToObjectConverterT>
 	{
 		TypeToObjectConverter();
 

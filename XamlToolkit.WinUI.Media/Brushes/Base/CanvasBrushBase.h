@@ -5,6 +5,7 @@
 #pragma once
 
 #include "CanvasBrushBase.g.h"
+#include <xtk/ReferenceTracker.h>
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.Graphics.Canvas.h>
 #include <winrt/Microsoft.Graphics.Canvas.UI.Composition.h>
@@ -25,7 +26,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <summary>
 	/// Helper Brush class to interop with Win2D Canvas calls.
 	/// </summary>
-	struct CanvasBrushBase : CanvasBrushBaseT<CanvasBrushBase>
+	struct CanvasBrushBase : ReferenceTracker<CanvasBrushBase, CanvasBrushBaseT>
 	{
 		CanvasBrushBase();
 
@@ -67,7 +68,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
 		winrt::CanvasDevice _device{ nullptr };
 		winrt::CompositionGraphicsDevice _graphics{ nullptr };
-		winrt::CompositionSurfaceBrush _surfaceBrush{ nullptr };
+		tracker_ref<winrt::CompositionSurfaceBrush> _surfaceBrush{ this };
 
 		winrt::event_token _deviceLostToken;
 		winrt::event_token _renderingDeviceReplacedToken;

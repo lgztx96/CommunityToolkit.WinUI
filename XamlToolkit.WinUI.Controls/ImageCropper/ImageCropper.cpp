@@ -20,7 +20,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
 
-		_maskAreaGeometryGroup.FillRule(winrt::FillRule::EvenOdd);
+		_maskAreaGeometryGroup.get().FillRule(winrt::FillRule::EvenOdd);
 		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
 	}
 
@@ -85,7 +85,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	/// </summary>
 	winrt::Size ImageCropper::MinSelectSize()
 	{
-		auto realMinSelectSize = _imageTransform.TransformBounds(ToRect(MinCropSize()));
+		auto realMinSelectSize = _imageTransform.get().TransformBounds(ToRect(MinCropSize()));
 		auto minLength = std::min<float>(realMinSelectSize.Width, realMinSelectSize.Height);
 		if (minLength < MinSelectedLength)
 		{
@@ -127,7 +127,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_sourceImage)
 		{
-			_sourceImage.Source(_displayImage);
+			_sourceImage.get().Source(_displayImage);
 		}
 	}
 
@@ -135,126 +135,126 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		if (_imageCanvas)
 		{
-			_imageCanvasSizeChangedToken = _imageCanvas.SizeChanged({ get_weak(), &ImageCropper::ImageCanvas_SizeChanged });
+			_imageCanvasSizeChangedToken = _imageCanvas.get().SizeChanged({ get_weak(), &ImageCropper::ImageCanvas_SizeChanged });
 		}
 
 		if (_sourceImage)
 		{
-			_sourceImage.ManipulationMode(winrt::ManipulationModes::TranslateX | winrt::ManipulationModes::TranslateY);
-			_sourceImageManipulationDeltaToken = _sourceImage.ManipulationDelta({ get_weak(), &ImageCropper::SourceImage_ManipulationDelta });
+			_sourceImage.get().ManipulationMode(winrt::ManipulationModes::TranslateX | winrt::ManipulationModes::TranslateY);
+			_sourceImageManipulationDeltaToken = _sourceImage.get().ManipulationDelta({ get_weak(), &ImageCropper::SourceImage_ManipulationDelta });
 		}
 
 		if (_maskAreaPath)
 		{
-			_maskAreaPath.Data(_maskAreaGeometryGroup);
+			_maskAreaPath.get().Data(_maskAreaGeometryGroup);
 		}
 
 		if (_overlayAreaPath)
 		{
-			_overlayAreaPath.Data(_overlayGeometry);
+			_overlayAreaPath.get().Data(_overlayGeometry);
 		}
 
 		if (_topThumb)
 		{
-			_topThumb.Position(ThumbPosition::Top);
-			_topThumbManipulationDeltaToken = _topThumb.ManipulationDelta(
+			_topThumb.get().Position(ThumbPosition::Top);
+			_topThumbManipulationDeltaToken = _topThumb.get().ManipulationDelta(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationDelta });
-			_topThumbManipulationCompletedToken = _topThumb.ManipulationCompleted(
+			_topThumbManipulationCompletedToken = _topThumb.get().ManipulationCompleted(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationCompleted });
-			_topThumbKeyDownToken = _topThumb.KeyDown(
+			_topThumbKeyDownToken = _topThumb.get().KeyDown(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyDown });
-			_topThumbKeyUpToken = _topThumb.KeyUp(
+			_topThumbKeyUpToken = _topThumb.get().KeyUp(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyUp });
 		}
 
 		if (_bottomThumb)
 		{
-			_bottomThumb.Position(ThumbPosition::Bottom);
-			_bottomThumbManipulationDeltaToken = _bottomThumb.ManipulationDelta(
+			_bottomThumb.get().Position(ThumbPosition::Bottom);
+			_bottomThumbManipulationDeltaToken = _bottomThumb.get().ManipulationDelta(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationDelta });
-			_bottomThumbManipulationCompletedToken = _bottomThumb.ManipulationCompleted(
+			_bottomThumbManipulationCompletedToken = _bottomThumb.get().ManipulationCompleted(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationCompleted });
-			_bottomThumbKeyDownToken = _bottomThumb.KeyDown(
+			_bottomThumbKeyDownToken = _bottomThumb.get().KeyDown(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyDown });
-			_bottomThumbKeyUpToken = _bottomThumb.KeyUp(
+			_bottomThumbKeyUpToken = _bottomThumb.get().KeyUp(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyUp });
 		}
 
 		if (_leftThumb)
 		{
-			_leftThumb.Position(ThumbPosition::Left);
-			_leftThumbManipulationDeltaToken = _leftThumb.ManipulationDelta(
+			_leftThumb.get().Position(ThumbPosition::Left);
+			_leftThumbManipulationDeltaToken = _leftThumb.get().ManipulationDelta(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationDelta });
-			_leftThumbManipulationCompletedToken = _leftThumb.ManipulationCompleted(
+			_leftThumbManipulationCompletedToken = _leftThumb.get().ManipulationCompleted(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationCompleted });
-			_leftThumbKeyDownToken = _leftThumb.KeyDown(
+			_leftThumbKeyDownToken = _leftThumb.get().KeyDown(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyDown });
-			_leftThumbKeyUpToken = _leftThumb.KeyUp(
+			_leftThumbKeyUpToken = _leftThumb.get().KeyUp(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyUp });
 		}
 
 		if (_rightThumb)
 		{
-			_rightThumb.Position(ThumbPosition::Right);
-			_rightThumbManipulationDeltaToken = _rightThumb.ManipulationDelta(
+			_rightThumb.get().Position(ThumbPosition::Right);
+			_rightThumbManipulationDeltaToken = _rightThumb.get().ManipulationDelta(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationDelta });
-			_rightThumbManipulationCompletedToken = _rightThumb.ManipulationCompleted(
+			_rightThumbManipulationCompletedToken = _rightThumb.get().ManipulationCompleted(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationCompleted });
-			_rightThumbKeyDownToken = _rightThumb.KeyDown(
+			_rightThumbKeyDownToken = _rightThumb.get().KeyDown(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyDown });
-			_rightThumbKeyUpToken = _rightThumb.KeyUp(
+			_rightThumbKeyUpToken = _rightThumb.get().KeyUp(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyUp });
 		}
 
 		if (_upperLeftThumb)
 		{
-			_upperLeftThumb.Position(ThumbPosition::UpperLeft);
-			_upperLeftThumbManipulationDeltaToken = _upperLeftThumb.ManipulationDelta(
+			_upperLeftThumb.get().Position(ThumbPosition::UpperLeft);
+			_upperLeftThumbManipulationDeltaToken = _upperLeftThumb.get().ManipulationDelta(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationDelta });
-			_upperLeftThumbManipulationCompletedToken = _upperLeftThumb.ManipulationCompleted(
+			_upperLeftThumbManipulationCompletedToken = _upperLeftThumb.get().ManipulationCompleted(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationCompleted });
-			_upperLeftThumbKeyDownToken = _upperLeftThumb.KeyDown(
+			_upperLeftThumbKeyDownToken = _upperLeftThumb.get().KeyDown(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyDown });
-			_upperLeftThumbKeyUpToken = _upperLeftThumb.KeyUp(
+			_upperLeftThumbKeyUpToken = _upperLeftThumb.get().KeyUp(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyUp });
 		}
 
 		if (_upperRightThumb)
 		{
-			_upperRightThumb.Position(ThumbPosition::UpperRight);
-			_upperRightThumbManipulationDeltaToken = _upperRightThumb.ManipulationDelta(
+			_upperRightThumb.get().Position(ThumbPosition::UpperRight);
+			_upperRightThumbManipulationDeltaToken = _upperRightThumb.get().ManipulationDelta(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationDelta });
-			_upperRightThumbManipulationCompletedToken = _upperRightThumb.ManipulationCompleted(
+			_upperRightThumbManipulationCompletedToken = _upperRightThumb.get().ManipulationCompleted(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationCompleted });
-			_upperRightThumbKeyDownToken = _upperRightThumb.KeyDown(
+			_upperRightThumbKeyDownToken = _upperRightThumb.get().KeyDown(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyDown });
-			_upperRightThumbKeyUpToken = _upperRightThumb.KeyUp(
+			_upperRightThumbKeyUpToken = _upperRightThumb.get().KeyUp(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyUp });
 		}
 
 		if (_lowerLeftThumb)
 		{
-			_lowerLeftThumb.Position(ThumbPosition::LowerLeft);
-			_lowerLeftThumbManipulationDeltaToken = _lowerLeftThumb.ManipulationDelta(
+			_lowerLeftThumb.get().Position(ThumbPosition::LowerLeft);
+			_lowerLeftThumbManipulationDeltaToken = _lowerLeftThumb.get().ManipulationDelta(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationDelta });
-			_lowerLeftThumbManipulationCompletedToken = _lowerLeftThumb.ManipulationCompleted(
+			_lowerLeftThumbManipulationCompletedToken = _lowerLeftThumb.get().ManipulationCompleted(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationCompleted });
-			_lowerLeftThumbKeyDownToken = _lowerLeftThumb.KeyDown(
+			_lowerLeftThumbKeyDownToken = _lowerLeftThumb.get().KeyDown(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyDown });
-			_lowerLeftThumbKeyUpToken = _lowerLeftThumb.KeyUp(
+			_lowerLeftThumbKeyUpToken = _lowerLeftThumb.get().KeyUp(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyUp });
 		}
 
 		if (_lowerRightThumb)
 		{
-			_lowerRightThumb.Position(ThumbPosition::LowerRight);
-			_lowerRightThumbManipulationDeltaToken = _lowerRightThumb.ManipulationDelta(
+			_lowerRightThumb.get().Position(ThumbPosition::LowerRight);
+			_lowerRightThumbManipulationDeltaToken = _lowerRightThumb.get().ManipulationDelta(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationDelta });
-			_lowerRightThumbManipulationCompletedToken = _lowerRightThumb.ManipulationCompleted(
+			_lowerRightThumbManipulationCompletedToken = _lowerRightThumb.get().ManipulationCompleted(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_ManipulationCompleted });
-			_lowerRightThumbKeyDownToken = _lowerRightThumb.KeyDown(
+			_lowerRightThumbKeyDownToken = _lowerRightThumb.get().KeyDown(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyDown });
-			_lowerRightThumbKeyUpToken = _lowerRightThumb.KeyUp(
+			_lowerRightThumbKeyUpToken = _lowerRightThumb.get().KeyUp(
 				{ get_weak(), &ImageCropper::ImageCropperThumb_KeyUp });
 		}
 	}
@@ -263,81 +263,81 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		if (_imageCanvas)
 		{
-			_imageCanvas.SizeChanged(_imageCanvasSizeChangedToken);
+			_imageCanvas.get().SizeChanged(_imageCanvasSizeChangedToken);
 		}
 
 		if (_sourceImage)
 		{
-			_sourceImage.ManipulationDelta(_sourceImageManipulationDeltaToken);
+			_sourceImage.get().ManipulationDelta(_sourceImageManipulationDeltaToken);
 		}
 
 		if (_maskAreaPath)
 		{
-			_maskAreaPath.Data(nullptr);
+			_maskAreaPath.get().Data(nullptr);
 		}
 
 		if (_topThumb)
 		{
-			_topThumb.ManipulationDelta(_topThumbManipulationDeltaToken);
-			_topThumb.ManipulationCompleted(_topThumbManipulationCompletedToken);
-			_topThumb.KeyDown(_topThumbKeyDownToken);
-			_topThumb.KeyUp(_topThumbKeyUpToken);
+			_topThumb.get().ManipulationDelta(_topThumbManipulationDeltaToken);
+			_topThumb.get().ManipulationCompleted(_topThumbManipulationCompletedToken);
+			_topThumb.get().KeyDown(_topThumbKeyDownToken);
+			_topThumb.get().KeyUp(_topThumbKeyUpToken);
 		}
 
 		if (_bottomThumb)
 		{
-			_bottomThumb.ManipulationDelta(_bottomThumbManipulationDeltaToken);
-			_bottomThumb.ManipulationCompleted(_bottomThumbManipulationCompletedToken);
-			_bottomThumb.KeyDown(_bottomThumbKeyDownToken);
-			_bottomThumb.KeyUp(_bottomThumbKeyUpToken);
+			_bottomThumb.get().ManipulationDelta(_bottomThumbManipulationDeltaToken);
+			_bottomThumb.get().ManipulationCompleted(_bottomThumbManipulationCompletedToken);
+			_bottomThumb.get().KeyDown(_bottomThumbKeyDownToken);
+			_bottomThumb.get().KeyUp(_bottomThumbKeyUpToken);
 		}
 
 		if (_leftThumb)
 		{
-			_leftThumb.ManipulationDelta(_leftThumbManipulationDeltaToken);
-			_leftThumb.ManipulationCompleted(_leftThumbManipulationCompletedToken);
-			_leftThumb.KeyDown(_leftThumbKeyDownToken);
-			_leftThumb.KeyUp(_leftThumbKeyUpToken);
+			_leftThumb.get().ManipulationDelta(_leftThumbManipulationDeltaToken);
+			_leftThumb.get().ManipulationCompleted(_leftThumbManipulationCompletedToken);
+			_leftThumb.get().KeyDown(_leftThumbKeyDownToken);
+			_leftThumb.get().KeyUp(_leftThumbKeyUpToken);
 		}
 
 		if (_rightThumb)
 		{
-			_rightThumb.ManipulationDelta(_rightThumbManipulationDeltaToken);
-			_rightThumb.ManipulationCompleted(_rightThumbManipulationCompletedToken);
-			_rightThumb.KeyDown(_rightThumbKeyDownToken);
-			_rightThumb.KeyUp(_rightThumbKeyUpToken);
+			_rightThumb.get().ManipulationDelta(_rightThumbManipulationDeltaToken);
+			_rightThumb.get().ManipulationCompleted(_rightThumbManipulationCompletedToken);
+			_rightThumb.get().KeyDown(_rightThumbKeyDownToken);
+			_rightThumb.get().KeyUp(_rightThumbKeyUpToken);
 		}
 
 		if (_upperLeftThumb)
 		{
-			_upperLeftThumb.ManipulationDelta(_upperLeftThumbManipulationDeltaToken);
-			_upperLeftThumb.ManipulationCompleted(_upperLeftThumbManipulationCompletedToken);
-			_upperLeftThumb.KeyDown(_upperLeftThumbKeyDownToken);
-			_upperLeftThumb.KeyUp(_upperLeftThumbKeyUpToken);
+			_upperLeftThumb.get().ManipulationDelta(_upperLeftThumbManipulationDeltaToken);
+			_upperLeftThumb.get().ManipulationCompleted(_upperLeftThumbManipulationCompletedToken);
+			_upperLeftThumb.get().KeyDown(_upperLeftThumbKeyDownToken);
+			_upperLeftThumb.get().KeyUp(_upperLeftThumbKeyUpToken);
 		}
 
 		if (_upperRightThumb)
 		{
-			_upperRightThumb.ManipulationDelta(_upperRightThumbManipulationDeltaToken);
-			_upperRightThumb.ManipulationCompleted(_upperRightThumbManipulationCompletedToken);
-			_upperRightThumb.KeyDown(_upperRightThumbKeyDownToken);
-			_upperRightThumb.KeyUp(_upperRightThumbKeyUpToken);
+			_upperRightThumb.get().ManipulationDelta(_upperRightThumbManipulationDeltaToken);
+			_upperRightThumb.get().ManipulationCompleted(_upperRightThumbManipulationCompletedToken);
+			_upperRightThumb.get().KeyDown(_upperRightThumbKeyDownToken);
+			_upperRightThumb.get().KeyUp(_upperRightThumbKeyUpToken);
 		}
 
 		if (_lowerLeftThumb)
 		{
-			_lowerLeftThumb.ManipulationDelta(_lowerLeftThumbManipulationDeltaToken);
-			_lowerLeftThumb.ManipulationCompleted(_lowerLeftThumbManipulationCompletedToken);
-			_lowerLeftThumb.KeyDown(_lowerLeftThumbKeyDownToken);
-			_lowerLeftThumb.KeyUp(_lowerLeftThumbKeyUpToken);
+			_lowerLeftThumb.get().ManipulationDelta(_lowerLeftThumbManipulationDeltaToken);
+			_lowerLeftThumb.get().ManipulationCompleted(_lowerLeftThumbManipulationCompletedToken);
+			_lowerLeftThumb.get().KeyDown(_lowerLeftThumbKeyDownToken);
+			_lowerLeftThumb.get().KeyUp(_lowerLeftThumbKeyUpToken);
 		}
 
 		if (_lowerRightThumb)
 		{
-			_lowerRightThumb.ManipulationDelta(_lowerRightThumbManipulationDeltaToken);
-			_lowerRightThumb.ManipulationCompleted(_lowerRightThumbManipulationCompletedToken);
-			_lowerRightThumb.KeyDown(_lowerRightThumbKeyDownToken);
-			_lowerRightThumb.KeyUp(_lowerRightThumbKeyUpToken);
+			_lowerRightThumb.get().ManipulationDelta(_lowerRightThumbManipulationDeltaToken);
+			_lowerRightThumb.get().ManipulationCompleted(_lowerRightThumbManipulationCompletedToken);
+			_lowerRightThumb.get().KeyDown(_lowerRightThumbKeyDownToken);
+			_lowerRightThumb.get().KeyUp(_lowerRightThumbKeyUpToken);
 		}
 	}
 
@@ -406,7 +406,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_sourceImage)
 		{
-			_sourceImage.Source(displayImage);
+			_sourceImage.get().Source(displayImage);
 		}
 
 		InvalidateMeasure();
@@ -418,8 +418,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		if (_displayImage)
 		{
-			_displayImage.ImageOpened(_sourceImageOpenedToken);
-			_displayImage.ImageFailed(_sourceImageFailedToken);
+			_displayImage.get().ImageOpened(_sourceImageOpenedToken);
+			_displayImage.get().ImageFailed(_sourceImageFailedToken);
 			_displayImage = nullptr;
 		}
 	}
@@ -427,7 +427,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void ImageCropper::SourceImage_Opened(winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
 		const auto displayImage = sender.try_as<winrt::BitmapImage>();
-		if (!displayImage || displayImage != _displayImage)
+		if (!displayImage || displayImage != _displayImage.get())
 		{
 			return;
 		}
@@ -447,7 +447,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void ImageCropper::SourceImage_Failed(winrt::IInspectable const& sender, [[maybe_unused]] winrt::ExceptionRoutedEventArgs const& e)
 	{
-		if (sender.try_as<winrt::BitmapImage>() != _displayImage)
+		if (sender.try_as<winrt::BitmapImage>() != _displayImage.get())
 		{
 			return;
 		}

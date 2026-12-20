@@ -3,6 +3,8 @@
 #include "FocusTarget.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -24,7 +26,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// <summary>
 	/// A target for the FocusBehavior.
 	/// </summary>
-	struct FocusTarget : FocusTargetT<FocusTarget>
+	struct FocusTarget : ReferenceTracker<FocusTarget, FocusTargetT>
 	{
 		FocusTarget();
 
@@ -48,7 +50,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		/// Raised when Control property changed.
 		/// It can change if we use x:Load on the control.
 		/// </summary>
-		wil::untyped_event<winrt::IInspectable> ControlChanged;
+		xtk::untyped_event<winrt::IInspectable> ControlChanged{ this };
 
 		static GlobalDependencyProperty ControlProperty;
 

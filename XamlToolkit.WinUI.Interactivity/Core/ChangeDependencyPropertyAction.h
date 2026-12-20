@@ -3,6 +3,7 @@
 #include "ChangeDependencyPropertyAction.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -26,7 +27,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// <summary>
 	/// An action that will change a specified dependency property to a specified value when invoked.
 	/// </summary>
-	struct ChangeDependencyPropertyAction : ChangeDependencyPropertyActionT<ChangeDependencyPropertyAction>
+	struct ChangeDependencyPropertyAction : ReferenceTracker<ChangeDependencyPropertyAction, ChangeDependencyPropertyActionT>
 	{
 		ChangeDependencyPropertyAction();
 

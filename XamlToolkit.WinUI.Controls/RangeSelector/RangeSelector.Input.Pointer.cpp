@@ -82,7 +82,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_containerCanvas && _isCanvasPointerCaptured)
 		{
-			_containerCanvas.ReleasePointerCapture(e.Pointer());
+			_containerCanvas.get().ReleasePointerCapture(e.Pointer());
 			_isCanvasPointerCaptured = false;
 		}
 
@@ -131,7 +131,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		_pointerManipulatingMin = false;
 		_pointerManipulatingMax = false;
 
-		_isCanvasPointerCaptured = _containerCanvas.CapturePointer(e.Pointer());
+		_isCanvasPointerCaptured = _containerCanvas.get().CapturePointer(e.Pointer());
 
 		double position = GetPointerAxisPosition(e);
 		position = std::clamp(std::max<double>(0.0, position), 0.0, trackLength);
@@ -169,7 +169,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void RangeSelector::ContainerCanvas_PointerCaptureLost([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::PointerRoutedEventArgs const& e)
 	{
-		const bool needsReset = _pointerManipulatingMin || _pointerManipulatingMax || (_toolTip && _toolTip.IsOpen());
+		const bool needsReset = _pointerManipulatingMin || _pointerManipulatingMax || (_toolTip && _toolTip.get().IsOpen());
 
 		_isCanvasPointerCaptured = false;
 
@@ -187,7 +187,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			return;
 		}
 
-		const bool toolTipOpen = _toolTip && _toolTip.IsOpen();
+		const bool toolTipOpen = _toolTip && _toolTip.get().IsOpen();
 		if (!_pointerManipulatingMin && !_pointerManipulatingMax && !toolTipOpen)
 		{
 			return;

@@ -16,7 +16,6 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
 	struct Vector4KeyFrame : Vector4KeyFrameT<Vector4KeyFrame, KeyFrameBase<winrt::hstring, winrt::float4>>
 	{
-	public:
 		Vector4KeyFrame();
 
 		~Vector4KeyFrame();

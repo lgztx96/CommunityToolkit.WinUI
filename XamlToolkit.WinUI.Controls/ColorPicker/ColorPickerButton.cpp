@@ -75,7 +75,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (CheckeredBackgroundBorder)
 		{
-			_checkeredLoadedRevoker = CheckeredBackgroundBorder.Loaded(winrt::auto_revoke, { this, &ColorPickerButton::CheckeredBackgroundBorder_Loaded });
+			_checkeredLoadedRevoker = CheckeredBackgroundBorder.get().Loaded(winrt::auto_revoke, { this, &ColorPickerButton::CheckeredBackgroundBorder_Loaded });
 		}
 	}
 

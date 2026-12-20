@@ -3,6 +3,7 @@
 #include "NavigateToUriAction.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -22,7 +23,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// <summary>
 	/// NavigateToUriAction represents an action that allows navigate to a specified URL defined in XAML, similiar to a Hyperlink and HyperlinkButton. No action will be invoked if the Uri cannot be navigated to.
 	/// </summary>
-	struct NavigateToUriAction : NavigateToUriActionT<NavigateToUriAction>
+	struct NavigateToUriAction : ReferenceTracker<NavigateToUriAction, NavigateToUriActionT>
 	{
 		NavigateToUriAction();
 

@@ -83,7 +83,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_frameSourceGroupButton)
 		{
-			_frameSourceGroupButton.Click(_frameSourceGroupButtonClickToken);
+			_frameSourceGroupButton.get().Click(_frameSourceGroupButtonClickToken);
 		}
 
 		_mediaPlayerElementControl = GetTemplateChild(Preview_MediaPlayerElementControl).try_as<winrt::MediaPlayerElement>();
@@ -91,9 +91,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_frameSourceGroupButton)
 		{
-			_frameSourceGroupButtonClickToken = _frameSourceGroupButton.Click({ this, &CameraPreview::FrameSourceGroupButton_ClickAsync });
-			_frameSourceGroupButton.IsEnabled(false);
-			_frameSourceGroupButton.Visibility(winrt::Visibility::Collapsed);
+			_frameSourceGroupButtonClickToken = _frameSourceGroupButton.get().Click({ this, &CameraPreview::FrameSourceGroupButton_ClickAsync });
+			_frameSourceGroupButton.get().IsEnabled(false);
+			_frameSourceGroupButton.get().Visibility(winrt::Visibility::Collapsed);
 		}
 
 		if (CameraHelper)
@@ -133,7 +133,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		uint32_t newIndex = (currentIndex < static_cast<int>(groupCount) - 1) ? currentIndex + 1 : 0;
 		const auto& group = groups[newIndex];
-		_frameSourceGroupButton.IsEnabled(false);
+		_frameSourceGroupButton.get().IsEnabled(false);
 		CameraHelper.FrameSourceGroup(group);
 		co_await InitializeAsync();
 	}
@@ -183,13 +183,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_mediaPlayerElementControl.SetMediaPlayer(nullptr);
 		}
 
-		_frameSourceGroupButton.IsEnabled(IsFrameSourceGroupButtonAvailable());
+		_frameSourceGroupButton.get().IsEnabled(IsFrameSourceGroupButtonAvailable());
 		SetFrameSourceGroupButtonVisibility();
 	}
 
 	void CameraPreview::SetFrameSourceGroupButtonVisibility()
 	{
-		_frameSourceGroupButton.Visibility(
+		_frameSourceGroupButton.get().Visibility(
 			IsFrameSourceGroupButtonAvailable() && IsFrameSourceGroupButtonVisible()
 				? winrt::Visibility::Visible
 				: winrt::Visibility::Collapsed);

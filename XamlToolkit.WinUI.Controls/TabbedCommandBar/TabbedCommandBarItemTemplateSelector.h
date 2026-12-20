@@ -1,6 +1,7 @@
 #pragma once
 
 #include "TabbedCommandBarItemTemplateSelector.g.h"
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -17,7 +18,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct TabbedCommandBarItemTemplateSelector : TabbedCommandBarItemTemplateSelectorT<TabbedCommandBarItemTemplateSelector>
+	struct TabbedCommandBarItemTemplateSelector : ReferenceTracker<TabbedCommandBarItemTemplateSelector, TabbedCommandBarItemTemplateSelectorT>
 	{
 		TabbedCommandBarItemTemplateSelector();
 

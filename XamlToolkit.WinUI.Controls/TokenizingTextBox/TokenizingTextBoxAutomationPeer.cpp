@@ -12,7 +12,7 @@
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	TokenizingTextBoxAutomationPeer::TokenizingTextBoxAutomationPeer(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox const& owner)
-		: TokenizingTextBoxAutomationPeerT<TokenizingTextBoxAutomationPeer>(owner)
+		: ReferenceTracker(owner)
 	{
 		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
 	}

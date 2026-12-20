@@ -34,8 +34,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		if (_layoutTransform)
 		{
-			_layoutTransform.X(X() - (ActualWidth() / 2));
-			_layoutTransform.Y(Y() - (ActualHeight() / 2));
+			_layoutTransform.get().X(X() - (ActualWidth() / 2));
+			_layoutTransform.get().Y(Y() - (ActualHeight() / 2));
 		}
 	}
 

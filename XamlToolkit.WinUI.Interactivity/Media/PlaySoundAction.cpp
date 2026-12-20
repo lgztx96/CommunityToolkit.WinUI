@@ -96,12 +96,12 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		{
 			if (const auto xamlRoot = element.XamlRoot())
 			{
-				_popup.XamlRoot(xamlRoot);
+				_popup.get().XamlRoot(xamlRoot);
 			}
 		}
 
 		winrt::MediaPlayerElement mediaElement;
-		_popup.Child(mediaElement);
+		_popup.get().Child(mediaElement);
 
 		// It is legal (although not advisable) to provide a video file. By setting visibility to collapsed, only the sound track should play.
 		mediaElement.Visibility(winrt::Visibility::Collapsed);
@@ -113,7 +113,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		mediaPlayer.MediaEnded({ get_weak(), &PlaySoundAction::MediaElement_MediaEnded });
 		mediaPlayer.MediaFailed({ get_weak(), &PlaySoundAction::MediaPlayer_MediaFailed });
 
-		_popup.IsOpen(true);
+		_popup.get().IsOpen(true);
 		return winrt::box_value(true);
 	}
 
@@ -137,8 +137,8 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 			{
 				if (strong->_popup)
 				{
-					strong->_popup.IsOpen(false);
-					strong->_popup.Child(nullptr);
+					strong->_popup.get().IsOpen(false);
+					strong->_popup.get().Child(nullptr);
 					strong->_popup = nullptr;
 				}
 			}

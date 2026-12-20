@@ -72,7 +72,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void RichSuggestBox::InvokeTokenPointerOver(winrt::PointerPoint const& pointer)
 	{
 		auto pointerPosition = TransformToVisual(_richEditBox).TransformPoint(pointer.Position());
-		auto padding = _richEditBox.Padding();
+		auto padding = _richEditBox.get().Padding();
 		pointerPosition.X += static_cast<float>(HorizontalOffset() - padding.Left);
 		pointerPosition.Y += static_cast<float>(VerticalOffset() - padding.Top);
 		if (auto document = TextDocument())

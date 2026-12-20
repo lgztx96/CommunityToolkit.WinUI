@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <xtk/ReferenceTracker.h>
 #include "Animations.ExposureEffectAnimation.g.h"
 #include "EffectAnimationBase.h"
 #include "../Effects/ExposureEffect.h"
@@ -33,7 +34,7 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 		}
 	};
 
-	struct ExposureEffectAnimation : ExposureEffectAnimationT<ExposureEffectAnimation, ITimeline>, EffectAnimationBase<ExposureEffectAnimationTraits>
+	struct ExposureEffectAnimation : ReferenceTracker<ExposureEffectAnimation, ExposureEffectAnimationT, ITimeline>, EffectAnimationBase<ExposureEffectAnimationTraits>
 	{
 		ExposureEffectAnimation();
 

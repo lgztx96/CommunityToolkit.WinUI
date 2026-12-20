@@ -1,6 +1,7 @@
 #pragma once
 
 #include "SettingsCardAutomationPeer.g.h"
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -19,7 +20,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct SettingsCardAutomationPeer : SettingsCardAutomationPeerT<SettingsCardAutomationPeer>
+	struct SettingsCardAutomationPeer : ReferenceTracker<SettingsCardAutomationPeer, SettingsCardAutomationPeerT>
 	{
 		using owner_type = winrt::XamlToolkit::WinUI::Controls::SettingsCard;
 

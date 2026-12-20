@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "CanvasLayout.g.h"
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -20,7 +21,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct CanvasLayout : CanvasLayoutT<CanvasLayout>
+	struct CanvasLayout : ReferenceTracker<CanvasLayout, CanvasLayoutT>
 	{
 		CanvasLayout();
 

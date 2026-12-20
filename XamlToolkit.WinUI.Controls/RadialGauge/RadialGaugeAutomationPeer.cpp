@@ -13,7 +13,7 @@
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	RadialGaugeAutomationPeer::RadialGaugeAutomationPeer(owner_type const& owner)
-		: RadialGaugeAutomationPeerT<RadialGaugeAutomationPeer>(owner)
+		: ReferenceTracker(owner)
 	{
 		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
 	}

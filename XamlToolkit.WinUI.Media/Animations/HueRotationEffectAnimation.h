@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <xtk/ReferenceTracker.h>
 #include "Animations.HueRotationEffectAnimation.g.h"
 #include "EffectAnimationBase.h"
 #include "../Effects/HueRotationEffect.h"
@@ -33,7 +34,7 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 		}
 	};
 
-	struct HueRotationEffectAnimation : HueRotationEffectAnimationT<HueRotationEffectAnimation, ITimeline>, EffectAnimationBase<HueRotationEffectAnimationTraits>
+	struct HueRotationEffectAnimation : ReferenceTracker<HueRotationEffectAnimation, HueRotationEffectAnimationT, ITimeline>, EffectAnimationBase<HueRotationEffectAnimationTraits>
 	{
 		HueRotationEffectAnimation();
 

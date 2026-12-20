@@ -3,6 +3,7 @@
 #include "UniformGrid.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "TakenSpotsReferenceHolder.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -29,7 +30,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct UniformGrid : UniformGridT<UniformGrid>
+	struct UniformGrid : ReferenceTracker<UniformGrid, UniformGridT>
 	{
 		UniformGrid();
 

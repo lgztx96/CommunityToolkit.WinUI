@@ -2,17 +2,9 @@
 
 
 #include "IsNullOrEmptyStateTrigger.g.h"
-#include <microsoft.ui.xaml.hosting.referencetracker.h>
-
-#if defined(__MINGW32__)
-#ifndef XTK_REFERENCE_TRACKER_EXTENSION_UUID
-#define XTK_REFERENCE_TRACKER_EXTENSION_UUID
-__CRT_UUID_DECL(IReferenceTrackerExtension,
-	0x4e897caa, 0x59d5, 0x4613, 0x8f, 0x8c, 0xf7, 0xeb, 0xd1, 0xf3, 0x99, 0xb0)
-#endif
-#endif
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -33,7 +25,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	struct IsNullOrEmptyStateTrigger : IsNullOrEmptyStateTriggerT<IsNullOrEmptyStateTrigger, ::IReferenceTrackerExtension>
+	struct IsNullOrEmptyStateTrigger : ReferenceTracker<IsNullOrEmptyStateTrigger, IsNullOrEmptyStateTriggerT>
 	{
 		static void EnsureProperties();
 

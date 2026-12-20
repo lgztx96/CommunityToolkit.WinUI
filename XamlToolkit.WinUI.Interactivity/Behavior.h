@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "Behavior.g.h"
+#include <xtk/ReferenceTracker.h>
 #include "Core/ResourceHelper.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -20,7 +21,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// <summary>
 	/// A base class for behaviors, implementing the basic plumbing of IBehavior.
 	/// </summary>
-	struct Behavior : BehaviorT<Behavior>
+	struct Behavior : ReferenceTracker<Behavior, BehaviorT>
 	{
 		Behavior();
 

@@ -3,6 +3,7 @@
 #include "FocusBehavior.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "../BehaviorBase.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -31,7 +32,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// The focus can be set to another control with a higher priority if it loads before FocusEngagementTimeout.
 	/// The focus can be set to another control if some controls will be loaded/unloaded later.
 	/// </summary>
-	struct FocusBehavior : FocusBehaviorT<FocusBehavior>, BehaviorBase<FocusBehavior, winrt::UIElement>
+	struct FocusBehavior : ReferenceTracker<FocusBehavior, FocusBehaviorT>, BehaviorBase<FocusBehavior, winrt::UIElement>
 	{
 		FocusBehavior();
 

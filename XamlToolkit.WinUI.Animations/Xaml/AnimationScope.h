@@ -3,6 +3,7 @@
 #include "AnimationScope.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "Interfaces/ITimeline.h"
 #include "Builders/AnimationBuilder.h"
 
@@ -28,9 +29,8 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	/// together and to assign shared properties to be applied to all the contained items automatically.
 	/// Implements ITimeline as a C++ interface for AnimationBuilder integration.
 	/// </summary>
-	struct AnimationScope : AnimationScopeT<AnimationScope, ITimeline>
+	struct AnimationScope : ReferenceTracker<AnimationScope, AnimationScopeT, ITimeline>
 	{
-	public:
 		AnimationScope();
 
 		~AnimationScope();

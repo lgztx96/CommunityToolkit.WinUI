@@ -9,7 +9,7 @@
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	SizerAutomationPeer::SizerAutomationPeer(winrt::XamlToolkit::WinUI::Controls::SizerBase const& owner)
-		: SizerAutomationPeerT<SizerAutomationPeer>(owner)
+		: ReferenceTracker(owner)
 	{
 		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
 	}

@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "NullableBoolExtension.g.h"
+#include <xtk/ReferenceTracker.h>
 
 namespace winrt
 {
@@ -10,7 +11,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	struct NullableBoolExtension : NullableBoolExtensionT<NullableBoolExtension>
+	struct NullableBoolExtension : ReferenceTracker<NullableBoolExtension, NullableBoolExtensionT>
 	{
 		NullableBoolExtension();
 

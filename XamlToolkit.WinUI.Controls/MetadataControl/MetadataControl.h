@@ -3,6 +3,7 @@
 #include "MetadataControl.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -23,7 +24,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct MetadataControl : MetadataControlT<MetadataControl>
+	struct MetadataControl : ReferenceTracker<MetadataControl, MetadataControlT>
 	{
 		static constexpr std::wstring_view TextContainerPart = L"TextContainer";
 
@@ -96,7 +97,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void NotifyLiveRegionChanged();
 
-		winrt::TextBlock _textContainer;
+		tracker_ref<winrt::TextBlock> _textContainer{ this, winrt::TextBlock{} };
 
 		winrt::event_token _vectorChangedToken;
 	};

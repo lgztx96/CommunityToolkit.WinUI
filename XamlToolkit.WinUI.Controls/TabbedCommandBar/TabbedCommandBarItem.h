@@ -3,6 +3,7 @@
 #include "TabbedCommandBarItem.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -21,7 +22,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct TabbedCommandBarItem : TabbedCommandBarItemT<TabbedCommandBarItem>
+	struct TabbedCommandBarItem : ReferenceTracker<TabbedCommandBarItem, TabbedCommandBarItemT>
 	{
 		static constexpr auto PrimaryItemsControlPartName = L"PrimaryItemsControl";
 		static constexpr auto MoreButtonPartName = L"MoreButton";
@@ -83,9 +84,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 
 	private:
-		winrt::ItemsControl _primaryItemsControl{ nullptr };
-		winrt::Button _moreButton{ nullptr };
-
+		tracker_ref<winrt::ItemsControl> _primaryItemsControl{ this };
+		tracker_ref<winrt::Button> _moreButton{ this };
 		int64_t _commandAlignmentChangedToken{ 0 };
 		int64_t _overflowAlignmentChangedToken{ 0 };
 	};

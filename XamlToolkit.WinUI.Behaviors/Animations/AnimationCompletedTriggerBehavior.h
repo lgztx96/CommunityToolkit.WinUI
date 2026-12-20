@@ -1,6 +1,7 @@
 #pragma once
 
 #include "AnimationCompletedTriggerBehavior.g.h"
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -17,7 +18,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// <summary>
 	/// A custom Trigger that fires whenever a linked AnimationSet completes.
 	/// </summary>
-	struct AnimationCompletedTriggerBehavior : AnimationCompletedTriggerBehaviorT<AnimationCompletedTriggerBehavior>
+	struct AnimationCompletedTriggerBehavior : ReferenceTracker<AnimationCompletedTriggerBehavior, AnimationCompletedTriggerBehaviorT>
 	{
 		AnimationCompletedTriggerBehavior();
 
@@ -47,7 +48,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		/// <param name="e">The arguments for the event (unused).</param>
 		void OnAnimationCompleted(winrt::IInspectable const& sender, winrt::IInspectable const& e);
 
-		winrt::XamlToolkit::WinUI::Animations::AnimationSet _animationSet{ nullptr };
+		tracker_ref<winrt::XamlToolkit::WinUI::Animations::AnimationSet> _animationSet{ this };
 		winrt::event_token _completedToken;
 	};
 }

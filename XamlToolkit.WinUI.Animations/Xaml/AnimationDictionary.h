@@ -2,6 +2,7 @@
 
 #include "AnimationDictionary.g.h"
 #include <xtk/ComponentProperties.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -22,7 +23,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	/// <summary>
 	/// A collection of animations that can be defined from XAML.
 	/// </summary>
-	struct AnimationDictionary : AnimationDictionaryT<AnimationDictionary, winrt::IVectorView<winrt::XamlToolkit::WinUI::Animations::AnimationSet>>,
+	struct AnimationDictionary : ReferenceTracker<AnimationDictionary, AnimationDictionaryT, winrt::IVectorView<winrt::XamlToolkit::WinUI::Animations::AnimationSet>>,
 								 winrt::vector_view_base<AnimationDictionary, winrt::XamlToolkit::WinUI::Animations::AnimationSet>
 	{
 		AnimationDictionary();

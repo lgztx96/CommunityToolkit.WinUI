@@ -1,17 +1,10 @@
 #pragma once
 
 #include "SettingsExpander.g.h"
-#include <microsoft.ui.xaml.hosting.referencetracker.h>
-
-#if defined(__MINGW32__)
-#ifndef XTK_REFERENCE_TRACKER_EXTENSION_UUID
-#define XTK_REFERENCE_TRACKER_EXTENSION_UUID
-__CRT_UUID_DECL(IReferenceTrackerExtension,
-	0x4e897caa, 0x59d5, 0x4613, 0x8f, 0x8c, 0xf7, 0xeb, 0xd1, 0xf3, 0x99, 0xb0)
-#endif
-#endif
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.Collections.h>
@@ -35,13 +28,13 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct SettingsExpander : SettingsExpanderT<SettingsExpander, ::IReferenceTrackerExtension>
+	struct SettingsExpander : ReferenceTracker<SettingsExpander, SettingsExpanderT>
 	{
 		static constexpr auto PART_ItemsRepeater = L"PART_ItemsRepeater";
 
-		wil::untyped_event<winrt::Windows::Foundation::IInspectable> Expanded;
+		xtk::untyped_event<winrt::Windows::Foundation::IInspectable> Expanded{ this };
 
-		wil::untyped_event<winrt::Windows::Foundation::IInspectable> Collapsed;
+		xtk::untyped_event<winrt::Windows::Foundation::IInspectable> Collapsed{ this };
 
 		SettingsExpander();
 
@@ -120,7 +113,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	private:
 		winrt::event_token _elementPreparedToken;
-		winrt::ItemsRepeater _itemsRepeater{ nullptr };
+		tracker_ref<winrt::ItemsRepeater> _itemsRepeater{ this };
 	};
 }
 

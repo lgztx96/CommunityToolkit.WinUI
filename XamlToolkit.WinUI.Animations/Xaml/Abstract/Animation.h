@@ -3,6 +3,7 @@
 #include "Animation.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "../Interfaces/ITimeline.h"
 #include "../Builders/AnimationBuilder.h"
 
@@ -27,9 +28,8 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	/// A base model representing an animation that can be used in XAML.
 	/// Implements ITimelineInternal as a C++ interface for AnimationBuilder integration.
 	/// </summary>
-	struct Animation : AnimationT<Animation, ITimeline>
+	struct Animation : ReferenceTracker<Animation, AnimationT, ITimeline>
 	{
-	public:
 		Animation();
 
 		~Animation();

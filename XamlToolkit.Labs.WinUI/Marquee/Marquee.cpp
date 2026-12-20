@@ -14,7 +14,7 @@
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	Marquee::Marquee()
-		: _marqueeContainer(nullptr), _segment1(nullptr), _segment2(nullptr), _marqueeTransform(nullptr), _marqueeStoryboard(nullptr), _isActive(false), _isPaused(false), _stoppedPosition(0.0), _animationProperty(nullptr)
+		: _isActive(false), _isPaused(false), _stoppedPosition(0.0), _animationProperty(nullptr)
 	{
 		DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
 		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
@@ -114,7 +114,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		// Resume the storyboard
 		_isPaused = false;
-		if (_marqueeStoryboard) _marqueeStoryboard.Resume();
+		if (_marqueeStoryboard) _marqueeStoryboard.get().Resume();
 
 		// Apply state transitions
 		winrt::VisualStateManager::GoToState(*this, MarqueeActiveState, false);
@@ -127,7 +127,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		bool wasPaused = _isPaused;
 
 		// Ensure paused status
-		if (_marqueeStoryboard) _marqueeStoryboard.Pause();
+		if (_marqueeStoryboard) _marqueeStoryboard.get().Pause();
 		_isPaused = true;
 
 		if (!wasPaused)
@@ -143,14 +143,14 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		bool wasStopped = !_isActive;
 
 		// Ensure stopped status
-		if (_marqueeStoryboard) _marqueeStoryboard.Stop();
+		if (_marqueeStoryboard) _marqueeStoryboard.get().Stop();
 		_isActive = false;
 		_isPaused = false;
 
 		// Set the transform to the stopped position if provided.
 		if (_animationProperty)
 		{
-			_marqueeTransform.SetValue(_animationProperty, winrt::box_value(_stoppedPosition));
+			_marqueeTransform.get().SetValue(_animationProperty, winrt::box_value(_stoppedPosition));
 		}
 
 		if (!wasStopped)
@@ -179,11 +179,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		// Stop the storboard if it is already active and playing from start
 		if (fromStart)
 		{
-			_marqueeStoryboard.Stop();
+			_marqueeStoryboard.get().Stop();
 		}
 
 		// Start the storyboard
-		_marqueeStoryboard.Begin();
+		_marqueeStoryboard.get().Begin();
 
 		// Update the status variables
 		_isActive = true;
@@ -208,8 +208,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (!onTheFly)
 		{
 			StopMarquee();
-			_marqueeTransform.X(0);
-			_marqueeTransform.Y(0);
+			_marqueeTransform.get().X(0);
+			_marqueeTransform.get().Y(0);
 		}
 
 		// Apply the animation update
@@ -222,8 +222,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		{
 			if (_marqueeStoryboard)
 			{
-				_marqueeStoryboard.Begin();
-				_marqueeStoryboard.Seek(seek);
+				_marqueeStoryboard.get().Begin();
+				_marqueeStoryboard.get().Seek(seek);
 			}
 
 			// Restore paused state if necessary
@@ -268,9 +268,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		{
 			// The direction is horizontal, so the sizes, value, and properties
 			// are defined by width and X coordinates.
-			containerSize = _marqueeContainer.ActualWidth();
-			segmentSize = _segment1.ActualWidth();
-			value = _marqueeTransform.X();
+			containerSize = _marqueeContainer.get().ActualWidth();
+			segmentSize = _segment1.get().ActualWidth();
+			value = _marqueeTransform.get().X();
 			dp = winrt::TranslateTransform::XProperty();
 			targetProperty = L"(TranslateTransform.X)";
 		}
@@ -278,9 +278,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		{
 			// The direction is vertical, so the sizes, value, and properties
 			// are defined by height and Y coordinates.
-			containerSize = _marqueeContainer.ActualHeight();
-			segmentSize = _segment1.ActualHeight();
-			value = _marqueeTransform.Y();
+			containerSize = _marqueeContainer.get().ActualHeight();
+			segmentSize = _segment1.get().ActualHeight();
+			value = _marqueeTransform.get().Y();
 			dp = winrt::TranslateTransform::YProperty();
 			targetProperty = L"(TranslateTransform.Y)";
 		}
@@ -291,12 +291,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			// than the container, then the animation does not not need to play.
 
 			// Reset the transform to 0 and hide the second segment
-			_marqueeContainer.SetValue(dp, winrt::box_value(0));
-			_segment2.Visibility(winrt::Visibility::Collapsed);
+			_marqueeContainer.get().SetValue(dp, winrt::box_value(0));
+			_segment2.get().Visibility(winrt::Visibility::Collapsed);
 
 			if (_marqueeStoryboard)
 			{
-				_marqueeStoryboard.Stop();
+				_marqueeStoryboard.get().Stop();
 				_marqueeStoryboard = nullptr;
 			}
 
@@ -320,7 +320,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		{
 			if (_marqueeStoryboard)
 			{
-				_marqueeStoryboard.Stop();
+				_marqueeStoryboard.get().Stop();
 				_marqueeStoryboard = nullptr;
 			}
 			return false;
@@ -333,7 +333,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		}
 
 		// The second segment of text should be hidden if the marquee is not in looping mode
-		_segment2.Visibility(IsLooping() ? winrt::Visibility::Visible : winrt::Visibility::Collapsed);
+		_segment2.get().Visibility(IsLooping() ? winrt::Visibility::Visible : winrt::Visibility::Collapsed);
 
 		// Calculate the animation duration by dividing the distance by the speed
 		winrt::TimeSpan duration{ static_cast<int64_t>((distance / Speed()) * 10'000'000) };
@@ -342,15 +342,15 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		_marqueeStoryboard = CreateMarqueeStoryboardAnimation(start, end, duration, targetProperty);
 
 		// Bind the storyboard completed event
-		_storyBoardCompletedRevoker = _marqueeStoryboard.Completed(winrt::auto_revoke, { this, &Marquee::StoryBoard_Completed });
+		_storyBoardCompletedRevoker = _marqueeStoryboard.get().Completed(winrt::auto_revoke, { this, &Marquee::StoryBoard_Completed });
 
 		// NOTE: Can this be optimized to remove or reduce the need for this callback?
 		// Invalidate the segment measures when the transform changes.
 		// This forces virtualized panels to re-measure the segments
-		_marqueeTransform.RegisterPropertyChangedCallback(dp, [this]([[maybe_unused]] auto& sender, [[maybe_unused]] auto& dp)
+		_marqueeTransform.get().RegisterPropertyChangedCallback(dp, [this]([[maybe_unused]] auto& sender, [[maybe_unused]] auto& dp)
 		{
-			_segment1.InvalidateMeasure();
-			_segment2.InvalidateMeasure();
+			_segment1.get().InvalidateMeasure();
+			_segment2.get().InvalidateMeasure();
 		});
 
 		// Calculate the seek point for seamless animation updates
@@ -361,7 +361,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		// This puts the content in the correct starting position without using the animation.
 		if (!_isActive)
 		{
-			_marqueeTransform.SetValue(dp, winrt::box_value(start));
+			_marqueeTransform.get().SetValue(dp, winrt::box_value(start));
 		}
 
 		// Set stopped position and animation property regardless of the active state.
@@ -415,13 +415,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (_marqueeContainer == nullptr)
 			return;
 
-		width = width == 0 ? _marqueeContainer.ActualWidth() : width;
-		height = height == 0 ? _marqueeContainer.ActualHeight() : height;
+		width = width == 0 ? _marqueeContainer.get().ActualWidth() : width;
+		height = height == 0 ? _marqueeContainer.get().ActualHeight() : height;
 
 		// Clip the marquee within the bounds of the container
 		winrt::RectangleGeometry geometry;
 		geometry.Rect(winrt::Rect(0, 0, static_cast<float>(width), static_cast<float>(height)));
-		_marqueeContainer.Clip(geometry);
+		_marqueeContainer.get().Clip(geometry);
 	}
 
 	void Marquee::BehaviorPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
@@ -499,17 +499,17 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		// Attach other events
 		if (_marqueeContainer)
 		{
-			_containerSizeChangedRevoker = _marqueeContainer.SizeChanged(winrt::auto_revoke, { this, &Marquee::Container_SizeChanged });
+			_containerSizeChangedRevoker = _marqueeContainer.get().SizeChanged(winrt::auto_revoke, { this, &Marquee::Container_SizeChanged });
 		}
 
 		if (_segment1)
 		{
-			_segmentSizeChangedRevoker = _segment1.SizeChanged(winrt::auto_revoke, { this, &Marquee::Segment_SizeChanged });
+			_segmentSizeChangedRevoker = _segment1.get().SizeChanged(winrt::auto_revoke, { this, &Marquee::Segment_SizeChanged });
 		}
 
 		if (_marqueeStoryboard)
 		{
-			_storyBoardCompletedRevoker = _marqueeStoryboard.Completed(winrt::auto_revoke, { this, &Marquee::StoryBoard_Completed });
+			_storyBoardCompletedRevoker = _marqueeStoryboard.get().Completed(winrt::auto_revoke, { this, &Marquee::StoryBoard_Completed });
 		}
 
 		// The size may have channged while unloaded.
@@ -583,7 +583,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		}
 
 		// Cap the height of the container to the segment height
-		_marqueeContainer.Height(_segment1.ActualHeight());
+		_marqueeContainer.get().Height(_segment1.get().ActualHeight());
 
 		// If the segment size changes, we need to update the storyboard,
 		// and seek to the correct position to maintain a smooth animation.

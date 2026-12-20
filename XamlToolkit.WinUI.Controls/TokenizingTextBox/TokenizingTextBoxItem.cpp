@@ -24,12 +24,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		return nullptr;
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBoxItem::ClearButtonStyleProperty =
-		winrt::DependencyProperty::Register(
-			L"ClearButtonStyle",
-			winrt::xaml_typename<winrt::Style>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(winrt::Visibility::Collapsed) });
+	GlobalDependencyProperty TokenizingTextBoxItem::ClearButtonStyleProperty{ nullptr };
 
 	TokenizingTextBoxItem::TokenizingTextBoxItem()
 	{
@@ -73,14 +68,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_clearButton)
 		{
-			_clearButton.Click(_buttonClickToken);
+			_clearButton.get().Click(_buttonClickToken);
 		}
 
 		_clearButton = GetTemplateChild(PART_ClearButton).try_as<winrt::Button>();
 
 		if (_clearButton)
 		{
-			_buttonClickToken = _clearButton.Click({ get_weak(), &TokenizingTextBoxItem::ClearButton_Click });
+			_buttonClickToken = _clearButton.get().Click({ get_weak(), &TokenizingTextBoxItem::ClearButton_Click });
 		}
 	}
 
@@ -117,43 +112,43 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		if (_autoSuggestBox)
 		{
-			_autoSuggestBox.Loaded(_autoSuggestBoxLoadedToken);
+			_autoSuggestBox.get().Loaded(_autoSuggestBoxLoadedToken);
 
-			_autoSuggestBox.QuerySubmitted(_autoSuggestBoxQuerySubmittedToken);
-			_autoSuggestBox.SuggestionChosen(_autoSuggestBoxSuggestionChosenToken);
-			_autoSuggestBox.TextChanged(_autoSuggestBoxTextChangedToken);
-			_autoSuggestBox.PointerEntered(_autoSuggestBoxPointerEnteredToken);
-			_autoSuggestBox.PointerExited(_autoSuggestBoxPointerExitedToken);
-			_autoSuggestBox.PointerCanceled(_autoSuggestBoxPointerCanceledToken);
-			_autoSuggestBox.PointerCaptureLost(_autoSuggestBoxPointerCaptureLostToken);
-			_autoSuggestBox.GotFocus(_autoSuggestBoxGotFocusToken);
-			_autoSuggestBox.LostFocus(_autoSuggestBoxLostFocusToken);
+			_autoSuggestBox.get().QuerySubmitted(_autoSuggestBoxQuerySubmittedToken);
+			_autoSuggestBox.get().SuggestionChosen(_autoSuggestBoxSuggestionChosenToken);
+			_autoSuggestBox.get().TextChanged(_autoSuggestBoxTextChangedToken);
+			_autoSuggestBox.get().PointerEntered(_autoSuggestBoxPointerEnteredToken);
+			_autoSuggestBox.get().PointerExited(_autoSuggestBoxPointerExitedToken);
+			_autoSuggestBox.get().PointerCanceled(_autoSuggestBoxPointerCanceledToken);
+			_autoSuggestBox.get().PointerCaptureLost(_autoSuggestBoxPointerCaptureLostToken);
+			_autoSuggestBox.get().GotFocus(_autoSuggestBoxGotFocusToken);
+			_autoSuggestBox.get().LostFocus(_autoSuggestBoxLostFocusToken);
 
 			// Remove any previous QueryIcon
-			_autoSuggestBox.QueryIcon(nullptr);
+			_autoSuggestBox.get().QueryIcon(nullptr);
 		}
 
 		_autoSuggestBox = box;
 
 		if (_autoSuggestBox)
 		{
-			_autoSuggestBoxLoadedToken = _autoSuggestBox.Loaded({ this, &TokenizingTextBoxItem::OnASBLoaded });
+			_autoSuggestBoxLoadedToken = _autoSuggestBox.get().Loaded({ this, &TokenizingTextBoxItem::OnASBLoaded });
 
-			_autoSuggestBoxQuerySubmittedToken = _autoSuggestBox.QuerySubmitted({ this, &TokenizingTextBoxItem::AutoSuggestBox_QuerySubmitted });
-			_autoSuggestBoxSuggestionChosenToken = _autoSuggestBox.SuggestionChosen({ this, &TokenizingTextBoxItem::AutoSuggestBox_SuggestionChosen });
-			_autoSuggestBoxTextChangedToken = _autoSuggestBox.TextChanged({ this, &TokenizingTextBoxItem::AutoSuggestBox_TextChanged });
-			_autoSuggestBoxPointerEnteredToken = _autoSuggestBox.PointerEntered({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerEntered });
-			_autoSuggestBoxPointerExitedToken = _autoSuggestBox.PointerExited({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerExited });
-			_autoSuggestBoxPointerCanceledToken = _autoSuggestBox.PointerCanceled({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerExited });
-			_autoSuggestBoxPointerCaptureLostToken = _autoSuggestBox.PointerCaptureLost({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerExited });
-			_autoSuggestBoxGotFocusToken = _autoSuggestBox.GotFocus({ this, &TokenizingTextBoxItem::AutoSuggestBox_GotFocus });
-			_autoSuggestBoxLostFocusToken = _autoSuggestBox.LostFocus({ this, &TokenizingTextBoxItem::AutoSuggestBox_LostFocus });
+			_autoSuggestBoxQuerySubmittedToken = _autoSuggestBox.get().QuerySubmitted({ this, &TokenizingTextBoxItem::AutoSuggestBox_QuerySubmitted });
+			_autoSuggestBoxSuggestionChosenToken = _autoSuggestBox.get().SuggestionChosen({ this, &TokenizingTextBoxItem::AutoSuggestBox_SuggestionChosen });
+			_autoSuggestBoxTextChangedToken = _autoSuggestBox.get().TextChanged({ this, &TokenizingTextBoxItem::AutoSuggestBox_TextChanged });
+			_autoSuggestBoxPointerEnteredToken = _autoSuggestBox.get().PointerEntered({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerEntered });
+			_autoSuggestBoxPointerExitedToken = _autoSuggestBox.get().PointerExited({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerExited });
+			_autoSuggestBoxPointerCanceledToken = _autoSuggestBox.get().PointerCanceled({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerExited });
+			_autoSuggestBoxPointerCaptureLostToken = _autoSuggestBox.get().PointerCaptureLost({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerExited });
+			_autoSuggestBoxGotFocusToken = _autoSuggestBox.get().GotFocus({ this, &TokenizingTextBoxItem::AutoSuggestBox_GotFocus });
+			_autoSuggestBoxLostFocusToken = _autoSuggestBox.get().LostFocus({ this, &TokenizingTextBoxItem::AutoSuggestBox_LostFocus });
 
 			// Setup a binding to the QueryIcon of the Parent if we're the last box.
 			if (auto str = Content().try_as<ITokenStringContainer>())
 			{
 				// We need to set our initial text in all cases.
-				_autoSuggestBox.Text(str.Text());
+				_autoSuggestBox.get().Text(str.Text());
 			}
 
 			// The template doesn't bind the owner's appearance onto the AutoSuggestBox: push it in code.
@@ -191,32 +186,32 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (property == TokenizingTextBox::AutoSuggestBoxStyleProperty())
 		{
-			_autoSuggestBox.Style(owner.AutoSuggestBoxStyle());
+			_autoSuggestBox.get().Style(owner.AutoSuggestBoxStyle());
 		}
 
 		if (property == winrt::ItemsControl::DisplayMemberPathProperty())
 		{
-			_autoSuggestBox.DisplayMemberPath(owner.DisplayMemberPath());
+			_autoSuggestBox.get().DisplayMemberPath(owner.DisplayMemberPath());
 		}
 
 		if (property == TokenizingTextBox::SuggestedItemTemplateProperty())
 		{
-			_autoSuggestBox.ItemTemplate(owner.SuggestedItemTemplate());
+			_autoSuggestBox.get().ItemTemplate(owner.SuggestedItemTemplate());
 		}
 
 		if (property == TokenizingTextBox::SuggestedItemsSourceProperty())
 		{
-			_autoSuggestBox.ItemsSource(owner.SuggestedItemsSource());
+			_autoSuggestBox.get().ItemsSource(owner.SuggestedItemsSource());
 		}
 
 		if (property == TokenizingTextBox::PlaceholderTextProperty())
 		{
-			_autoSuggestBox.PlaceholderText(owner.PlaceholderText());
+			_autoSuggestBox.get().PlaceholderText(owner.PlaceholderText());
 		}
 
 		if (property == TokenizingTextBox::TextMemberPathProperty())
 		{
-			_autoSuggestBox.TextMemberPath(owner.TextMemberPath());
+			_autoSuggestBox.get().TextMemberPath(owner.TextMemberPath());
 		}
 
 		// Only the last textbox mimics the owner's autosuggestbox look.
@@ -247,12 +242,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 						_queryIconElement = winrt::IconSourceElement();
 					}
 
-					_queryIconElement.IconSource(queryIcon);
-					_autoSuggestBox.QueryIcon(_queryIconElement);
+					_queryIconElement.get().IconSource(queryIcon);
+					_autoSuggestBox.get().QueryIcon(_queryIconElement);
 				}
 				else
 				{
-					_autoSuggestBox.QueryIcon(nullptr);
+					_autoSuggestBox.get().QueryIcon(nullptr);
 				}
 			}
 		}
@@ -305,7 +300,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		if (_autoSuggestBox)
 		{
-			_autoSuggestBox.Text(text);
+			_autoSuggestBox.get().Text(text);
 		}
 		else
 		{
@@ -316,7 +311,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				{
 					if (tbRef->_autoSuggestTextBox)
 					{
-						tbRef->_autoSuggestTextBox.Text(text);
+						tbRef->_autoSuggestTextBox.get().Text(text);
 					}
 
 					tbRef->AutoSuggestTextBoxLoaded(*waitForLoadToken);
@@ -459,20 +454,20 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_autoSuggestTextBox)
 		{
-			_autoSuggestTextBox.PreviewKeyDown(_autoSuggestTextBoxPreviewKeyDownToken);
-			_autoSuggestTextBox.TextChanging(_autoSuggestTextBoxTextChangingToken);
-			_autoSuggestTextBox.SelectionChanged(_autoSuggestTextBoxSelectionChangedToken);
-			_autoSuggestTextBox.SelectionChanging(_autoSuggestTextBoxSelectionChangingToken);
+			_autoSuggestTextBox.get().PreviewKeyDown(_autoSuggestTextBoxPreviewKeyDownToken);
+			_autoSuggestTextBox.get().TextChanging(_autoSuggestTextBoxTextChangingToken);
+			_autoSuggestTextBox.get().SelectionChanged(_autoSuggestTextBoxSelectionChangedToken);
+			_autoSuggestTextBox.get().SelectionChanging(_autoSuggestTextBoxSelectionChangingToken);
 		}
 
 		_autoSuggestTextBox = DependencyObjectEx::FindDescendant<winrt::TextBox>(_autoSuggestBox);
 
 		if (_autoSuggestTextBox)
 		{
-			_autoSuggestTextBoxPreviewKeyDownToken = _autoSuggestTextBox.PreviewKeyDown({ this, &TokenizingTextBoxItem::AutoSuggestTextBox_PreviewKeyDown });
-			_autoSuggestTextBoxTextChangingToken = _autoSuggestTextBox.TextChanging(AutoSuggestTextBox_TextChangingAsync);
-			_autoSuggestTextBoxSelectionChangedToken = _autoSuggestTextBox.SelectionChanged(AutoSuggestTextBox_SelectionChanged);
-			_autoSuggestTextBoxSelectionChangingToken = _autoSuggestTextBox.SelectionChanging({ this, &TokenizingTextBoxItem::AutoSuggestTextBox_SelectionChanging });
+			_autoSuggestTextBoxPreviewKeyDownToken = _autoSuggestTextBox.get().PreviewKeyDown({ this, &TokenizingTextBoxItem::AutoSuggestTextBox_PreviewKeyDown });
+			_autoSuggestTextBoxTextChangingToken = _autoSuggestTextBox.get().TextChanging(AutoSuggestTextBox_TextChangingAsync);
+			_autoSuggestTextBoxSelectionChangedToken = _autoSuggestTextBox.get().SelectionChanged(AutoSuggestTextBox_SelectionChanged);
+			_autoSuggestTextBoxSelectionChangingToken = _autoSuggestTextBox.get().SelectionChanging({ this, &TokenizingTextBoxItem::AutoSuggestTextBox_SelectionChanging });
 
 			AutoSuggestTextBoxLoaded.invoke(*this, e);
 		}
@@ -482,9 +477,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		const auto argsSelectionStart = args.SelectionStart();
 		const auto argsSelectionLength = args.SelectionLength();
-		const auto currentSelectionStart = _autoSuggestTextBox.SelectionStart();
-		const auto currentSelectionLength = _autoSuggestTextBox.SelectionLength();
-		const auto textLength = static_cast<int>(_autoSuggestTextBox.Text().size());
+		const auto currentSelectionStart = _autoSuggestTextBox.get().SelectionStart();
+		const auto currentSelectionLength = _autoSuggestTextBox.get().SelectionLength();
+		const auto textLength = static_cast<int>(_autoSuggestTextBox.get().Text().size());
 
 		_isSelectedFocusOnFirstCharacter = argsSelectionLength > 0 && argsSelectionStart == 0 && currentSelectionStart > 0;
 		_isSelectedFocusOnLastCharacter =
@@ -501,7 +496,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			// if the back key is pressed and there is any selection in the text box then the text box can handle it
 			if ((key == winrt::VirtualKey::Left && _isSelectedFocusOnFirstCharacter) ||
-				_autoSuggestTextBox.SelectionLength() == 0)
+				_autoSuggestTextBox.get().SelectionLength() == 0)
 			{
 				auto owner = OwnerAsImpl(Owner());
 				if (!owner)
@@ -513,7 +508,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					if (!TokenizingTextBox::IsShiftPressed())
 					{
 						// Clear any text box selection
-						_autoSuggestTextBox.SelectionLength(0);
+						_autoSuggestTextBox.get().SelectionLength(0);
 					}
 
 					e.Handled(true);
@@ -523,7 +518,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		else if (IsCaretAtEnd() && key == winrt::VirtualKey::Right)
 		{
 			// if the back key is pressed and there is any selection in the text box then the text box can handle it
-			if (_isSelectedFocusOnLastCharacter || _autoSuggestTextBox.SelectionLength() == 0)
+			if (_isSelectedFocusOnLastCharacter || _autoSuggestTextBox.get().SelectionLength() == 0)
 			{
 				auto owner = OwnerAsImpl(Owner());
 				if (!owner)
@@ -535,7 +530,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					if (!TokenizingTextBox::IsShiftPressed())
 					{
 						// Clear any text box selection
-						_autoSuggestTextBox.SelectionLength(0);
+						_autoSuggestTextBox.get().SelectionLength(0);
 					}
 
 					e.Handled(true);
@@ -619,31 +614,31 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void TokenizingTextBoxItem::DisconnectEvents()
 	{
-		if (_clearButton)
+		if (auto clearButton = _clearButton.safe_get())
 		{
-			_clearButton.Click(_buttonClickToken);
+			clearButton.Click(_buttonClickToken);
 		}
 
-		if (_autoSuggestBox)
+		if (auto autoSuggestBox = _autoSuggestBox.safe_get())
 		{
-			_autoSuggestBox.Loaded(_autoSuggestBoxLoadedToken);
-			_autoSuggestBox.QuerySubmitted(_autoSuggestBoxQuerySubmittedToken);
-			_autoSuggestBox.SuggestionChosen(_autoSuggestBoxSuggestionChosenToken);
-			_autoSuggestBox.TextChanged(_autoSuggestBoxTextChangedToken);
-			_autoSuggestBox.PointerEntered(_autoSuggestBoxPointerEnteredToken);
-			_autoSuggestBox.PointerExited(_autoSuggestBoxPointerExitedToken);
-			_autoSuggestBox.PointerCanceled(_autoSuggestBoxPointerCanceledToken);
-			_autoSuggestBox.PointerCaptureLost(_autoSuggestBoxPointerCaptureLostToken);
-			_autoSuggestBox.GotFocus(_autoSuggestBoxGotFocusToken);
-			_autoSuggestBox.LostFocus(_autoSuggestBoxLostFocusToken);
+			autoSuggestBox.Loaded(_autoSuggestBoxLoadedToken);
+			autoSuggestBox.QuerySubmitted(_autoSuggestBoxQuerySubmittedToken);
+			autoSuggestBox.SuggestionChosen(_autoSuggestBoxSuggestionChosenToken);
+			autoSuggestBox.TextChanged(_autoSuggestBoxTextChangedToken);
+			autoSuggestBox.PointerEntered(_autoSuggestBoxPointerEnteredToken);
+			autoSuggestBox.PointerExited(_autoSuggestBoxPointerExitedToken);
+			autoSuggestBox.PointerCanceled(_autoSuggestBoxPointerCanceledToken);
+			autoSuggestBox.PointerCaptureLost(_autoSuggestBoxPointerCaptureLostToken);
+			autoSuggestBox.GotFocus(_autoSuggestBoxGotFocusToken);
+			autoSuggestBox.LostFocus(_autoSuggestBoxLostFocusToken);
 		}
 
-		if (_autoSuggestTextBox)
+		if (auto autoSuggestTextBox = _autoSuggestTextBox.safe_get())
 		{
-			_autoSuggestTextBox.PreviewKeyDown(_autoSuggestTextBoxPreviewKeyDownToken);
-			_autoSuggestTextBox.TextChanging(_autoSuggestTextBoxTextChangingToken);
-			_autoSuggestTextBox.SelectionChanged(_autoSuggestTextBoxSelectionChangedToken);
-			_autoSuggestTextBox.SelectionChanging(_autoSuggestTextBoxSelectionChangingToken);
+			autoSuggestTextBox.PreviewKeyDown(_autoSuggestTextBoxPreviewKeyDownToken);
+			autoSuggestTextBox.TextChanging(_autoSuggestTextBoxTextChangingToken);
+			autoSuggestTextBox.SelectionChanged(_autoSuggestTextBoxSelectionChangedToken);
+			autoSuggestTextBox.SelectionChanging(_autoSuggestTextBoxSelectionChangingToken);
 		}
 
 		if (const auto owner = Owner())

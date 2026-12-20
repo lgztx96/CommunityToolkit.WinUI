@@ -3,6 +3,7 @@
 #include "BoolToObjectConverter.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -21,7 +22,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
-	struct BoolToObjectConverter : BoolToObjectConverterT<BoolToObjectConverter>
+	struct BoolToObjectConverter : ReferenceTracker<BoolToObjectConverter, BoolToObjectConverterT>
 	{
 		BoolToObjectConverter();
 

@@ -3,6 +3,7 @@
 #include "Ribbon.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -26,7 +27,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct Ribbon : RibbonT<Ribbon>
+	struct Ribbon : ReferenceTracker<Ribbon, RibbonT>
 	{
 		static constexpr std::wstring_view PanelTemplatePart = L"Panel";
 		static constexpr std::wstring_view ScrollViewerTemplatePart = L"ScrollViewer";
@@ -92,10 +93,10 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		void UpdateOptionsFlyoutState();
 
-		winrt::Panel _panel{ nullptr };
-		winrt::ScrollViewer _scrollViewer{ nullptr };
-		winrt::ButtonBase _decrementButton{ nullptr };
-		winrt::ButtonBase _incrementButton{ nullptr };
+		tracker_ref<winrt::Panel> _panel{ this };
+		tracker_ref<winrt::ScrollViewer> _scrollViewer{ this };
+		tracker_ref<winrt::ButtonBase> _decrementButton{ this };
+		tracker_ref<winrt::ButtonBase> _incrementButton{ this };
 		winrt::IObservableVector<winrt::UIElement> _items{ nullptr };
 
 		winrt::event_token _panelSizeChangedToken;

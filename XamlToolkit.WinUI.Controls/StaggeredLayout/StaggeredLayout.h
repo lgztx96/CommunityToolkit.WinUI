@@ -6,6 +6,7 @@
 #include "StaggeredLayout.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "StaggeredLayoutState.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -27,9 +28,8 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct StaggeredLayout : StaggeredLayoutT<StaggeredLayout>
+	struct StaggeredLayout : ReferenceTracker<StaggeredLayout, StaggeredLayoutT>
 	{
-	public:
 		StaggeredLayout();
 
 		~StaggeredLayout();

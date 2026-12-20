@@ -3,6 +3,8 @@
 #include "ViewportBehavior.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 #include "../BehaviorBase.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -27,7 +29,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// <summary>
 	/// A class for listening to an element enter or exit the ScrollViewer viewport
 	/// </summary>
-	struct ViewportBehavior : ViewportBehaviorT<ViewportBehavior>, BehaviorBase<ViewportBehavior, winrt::FrameworkElement>
+	struct ViewportBehavior : ReferenceTracker<ViewportBehavior, ViewportBehaviorT>, BehaviorBase<ViewportBehavior, winrt::FrameworkElement>
 	{
 		static void EnsureProperties();
 
@@ -78,22 +80,22 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		/// <summary>
 		/// Associated element fully enter the ScrollViewer viewport event
 		/// </summary>
-		wil::untyped_event<winrt::IInspectable> EnteredViewport;
+		xtk::untyped_event<winrt::IInspectable> EnteredViewport{ this };
 
 		/// <summary>
 		/// Associated element fully exit the ScrollViewer viewport event
 		/// </summary>
-		wil::untyped_event<winrt::IInspectable> ExitedViewport;
+		xtk::untyped_event<winrt::IInspectable> ExitedViewport{ this };
 
 		/// <summary>
 		/// Associated element enter the ScrollViewer viewport event
 		/// </summary>
-		wil::untyped_event<winrt::IInspectable> EnteringViewport;
+		xtk::untyped_event<winrt::IInspectable> EnteringViewport{ this };
 
 		/// <summary>
 		/// Associated element exit the ScrollViewer viewport event
 		/// </summary>
-		wil::untyped_event<winrt::IInspectable> ExitingViewport;
+		xtk::untyped_event<winrt::IInspectable> ExitingViewport{ this };
 
 	protected:
 		/// <summary>
@@ -131,8 +133,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		void Init();
 		void OnAssociatedObjectLoadedHandler(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
 
-		winrt::ScrollViewer _hostScrollViewer{ nullptr };
-
+		tracker_ref<winrt::ScrollViewer> _hostScrollViewer{ this };
 		winrt::ScrollViewer::ViewChanged_revoker _viewChangedRevoker;
 		winrt::FrameworkElement::Loaded_revoker _loadedRevoker;
 	};

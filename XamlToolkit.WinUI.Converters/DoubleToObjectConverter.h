@@ -3,6 +3,7 @@
 #include "DoubleToObjectConverter.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -28,7 +29,7 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// Otherwise the logic looks for the value to be GreaterThan or LessThan the specified value.
 	/// The ConverterParameter can be used to invert the logic.
 	/// </summary>
-	struct DoubleToObjectConverter : DoubleToObjectConverterT<DoubleToObjectConverter>
+	struct DoubleToObjectConverter : ReferenceTracker<DoubleToObjectConverter, DoubleToObjectConverterT>
 	{
 		DoubleToObjectConverter();
 

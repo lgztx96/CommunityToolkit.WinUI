@@ -3,6 +3,7 @@
 #include "ColorPickerButton.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.UI.h>
@@ -23,7 +24,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct ColorPickerButton : ColorPickerButtonT<ColorPickerButton>
+	struct ColorPickerButton : ReferenceTracker<ColorPickerButton, ColorPickerButtonT>
 	{
 		ColorPickerButton();
 
@@ -81,7 +82,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::Microsoft::UI::Xaml::Controls::ColorPicker::ColorChanged_revoker _colorChangedRevoker;
 		winrt::FrameworkElement::Loaded_revoker _checkeredLoadedRevoker;
 
-		winrt::Border CheckeredBackgroundBorder;
+		tracker_ref<winrt::Border> CheckeredBackgroundBorder{ this, winrt::Border{} };
 	};
 }
 

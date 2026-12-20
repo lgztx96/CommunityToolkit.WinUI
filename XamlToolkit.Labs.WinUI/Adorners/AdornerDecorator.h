@@ -3,6 +3,7 @@
 #include "AdornerDecorator.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -19,7 +20,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct AdornerDecorator : AdornerDecoratorT<AdornerDecorator>
+	struct AdornerDecorator : ReferenceTracker<AdornerDecorator, AdornerDecoratorT>
 	{
 		winrt::UIElement Child() const
 		{

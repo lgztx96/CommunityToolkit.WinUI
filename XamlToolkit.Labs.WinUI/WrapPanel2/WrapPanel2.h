@@ -3,6 +3,7 @@
 #include "WrapPanel2.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <wil/wistd_type_traits.h>
@@ -22,7 +23,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct WrapPanel2 : WrapPanel2T<WrapPanel2>
+	struct WrapPanel2 : ReferenceTracker<WrapPanel2, WrapPanel2T>
 	{
 		WrapPanel2();
 

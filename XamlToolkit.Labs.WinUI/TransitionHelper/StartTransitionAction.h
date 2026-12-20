@@ -3,6 +3,7 @@
 #include "StartTransitionAction.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "TransitionHelper.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -20,7 +21,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct StartTransitionAction : StartTransitionActionT<StartTransitionAction>
+	struct StartTransitionAction : ReferenceTracker<StartTransitionAction, StartTransitionActionT>
 	{
 		StartTransitionAction();
 

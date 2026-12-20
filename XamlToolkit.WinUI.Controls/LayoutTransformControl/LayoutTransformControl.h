@@ -3,6 +3,7 @@
 #include "LayoutTransformControl.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "PropertyChangeEventSource.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -64,7 +65,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 	};
 
-	struct LayoutTransformControl : LayoutTransformControlT<LayoutTransformControl>
+	struct LayoutTransformControl : ReferenceTracker<LayoutTransformControl, LayoutTransformControlT>
 	{
 		static constexpr auto LayoutRootPartName = L"LayoutRoot";
 		static constexpr auto MatrixTransformPartName = L"MatrixTransform";
@@ -210,7 +211,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			if (_layoutRoot)
 			{
 				// Clear current child
-				auto child = _layoutRoot.Children();
+				auto child = _layoutRoot.get().Children();
 				child.Clear();
 				if (newContent)
 				{
@@ -257,8 +258,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		/// <summary>
 		/// Host panel for Child element.
 		/// </summary>
-		winrt::Panel _layoutRoot{ nullptr };
-
+		tracker_ref<winrt::Panel> _layoutRoot{ this };
 		/// <summary>
 		/// RenderTransform/MatrixTransform applied to layout root.
 		/// </summary>

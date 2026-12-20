@@ -3,6 +3,7 @@
 #include "ImageCropper.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "ImageCropperThumb.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -43,7 +44,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	using namespace std::chrono_literals;
 
-	struct ImageCropper : ImageCropperT<ImageCropper>
+	struct ImageCropper : ReferenceTracker<ImageCropper, ImageCropperT>
 	{
 		static constexpr std::wstring_view LayoutGridName = L"PART_LayoutGrid";
 
@@ -210,24 +211,22 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		static inline GlobalDependencyProperty ThumbPlacementProperty;
 
 	private:
-		winrt::CompositeTransform _imageTransform;
-		winrt::CompositeTransform _inverseImageTransform;
-		winrt::GeometryGroup _maskAreaGeometryGroup;
-
-		winrt::Grid _layoutGrid{ nullptr };
-		winrt::Canvas _imageCanvas{ nullptr };
-		winrt::Image _sourceImage{ nullptr };
-		winrt::Path _maskAreaPath{ nullptr };
-		winrt::Path _overlayAreaPath{ nullptr };
-		winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb _topThumb{ nullptr };
-		winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb _bottomThumb{ nullptr };
-		winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb _leftThumb{ nullptr };
-		winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb _rightThumb{ nullptr };
-		winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb _upperLeftThumb{ nullptr };
-		winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb _upperRightThumb{ nullptr };
-		winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb _lowerLeftThumb{ nullptr };
-		winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb _lowerRightThumb{ nullptr };
-
+		tracker_ref<winrt::CompositeTransform> _imageTransform{ this, winrt::CompositeTransform{} };
+		tracker_ref<winrt::CompositeTransform> _inverseImageTransform{ this, winrt::CompositeTransform{} };
+		tracker_ref<winrt::GeometryGroup> _maskAreaGeometryGroup{ this, winrt::GeometryGroup{} };
+		tracker_ref<winrt::Grid> _layoutGrid{ this };
+		tracker_ref<winrt::Canvas> _imageCanvas{ this };
+		tracker_ref<winrt::Image> _sourceImage{ this };
+		tracker_ref<winrt::Path> _maskAreaPath{ this };
+		tracker_ref<winrt::Path> _overlayAreaPath{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb> _topThumb{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb> _bottomThumb{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb> _leftThumb{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb> _rightThumb{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb> _upperLeftThumb{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb> _upperRightThumb{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb> _lowerLeftThumb{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::ImageCropperThumb> _lowerRightThumb{ this };
 		// Selection area
 		float _startX{ 0.0f };
 		float _startY{ 0.0f };
@@ -238,14 +237,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::Rect _restrictedCropRect{};
 		winrt::Rect _restrictedSelectRect{};
 		winrt::RectangleGeometry _outerGeometry;
-		winrt::Microsoft::UI::Xaml::Media::Geometry _innerGeometry{ nullptr };
-		winrt::Microsoft::UI::Xaml::Media::Geometry _overlayGeometry{ nullptr };
+		tracker_ref<winrt::Microsoft::UI::Xaml::Media::Geometry> _innerGeometry{ this };
+		tracker_ref<winrt::Microsoft::UI::Xaml::Media::Geometry> _overlayGeometry{ this };
 		winrt::TimeSpan _animationDuration = 300ms;
 
 		winrt::Rect CanvasRect()
 		{
-			auto width = _imageCanvas ? _imageCanvas.ActualWidth() : 0;
-			auto height = _imageCanvas ? _imageCanvas.ActualHeight() : 0;
+			auto width = _imageCanvas ? _imageCanvas.get().ActualWidth() : 0;
+			auto height = _imageCanvas ? _imageCanvas.get().ActualHeight() : 0;
 			return winrt::Rect(0, 0, static_cast<float>(width), static_cast<float>(height));
 		}
 
@@ -401,7 +400,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		// The displayed image, subscribed to so the size is known once it has decoded. Data is decoded
 		// from the source Uri again when saving, which is why no pixels are kept here.
-		winrt::BitmapImage _displayImage{ nullptr };
+		tracker_ref<winrt::BitmapImage> _displayImage{ this };
 		winrt::Size _sourcePixelSize{ 0, 0 };
 		winrt::event_token _sourceImageOpenedToken;
 		winrt::event_token _sourceImageFailedToken;

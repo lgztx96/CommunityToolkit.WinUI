@@ -7,6 +7,7 @@
 #include "ImageBlendBrush.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Composition.h>
@@ -27,7 +28,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <summary>
 	/// Brush which blends a <see cref="BitmapImage"/> to the Backdrop in a given mode.
 	/// </summary>
-	struct ImageBlendBrush : ImageBlendBrushT<ImageBlendBrush>
+	struct ImageBlendBrush : ReferenceTracker<ImageBlendBrush, ImageBlendBrushT>
 	{
 		ImageBlendBrush();
 
@@ -55,8 +56,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
 	private:
 		winrt::LoadedImageSurface _surface{ nullptr };
-		winrt::Microsoft::UI::Composition::CompositionSurfaceBrush _surfaceBrush{ nullptr };
-
+		tracker_ref<winrt::Microsoft::UI::Composition::CompositionSurfaceBrush> _surfaceBrush{ this };
 		static void OnSourceChanged(
 			winrt::DependencyObject const& d,
 			winrt::DependencyPropertyChangedEventArgs const& e);

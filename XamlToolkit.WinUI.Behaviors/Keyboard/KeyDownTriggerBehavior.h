@@ -3,6 +3,7 @@
 #include "KeyDownTriggerBehavior.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -32,7 +33,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// FrameworkElement and executes its actions when the specified key and
 	/// optional modifier keys are pressed. Supports capturing handled events.
 	/// </summary>
-	struct KeyDownTriggerBehavior : KeyDownTriggerBehaviorT<KeyDownTriggerBehavior>
+	struct KeyDownTriggerBehavior : ReferenceTracker<KeyDownTriggerBehavior, KeyDownTriggerBehaviorT>
 	{
 		static void EnsureProperties();
 
@@ -137,7 +138,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		/// <returns>true if the requirement matches the key state; otherwise, false.</returns>
 		bool Match(winrt::VirtualKeyModifiers mod, bool isDown) const;
 
-		winrt::IInspectable _previewKeyDownHandler{ nullptr };
+		tracker_ref<winrt::IInspectable> _previewKeyDownHandler{ this };
 	};
 }
 

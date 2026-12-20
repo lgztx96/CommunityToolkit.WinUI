@@ -1,6 +1,7 @@
 #pragma once
 
 #include "StackedNotificationsBehavior.g.h"
+#include <xtk/ReferenceTracker.h>
 #include "Notification.h"
 #include "../BehaviorBase.h"
 
@@ -39,7 +40,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// <summary>
 	/// A behavior to add the stacked notification support to InfoBar.
 	/// </summary>
-	struct StackedNotificationsBehavior : StackedNotificationsBehaviorT<StackedNotificationsBehavior>, BehaviorBase<StackedNotificationsBehavior, winrt::InfoBar>
+	struct StackedNotificationsBehavior : ReferenceTracker<StackedNotificationsBehavior, StackedNotificationsBehaviorT>, BehaviorBase<StackedNotificationsBehavior, winrt::InfoBar>
 	{
 		StackedNotificationsBehavior();
 		~StackedNotificationsBehavior();
@@ -111,16 +112,14 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 
 		std::list<winrt::XamlToolkit::WinUI::Behaviors::Notification> _stackedNotifications;
 		winrt::DispatcherQueueTimer _dismissTimer{ nullptr };
-		winrt::XamlToolkit::WinUI::Behaviors::Notification _currentNotification{ nullptr };
-
+		tracker_ref<winrt::XamlToolkit::WinUI::Behaviors::Notification> _currentNotification{ this };
 		winrt::hstring _initialTitle;
 		winrt::IReference<winrt::InfoBarSeverity> _initialSeverity;
 		bool _initialIconVisible{ true };
-		winrt::IconSource _initialIconSource{ nullptr };
-		winrt::IInspectable _initialContent{ nullptr };
-		winrt::DataTemplate _initialContentTemplate{ nullptr };
-		winrt::ButtonBase _initialActionButton{ nullptr };
-
+		tracker_ref<winrt::IconSource> _initialIconSource{ this };
+		tracker_ref<winrt::IInspectable> _initialContent{ this };
+		tracker_ref<winrt::DataTemplate> _initialContentTemplate{ this };
+		tracker_ref<winrt::ButtonBase> _initialActionButton{ this };
 		winrt::InfoBar::Closed_revoker _closedRevoker;
 		winrt::InfoBar::PointerEntered_revoker _pointerEnteredRevoker;
 		winrt::InfoBar::PointerExited_revoker _pointerExitedRevoker;

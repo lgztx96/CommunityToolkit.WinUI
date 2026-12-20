@@ -76,7 +76,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 			}
 
 			_surfaceBrush = compositor.CreateSurfaceBrush(surface);
-			_surfaceBrush.Stretch(winrt::CompositionStretch::Fill);
+			_surfaceBrush.get().Stretch(winrt::CompositionStretch::Fill);
 
 			CompositionBrush(_surfaceBrush);
 		}
@@ -106,7 +106,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
 		if (_surfaceBrush)
 		{
-			_surfaceBrush.Close();
+			_surfaceBrush.get().Close();
 			_surfaceBrush = nullptr;
 		}
 	}

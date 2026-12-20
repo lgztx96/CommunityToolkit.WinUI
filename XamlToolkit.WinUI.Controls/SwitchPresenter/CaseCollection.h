@@ -2,10 +2,11 @@
 
 #include "CaseCollection.g.h"
 #include <xtk/ComponentProperties.h>
+#include <xtk/ReferenceTracker.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct CaseCollection : CaseCollectionT<CaseCollection>
+	struct CaseCollection : ReferenceTracker<CaseCollection, CaseCollectionT>
 	{
 		CaseCollection();
 

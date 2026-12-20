@@ -3,6 +3,7 @@
 #include "AttachedShadowBase.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "AttachedShadowElementContext.h"
 #include "Extensions/Text/StringExtensions.h"
 
@@ -28,7 +29,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	struct AttachedShadowBase : AttachedShadowBaseT<AttachedShadowBase>
+	struct AttachedShadowBase : ReferenceTracker<AttachedShadowBase, AttachedShadowBaseT>
 	{
 		AttachedShadowBase();
 

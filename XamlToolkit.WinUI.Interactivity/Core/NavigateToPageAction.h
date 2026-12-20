@@ -3,6 +3,7 @@
 #include "NavigateToPageAction.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "../Utility/IVisualTreeHelper.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -28,7 +29,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// <summary>
 	/// An action that switches the current visual to the specified <see cref="Page"/>.
 	/// </summary>
-	struct NavigateToPageAction : NavigateToPageActionT<NavigateToPageAction>
+	struct NavigateToPageAction : ReferenceTracker<NavigateToPageAction, NavigateToPageActionT>
 	{
 		/// <summary>
 		/// Initializes a new instance of the NavigateToPageAction class.

@@ -2,6 +2,7 @@
 
 #include "CanvasView.g.h"
 #include <xtk/ComponentProperties.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -22,7 +23,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct CanvasView : CanvasViewT<CanvasView>
+	struct CanvasView : ReferenceTracker<CanvasView, CanvasViewT>
 	{
 		/// <summary>
 		/// Gets the set of properties that will be automatically bound to the root element within the <see cref="ContentPresenter"/> template to the containing <see cref="ContentPresenter"/> itself within the <see cref="CanvasView"/>. This allows for data binding these properties to a templated object for tracking position based properties.

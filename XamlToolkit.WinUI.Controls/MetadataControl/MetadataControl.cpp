@@ -22,36 +22,61 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> MetadataControl::SeparatorProperty =
-		winrt::DependencyProperty::Register(
-			L"Separator",
-			winrt::xaml_typename<hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(L" • "), &MetadataControl::OnPropertyChanged });
+	GlobalDependencyProperty MetadataControl::SeparatorProperty{ nullptr };
+	GlobalDependencyProperty MetadataControl::AccessibleSeparatorProperty{ nullptr };
+	GlobalDependencyProperty MetadataControl::ItemsProperty{ nullptr };
+	GlobalDependencyProperty MetadataControl::TextBlockStyleProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> MetadataControl::AccessibleSeparatorProperty =
-		winrt::DependencyProperty::Register(
-			L"AccessibleSeparator",
-			winrt::xaml_typename<hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(L", "), &MetadataControl::OnPropertyChanged });
-
-	const wil::single_threaded_property<winrt::DependencyProperty> MetadataControl::ItemsProperty =
-		winrt::DependencyProperty::Register(
-			L"Items",
-			winrt::xaml_typename<winrt::IVector<MetadataItem>>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &MetadataControl::OnMetadataItemsChanged });
-
-	const wil::single_threaded_property<winrt::DependencyProperty> MetadataControl::TextBlockStyleProperty =
-		winrt::DependencyProperty::Register(
-			L"TextBlockStyle",
-			winrt::xaml_typename<winrt::Style>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
-
-	MetadataControl::MetadataControl() : _textContainer(nullptr)
+	void MetadataControl::EnsureProperties()
 	{
+		if (!SeparatorProperty)
+		{
+			SeparatorProperty = winrt::DependencyProperty::Register(
+				L"Separator",
+				winrt::xaml_typename<hstring>(),
+				winrt::xaml_typename<class_type>(),
+				winrt::PropertyMetadata{ winrt::box_value(L" • "), &MetadataControl::OnPropertyChanged });
+		}
+
+		if (!AccessibleSeparatorProperty)
+		{
+			AccessibleSeparatorProperty = winrt::DependencyProperty::Register(
+				L"AccessibleSeparator",
+				winrt::xaml_typename<hstring>(),
+				winrt::xaml_typename<class_type>(),
+				winrt::PropertyMetadata{ winrt::box_value(L", "), &MetadataControl::OnPropertyChanged });
+		}
+
+		if (!ItemsProperty)
+		{
+			ItemsProperty = winrt::DependencyProperty::Register(
+				L"Items",
+				winrt::xaml_typename<winrt::IVector<MetadataItem>>(),
+				winrt::xaml_typename<class_type>(),
+				winrt::PropertyMetadata{ nullptr, &MetadataControl::OnMetadataItemsChanged });
+		}
+
+		if (!TextBlockStyleProperty)
+		{
+			TextBlockStyleProperty = winrt::DependencyProperty::Register(
+				L"TextBlockStyle",
+				winrt::xaml_typename<winrt::Style>(),
+				winrt::xaml_typename<class_type>(),
+				winrt::PropertyMetadata{ nullptr });
+		}
+	}
+
+	void MetadataControl::ClearProperties()
+	{
+		SeparatorProperty = nullptr;
+		AccessibleSeparatorProperty = nullptr;
+		ItemsProperty = nullptr;
+		TextBlockStyleProperty = nullptr;
+	}
+
+	MetadataControl::MetadataControl()
+	{
+		EnsureProperties();
 		DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
 		ActualThemeChanged({ this, &MetadataControl::OnActualThemeChanged });
 		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
@@ -64,7 +89,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void MetadataControl::OnApplyTemplate()
 	{
-		_textContainer = GetTemplateChild(TextContainerPart).try_as<winrt::TextBlock>();
+		_textContainer.set(GetTemplateChild(TextContainerPart).try_as<winrt::TextBlock>());
 		Update();
 	}
 
@@ -143,19 +168,19 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void MetadataControl::Update()
 	{
-		if (_textContainer == nullptr)
+		if (!_textContainer)
 		{
 			// The template is not ready yet.
 			return;
 		}
 
-		const auto textInlines = _textContainer.Inlines();
+		const auto textInlines = _textContainer.get().Inlines();
 		textInlines.Clear();
 
 		const auto items = Items();
 		if (items == nullptr)
 		{
-			winrt::AutomationProperties::SetName(_textContainer, L"");
+			winrt::AutomationProperties::SetName(_textContainer.get(), L"");
 			NotifyLiveRegionChanged();
 			return;
 		}
@@ -182,7 +207,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			{
 				winrt::Hyperlink hyperlink;
 				hyperlink.UnderlineStyle(winrt::UnderlineStyle::None);
-				hyperlink.Foreground(_textContainer.Foreground());
+				hyperlink.Foreground(_textContainer.get().Foreground());
 				hyperlink.Inlines().Append(unitToAppend);
 
 				hyperlink.Click([weak{ winrt::make_weak(unit) }](auto&, auto&)
@@ -209,7 +234,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			textInlines.Append(unitToAppend);
 		}
 
-		winrt::AutomationProperties::SetName(_textContainer, accessibleString);
+		winrt::AutomationProperties::SetName(_textContainer.get(), accessibleString);
 		NotifyLiveRegionChanged();
 	}
 

@@ -14,7 +14,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	}
 
 	SettingsExpanderAutomationPeer::SettingsExpanderAutomationPeer(owner_type const& owner)
-		: SettingsExpanderAutomationPeerT<SettingsExpanderAutomationPeer>(owner)
+		: ReferenceTracker(owner)
 	{
 		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
 	}

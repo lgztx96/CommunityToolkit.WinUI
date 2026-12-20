@@ -3,6 +3,7 @@
 #include "AttachedCardShadow.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include <xtk/TypedResourceKey.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -32,7 +33,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-	struct AttachedCardShadow : AttachedCardShadowT<AttachedCardShadow>
+	struct AttachedCardShadow : ReferenceTracker<AttachedCardShadow, AttachedCardShadowT>
 	{
 		static constexpr float MaxBlurRadius = 72;
 

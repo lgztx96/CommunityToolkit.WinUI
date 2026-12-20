@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <xtk/ReferenceTracker.h>
 #include "Animations.ColorEffectAnimation.g.h"
 #include "EffectAnimationBase.h"
 #include "../Effects/TintEffect.h"
@@ -33,7 +34,7 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 		}
 	};
 
-	struct ColorEffectAnimation : ColorEffectAnimationT<ColorEffectAnimation, ITimeline>, EffectAnimationBase<ColorEffectAnimationTraits>
+	struct ColorEffectAnimation : ReferenceTracker<ColorEffectAnimation, ColorEffectAnimationT, ITimeline>, EffectAnimationBase<ColorEffectAnimationTraits>
 	{
 		ColorEffectAnimation();
 

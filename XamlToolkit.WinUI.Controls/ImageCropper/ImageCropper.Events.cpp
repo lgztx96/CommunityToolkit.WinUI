@@ -109,7 +109,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void ImageCropper::ImageCropperThumb_KeyUp([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::KeyRoutedEventArgs const& e)
 	{
 		auto selectedRect = ToRect(winrt::Point(_startX, _startY), winrt::Point(_endX, _endY));
-		auto croppedRect = _inverseImageTransform.TransformBounds(selectedRect);
+		auto croppedRect = _inverseImageTransform.get().TransformBounds(selectedRect);
 		if (croppedRect.Width > MinCropSize().Width && croppedRect.Height > MinCropSize().Height)
 		{
 			croppedRect = winrt::RectHelper::Intersect(croppedRect, _restrictedCropRect);
@@ -129,7 +129,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			winrt::Point(static_cast<float>(_startX), static_cast<float>(_startY)),
 			winrt::Point(static_cast<float>(_endX), static_cast<float>(_endY)));
 
-		auto croppedRect = _inverseImageTransform.TransformBounds(selectedRect);
+		auto croppedRect = _inverseImageTransform.get().TransformBounds(selectedRect);
 		if (croppedRect.Width > MinCropSize().Width && croppedRect.Height > MinCropSize().Height)
 		{
 			croppedRect = winrt::RectHelper::Intersect(croppedRect, _restrictedCropRect);
@@ -186,7 +186,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		auto selectedRect = ToRect(winrt::Point(_startX, _startY), winrt::Point(_endX, _endY));
 		selectedRect.X += offsetX;
 		selectedRect.Y += offsetY;
-		auto croppedRect = _inverseImageTransform.TransformBounds(selectedRect);
+		auto croppedRect = _inverseImageTransform.get().TransformBounds(selectedRect);
 		croppedRect = winrt::RectHelper::Intersect(croppedRect, _restrictedCropRect);
 		_currentCroppedRect = croppedRect;
 

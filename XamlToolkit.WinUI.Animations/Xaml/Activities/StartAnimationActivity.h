@@ -20,7 +20,6 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
 	struct StartAnimationActivity : StartAnimationActivityT<StartAnimationActivity, Activity>
 	{
-	public:
 		StartAnimationActivity();
 
 		~StartAnimationActivity();

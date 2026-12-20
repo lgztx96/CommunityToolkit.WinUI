@@ -3,6 +3,7 @@
 #include "PlaySoundAction.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -36,7 +37,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// This action is intended for use with short sound effects that don't need to be stopped or controlled. If you are trying
 	/// to create a music player or game, it may not meet your needs.
 	/// </remarks>
-	struct PlaySoundAction : PlaySoundActionT<PlaySoundAction>
+	struct PlaySoundAction : ReferenceTracker<PlaySoundAction, PlaySoundActionT>
 	{
 		/// <summary>
 		/// Initializes a new instance of the <see cref="PlaySoundAction"/> class.
@@ -89,7 +90,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		void ClosePopup();
 
 		winrt::DispatcherQueue _queue{ nullptr };
-		winrt::Popup _popup{ nullptr };
+		tracker_ref<winrt::Popup> _popup{ this };
 	};
 }
 

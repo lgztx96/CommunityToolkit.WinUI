@@ -1,13 +1,14 @@
 #pragma once
 
 #include "FocusTargetList.g.h"
+#include <xtk/ReferenceTracker.h>
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 {
 	/// <summary>
 	/// A collection of FocusTarget.
 	/// </summary>
-	struct FocusTargetList : FocusTargetListT<FocusTargetList>
+	struct FocusTargetList : ReferenceTracker<FocusTargetList, FocusTargetListT>
 	{
 		FocusTargetList();
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "BehaviorCollection.g.h"
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <vector>
@@ -21,7 +22,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// <summary>
 	/// Represents a collection of IBehaviors with a shared <see cref="AssociatedObject"/>.
 	/// </summary>
-	struct BehaviorCollection : BehaviorCollectionT<BehaviorCollection>
+	struct BehaviorCollection : ReferenceTracker<BehaviorCollection, BehaviorCollectionT>
 	{
 		/// <summary>
 		/// Initializes a new instance of the <see cref="BehaviorCollection"/> class.

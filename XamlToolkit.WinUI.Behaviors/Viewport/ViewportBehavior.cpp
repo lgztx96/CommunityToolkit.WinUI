@@ -56,7 +56,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 			throw winrt::hresult_error(E_FAIL, L"This behavior can only be attached to an element which has a ScrollViewer as a parent.");
 		}
 
-		_viewChangedRevoker = _hostScrollViewer.ViewChanged(winrt::auto_revoke, { this, &ViewportBehavior::OnViewChanged });
+		_viewChangedRevoker = _hostScrollViewer.get().ViewChanged(winrt::auto_revoke, { this, &ViewportBehavior::OnViewChanged });
 	}
 
 	void ViewportBehavior::OnAssociatedObjectLoadedHandler(
@@ -87,8 +87,8 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		winrt::Rect viewport{
 			0.0f,
 			0.0f,
-			static_cast<float>(_hostScrollViewer.ActualWidth()),
-			static_cast<float>(_hostScrollViewer.ActualHeight())
+			static_cast<float>(_hostScrollViewer.get().ActualWidth()),
+			static_cast<float>(_hostScrollViewer.get().ActualHeight())
 		};
 
 		bool intersects =

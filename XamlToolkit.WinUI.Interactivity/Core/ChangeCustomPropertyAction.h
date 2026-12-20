@@ -3,6 +3,7 @@
 #include "ChangeCustomPropertyAction.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -29,7 +30,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// <summary>
 	/// An action that will change a specified property (via PropertyPath/ICustomProperty) to a specified value when invoked.
 	/// </summary>
-	struct ChangeCustomPropertyAction : ChangeCustomPropertyActionT<ChangeCustomPropertyAction>
+	struct ChangeCustomPropertyAction : ReferenceTracker<ChangeCustomPropertyAction, ChangeCustomPropertyActionT>
 	{
 		ChangeCustomPropertyAction();
 

@@ -85,7 +85,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 			auto newSurface = winrt::LoadedImageSurface::StartLoadFromUri(uri);
 
 			brush->_surface = newSurface;
-			brush->_surfaceBrush.Surface(newSurface);
+			brush->_surfaceBrush.get().Surface(newSurface);
 		}
 		else
 		{
@@ -106,7 +106,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 		{
 			// Modify the stretch property on our brush.
 			auto stretchValue = winrt::unbox_value<winrt::Stretch>(e.NewValue());
-			brush->_surfaceBrush.Stretch(CompositionStretchFromStretch(stretchValue));
+			brush->_surfaceBrush.get().Stretch(CompositionStretchFromStretch(stretchValue));
 		}
 	}
 
@@ -155,7 +155,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
 			// Load Surface onto SurfaceBrush
 			_surfaceBrush = compositor.CreateSurfaceBrush(_surface);
-			_surfaceBrush.Stretch(CompositionStretchFromStretch(Stretch()));
+			_surfaceBrush.get().Stretch(CompositionStretchFromStretch(Stretch()));
 
 			// Check if effects are supported
 			winrt::CompositionCapabilities compositionCapabilities;
@@ -196,7 +196,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
 		if (_surfaceBrush)
 		{
-			_surfaceBrush.Close();
+			_surfaceBrush.get().Close();
 			_surfaceBrush = nullptr;
 		}
 

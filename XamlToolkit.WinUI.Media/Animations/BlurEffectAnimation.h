@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <xtk/ReferenceTracker.h>
 #include "Animations.BlurEffectAnimation.g.h"
 #include "EffectAnimationBase.h"
 #include "../Effects/BlurEffect.h"
@@ -33,7 +34,7 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 		}
 	};
 
-	struct BlurEffectAnimation : BlurEffectAnimationT<BlurEffectAnimation, ITimeline>, EffectAnimationBase<BlurEffectAnimationTraits>
+	struct BlurEffectAnimation : ReferenceTracker<BlurEffectAnimation, BlurEffectAnimationT, ITimeline>, EffectAnimationBase<BlurEffectAnimationTraits>
 	{
 		BlurEffectAnimation();
 

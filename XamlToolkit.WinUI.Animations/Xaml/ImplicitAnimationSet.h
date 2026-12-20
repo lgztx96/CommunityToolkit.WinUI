@@ -2,6 +2,8 @@
 
 #include "ImplicitAnimationSet.g.h"
 #include <xtk/ComponentProperties.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 #include "Interfaces/IImplicitTimeline.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -22,7 +24,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-	struct ImplicitAnimationSet : ImplicitAnimationSetT<ImplicitAnimationSet>
+	struct ImplicitAnimationSet : ReferenceTracker<ImplicitAnimationSet, ImplicitAnimationSetT>
 	{
 		ImplicitAnimationSet();
 
@@ -34,7 +36,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		winrt::CompositionAnimationGroup GetCompositionAnimationGroup(winrt::UIElement const& element);
 		winrt::ImplicitAnimationCollection GetImplicitAnimationCollection(winrt::UIElement const& element);
 
-		wil::untyped_event<winrt::IInspectable> AnimationsChanged;
+		xtk::untyped_event<winrt::IInspectable> AnimationsChanged{ this };
 
 	private:
 		winrt::weak_ref<winrt::UIElement> _parent;

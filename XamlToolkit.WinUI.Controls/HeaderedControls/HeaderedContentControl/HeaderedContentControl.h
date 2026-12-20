@@ -3,6 +3,7 @@
 #include "HeaderedContentControl.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -22,7 +23,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct HeaderedContentControl : HeaderedContentControlT<HeaderedContentControl>
+	struct HeaderedContentControl : ReferenceTracker<HeaderedContentControl, HeaderedContentControlT>
 	{
 	private:
 		static constexpr std::wstring_view PartHeaderPresenter = L"HeaderPresenter";

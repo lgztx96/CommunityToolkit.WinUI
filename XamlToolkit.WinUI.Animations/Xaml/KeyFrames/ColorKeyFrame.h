@@ -16,7 +16,6 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
 	struct ColorKeyFrame : ColorKeyFrameT<ColorKeyFrame, KeyFrameBase<winrt::IReference<winrt::Color>, winrt::Color>>
 	{
-	public:
 		ColorKeyFrame();
 
 		~ColorKeyFrame();

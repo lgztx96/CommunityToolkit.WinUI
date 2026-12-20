@@ -68,7 +68,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			if (_contentAlignmentStatesGroup)
 			{
-				_contentAlignmentStatesGroup.CurrentStateChanged(_currentStateChangedToken);
+				_contentAlignmentStatesGroup.get().CurrentStateChanged(_currentStateChangedToken);
 			}
 
 			CheckVerticalSpacingState(contentAlignmentStatesGroup.CurrentState());

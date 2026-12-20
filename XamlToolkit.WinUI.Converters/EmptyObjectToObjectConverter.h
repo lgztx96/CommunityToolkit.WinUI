@@ -3,6 +3,7 @@
 #include "EmptyObjectToObjectConverter.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -25,7 +26,7 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// This class converts an object value into a an object (if the value is null returns the false value).
 	/// Can be used to bind a visibility, a color or an image to the value of an object.
 	/// </summary>
-	struct EmptyObjectToObjectConverter : EmptyObjectToObjectConverterT<EmptyObjectToObjectConverter>
+	struct EmptyObjectToObjectConverter : ReferenceTracker<EmptyObjectToObjectConverter, EmptyObjectToObjectConverterT>
 	{
 		EmptyObjectToObjectConverter();
 

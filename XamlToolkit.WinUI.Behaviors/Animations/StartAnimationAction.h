@@ -3,6 +3,7 @@
 #include "StartAnimationAction.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -23,7 +24,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// <summary>
 	/// An IAction implementation that can trigger a target AnimationSet instance.
 	/// </summary>
-	struct StartAnimationAction : StartAnimationActionT<StartAnimationAction>
+	struct StartAnimationAction : ReferenceTracker<StartAnimationAction, StartAnimationActionT>
 	{
 		StartAnimationAction();
 

@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <xtk/ReferenceTracker.h>
 #include "Animations.CrossFadeEffectAnimation.g.h"
 #include "EffectAnimationBase.h"
 #include "../Effects/CrossFadeEffect.h"
@@ -33,7 +34,7 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 		}
 	};
 
-	struct CrossFadeEffectAnimation : CrossFadeEffectAnimationT<CrossFadeEffectAnimation, ITimeline>, EffectAnimationBase<CrossFadeEffectAnimationTraits>
+	struct CrossFadeEffectAnimation : ReferenceTracker<CrossFadeEffectAnimation, CrossFadeEffectAnimationT, ITimeline>, EffectAnimationBase<CrossFadeEffectAnimationTraits>
 	{
 		CrossFadeEffectAnimation();
 

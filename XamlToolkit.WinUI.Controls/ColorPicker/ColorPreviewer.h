@@ -2,6 +2,8 @@
 
 #include "Primitives.ColorPreviewer.g.h"
 #include <xtk/ComponentProperties.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 #include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -27,7 +29,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 {
-	struct ColorPreviewer : ColorPreviewerT<ColorPreviewer>
+	struct ColorPreviewer : ReferenceTracker<ColorPreviewer, ColorPreviewerT>
 	{
 		ColorPreviewer();
 
@@ -39,7 +41,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 
 		void OnApplyTemplate();
 
-		wil::untyped_event<winrt::XamlToolkit::WinUI::HsvColor> ColorChangeRequested;
+		xtk::untyped_event<winrt::XamlToolkit::WinUI::HsvColor> ColorChangeRequested{ this };
 
 		static GlobalDependencyProperty HsvColorProperty;
 
@@ -82,13 +84,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 
 		bool eventsConnected = false;
 
-		winrt::Border CheckeredBackgroundBorder{ nullptr };
-
-		winrt::Border N1PreviewBorder{ nullptr };
-		winrt::Border N2PreviewBorder{ nullptr };
-		winrt::Border P1PreviewBorder{ nullptr };
-		winrt::Border P2PreviewBorder{ nullptr };
-
+		tracker_ref<winrt::Border> CheckeredBackgroundBorder{ this };
+		tracker_ref<winrt::Border> N1PreviewBorder{ this };
+		tracker_ref<winrt::Border> N2PreviewBorder{ this };
+		tracker_ref<winrt::Border> P1PreviewBorder{ this };
+		tracker_ref<winrt::Border> P2PreviewBorder{ this };
 		winrt::event_token checkeredLoadedToken;
 		winrt::event_token n1PointerPressedToken;
 		winrt::event_token n2PointerPressedToken;

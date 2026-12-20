@@ -3,17 +3,9 @@
 
 
 #include "RadialGauge.g.h"
-#include <microsoft.ui.xaml.hosting.referencetracker.h>
-
-#if defined(__MINGW32__)
-#ifndef XTK_REFERENCE_TRACKER_EXTENSION_UUID
-#define XTK_REFERENCE_TRACKER_EXTENSION_UUID
-__CRT_UUID_DECL(IReferenceTrackerExtension,
-	0x4e897caa, 0x59d5, 0x4613, 0x8f, 0x8c, 0xf7, 0xeb, 0xd1, 0xf3, 0x99, 0xb0)
-#endif
-#endif
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -49,7 +41,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct RadialGauge : RadialGaugeT<RadialGauge, ::IReferenceTrackerExtension>
+	struct RadialGauge : ReferenceTracker<RadialGauge, RadialGaugeT>
 	{
 		// States
 	private:
@@ -69,21 +61,19 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		// High-contrast accessibility
 		winrt::XamlToolkit::WinUI::Helpers::ThemeListener ThemeListener;
-		winrt::SolidColorBrush _needleBrush{ nullptr };
-		winrt::SolidColorBrush _needleBorderBrush{ nullptr };
-		winrt::Brush _trailBrush{ nullptr };
-		winrt::Brush _scaleBrush{ nullptr };
-		winrt::SolidColorBrush _scaleTickBrush{ nullptr };
-		winrt::SolidColorBrush _tickBrush{ nullptr };
-		winrt::Brush _foreground{ nullptr };
-
+		tracker_ref<winrt::SolidColorBrush> _needleBrush{ this };
+		tracker_ref<winrt::SolidColorBrush> _needleBorderBrush{ this };
+		tracker_ref<winrt::Brush> _trailBrush{ this };
+		tracker_ref<winrt::Brush> _scaleBrush{ this };
+		tracker_ref<winrt::SolidColorBrush> _scaleTickBrush{ this };
+		tracker_ref<winrt::SolidColorBrush> _tickBrush{ this };
+		tracker_ref<winrt::Brush> _foreground{ this };
 		double _normalizedMinAngle;
 		double _normalizedMaxAngle;
 
 		winrt::Compositor _compositor{ nullptr };
-		winrt::ContainerVisual _root{ nullptr };
-		winrt::CompositionSpriteShape _needle{ nullptr };
-
+		tracker_ref<winrt::ContainerVisual> _root{ this };
+		tracker_ref<winrt::CompositionSpriteShape> _needle{ this };
 		winrt::event_token _pointerReleasedToken;
 		winrt::event_token _isEnabledChangedToken;
 		winrt::event_token _unloadedToken;

@@ -3,6 +3,8 @@
 #include "TokenItem.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -23,7 +25,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct TokenItem : TokenItemT<TokenItem>
+	struct TokenItem : ReferenceTracker<TokenItem, TokenItemT>
 	{
 		static constexpr std::wstring_view IconLeftState = L"IconLeft";
 		static constexpr std::wstring_view IconOnlyState = L"IconOnly";
@@ -46,7 +48,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		virtual void OnIsRemoveablePropertyChanged(bool oldValue, bool newValue);
 
-		wil::untyped_event<winrt::XamlToolkit::Labs::WinUI::TokenItemRemovingEventArgs> Removing;
+		xtk::untyped_event<winrt::XamlToolkit::Labs::WinUI::TokenItemRemovingEventArgs> Removing{ this };
 
 		static GlobalDependencyProperty IsRemoveableProperty;
 
@@ -85,8 +87,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		void IsRemoveableChanged();
 
-		winrt::ButtonBase _tokenItemRemoveButton{ nullptr };
-
+		tracker_ref<winrt::ButtonBase> _tokenItemRemoveButton{ this };
 		winrt::event_token _removeButtonClickToken;
 	};
 }

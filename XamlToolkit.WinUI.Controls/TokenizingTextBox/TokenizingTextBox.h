@@ -3,6 +3,8 @@
 #include "TokenizingTextBox.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 #include "InterspersedObservableVector.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -47,7 +49,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		Previous
 	};
 
-	struct TokenizingTextBox : TokenizingTextBoxT<TokenizingTextBox>
+	struct TokenizingTextBox : ReferenceTracker<TokenizingTextBox, TokenizingTextBoxT>
 	{
 		static constexpr std::wstring_view PART_NormalState = L"Normal";
 		static constexpr std::wstring_view PART_PointerOverState = L"PointerOver";
@@ -205,11 +207,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			return PrepareSelectionForClipboard();
 		}
 
-		wil::typed_event<winrt::AutoSuggestBox, winrt::AutoSuggestBoxTextChangedEventArgs> TextChanged;
+		xtk::typed_event<winrt::AutoSuggestBox, winrt::AutoSuggestBoxTextChangedEventArgs> TextChanged{ this };
 
-		wil::typed_event<winrt::AutoSuggestBox, winrt::AutoSuggestBoxSuggestionChosenEventArgs> SuggestionChosen;
+		xtk::typed_event<winrt::AutoSuggestBox, winrt::AutoSuggestBoxSuggestionChosenEventArgs> SuggestionChosen{ this };
 
-		wil::typed_event<winrt::AutoSuggestBox, winrt::AutoSuggestBoxQuerySubmittedEventArgs> QuerySubmitted;
+		xtk::typed_event<winrt::AutoSuggestBox, winrt::AutoSuggestBoxQuerySubmittedEventArgs> QuerySubmitted{ this };
 
 		winrt::event_token TokenItemAdding(winrt::TypedEventHandler<class_type, winrt::XamlToolkit::WinUI::Controls::TokenItemAddingEventArgs> const& handler);
 
@@ -219,9 +221,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void TokenItemRemoving(winrt::event_token const& token) noexcept;
 
-		wil::typed_event<class_type, winrt::IInspectable> TokenItemAdded;
+		xtk::typed_event<class_type, winrt::IInspectable> TokenItemAdded{ this };
 
-		wil::typed_event<class_type, winrt::IInspectable> TokenItemRemoved;
+		xtk::typed_event<class_type, winrt::IInspectable> TokenItemRemoved{ this };
 
 		void SelectAllTokensAndText();
 
@@ -236,9 +238,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::IAsyncAction RemoveAllSelectedTokens();
 
 	private:
-		winrt::event<winrt::TypedEventHandler<class_type, TokenItemAddingEventArgs>> _tokenItemAdding;
+		::event_source<winrt::TypedEventHandler<class_type, TokenItemAddingEventArgs>> _tokenItemAdding{ this };
 
-		winrt::event<winrt::TypedEventHandler<class_type, TokenItemRemovingEventArgs>> _tokenItemRemoving;
+		::event_source<winrt::TypedEventHandler<class_type, TokenItemRemovingEventArgs>> _tokenItemRemoving{ this };
 
 		winrt::IAsyncAction TokenizingTextBox_CharacterReceived(winrt::UIElement const& sender, winrt::CharacterReceivedRoutedEventArgs const& args);
 
@@ -270,7 +272,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	private:
 		winrt::Microsoft::UI::Dispatching::DispatcherQueue _dispatcherQueue{ nullptr };
-		winrt::XamlToolkit::WinUI::Controls::InterspersedObservableVector _innerItemsSource{ nullptr };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::InterspersedObservableVector> _innerItemsSource{ this };
 		ITokenStringContainer _currentTextEdit{ nullptr }; // Don't update this directly outside of initialization, use UpdateCurrentTextEdit Method - in future see https://github.com/dotnet/csharplang/issues/140#issuecomment-625012514
 		ITokenStringContainer _lastTextEdit{ nullptr };
 	};

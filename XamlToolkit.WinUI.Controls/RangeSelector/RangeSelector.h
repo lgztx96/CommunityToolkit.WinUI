@@ -4,6 +4,8 @@
 #include "RangeSelector.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Dispatching.h>
@@ -34,7 +36,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct RangeSelector : RangeSelectorT<RangeSelector>
+	struct RangeSelector : ReferenceTracker<RangeSelector, RangeSelectorT>
 	{
 		static constexpr std::wstring_view CommonStates = L"CommonStates";
 		static constexpr std::wstring_view NormalState = L"Normal";
@@ -68,7 +70,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnApplyTemplate();
 
-		wil::untyped_event<winrt::XamlToolkit::WinUI::Controls::RangeChangedEventArgs> ValueChanged;
+		xtk::untyped_event<winrt::XamlToolkit::WinUI::Controls::RangeChangedEventArgs> ValueChanged{ this };
 
 		winrt::event_token ThumbDragStarted(winrt::DragStartedEventHandler const& handler);
 
@@ -249,9 +251,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::DispatcherQueueTimer _keyDebounceTimer = winrt::DispatcherQueue::GetForCurrentThread().CreateTimer();
 
 		winrt::Rectangle _activeRectangle{ nullptr };
-		winrt::Thumb _minThumb{ nullptr };
-		winrt::Thumb _maxThumb{ nullptr };
-		winrt::Canvas _containerCanvas{ nullptr };
+		tracker_ref<winrt::Thumb> _minThumb{ this };
+		tracker_ref<winrt::Thumb> _maxThumb{ this };
+		tracker_ref<winrt::Canvas> _containerCanvas{ this };
 		double _oldValue{ 0.0 };
 		bool _valuesAssigned{ false };
 		bool _minSet{ false };
@@ -261,8 +263,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		bool _isCanvasPointerCaptured{ false };
 		bool _isHorizontal{ true };
 		double _absolutePosition{ 0.0 };
-		winrt::ToolTip _toolTip{ nullptr };
-		winrt::TextBlock _toolTipText{ nullptr };
+		tracker_ref<winrt::ToolTip> _toolTip{ this };
+		tracker_ref<winrt::TextBlock> _toolTipText{ this };
 		winrt::Windows::Foundation::Rect _toolTipAnchorRect{ 0, 0, 0, 0 };
 		winrt::Windows::Foundation::Rect _toolTipPlacementRect{ 0, 0, 0, 0 };
 		bool _toolTipPlacementValid{ false };
@@ -291,8 +293,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::event_token _canvasPointerExitedToken;
 		winrt::event_token _canvasPointerCaptureLostToken;
 
-		winrt::event<winrt::DragStartedEventHandler> _thumbDragStarted;
-		winrt::event<winrt::DragCompletedEventHandler> _thumbDragCompleted;
+		::event_source<winrt::DragStartedEventHandler> _thumbDragStarted{ this };
+		::event_source<winrt::DragCompletedEventHandler> _thumbDragCompleted{ this };
 	};
 }
 

@@ -3,6 +3,7 @@
 #include "InvokeCommandAction.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -26,7 +27,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// <summary>
 	/// Executes a specified <see cref="ICommand"/> when invoked.
 	/// </summary>
-	struct InvokeCommandAction : InvokeCommandActionT<InvokeCommandAction>
+	struct InvokeCommandAction : ReferenceTracker<InvokeCommandAction, InvokeCommandActionT>
 	{
 		InvokeCommandAction();
 

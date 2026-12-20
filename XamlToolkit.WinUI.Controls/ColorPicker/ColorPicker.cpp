@@ -192,187 +192,187 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			// Add all events
 			if (ColorPanelSelector)
 			{
-				_colorPanelSelectorSelectionChangedRevoker = ColorPanelSelector.SelectionChanged(
+				_colorPanelSelectorSelectionChangedRevoker = ColorPanelSelector.get().SelectionChanged(
 					winrt::auto_revoke, { this, &ColorPicker::ColorPanelSelector_SelectionChanged });
 			}
 
 			if (ColorSpectrumControl)
 			{
-				_colorSpectrumColorChangedRevoker = ColorSpectrumControl.ColorChanged(winrt::auto_revoke, { this, &ColorPicker::ColorSpectrum_ColorChanged });
+				_colorSpectrumColorChangedRevoker = ColorSpectrumControl.get().ColorChanged(winrt::auto_revoke, { this, &ColorPicker::ColorSpectrum_ColorChanged });
 			}
 
 			if (ColorSpectrumControl)
 			{
-				_colorSpectrumGotFocusRevoker = ColorSpectrumControl.GotFocus(winrt::auto_revoke, { this, &ColorPicker::ColorSpectrum_GotFocus });
+				_colorSpectrumGotFocusRevoker = ColorSpectrumControl.get().GotFocus(winrt::auto_revoke, { this, &ColorPicker::ColorSpectrum_GotFocus });
 			}
 
 			if (HexInputTextBox)
 			{
-				_hexInputTextBoxKeyDownRevoker = HexInputTextBox.KeyDown(winrt::auto_revoke, { this, &ColorPicker::HexInputTextBox_KeyDown });
+				_hexInputTextBoxKeyDownRevoker = HexInputTextBox.get().KeyDown(winrt::auto_revoke, { this, &ColorPicker::HexInputTextBox_KeyDown });
 			}
 
 			if (HexInputTextBox)
 			{
-				_hexInputTextBoxLostFocusRevoker = HexInputTextBox.LostFocus(winrt::auto_revoke, { this, &ColorPicker::HexInputTextBox_LostFocus });
+				_hexInputTextBoxLostFocusRevoker = HexInputTextBox.get().LostFocus(winrt::auto_revoke, { this, &ColorPicker::HexInputTextBox_LostFocus });
 			}
 
 			if (ColorModeComboBox)
 			{
-				_colorModeComboBoxSelectionChangedRevoker = ColorModeComboBox.SelectionChanged(
+				_colorModeComboBoxSelectionChangedRevoker = ColorModeComboBox.get().SelectionChanged(
 					winrt::auto_revoke, { this, &ColorPicker::ColorModeComboBox_SelectionChanged });
 			}
 
 			if (PaletteColorsView)
 			{
-				_colorsViewSelectionChangedRevoker = PaletteColorsView.SelectionChanged(
+				_colorsViewSelectionChangedRevoker = PaletteColorsView.get().SelectionChanged(
 					winrt::auto_revoke, { this, &ColorPicker::PaletteColorsView_SelectionChanged });
 			}
 
 			if (Channel1NumberBox)
 			{
-				_channel1NumberBoxValueChangedRevoker = Channel1NumberBox.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelNumberBox_ValueChanged });
+				_channel1NumberBoxValueChangedRevoker = Channel1NumberBox.get().ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelNumberBox_ValueChanged });
 			}
 
 			if (Channel2NumberBox)
 			{
-				_channel2NumberBoxValueChangedRevoker = Channel2NumberBox.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelNumberBox_ValueChanged });
+				_channel2NumberBoxValueChangedRevoker = Channel2NumberBox.get().ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelNumberBox_ValueChanged });
 			}
 
 			if (Channel3NumberBox)
 			{
-				_channel3NumberBoxValueChangedRevoker = Channel3NumberBox.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelNumberBox_ValueChanged });
+				_channel3NumberBoxValueChangedRevoker = Channel3NumberBox.get().ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelNumberBox_ValueChanged });
 			}
 
 			if (AlphaChannelNumberBox)
 			{
-				_alphaChannelNumberBoxValueChangedRevoker = AlphaChannelNumberBox.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelNumberBox_ValueChanged });
+				_alphaChannelNumberBoxValueChangedRevoker = AlphaChannelNumberBox.get().ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelNumberBox_ValueChanged });
 			}
 
 			if (Channel1Slider)
 			{
-				_channel1SliderValueChangedRevoker = Channel1Slider.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
+				_channel1SliderValueChangedRevoker = Channel1Slider.get().ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
 			}
 
 			if (Channel2Slider)
 			{
-				_channel2SliderValueChangedRevoker = Channel2Slider.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
+				_channel2SliderValueChangedRevoker = Channel2Slider.get().ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
 			}
 
 			if (Channel3Slider)
 			{
-				_channel3SliderValueChangedRevoker = Channel3Slider.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
+				_channel3SliderValueChangedRevoker = Channel3Slider.get().ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
 			}
 
 			if (AlphaChannelSlider)
 			{
-				_alphaChannelSliderValueChangedRevoker = AlphaChannelSlider.ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
+				_alphaChannelSliderValueChangedRevoker = AlphaChannelSlider.get().ValueChanged(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
 			}
 
 			if (ColorSpectrumAlphaSlider)
 			{
-				_colorSpectrumAlphaSliderValueChangedRevoker = ColorSpectrumAlphaSlider.ValueChanged(
+				_colorSpectrumAlphaSliderValueChangedRevoker = ColorSpectrumAlphaSlider.get().ValueChanged(
 					winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
 			}
 
 			if (ColorSpectrumThirdDimensionSlider)
 			{
-				_colorSpectrumThirdDimensionSliderValueChangedRevoker = ColorSpectrumThirdDimensionSlider.ValueChanged(
+				_colorSpectrumThirdDimensionSliderValueChangedRevoker = ColorSpectrumThirdDimensionSlider.get().ValueChanged(
 					winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_ValueChanged });
 			}
 
 			if (Channel1Slider)
 			{
-				_channel1SliderLoadedRevoker = Channel1Slider.Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
+				_channel1SliderLoadedRevoker = Channel1Slider.get().Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
 			}
 
 			if (Channel2Slider)
 			{
-				_channel2SliderLoadedRevoker = Channel2Slider.Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
+				_channel2SliderLoadedRevoker = Channel2Slider.get().Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
 			}
 
 			if (Channel3Slider)
 			{
-				_channel3SliderLoadedRevoker = Channel3Slider.Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
+				_channel3SliderLoadedRevoker = Channel3Slider.get().Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
 			}
 
 			if (AlphaChannelSlider)
 			{
-				_alphaChannelSliderLoadedRevoker = AlphaChannelSlider.Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
+				_alphaChannelSliderLoadedRevoker = AlphaChannelSlider.get().Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
 			}
 
 			if (ColorSpectrumAlphaSlider)
 			{
-				_colorSpectrumAlphaSliderLoadedRevoker = ColorSpectrumAlphaSlider.Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
+				_colorSpectrumAlphaSliderLoadedRevoker = ColorSpectrumAlphaSlider.get().Loaded(winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
 			}
 
 			if (ColorSpectrumThirdDimensionSlider)
 			{
-				_colorSpectrumThirdDimensionSliderLoadedRevoker = ColorSpectrumThirdDimensionSlider.Loaded(
+				_colorSpectrumThirdDimensionSliderLoadedRevoker = ColorSpectrumThirdDimensionSlider.get().Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::ChannelSlider_Loaded });
 			}
 
 			if (ColorPreviewer)
 			{
-				_colorPreviewerColorChangeRequestedRevoker = ColorPreviewer.ColorChangeRequested(
+				_colorPreviewerColorChangeRequestedRevoker = ColorPreviewer.get().ColorChangeRequested(
 					winrt::auto_revoke, { this, &ColorPicker::ColorPreviewer_ColorChangeRequested });
 			}
 
 			if (CheckeredBackground1Border)
 			{
-				_checkeredBackground1BorderLoadedRevoker = CheckeredBackground1Border.Loaded(
+				_checkeredBackground1BorderLoadedRevoker = CheckeredBackground1Border.get().Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
 			if (CheckeredBackground2Border)
 			{
-				_checkeredBackground2BorderLoadedRevoker = CheckeredBackground2Border.Loaded(
+				_checkeredBackground2BorderLoadedRevoker = CheckeredBackground2Border.get().Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 			if (CheckeredBackground3Border)
 			{
-				_checkeredBackground3BorderLoadedRevoker = CheckeredBackground3Border.Loaded(
+				_checkeredBackground3BorderLoadedRevoker = CheckeredBackground3Border.get().Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
 			if (CheckeredBackground4Border)
 			{
-				_checkeredBackground4BorderLoadedRevoker = CheckeredBackground4Border.Loaded(
+				_checkeredBackground4BorderLoadedRevoker = CheckeredBackground4Border.get().Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
 			if (CheckeredBackground5Border)
 			{
-				_checkeredBackground5BorderLoadedRevoker = CheckeredBackground5Border.Loaded(
+				_checkeredBackground5BorderLoadedRevoker = CheckeredBackground5Border.get().Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
 			if (CheckeredBackground6Border)
 			{
-				_checkeredBackground6BorderLoadedRevoker = CheckeredBackground6Border.Loaded(
+				_checkeredBackground6BorderLoadedRevoker = CheckeredBackground6Border.get().Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
 			if (CheckeredBackground7Border)
 			{
-				_checkeredBackground7BorderLoadedRevoker = CheckeredBackground7Border.Loaded(
+				_checkeredBackground7BorderLoadedRevoker = CheckeredBackground7Border.get().Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
 			if (CheckeredBackground8Border)
 			{
-				_checkeredBackground8BorderLoadedRevoker = CheckeredBackground8Border.Loaded(
+				_checkeredBackground8BorderLoadedRevoker = CheckeredBackground8Border.get().Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
 			if (CheckeredBackground9Border)
 			{
-				_checkeredBackground9BorderLoadedRevoker = CheckeredBackground9Border.Loaded(
+				_checkeredBackground9BorderLoadedRevoker = CheckeredBackground9Border.get().Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
 			if (CheckeredBackground10Border)
 			{
-				_checkeredBackground10BorderLoadedRevoker = CheckeredBackground10Border.Loaded(
+				_checkeredBackground10BorderLoadedRevoker = CheckeredBackground10Border.get().Loaded(
 					winrt::auto_revoke, { this, &ColorPicker::CheckeredBackgroundBorder_Loaded });
 			}
 
@@ -454,7 +454,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		// the default will be RGB
 
 		if (ColorModeComboBox &&
-			ColorModeComboBox.SelectedIndex() == 1)
+			ColorModeComboBox.get().SelectedIndex() == 1)
 		{
 			return ColorRepresentation::Hsva;
 		}
@@ -488,11 +488,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		// The default is always RGBA
 		if (colorRepresentation == ColorRepresentation::Hsva)
 		{
-			ColorModeComboBox.SelectedIndex(1);
+			ColorModeComboBox.get().SelectedIndex(1);
 		}
 		else
 		{
-			ColorModeComboBox.SelectedIndex(0);
+			ColorModeComboBox.get().SelectedIndex(0);
 		}
 
 		UpdateVisualState(false);
@@ -580,13 +580,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				{
 					// Remove only the "#" sign
 					auto hex = winrt::XamlToolkit::WinUI::Helpers::ColorHelper::ToHex(rgbColor);
-					HexInputTextBox.Text(winrt::hstring{ hex.data() + 1, hex.size() - 1 });
+					HexInputTextBox.get().Text(winrt::hstring{ hex.data() + 1, hex.size() - 1 });
 				}
 				else
 				{
 					// Remove the "#" sign and alpha hex
 					auto hex = winrt::XamlToolkit::WinUI::Helpers::ColorHelper::ToHex(rgbColor);
-					HexInputTextBox.Text(winrt::hstring{ hex.data() + 3, hex.size() - 3 });
+					HexInputTextBox.get().Text(winrt::hstring{ hex.data() + 3, hex.size() - 3 });
 				}
 			}
 
@@ -632,7 +632,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				hsvColorFloat4.y = static_cast<float>(hsvColor.S);
 				hsvColorFloat4.z = static_cast<float>(hsvColor.V);
 				hsvColorFloat4.w = static_cast<float>(hsvColor.A);
-				ColorSpectrumControl.HsvColor(hsvColorFloat4);
+				ColorSpectrumControl.get().HsvColor(hsvColorFloat4);
 			}
 
 			// Update the color spectrum third dimension channel
@@ -648,27 +648,27 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				case ColorChannel::Channel1:
 				{
 					// Hue
-					ColorSpectrumThirdDimensionSlider.Minimum(0);
-					ColorSpectrumThirdDimensionSlider.Maximum(360);
-					ColorSpectrumThirdDimensionSlider.Value(hue);
+					ColorSpectrumThirdDimensionSlider.get().Minimum(0);
+					ColorSpectrumThirdDimensionSlider.get().Maximum(360);
+					ColorSpectrumThirdDimensionSlider.get().Value(hue);
 					break;
 				}
 
 				case ColorChannel::Channel2:
 				{
 					// Saturation
-					ColorSpectrumThirdDimensionSlider.Minimum(0);
-					ColorSpectrumThirdDimensionSlider.Maximum(100);
-					ColorSpectrumThirdDimensionSlider.Value(staturation);
+					ColorSpectrumThirdDimensionSlider.get().Minimum(0);
+					ColorSpectrumThirdDimensionSlider.get().Maximum(100);
+					ColorSpectrumThirdDimensionSlider.get().Value(staturation);
 					break;
 				}
 
 				case ColorChannel::Channel3:
 				{
 					// Value
-					ColorSpectrumThirdDimensionSlider.Minimum(0);
-					ColorSpectrumThirdDimensionSlider.Maximum(100);
-					ColorSpectrumThirdDimensionSlider.Value(value);
+					ColorSpectrumThirdDimensionSlider.get().Minimum(0);
+					ColorSpectrumThirdDimensionSlider.get().Maximum(100);
+					ColorSpectrumThirdDimensionSlider.get().Value(value);
 					break;
 				}
 				default:
@@ -679,7 +679,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			// Update the preview color
 			if (ColorPreviewer)
 			{
-				ColorPreviewer.HsvColor(hsvColor);
+				ColorPreviewer.get().HsvColor(hsvColor);
 			}
 
 			// Update all other color channels
@@ -694,69 +694,69 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				// Hue
 				if (Channel1NumberBox)
 				{
-					Channel1NumberBox.Minimum(0);
-					Channel1NumberBox.Maximum(360);
-					Channel1NumberBox.Value(hue);
+					Channel1NumberBox.get().Minimum(0);
+					Channel1NumberBox.get().Maximum(360);
+					Channel1NumberBox.get().Value(hue);
 				}
 
 				if (Channel1Slider)
 				{
-					Channel1Slider.Minimum(0);
-					Channel1Slider.Maximum(360);
-					Channel1Slider.Value(hue);
+					Channel1Slider.get().Minimum(0);
+					Channel1Slider.get().Maximum(360);
+					Channel1Slider.get().Value(hue);
 				}
 
 				// Saturation
 				if (Channel2NumberBox)
 				{
-					Channel2NumberBox.Minimum(0);
-					Channel2NumberBox.Maximum(100);
-					Channel2NumberBox.Value(staturation);
+					Channel2NumberBox.get().Minimum(0);
+					Channel2NumberBox.get().Maximum(100);
+					Channel2NumberBox.get().Value(staturation);
 				}
 
 				if (Channel2Slider)
 				{
-					Channel2Slider.Minimum(0);
-					Channel2Slider.Maximum(100);
-					Channel2Slider.Value(staturation);
+					Channel2Slider.get().Minimum(0);
+					Channel2Slider.get().Maximum(100);
+					Channel2Slider.get().Value(staturation);
 				}
 
 				// Value
 				if (Channel3NumberBox)
 				{
-					Channel3NumberBox.Minimum(0);
-					Channel3NumberBox.Maximum(100);
-					Channel3NumberBox.Value(value);
+					Channel3NumberBox.get().Minimum(0);
+					Channel3NumberBox.get().Maximum(100);
+					Channel3NumberBox.get().Value(value);
 				}
 
 				if (Channel3Slider)
 				{
-					Channel3Slider.Minimum(0);
-					Channel3Slider.Maximum(100);
-					Channel3Slider.Value(value);
+					Channel3Slider.get().Minimum(0);
+					Channel3Slider.get().Maximum(100);
+					Channel3Slider.get().Value(value);
 				}
 
 				// Alpha
 				if (AlphaChannelNumberBox)
 				{
-					AlphaChannelNumberBox.Minimum(0);
-					AlphaChannelNumberBox.Maximum(100);
-					AlphaChannelNumberBox.Value(alpha);
+					AlphaChannelNumberBox.get().Minimum(0);
+					AlphaChannelNumberBox.get().Maximum(100);
+					AlphaChannelNumberBox.get().Value(alpha);
 				}
 
 				if (AlphaChannelSlider)
 				{
-					AlphaChannelSlider.Minimum(0);
-					AlphaChannelSlider.Maximum(100);
-					AlphaChannelSlider.Value(alpha);
+					AlphaChannelSlider.get().Minimum(0);
+					AlphaChannelSlider.get().Maximum(100);
+					AlphaChannelSlider.get().Value(alpha);
 				}
 
 				// Color spectrum alpha
 				if (ColorSpectrumAlphaSlider)
 				{
-					ColorSpectrumAlphaSlider.Minimum(0);
-					ColorSpectrumAlphaSlider.Maximum(100);
-					ColorSpectrumAlphaSlider.Value(alpha);
+					ColorSpectrumAlphaSlider.get().Minimum(0);
+					ColorSpectrumAlphaSlider.get().Maximum(100);
+					ColorSpectrumAlphaSlider.get().Value(alpha);
 				}
 			}
 			else
@@ -764,69 +764,69 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				// Red
 				if (Channel1NumberBox)
 				{
-					Channel1NumberBox.Minimum(0);
-					Channel1NumberBox.Maximum(255);
-					Channel1NumberBox.Value(static_cast<double>(rgbColor.R));
+					Channel1NumberBox.get().Minimum(0);
+					Channel1NumberBox.get().Maximum(255);
+					Channel1NumberBox.get().Value(static_cast<double>(rgbColor.R));
 				}
 
 				if (Channel1Slider)
 				{
-					Channel1Slider.Minimum(0);
-					Channel1Slider.Maximum(255);
-					Channel1Slider.Value(static_cast<double>(rgbColor.R));
+					Channel1Slider.get().Minimum(0);
+					Channel1Slider.get().Maximum(255);
+					Channel1Slider.get().Value(static_cast<double>(rgbColor.R));
 				}
 
 				// Green
 				if (Channel2NumberBox)
 				{
-					Channel2NumberBox.Minimum(0);
-					Channel2NumberBox.Maximum(255);
-					Channel2NumberBox.Value(static_cast<double>(rgbColor.G));
+					Channel2NumberBox.get().Minimum(0);
+					Channel2NumberBox.get().Maximum(255);
+					Channel2NumberBox.get().Value(static_cast<double>(rgbColor.G));
 				}
 
 				if (Channel2Slider)
 				{
-					Channel2Slider.Minimum(0);
-					Channel2Slider.Maximum(255);
-					Channel2Slider.Value(static_cast<double>(rgbColor.G));
+					Channel2Slider.get().Minimum(0);
+					Channel2Slider.get().Maximum(255);
+					Channel2Slider.get().Value(static_cast<double>(rgbColor.G));
 				}
 
 				// Blue
 				if (Channel3NumberBox)
 				{
-					Channel3NumberBox.Minimum(0);
-					Channel3NumberBox.Maximum(255);
-					Channel3NumberBox.Value(static_cast<double>(rgbColor.B));
+					Channel3NumberBox.get().Minimum(0);
+					Channel3NumberBox.get().Maximum(255);
+					Channel3NumberBox.get().Value(static_cast<double>(rgbColor.B));
 				}
 
 				if (Channel3Slider)
 				{
-					Channel3Slider.Minimum(0);
-					Channel3Slider.Maximum(255);
-					Channel3Slider.Value(static_cast<double>(rgbColor.B));
+					Channel3Slider.get().Minimum(0);
+					Channel3Slider.get().Maximum(255);
+					Channel3Slider.get().Value(static_cast<double>(rgbColor.B));
 				}
 
 				// Alpha
 				if (AlphaChannelNumberBox)
 				{
-					AlphaChannelNumberBox.Minimum(0);
-					AlphaChannelNumberBox.Maximum(255);
-					AlphaChannelNumberBox.Value(static_cast<double>(rgbColor.A));
+					AlphaChannelNumberBox.get().Minimum(0);
+					AlphaChannelNumberBox.get().Maximum(255);
+					AlphaChannelNumberBox.get().Value(static_cast<double>(rgbColor.A));
 				}
 
 				if (AlphaChannelSlider)
 				{
-					AlphaChannelSlider.Minimum(0);
-					AlphaChannelSlider.Maximum(255);
-					AlphaChannelSlider.Value(static_cast<double>(rgbColor.A));
+					AlphaChannelSlider.get().Minimum(0);
+					AlphaChannelSlider.get().Maximum(255);
+					AlphaChannelSlider.get().Value(static_cast<double>(rgbColor.A));
 				}
 
 				// Color spectrum alpha
 				if (ColorSpectrumAlphaSlider)
 				{
-					ColorSpectrumAlphaSlider.Minimum(0);
-					ColorSpectrumAlphaSlider.Maximum(255);
-					ColorSpectrumAlphaSlider.Value(static_cast<double>(rgbColor.A));
+					ColorSpectrumAlphaSlider.get().Minimum(0);
+					ColorSpectrumAlphaSlider.get().Maximum(255);
+					ColorSpectrumAlphaSlider.get().Value(static_cast<double>(rgbColor.A));
 				}
 			}
 
@@ -839,7 +839,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					contains = colors.IndexOf(rgbColor, index);
 				}
 
-				PaletteColorsView.SelectedItem(contains ? winrt::box_value(rgbColor) : nullptr);
+				PaletteColorsView.get().SelectedItem(contains ? winrt::box_value(rgbColor) : nullptr);
 			}
 
 			if (eventsDisconnectedByMethod)
@@ -1053,8 +1053,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (ColorPanelSelector)
 		{
-			const auto currentSelectedItem = ColorPanelSelector.SelectedItem();
-			const auto items = ColorPanelSelector.Items();
+			const auto currentSelectedItem = ColorPanelSelector.get().SelectedItem();
+			const auto items = ColorPanelSelector.get().Items();
 
 			if (!currentSelectedItem && items.Size() > 0)
 			{
@@ -1081,7 +1081,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				}
 			}
 
-			ColorPanelSelector.SelectedItem(selectedItem);
+			ColorPanelSelector.get().SelectedItem(selectedItem);
 		}
 
 		return;
@@ -1269,7 +1269,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			if (const auto selectedItem = selector.SelectedItem().try_as<winrt::FrameworkElement>())
 			{
-				ContentContainer.Value(winrt::box_value(selectedItem.Name()));
+				ContentContainer.get().Value(winrt::box_value(selectedItem.Name()));
 			}
 		}
 	}
@@ -1281,7 +1281,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void ColorPicker::ColorSpectrum_ColorChanged([[maybe_unused]] ColorSpectrum const& sender, [[maybe_unused]] winrt::ColorChangedEventArgs const& args)
 	{
 		// It is OK in this case to use the RGB representation
-		ScheduleColorUpdate(ColorSpectrumControl.Color());
+		ScheduleColorUpdate(ColorSpectrumControl.get().Color());
 	}
 
 	/// <summary>
@@ -1290,7 +1290,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	/// </summary>
 	void ColorPicker::ColorSpectrum_GotFocus([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
-		const winrt::Color rgbColor = ColorSpectrumControl.Color();
+		const winrt::Color rgbColor = ColorSpectrumControl.get().Color();
 
 		/* If this control has a color that is currently empty (#00000000),
 		 * selecting a new color directly in the spectrum will fail. This is
@@ -1392,7 +1392,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	/// </summary>
 	void ColorPicker::ColorModeComboBox_SelectionChanged([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::SelectionChangedEventArgs const& e)
 	{
-		if (ColorModeComboBox.SelectedIndex() == 1)
+		if (ColorModeComboBox.get().SelectedIndex() == 1)
 		{
 			SetActiveColorRepresentation(ColorRepresentation::Hsva);
 		}

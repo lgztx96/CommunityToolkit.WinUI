@@ -3,6 +3,8 @@
 #include "TokenView.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 #include "TokenItem.h"
 #include "TokenViewAutomationPeer.h"
 
@@ -38,7 +40,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		Previous
 	};
 
-	struct TokenView : TokenViewT<TokenView>
+	struct TokenView : ReferenceTracker<TokenView, TokenViewT>
 	{
 		static constexpr std::wstring_view TokenViewScrollViewerName = L"ScrollViewer";
 		static constexpr std::wstring_view TokenViewScrollBackButtonName = L"ScrollBackButton";
@@ -50,7 +52,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		static void EnsureProperties();
 
-		wil::untyped_event<winrt::XamlToolkit::Labs::WinUI::TokenItemRemovingEventArgs> TokenItemRemoving;
+		xtk::untyped_event<winrt::XamlToolkit::Labs::WinUI::TokenItemRemovingEventArgs> TokenItemRemoving{ this };
 
 		winrt::DependencyObject GetContainerForItemOverride() { return winrt::make<TokenItem>(); }
 
@@ -136,10 +138,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	private:
 		int _internalSelectedIndex = -1;
 
-		winrt::ScrollViewer _tokenViewScroller{ nullptr };
-		winrt::ButtonBase _tokenViewScrollBackButton{ nullptr };
-		winrt::ButtonBase _tokenViewScrollForwardButton{ nullptr };
-
+		tracker_ref<winrt::ScrollViewer> _tokenViewScroller{ this };
+		tracker_ref<winrt::ButtonBase> _tokenViewScrollBackButton{ this };
+		tracker_ref<winrt::ButtonBase> _tokenViewScrollForwardButton{ this };
 		winrt::event_token _previewKeyDownToken;
 		winrt::event_token _sizeChangedToken;
 		winrt::event_token _tokenViewScrollerLoadedToken;

@@ -3,6 +3,8 @@
 #include "RichSuggestBox.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 #include "RichSuggestQuery.h"
 #include "RichSuggestToken.h"
 
@@ -42,7 +44,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct RichSuggestBox : RichSuggestBoxT<RichSuggestBox>
+	struct RichSuggestBox : ReferenceTracker<RichSuggestBox, RichSuggestBoxT>
 	{
 	private:
 		static constexpr std::wstring_view PartRichEditBox = L"RichEditBox";
@@ -56,12 +58,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		std::unordered_map<winrt::hstring, winrt::XamlToolkit::WinUI::Controls::RichSuggestToken> _tokens;
 		winrt::IObservableVector<winrt::XamlToolkit::WinUI::Controls::RichSuggestToken> _visibleTokens;
 
-		winrt::Popup _suggestionPopup{ nullptr };
-		winrt::RichEditBox _richEditBox{ nullptr };
-		winrt::ScrollViewer _scrollViewer{ nullptr };
-		winrt::ListViewBase _suggestionsList{ nullptr };
-		winrt::Border _suggestionsContainer{ nullptr };
-
+		tracker_ref<winrt::Popup> _suggestionPopup{ this };
+		tracker_ref<winrt::RichEditBox> _richEditBox{ this };
+		tracker_ref<winrt::ScrollViewer> _scrollViewer{ this };
+		tracker_ref<winrt::ListViewBase> _suggestionsList{ this };
+		tracker_ref<winrt::Border> _suggestionsContainer{ this };
 		int _suggestionChoice{ false };
 		bool _ignoreChange{ false };
 		bool _popupOpenDown{ false };
@@ -85,9 +86,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::event_token _listSizeChangedToken;
 		winrt::event_token _listGotFocusToken;
 
-		winrt::IInspectable _pointerPressedHandler{ nullptr };
-		winrt::IInspectable _pointerMovedHandler{ nullptr };
-
+		tracker_ref<winrt::IInspectable> _pointerPressedHandler{ this };
+		tracker_ref<winrt::IInspectable> _pointerMovedHandler{ this };
 		static void OnHeaderChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
 		static void OnDescriptionChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
@@ -118,7 +118,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		void OnApplyTemplate();
 
 #pragma region Events
-		winrt::event<winrt::TypedEventHandler<class_type, SuggestionRequestedEventArgs>> _suggestionRequested;
+		::event_source<winrt::TypedEventHandler<class_type, SuggestionRequestedEventArgs>> _suggestionRequested{ this };
 
 		winrt::event_token SuggestionRequested(winrt::TypedEventHandler<class_type, SuggestionRequestedEventArgs> const& handler)
 		{
@@ -130,7 +130,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_suggestionRequested.remove(token);
 		}
 
-		winrt::event<winrt::TypedEventHandler<class_type, SuggestionChosenEventArgs>> _suggestionChosen;
+		::event_source<winrt::TypedEventHandler<class_type, SuggestionChosenEventArgs>> _suggestionChosen{ this };
 
 		winrt::event_token SuggestionChosen(winrt::TypedEventHandler<class_type, SuggestionChosenEventArgs> const& handler)
 		{
@@ -142,7 +142,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_suggestionChosen.remove(token);
 		}
 
-		winrt::event<winrt::TypedEventHandler<class_type, RichSuggestTokenSelectedEventArgs>> _tokenSelected;
+		::event_source<winrt::TypedEventHandler<class_type, RichSuggestTokenSelectedEventArgs>> _tokenSelected{ this };
 
 		winrt::event_token TokenSelected(winrt::TypedEventHandler<class_type, RichSuggestTokenSelectedEventArgs> const& handler)
 		{
@@ -154,7 +154,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_tokenSelected.remove(token);
 		}
 
-		winrt::event<winrt::TypedEventHandler<class_type, RichSuggestTokenPointerOverEventArgs>> _tokenPointerOver;
+		::event_source<winrt::TypedEventHandler<class_type, RichSuggestTokenPointerOverEventArgs>> _tokenPointerOver{ this };
 
 		winrt::event_token TokenPointerOver(winrt::TypedEventHandler<class_type, RichSuggestTokenPointerOverEventArgs> const& handler)
 		{
@@ -166,11 +166,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			_tokenPointerOver.remove(token);
 		}
 
-		wil::typed_event<class_type, RoutedEventArgs> TextChanged;
+		xtk::typed_event<class_type, RoutedEventArgs> TextChanged{ this };
 
-		wil::typed_event<class_type, RoutedEventArgs> SelectionChanged;
+		xtk::typed_event<class_type, RoutedEventArgs> SelectionChanged{ this };
 
-		wil::typed_event<class_type, TextControlPasteEventArgs> Paste;
+		xtk::typed_event<class_type, TextControlPasteEventArgs> Paste{ this };
 #pragma endregion
 
 #pragma region Properties
@@ -329,11 +329,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(DisabledFormattingAcceleratorsProperty(), winrt::box_value(value));
 		}
 
-		winrt::RichEditTextDocument TextDocument() const { return _richEditBox ? _richEditBox.TextDocument() : nullptr; }
+		winrt::RichEditTextDocument TextDocument() const { return _richEditBox ? _richEditBox.get().TextDocument() : nullptr; }
 
-		double HorizontalOffset() const { return _scrollViewer ? _scrollViewer.HorizontalOffset() : 0; }
+		double HorizontalOffset() const { return _scrollViewer ? _scrollViewer.get().HorizontalOffset() : 0; }
 
-		double VerticalOffset() const { return _scrollViewer ? _scrollViewer.VerticalOffset() : 0; }
+		double VerticalOffset() const { return _scrollViewer ? _scrollViewer.get().VerticalOffset() : 0; }
 
 		winrt::IObservableVector<winrt::XamlToolkit::WinUI::Controls::RichSuggestToken> Tokens() const { return _visibleTokens; }
 #pragma endregion

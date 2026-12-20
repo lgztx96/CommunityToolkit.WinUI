@@ -20,7 +20,6 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
 	struct StopAnimationActivity : StopAnimationActivityT<StopAnimationActivity, Activity>
 	{
-	public:
 		StopAnimationActivity();
 
 		~StopAnimationActivity();

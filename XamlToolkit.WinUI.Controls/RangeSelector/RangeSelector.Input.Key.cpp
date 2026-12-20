@@ -25,7 +25,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			{
 				timer.Tick(*timerTickToken);
 				timer.Stop();
-				_toolTip.IsOpen(false);
+				_toolTip.get().IsOpen(false);
 			}
 		} });
 
@@ -70,7 +70,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_toolTip)
 		{
-			_toolTip.IsOpen(false);
+			_toolTip.get().IsOpen(false);
 		}
 
 		e.Handled(true);
@@ -87,7 +87,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_toolTip)
 		{
-			_toolTip.IsOpen(false);
+			_toolTip.get().IsOpen(false);
 		}
 
 		e.Handled(true);

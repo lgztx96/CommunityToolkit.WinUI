@@ -31,7 +31,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		if (_tokenItemRemoveButton)
 		{
-			_tokenItemRemoveButton.Click(_removeButtonClickToken);
+			_tokenItemRemoveButton.get().Click(_removeButtonClickToken);
 			_removeButtonClickToken.value = 0;
 		}
 
@@ -39,7 +39,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		if (_tokenItemRemoveButton)
 		{
-			_removeButtonClickToken = _tokenItemRemoveButton.Click({ get_weak(), &TokenItem::TokenItemRemoveButton_Click });
+			_removeButtonClickToken = _tokenItemRemoveButton.get().Click({ get_weak(), &TokenItem::TokenItemRemoveButton_Click });
 		}
 
 		IconChanged();

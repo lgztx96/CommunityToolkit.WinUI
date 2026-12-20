@@ -3,6 +3,7 @@
 #include "SettingsCard.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "../Helpers/ControlHelper.h"
 #include "SettingsCardAutomationPeer.h"
 
@@ -29,7 +30,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct SettingsCard : SettingsCardT<SettingsCard>
+	struct SettingsCard : ReferenceTracker<SettingsCard, SettingsCardT>
 	{
 		static constexpr auto CommonStates = L"CommonStates";
 		static constexpr auto NormalState = L"Normal";
@@ -180,8 +181,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		void IsActionIconVisible(bool value) const { SetValue(IsActionIconVisibleProperty(), winrt::box_value(value)); }
 
 	private:
-		winrt::VisualStateGroup _contentAlignmentStatesGroup;
-
+		tracker_ref<winrt::VisualStateGroup> _contentAlignmentStatesGroup{ this, winrt::VisualStateGroup{} };
 		winrt::event_token _pointerEnteredToken;
 		winrt::event_token _pointerExitedToken;
 		winrt::event_token _pointerCaptureLostToken;

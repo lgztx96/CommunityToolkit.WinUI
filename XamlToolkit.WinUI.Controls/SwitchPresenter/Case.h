@@ -3,6 +3,7 @@
 #include "Case.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <wil/wistd_type_traits.h>
@@ -11,7 +12,7 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct Case : CaseT<Case>
+	struct Case : ReferenceTracker<Case, CaseT>
 	{
 		Case();
 

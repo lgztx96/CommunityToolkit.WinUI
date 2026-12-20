@@ -3,6 +3,7 @@
 #include "GoToStateAction.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -27,7 +28,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// the element tree in an attempt to locate an alternative target that defines states. <see cref="ControlTemplate"/> and <see cref="UserControl"/> are
 	/// two common results.
 	/// </remarks>
-	struct GoToStateAction : GoToStateActionT<GoToStateAction>
+	struct GoToStateAction : ReferenceTracker<GoToStateAction, GoToStateActionT>
 	{
 		GoToStateAction();
 

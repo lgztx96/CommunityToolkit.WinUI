@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <xtk/ReferenceTracker.h>
 #include "Animations.SepiaEffectAnimation.g.h"
 #include "EffectAnimationBase.h"
 #include "../Effects/SepiaEffect.h"
@@ -33,7 +34,7 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 		}
 	};
 
-	struct SepiaEffectAnimation : SepiaEffectAnimationT<SepiaEffectAnimation, ITimeline>, EffectAnimationBase<SepiaEffectAnimationTraits>
+	struct SepiaEffectAnimation : ReferenceTracker<SepiaEffectAnimation, SepiaEffectAnimationT, ITimeline>, EffectAnimationBase<SepiaEffectAnimationTraits>
 	{
 		SepiaEffectAnimation();
 

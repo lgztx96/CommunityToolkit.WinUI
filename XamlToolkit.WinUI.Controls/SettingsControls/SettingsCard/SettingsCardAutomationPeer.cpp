@@ -9,7 +9,7 @@
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	SettingsCardAutomationPeer::SettingsCardAutomationPeer(owner_type const& owner)
-		: SettingsCardAutomationPeerT<SettingsCardAutomationPeer>(owner)
+		: ReferenceTracker(owner)
 	{
 		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
 	}

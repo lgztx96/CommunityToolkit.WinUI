@@ -3,6 +3,7 @@
 #include "ColorPaletteSelector.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.Collections.h>
@@ -22,7 +23,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct ColorPaletteSelector : ColorPaletteSelectorT<ColorPaletteSelector>
+	struct ColorPaletteSelector : ReferenceTracker<ColorPaletteSelector, ColorPaletteSelectorT>
 	{
 		ColorPaletteSelector();
 

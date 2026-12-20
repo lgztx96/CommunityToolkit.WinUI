@@ -3,6 +3,8 @@
 #include "GradientSliderThumb.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -28,7 +30,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct GradientSliderThumb : GradientSliderThumbT<GradientSliderThumb>
+	struct GradientSliderThumb : ReferenceTracker<GradientSliderThumb, GradientSliderThumbT>
 	{
 		static constexpr auto ColorPickerPartName = L"PART_ColorPicker";
 		static constexpr auto BorderPartName = L"PART_Border";
@@ -88,13 +90,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		winrt::event_token _isEnabledChangedToken;
 		winrt::event_token _tappedToken;
 
-		winrt::event<winrt::DragStartedEventHandler> _dragStarted;
-		winrt::event<winrt::DragDeltaEventHandler> _dragDelta;
-		winrt::event<winrt::DragCompletedEventHandler> _dragCompleted;
+		::event_source<winrt::DragStartedEventHandler> _dragStarted{ this };
+		::event_source<winrt::DragDeltaEventHandler> _dragDelta{ this };
+		::event_source<winrt::DragCompletedEventHandler> _dragCompleted{ this };
 
-		winrt::Border _border{ nullptr };
-		winrt::Microsoft::UI::Xaml::Controls::ColorPicker _colorPicker{ nullptr };
-
+		tracker_ref<winrt::Border> _border{ this };
+		tracker_ref<winrt::Microsoft::UI::Xaml::Controls::ColorPicker> _colorPicker{ this };
 		bool _pointerOver{ false };
 		bool _pressed{ false };
 		bool _isDragging{ false };

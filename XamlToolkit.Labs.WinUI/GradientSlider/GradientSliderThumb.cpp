@@ -9,7 +9,7 @@
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	GradientSliderThumb::GradientSliderThumb()
-		: _border(nullptr), _colorPicker(nullptr), _pointerOver(false), _pressed(false), _isDragging(false), _dragStartPosition(0, 0), _lastPosition(0, 0)
+		: _pointerOver(false), _pressed(false), _isDragging(false), _dragStartPosition(0, 0), _lastPosition(0, 0)
 	{
 		DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
 		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
@@ -41,8 +41,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		if (_colorPicker)
 		{
-			_colorPicker.Color(GradientStop().Color());
-			_colorPicker.ColorChanged({ this, &GradientSliderThumb::ColorPicker_ColorChanged });
+			_colorPicker.get().Color(GradientStop().Color());
+			_colorPicker.get().ColorChanged({ this, &GradientSliderThumb::ColorPicker_ColorChanged });
 		}
 	}
 

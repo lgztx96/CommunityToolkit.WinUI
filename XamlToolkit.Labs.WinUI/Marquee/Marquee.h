@@ -3,6 +3,8 @@
 #include "Marquee.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -26,7 +28,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct Marquee : MarqueeT<Marquee>
+	struct Marquee : ReferenceTracker<Marquee, MarqueeT>
 	{
 	private:
 		static constexpr auto MarqueeContainerPartName = L"MarqueeContainer";
@@ -49,12 +51,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		static constexpr auto LoopingVisualStateName = L"Looping";
 		static constexpr auto BouncingVisualStateName = L"Bouncing";
 
-		winrt::Panel _marqueeContainer;
-		winrt::ContentPresenter _segment1;
-		winrt::ContentPresenter _segment2;
-		winrt::TranslateTransform _marqueeTransform;
-		winrt::Storyboard _marqueeStoryboard;
-
+		tracker_ref<winrt::Panel> _marqueeContainer{ this };
+		tracker_ref<winrt::ContentPresenter> _segment1{ this };
+		tracker_ref<winrt::ContentPresenter> _segment2{ this };
+		tracker_ref<winrt::TranslateTransform> _marqueeTransform{ this };
+		tracker_ref<winrt::Storyboard> _marqueeStoryboard{ this };
 		bool _isActive;
 		bool _isPaused;
 
@@ -178,15 +179,15 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		}
 
 	public:
-		wil::typed_event<class_type, winrt::IInspectable> MarqueeStarted;
+		xtk::typed_event<class_type, winrt::IInspectable> MarqueeStarted{ this };
 
-		wil::typed_event<class_type, winrt::IInspectable> MarqueeStopped;
+		xtk::typed_event<class_type, winrt::IInspectable> MarqueeStopped{ this };
 
-		wil::typed_event<class_type, winrt::IInspectable> MarqueeResumed;
+		xtk::typed_event<class_type, winrt::IInspectable> MarqueeResumed{ this };
 
-		wil::typed_event<class_type, winrt::IInspectable> MarqueePaused;
+		xtk::typed_event<class_type, winrt::IInspectable> MarqueePaused{ this };
 
-		wil::typed_event<class_type, winrt::IInspectable> MarqueeCompleted;
+		xtk::typed_event<class_type, winrt::IInspectable> MarqueeCompleted{ this };
 
 		static inline GlobalDependencyProperty AutoPlayProperty;
 

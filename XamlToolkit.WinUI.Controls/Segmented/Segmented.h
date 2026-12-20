@@ -3,6 +3,7 @@
 #include "Segmented.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "SegmentedItem.h"
 #include "SegmentedAutomationPeer.h"
 
@@ -29,7 +30,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct Segmented : SegmentedT<Segmented>
+	struct Segmented : ReferenceTracker<Segmented, SegmentedT>
 	{
 		Segmented();
 

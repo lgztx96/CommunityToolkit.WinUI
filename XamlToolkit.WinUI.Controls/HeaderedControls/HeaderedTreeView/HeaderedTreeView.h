@@ -3,6 +3,7 @@
 #include "HeaderedTreeView.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -18,7 +19,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct HeaderedTreeView : HeaderedTreeViewT<HeaderedTreeView>
+	struct HeaderedTreeView : ReferenceTracker<HeaderedTreeView, HeaderedTreeViewT>
 	{
 		HeaderedTreeView();
 

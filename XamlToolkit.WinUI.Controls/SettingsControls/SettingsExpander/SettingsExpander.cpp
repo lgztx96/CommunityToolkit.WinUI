@@ -10,89 +10,29 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsExpander::HeaderProperty =
-		winrt::DependencyProperty::Register(
-			L"Header",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty SettingsExpander::HeaderProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsExpander::DescriptionProperty =
-		winrt::DependencyProperty::Register(
-			L"Description",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty SettingsExpander::DescriptionProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsExpander::HeaderIconProperty =
-		winrt::DependencyProperty::Register(
-			L"HeaderIcon",
-			winrt::xaml_typename<winrt::IconElement>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty SettingsExpander::HeaderIconProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsExpander::ContentProperty =
-		winrt::DependencyProperty::Register(
-			L"Content",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty SettingsExpander::ContentProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsExpander::ItemsHeaderProperty =
-		winrt::DependencyProperty::Register(
-			L"ItemsHeader",
-			winrt::xaml_typename<winrt::UIElement>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty SettingsExpander::ItemsHeaderProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsExpander::ItemsFooterProperty =
-		winrt::DependencyProperty::Register(
-			L"ItemsFooter",
-			winrt::xaml_typename<winrt::UIElement>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty SettingsExpander::ItemsFooterProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsExpander::IsExpandedProperty =
-		winrt::DependencyProperty::Register(
-			L"IsExpanded",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>(),
-			winrt::PropertyMetadata(winrt::box_value(false), [](auto& d, auto& e)
-	{
-		auto self = winrt::get_self<SettingsExpander>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>());
-		self->OnIsExpandedPropertyChanged(
-			winrt::unbox_value<bool>(e.OldValue()), winrt::unbox_value<bool>(e.NewValue()));
-	}));
+	GlobalDependencyProperty SettingsExpander::IsExpandedProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsExpander::ItemsProperty =
-		winrt::DependencyProperty::Register(
-			L"Items",
-			winrt::xaml_typename<winrt::IVector<winrt::IInspectable>>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>(),
-			winrt::PropertyMetadata(nullptr, &SettingsExpander::OnItemsConnectedPropertyChanged));
+	GlobalDependencyProperty SettingsExpander::ItemsProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsExpander::ItemsSourceProperty =
-		winrt::DependencyProperty::Register(
-			L"ItemsSource",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>(),
-			winrt::PropertyMetadata(nullptr, &SettingsExpander::OnItemsConnectedPropertyChanged));
+	GlobalDependencyProperty SettingsExpander::ItemsSourceProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsExpander::ItemTemplateProperty =
-		winrt::DependencyProperty::Register(
-			L"ItemTemplate",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty SettingsExpander::ItemTemplateProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsExpander::ItemContainerStyleSelectorProperty =
-		winrt::DependencyProperty::Register(
-			L"ItemContainerStyleSelector",
-			winrt::xaml_typename<winrt::StyleSelector>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsExpander>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty SettingsExpander::ItemContainerStyleSelectorProperty{ nullptr };
 
-	SettingsExpander::SettingsExpander() : _itemsRepeater{ nullptr }
+	SettingsExpander::SettingsExpander()
 	{
 		DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
 		Items(winrt::single_threaded_vector<winrt::IInspectable>());
@@ -111,14 +51,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_itemsRepeater)
 		{
-			_itemsRepeater.ElementPrepared(_elementPreparedToken);
+			_itemsRepeater.get().ElementPrepared(_elementPreparedToken);
 		}
 
 		_itemsRepeater = GetTemplateChild(PART_ItemsRepeater).try_as<winrt::ItemsRepeater>();
 
 		if (_itemsRepeater)
 		{
-			_elementPreparedToken = _itemsRepeater.ElementPrepared({ this, &SettingsExpander::ItemsRepeater_ElementPrepared });
+			_elementPreparedToken = _itemsRepeater.get().ElementPrepared({ this, &SettingsExpander::ItemsRepeater_ElementPrepared });
 
 			// Update it's source based on our current items properties.
 			OnItemsConnectedPropertyChanged(*this, nullptr); // Can't get it to accept type here? (DependencyPropertyChangedEventArgs)EventArgs.Empty
@@ -163,7 +103,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					datasource = expander.Items();
 				}
 
-				impl->_itemsRepeater.ItemsSource(datasource);
+				impl->_itemsRepeater.get().ItemsSource(datasource);
 			}
 		}
 	}

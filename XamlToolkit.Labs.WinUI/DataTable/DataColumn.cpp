@@ -91,12 +91,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			return;
 		}
 
-		_columnSizer.ManipulationDelta(_columnSizerManipulationDeltaToken);
-		_columnSizer.ManipulationCompleted(_columnSizerManipulationCompletedToken);
+		_columnSizer.get().ManipulationDelta(_columnSizerManipulationDeltaToken);
+		_columnSizer.get().ManipulationCompleted(_columnSizerManipulationCompletedToken);
 
-		_columnSizer.TargetControl(*this);
-		_columnSizerManipulationDeltaToken = _columnSizer.ManipulationDelta({ this, &DataColumn::ColumnSizer_ManipulationDelta });
-		_columnSizerManipulationCompletedToken = _columnSizer.ManipulationCompleted({ this, &DataColumn::ColumnSizer_ManipulationCompleted });
+		_columnSizer.get().TargetControl(*this);
+		_columnSizerManipulationDeltaToken = _columnSizer.get().ManipulationDelta({ this, &DataColumn::ColumnSizer_ManipulationDelta });
+		_columnSizerManipulationCompletedToken = _columnSizer.get().ManipulationCompleted({ this, &DataColumn::ColumnSizer_ManipulationCompleted });
 	}
 
 	void DataColumn::DetachColumnSizer()
@@ -106,9 +106,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			return;
 		}
 
-		_columnSizer.TargetControl(nullptr);
-		_columnSizer.ManipulationDelta(_columnSizerManipulationDeltaToken);
-		_columnSizer.ManipulationCompleted(_columnSizerManipulationCompletedToken);
+		_columnSizer.get().TargetControl(nullptr);
+		_columnSizer.get().ManipulationDelta(_columnSizerManipulationDeltaToken);
+		_columnSizer.get().ManipulationCompleted(_columnSizerManipulationCompletedToken);
 
 		_columnSizerManipulationDeltaToken = {};
 		_columnSizerManipulationCompletedToken = {};

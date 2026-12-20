@@ -5,6 +5,7 @@
 #pragma once
 
 #include "SolidColorSourceExtension.g.h"
+#include <xtk/ReferenceTracker.h>
 #include "../Pipelines/PipelineBuilder.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -18,7 +19,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <summary>
 	/// An effect that renders a standard 8bit SDR color on the available surface
 	/// </summary>
-	struct SolidColorSourceExtension : SolidColorSourceExtensionT<SolidColorSourceExtension>
+	struct SolidColorSourceExtension : ReferenceTracker<SolidColorSourceExtension, SolidColorSourceExtensionT>
 	{
 		SolidColorSourceExtension();
 

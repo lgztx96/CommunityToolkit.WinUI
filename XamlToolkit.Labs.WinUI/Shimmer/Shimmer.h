@@ -3,6 +3,7 @@
 #include "Shimmer.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -31,7 +32,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct Shimmer : ShimmerT<Shimmer>
+	struct Shimmer : ReferenceTracker<Shimmer, ShimmerT>
 	{
 		static constexpr float InitialStartPointX = -7.92f;
 		static constexpr std::wstring_view PART_Shape = L"Shape";
@@ -88,18 +89,17 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		void StopAnimation();
 
 	private:
-		winrt::ExpressionAnimation _sizeAnimation{ nullptr };
-		winrt::Vector2KeyFrameAnimation _gradientStartPointAnimation{ nullptr };
-		winrt::Vector2KeyFrameAnimation _gradientEndPointAnimation{ nullptr };
-		winrt::CompositionColorGradientStop _gradientStop1{ nullptr };
-		winrt::CompositionColorGradientStop _gradientStop2{ nullptr };
-		winrt::CompositionColorGradientStop _gradientStop3{ nullptr };
-		winrt::CompositionColorGradientStop _gradientStop4{ nullptr };
-		winrt::CompositionRoundedRectangleGeometry _rectangleGeometry{ nullptr };
-		winrt::ShapeVisual _shapeVisual{ nullptr };
-		winrt::CompositionLinearGradientBrush _shimmerMaskGradient{ nullptr };
-		winrt::Border _shape{ nullptr };
-
+		tracker_ref<winrt::ExpressionAnimation> _sizeAnimation{ this };
+		tracker_ref<winrt::Vector2KeyFrameAnimation> _gradientStartPointAnimation{ this };
+		tracker_ref<winrt::Vector2KeyFrameAnimation> _gradientEndPointAnimation{ this };
+		tracker_ref<winrt::CompositionColorGradientStop> _gradientStop1{ this };
+		tracker_ref<winrt::CompositionColorGradientStop> _gradientStop2{ this };
+		tracker_ref<winrt::CompositionColorGradientStop> _gradientStop3{ this };
+		tracker_ref<winrt::CompositionColorGradientStop> _gradientStop4{ this };
+		tracker_ref<winrt::CompositionRoundedRectangleGeometry> _rectangleGeometry{ this };
+		tracker_ref<winrt::ShapeVisual> _shapeVisual{ this };
+		tracker_ref<winrt::CompositionLinearGradientBrush> _shimmerMaskGradient{ this };
+		tracker_ref<winrt::Border> _shape{ this };
 		bool _initialized;
 		bool _animationStarted;
 

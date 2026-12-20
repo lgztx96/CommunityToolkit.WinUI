@@ -3,6 +3,7 @@
 #include "ImageCropperThumb.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -26,7 +27,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct ImageCropperThumb : ImageCropperThumbT<ImageCropperThumb>
+	struct ImageCropperThumb : ReferenceTracker<ImageCropperThumb, ImageCropperThumbT>
 	{
 		static constexpr std::wstring_view NormalState = L"Normal";
 		static constexpr std::wstring_view PointerOverState = L"PointerOver";
@@ -68,8 +69,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		void OnPointerReleased(winrt::PointerRoutedEventArgs const& e);
 
 	private:
-		winrt::TranslateTransform _layoutTransform;
-
+		tracker_ref<winrt::TranslateTransform> _layoutTransform{ this, winrt::TranslateTransform{} };
 		void ImageCropperThumb_SizeChanged(winrt::IInspectable const& sender, winrt::SizeChangedEventArgs const& e);
 
 		void Control_PointerCaptureLost(winrt::IInspectable const& sender, winrt::PointerRoutedEventArgs const& e);

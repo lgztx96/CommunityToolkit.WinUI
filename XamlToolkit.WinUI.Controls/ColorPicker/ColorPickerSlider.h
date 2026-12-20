@@ -2,6 +2,7 @@
 
 #include "Primitives.ColorPickerSlider.g.h"
 #include <xtk/ComponentProperties.h>
+#include <xtk/ReferenceTracker.h>
 #include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -27,7 +28,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 {
-	struct ColorPickerSlider : ColorPickerSliderT<ColorPickerSlider>
+	struct ColorPickerSlider : ReferenceTracker<ColorPickerSlider, ColorPickerSliderT>
 	{
 		ColorPickerSlider();
 

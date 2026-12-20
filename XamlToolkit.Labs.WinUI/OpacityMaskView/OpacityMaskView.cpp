@@ -54,9 +54,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		_compositor = winrt::CompositionTarget::GetCompositorForCurrentThread();
 
 		_maskBrush = _compositor.CreateMaskBrush();
-		_maskBrush.Source(GetVisualBrush(contentPresenter));
+		_maskBrush.get().Source(GetVisualBrush(contentPresenter));
 		_mask = GetVisualBrush(maskContainer);
-		_maskBrush.Mask(OpacityMask() ? _mask : nullptr);
+		_maskBrush.get().Mask(OpacityMask() ? _mask.get() : nullptr);
 
 		winrt::SpriteVisual redirectVisual = _compositor.CreateSpriteVisual();
 		redirectVisual.RelativeSizeAdjustment(winrt::float2::one());
@@ -86,10 +86,10 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	void OpacityMaskView::OnOpacityMaskChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{
 		auto self = winrt::get_self<OpacityMaskView>(d.as<class_type>());
-		if (const auto& maskBrush = self->_maskBrush)
+		if (const auto& maskBrush = self->_maskBrush.get())
 		{
 			winrt::UIElement opacityMask = e.NewValue().try_as<winrt::UIElement>();
-			maskBrush.Mask(opacityMask ? self->_mask : nullptr);
+			maskBrush.Mask(opacityMask ? self->_mask.get() : nullptr);
 		}
 	}
 }

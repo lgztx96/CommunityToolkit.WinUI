@@ -3,6 +3,7 @@
 #include "Notification.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -29,7 +30,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// The Title, Severity, IsIconVisible, IconSource, Content, ContentTemplate and ActionButton values
 	/// will be applied only if set, otherwise the parent InfoBar values will be used, if available.
 	/// </summary>
-	struct Notification : NotificationT<Notification>
+	struct Notification : ReferenceTracker<Notification, NotificationT>
 	{
 		Notification();
 
