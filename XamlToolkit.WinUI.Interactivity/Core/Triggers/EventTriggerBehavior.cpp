@@ -67,14 +67,14 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 
 		if (_resolvedSource)
 		{
-			UnregisterEvent(_currentEventName);
+			UnregisterEvent(_resolvedSource, _currentEventName);
 		}
 
 		_resolvedSource = newSource;
 
-		if (_resolvedSource)
+		if (newSource)
 		{
-			RegisterEvent(_currentEventName);
+			RegisterEvent(newSource, _currentEventName);
 		}
 	}
 
@@ -90,7 +90,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		return AssociatedObject();
 	}
 
-	void EventTriggerBehavior::RegisterEvent(winrt::hstring const& eventName)
+	void EventTriggerBehavior::RegisterEvent(winrt::IInspectable const& source, winrt::hstring const& eventName)
 	{
 		if (eventName.empty())
 		{
@@ -99,12 +99,12 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 
 		if (eventName != L"Loaded")
 		{
-			_registeredToken = EventManager::Register(eventName, _resolvedSource, [this](winrt::IInspectable const& eventArgs)
+			_registeredToken = EventManager::Register(eventName, source, [this](winrt::IInspectable const& eventArgs)
 			{ OnEvent(_resolvedSource, eventArgs); });
 		}
 		else if (!_isLoadedEventRegistered)
 		{
-			const auto element = _resolvedSource.try_as<winrt::FrameworkElement>();
+			const auto element = source.try_as<winrt::FrameworkElement>();
 			if (element && !ElementLoadState::HasRaisedLoaded(element))
 			{
 				_isLoadedEventRegistered = true;
@@ -113,7 +113,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		}
 	}
 
-	void EventTriggerBehavior::UnregisterEvent(winrt::hstring const& eventName)
+	void EventTriggerBehavior::UnregisterEvent(winrt::IInspectable const& source, winrt::hstring const& eventName)
 	{
 		if (eventName.empty())
 		{
@@ -124,14 +124,14 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		{
 			if (_registeredToken)
 			{
-				EventManager::Unregister(eventName, _resolvedSource, _registeredToken);
+				EventManager::Unregister(eventName, source, _registeredToken);
 				_registeredToken = { 0 };
 			}
 		}
 		else if (_isLoadedEventRegistered)
 		{
 			_isLoadedEventRegistered = false;
-			if (const auto element = _resolvedSource.try_as<winrt::FrameworkElement>())
+			if (const auto element = source.try_as<winrt::FrameworkElement>())
 			{
 				element.Loaded(_loadedToken);
 			}
@@ -152,7 +152,8 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	void EventTriggerBehavior::OnEventNameChanged(winrt::DependencyObject const& dependencyObject, winrt::DependencyPropertyChangedEventArgs const& args)
 	{
 		const auto behavior = winrt::get_self<EventTriggerBehavior>(dependencyObject.as<class_type>());
-		if (!behavior->AssociatedObject() || !behavior->_resolvedSource)
+		const auto source = behavior->_resolvedSource;
+		if (!behavior->AssociatedObject() || !source)
 		{
 			return;
 		}
@@ -161,7 +162,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		const auto newEventName = winrt::unbox_value_or<winrt::hstring>(args.NewValue(), L"");
 
 		behavior->_currentEventName = newEventName;
-		behavior->UnregisterEvent(oldEventName);
-		behavior->RegisterEvent(newEventName);
+		behavior->UnregisterEvent(source, oldEventName);
+		behavior->RegisterEvent(source, newEventName);
 	}
 }

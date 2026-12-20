@@ -75,17 +75,24 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	{
 		winrt::com_ptr<IncrementalUpdater> incrementalUpdater = FindUpdater();
 
-		if (incrementalUpdater)
+		// The event can still be raised after the behavior was detached, as it is raised from a snapshot of its handlers
+		if (const auto element = AssociatedObject())
 		{
-			incrementalUpdater->CachePhaseElement(AssociatedObject(), Phase());
+			if (incrementalUpdater)
+			{
+				incrementalUpdater->CachePhaseElement(element, Phase());
+			}
 		}
 	}
 
 	void IncrementalUpdateBehavior::OnAssociatedObjectUnloaded([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
-		if (_updater)
+		if (const auto element = AssociatedObject())
 		{
-			_updater->UncachePhaseElement(AssociatedObject(), Phase());
+			if (_updater)
+			{
+				_updater->UncachePhaseElement(element, Phase());
+			}
 		}
 
 		_updater = nullptr;
@@ -122,10 +129,11 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 
 	void IncrementalUpdateBehavior::OnAttached()
 	{
-		const auto object = AssociatedObject();
+		const auto associatedObject = Behavior::AssociatedObject();
+		const auto object = associatedObject ? associatedObject.try_as<winrt::FrameworkElement>() : winrt::FrameworkElement{ nullptr };
 		if (!object)
 		{
-			const auto actualType = winrt::get_class_name(object);
+			const auto actualType = associatedObject ? winrt::get_class_name(associatedObject) : winrt::hstring{ L"null" };
 			std::wstring_view expectedType = winrt::name_of<winrt::FrameworkElement>();
 			const auto message = ResourceHelper::Format(ResourceHelper::InvalidAssociatedObjectExceptionMessage(), actualType, expectedType);
 			throw winrt::hresult_error(E_FAIL, message);

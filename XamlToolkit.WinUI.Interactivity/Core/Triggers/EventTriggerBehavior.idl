@@ -28,6 +28,9 @@ namespace XamlToolkit.WinUI.Interactivity
 		/// <summary>
 		/// Gets or sets the name of the event to listen for. This is a dependency property.
 		/// </summary>
+		/// <remarks>
+		/// The behavior doesn't listen for any event if this is null or empty. The default is <c>Loaded</c>.
+		/// </remarks>
 		String EventName;
 
 		/// <summary>

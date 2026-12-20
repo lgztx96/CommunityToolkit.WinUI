@@ -46,6 +46,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		/// <summary>
 		/// Gets or sets the name of the event to listen for. This is a dependency property.
 		/// </summary>
+		/// <remarks>
+		/// The behavior doesn't listen for any event if this is null or empty. The default is <c>Loaded</c>.
+		/// </remarks>
 		winrt::hstring EventName() const;
 		void EventName(winrt::hstring const& value);
 
@@ -70,8 +73,8 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	private:
 		void SetResolvedSource(winrt::IInspectable const& newSource);
 		winrt::IInspectable ComputeResolvedSource();
-		void RegisterEvent(winrt::hstring const& eventName);
-		void UnregisterEvent(winrt::hstring const& eventName);
+		void RegisterEvent(winrt::IInspectable const& source, winrt::hstring const& eventName);
+		void UnregisterEvent(winrt::IInspectable const& source, winrt::hstring const& eventName);
 		void OnEvent(winrt::IInspectable const& sender, winrt::IInspectable const& eventArgs);
 
 		static void OnSourceObjectChanged(winrt::DependencyObject const& dependencyObject, winrt::DependencyPropertyChangedEventArgs const& args);
