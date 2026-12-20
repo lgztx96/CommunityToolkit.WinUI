@@ -1382,7 +1382,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			// As an additional usability improvement, reset alpha to maximum when the spectrum is used.
 			// The color spectrum has no alpha channel and it is much more intuitive to do this for the user
 			// especially if the picker was initially set with Colors.Transparent.
-			ScheduleColorUpdate(winrt::Microsoft::UI::ColorHelper::FromArgb(0xFF, rgbColor.R, rgbColor.G, rgbColor.B));
+			ScheduleColorUpdate(winrt::Color{ 0xFF, rgbColor.R, rgbColor.G, rgbColor.B });
 		}
 	}
 

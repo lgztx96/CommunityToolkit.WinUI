@@ -106,7 +106,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 				auto g = static_cast<uint8_t>((cuint >> 8) & 0xff);
 				auto b = static_cast<uint8_t>(cuint & 0xff);
 
-				return winrt::Microsoft::UI::ColorHelper::FromArgb(a, r, g, b);
+				return winrt::Color{ a, r, g, b };
 			}
 
 			case 7:
@@ -116,7 +116,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 				auto g = static_cast<uint8_t>((cuint >> 8) & 0xff);
 				auto b = static_cast<uint8_t>(cuint & 0xff);
 
-				return winrt::Microsoft::UI::ColorHelper::FromArgb(255, r, g, b);
+				return winrt::Color{ 255, r, g, b };
 			}
 
 			case 5:
@@ -131,7 +131,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 				g = static_cast<uint8_t>(g << 4 | g);
 				b = static_cast<uint8_t>(b << 4 | b);
 
-				return winrt::Microsoft::UI::ColorHelper::FromArgb(a, r, g, b);
+				return winrt::Color{ a, r, g, b };
 			}
 
 			case 4:
@@ -144,7 +144,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 				g = static_cast<uint8_t>(g << 4 | g);
 				b = static_cast<uint8_t>(b << 4 | b);
 
-				return winrt::Microsoft::UI::ColorHelper::FromArgb(255, r, g, b);
+				return winrt::Color{ 255, r, g, b };
 			}
 
 			default:
@@ -163,11 +163,12 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 				auto scG = to_double(values[2]);
 				auto scB = to_double(values[3]);
 
-				return winrt::Microsoft::UI::ColorHelper::FromArgb(
-					static_cast<uint8_t>(scA * 255),
-					static_cast<uint8_t>(scR * 255),
-					static_cast<uint8_t>(scG * 255),
-					static_cast<uint8_t>(scB * 255));
+				return winrt::Color{
+					.A = static_cast<uint8_t>(scA * 255),
+					.R = static_cast<uint8_t>(scR * 255),
+					.G = static_cast<uint8_t>(scG * 255),
+					.B = static_cast<uint8_t>(scB * 255),
+				};
 			}
 
 			if (values.size() == 3)
@@ -176,10 +177,12 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 				auto scG = to_double(values[1]);
 				auto scB = to_double(values[2]);
 
-				return winrt::Microsoft::UI::ColorHelper::FromArgb(255,
-																   static_cast<uint8_t>(scR * 255),
-																   static_cast<uint8_t>(scG * 255),
-																   static_cast<uint8_t>(scB * 255));
+				return winrt::Color{
+					.A = 255,
+					.R = static_cast<uint8_t>(scR * 255),
+					.G = static_cast<uint8_t>(scG * 255),
+					.B = static_cast<uint8_t>(scB * 255),
+				};
 			}
 
 			return ThrowFormatException();
@@ -214,7 +217,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 				auto g = static_cast<uint8_t>((cuint >> 8) & 0xff);
 				auto b = static_cast<uint8_t>(cuint & 0xff);
 
-				return winrt::Microsoft::UI::ColorHelper::FromArgb(a, r, g, b);
+				return winrt::Color{ a, r, g, b };
 			}
 
 			case 7:
@@ -224,7 +227,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 				auto g = static_cast<uint8_t>((cuint >> 8) & 0xff);
 				auto b = static_cast<uint8_t>(cuint & 0xff);
 
-				return winrt::Microsoft::UI::ColorHelper::FromArgb(255, r, g, b);
+				return winrt::Color{ 255, r, g, b };
 			}
 
 			case 5:
@@ -239,7 +242,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 				g = static_cast<uint8_t>(g << 4 | g);
 				b = static_cast<uint8_t>(b << 4 | b);
 
-				return winrt::Microsoft::UI::ColorHelper::FromArgb(a, r, g, b);
+				return winrt::Color{ a, r, g, b };
 			}
 
 			case 4:
@@ -252,7 +255,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 				g = static_cast<uint8_t>(g << 4 | g);
 				b = static_cast<uint8_t>(b << 4 | b);
 
-				return winrt::Microsoft::UI::ColorHelper::FromArgb(255, r, g, b);
+				return winrt::Color{ 255, r, g, b };
 			}
 
 			default:
@@ -271,7 +274,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 				auto scG = to_double(values[2]);
 				auto scB = to_double(values[3]);
 
-				return winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(scA * 255), (uint8_t)(scR * 255), (uint8_t)(scG * 255), (uint8_t)(scB * 255));
+				return winrt::Color{ (uint8_t)(scA * 255), (uint8_t)(scR * 255), (uint8_t)(scG * 255), (uint8_t)(scB * 255) };
 			}
 
 			if (values.size() == 3)
@@ -280,7 +283,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 				auto scG = to_double(values[1]);
 				auto scB = to_double(values[2]);
 
-				return winrt::Microsoft::UI::ColorHelper::FromArgb(255, (uint8_t)(scR * 255), (uint8_t)(scG * 255), (uint8_t)(scB * 255));
+				return winrt::Color{ 255, (uint8_t)(scR * 255), (uint8_t)(scG * 255), (uint8_t)(scB * 255) };
 			}
 
 			return ThrowFormatException();
@@ -504,6 +507,6 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 		uint8_t b = static_cast<uint8_t>(std::round(255.0 * (b1 + m)));
 		uint8_t a = static_cast<uint8_t>(std::round(255.0 * alpha));
 
-		return winrt::Microsoft::UI::ColorHelper::FromArgb(a, r, g, b);
+		return winrt::Color{ a, r, g, b };
 	}
 }

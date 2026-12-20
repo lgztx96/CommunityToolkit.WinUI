@@ -59,7 +59,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnApplyTemplate();
 
-		wil::single_threaded_rw_property<winrt::Color> CheckerBackgroundColor = winrt::Microsoft::UI::ColorHelper::FromArgb(0x19, 0x80, 0x80, 0x80); // Overridden later
+		wil::single_threaded_rw_property<winrt::Color> CheckerBackgroundColor = winrt::Color{ 0x19, 0x80, 0x80, 0x80 }; // Overridden later
 
 		static GlobalDependencyProperty CustomPaletteColorsProperty;
 

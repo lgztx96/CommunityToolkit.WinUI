@@ -138,16 +138,16 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		{
 		case winrt::ElementTheme::Default:
 		case winrt::ElementTheme::Dark:
-			_gradientStop1.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 6.05 / 100), 255, 255, 255));
-			_gradientStop2.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 3.26 / 100), 255, 255, 255));
-			_gradientStop3.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 3.26 / 100), 255, 255, 255));
-			_gradientStop4.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 6.05 / 100), 255, 255, 255));
+			_gradientStop1.Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 6.05 / 100), 255, 255, 255 });
+			_gradientStop2.Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 3.26 / 100), 255, 255, 255 });
+			_gradientStop3.Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 3.26 / 100), 255, 255, 255 });
+			_gradientStop4.Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 6.05 / 100), 255, 255, 255 });
 			break;
 		case winrt::ElementTheme::Light:
-			_gradientStop1.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 5.37 / 100), 0, 0, 0));
-			_gradientStop2.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 2.89 / 100), 0, 0, 0));
-			_gradientStop3.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 2.89 / 100), 0, 0, 0));
-			_gradientStop4.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 5.37 / 100), 0, 0, 0));
+			_gradientStop1.Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 5.37 / 100), 0, 0, 0 });
+			_gradientStop2.Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 2.89 / 100), 0, 0, 0 });
+			_gradientStop3.Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 2.89 / 100), 0, 0, 0 });
+			_gradientStop4.Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 5.37 / 100), 0, 0, 0 });
 			break;
 		}
 	}

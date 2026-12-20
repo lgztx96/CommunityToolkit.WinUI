@@ -37,7 +37,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 
 		void UpdateColors();
 
-		wil::single_threaded_rw_property<winrt::Color> CheckerBackgroundColor = winrt::Microsoft::UI::ColorHelper::FromArgb(0x19, 0x80, 0x80, 0x80);
+		wil::single_threaded_rw_property<winrt::Color> CheckerBackgroundColor = winrt::Color{ 0x19, 0x80, 0x80, 0x80 };
 
 		/// <summary>
 		/// Measures the size in layout required for child elements and determines a size for the
