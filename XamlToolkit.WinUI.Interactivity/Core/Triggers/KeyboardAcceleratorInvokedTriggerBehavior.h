@@ -34,6 +34,15 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 
 		/// <inheritdoc/>
 		void UnregisterEvent(winrt::Microsoft::UI::Xaml::Input::KeyboardAccelerator const& source) override;
+
+		/// <summary>
+		/// Marks the event as handled and executes the actions.
+		/// </summary>
+		/// <param name="sender">The keyboard accelerator that raised the event.</param>
+		/// <param name="args">The event data.</param>
+		void OnInvoked(
+			winrt::Windows::Foundation::IInspectable const& sender,
+			winrt::Microsoft::UI::Xaml::Input::KeyboardAcceleratorInvokedEventArgs const& args);
 	};
 }
 
@@ -41,5 +50,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct KeyboardAcceleratorInvokedTriggerBehavior : KeyboardAcceleratorInvokedTriggerBehaviorT<KeyboardAcceleratorInvokedTriggerBehavior, implementation::KeyboardAcceleratorInvokedTriggerBehavior>
 	{
+		KeyboardAcceleratorInvokedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

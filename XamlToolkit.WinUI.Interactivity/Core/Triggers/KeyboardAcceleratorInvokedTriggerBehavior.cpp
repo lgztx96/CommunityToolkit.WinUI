@@ -20,12 +20,22 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 
 	void KeyboardAcceleratorInvokedTriggerBehavior::RegisterEvent(winrt::Microsoft::UI::Xaml::Input::KeyboardAccelerator const& source)
 	{
-		_eventToken = source.Invoked({ this, &KeyboardAcceleratorInvokedTriggerBehavior::OnEvent });
+		_eventToken = source.Invoked({ this, &KeyboardAcceleratorInvokedTriggerBehavior::OnInvoked });
 	}
 
 	void KeyboardAcceleratorInvokedTriggerBehavior::UnregisterEvent(winrt::Microsoft::UI::Xaml::Input::KeyboardAccelerator const& source)
 	{
 		source.Invoked(_eventToken);
 		_eventToken = {};
+	}
+
+	void KeyboardAcceleratorInvokedTriggerBehavior::OnInvoked(
+		winrt::Windows::Foundation::IInspectable const& sender,
+		winrt::Microsoft::UI::Xaml::Input::KeyboardAcceleratorInvokedEventArgs const& args)
+	{
+		// An unhandled accelerator also continues to the global accelerator table, which raises Invoked a second time for one key press
+		// (see https://stackoverflow.com/questions/70350477/menuflyoutitem-keyboardaccelerators-fires-invoked-event-twice).
+		args.Handled(true);
+		OnEvent(sender, args);
 	}
 }
