@@ -87,6 +87,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void Control_PointerCanceled(winrt::IInspectable const& sender, winrt::PointerRoutedEventArgs const& e);
 
+		void OnPointerEntered(winrt::PointerRoutedEventArgs const& e);
+
+		void OnKeyDown(winrt::KeyRoutedEventArgs const& e);
+
+		void OnKeyUp(winrt::KeyRoutedEventArgs const& e);
+
 		void OnPointerPressed(winrt::PointerRoutedEventArgs const& e);
 
 		void OnPointerReleased(winrt::PointerRoutedEventArgs const& e);
@@ -114,6 +120,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::FrameworkElement GetFocusedElement();
 
 		static bool IsNullOrEmptyString(winrt::IInspectable const& obj);
+
+		static bool IsPressKey(winrt::VirtualKey key);
 
 		void OnIsClickEnabledPropertyChanged(bool oldValue, bool newValue);
 

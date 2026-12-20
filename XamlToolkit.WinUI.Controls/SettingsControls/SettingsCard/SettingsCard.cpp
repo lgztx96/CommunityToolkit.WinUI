@@ -167,6 +167,41 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::VisualStateManager::GoToState(*this, NormalState, true);
 	}
 
+	void SettingsCard::OnPointerEntered(winrt::PointerRoutedEventArgs const& e)
+	{
+		// Button updates the visual state when the pointer is over it, which must only happen for clickable cards
+		if (IsClickEnabled())
+		{
+			base_type::OnPointerEntered(e);
+		}
+	}
+
+	void SettingsCard::OnKeyDown(winrt::KeyRoutedEventArgs const& e)
+	{
+		if (IsClickEnabled())
+		{
+			base_type::OnKeyDown(e);
+		}
+		else if (IsPressKey(e.Key()))
+		{
+			// Keys bubbling up from the content (e.g. Space on a Slider) must not press or click a non-clickable card,
+			// but are still handled like ButtonBase does, so they don't reach a parent that reacts to them (e.g. an Expander header).
+			e.Handled(true);
+		}
+	}
+
+	void SettingsCard::OnKeyUp(winrt::KeyRoutedEventArgs const& e)
+	{
+		if (IsClickEnabled())
+		{
+			base_type::OnKeyUp(e);
+		}
+		else if (IsPressKey(e.Key()))
+		{
+			e.Handled(true);
+		}
+	}
+
 	void SettingsCard::OnPointerPressed(winrt::PointerRoutedEventArgs const& e)
 	{
 		if (IsClickEnabled())
@@ -296,6 +331,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		{
 			return winrt::FocusManager::GetFocusedElement().try_as<winrt::FrameworkElement>();
 		}
+	}
+
+	bool SettingsCard::IsPressKey(winrt::VirtualKey key)
+	{
+		return key == winrt::VirtualKey::Enter || key == winrt::VirtualKey::Space || key == winrt::VirtualKey::GamepadA;
 	}
 
 	bool SettingsCard::IsNullOrEmptyString(winrt::IInspectable const& obj)

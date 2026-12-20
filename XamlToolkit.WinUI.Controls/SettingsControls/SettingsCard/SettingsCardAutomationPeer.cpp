@@ -62,16 +62,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::IInspectable SettingsCardAutomationPeer::GetPatternCore(winrt::PatternInterface const& patternInterface)
 	{
+		// The Invoke pattern is provided by ButtonAutomationPeer, which clicks the card the same way a pointer or the keyboard does
+		// (raising Click and running Command). It is only exposed if the card is clickable.
 		if (patternInterface == winrt::PatternInterface::Invoke)
 		{
-			if (auto owner = Owner().try_as<owner_type>(); owner && owner.IsClickEnabled())
+			auto owner = Owner().try_as<owner_type>();
+			if (!owner || !owner.IsClickEnabled())
 			{
-				// Only provide Invoke pattern if the card is clickable
-				return *this;
-			}
-			else
-			{
-				// Not clickable, do not provide Invoke pattern
 				return nullptr;
 			}
 		}
