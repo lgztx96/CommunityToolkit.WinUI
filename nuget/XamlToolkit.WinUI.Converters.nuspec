@@ -26,6 +26,9 @@
 		<file target="build\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Converters.Native.targets"      src="XamlToolkit.WinUI.Converters.Managed.targets" />
 
 		<file target="lib\native\XamlToolkit.WinUI.Converters.winmd"                              src="..\build\x64-release\XamlToolkit.WinUI.Converters\XamlToolkit.WinUI.Converters.winmd" />
+		<file target="lib\native\x86\XamlToolkit.WinUI.Converters.lib" src="..\build\win32-release-static\XamlToolkit.WinUI.Converters\XamlToolkit.WinUI.Converters.lib" />
+		<file target="lib\native\x64\XamlToolkit.WinUI.Converters.lib" src="..\build\x64-release-static\XamlToolkit.WinUI.Converters\XamlToolkit.WinUI.Converters.lib" />
+		<file target="lib\native\arm64\XamlToolkit.WinUI.Converters.lib" src="..\build\arm64-release-static\XamlToolkit.WinUI.Converters\XamlToolkit.WinUI.Converters.lib" />
 
 		<file target="runtimes\win-x86\native\XamlToolkit.WinUI.Converters.dll"                   src="..\build\win32-release\XamlToolkit.WinUI.Converters\XamlToolkit.WinUI.Converters.dll" />
 		<file target="runtimes\win-x64\native\XamlToolkit.WinUI.Converters.dll"                   src="..\build\x64-release\XamlToolkit.WinUI.Converters\XamlToolkit.WinUI.Converters.dll" />

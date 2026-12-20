@@ -32,6 +32,9 @@
 		<file target="build\net10.0-windows10.0.26100.0\XamlToolkit.Labs.WinUI.Native.targets"      src="XamlToolkit.Labs.WinUI.Managed.targets" />
 
 		<file target="lib\native\XamlToolkit.Labs.WinUI.winmd"                              src="..\build\x64-release\XamlToolkit.Labs.WinUI\XamlToolkit.Labs.WinUI.winmd" />
+		<file target="lib\native\x86\XamlToolkit.Labs.WinUI.lib" src="..\build\win32-release-static\XamlToolkit.Labs.WinUI\XamlToolkit.Labs.WinUI.lib" />
+		<file target="lib\native\x64\XamlToolkit.Labs.WinUI.lib" src="..\build\x64-release-static\XamlToolkit.Labs.WinUI\XamlToolkit.Labs.WinUI.lib" />
+		<file target="lib\native\arm64\XamlToolkit.Labs.WinUI.lib" src="..\build\arm64-release-static\XamlToolkit.Labs.WinUI\XamlToolkit.Labs.WinUI.lib" />
 		<file target="lib\native\XamlToolkit.Labs.WinUI.pri"                              src="..\build\x64-release\XamlToolkit.Labs.WinUI\XamlToolkit.Labs.WinUI.pri" />
 
 		<file target="runtimes\win-x86\native\XamlToolkit.Labs.WinUI.dll"                   src="..\build\win32-release\XamlToolkit.Labs.WinUI\XamlToolkit.Labs.WinUI.dll" />

@@ -30,6 +30,9 @@
 		<file target="build\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Controls.Native.targets"      src="XamlToolkit.WinUI.Controls.Managed.targets" />
 
 		<file target="lib\native\XamlToolkit.WinUI.Controls.winmd"                              src="..\build\x64-release\XamlToolkit.WinUI.Controls\XamlToolkit.WinUI.Controls.winmd" />
+		<file target="lib\native\x86\XamlToolkit.WinUI.Controls.lib" src="..\build\win32-release-static\XamlToolkit.WinUI.Controls\XamlToolkit.WinUI.Controls.lib" />
+		<file target="lib\native\x64\XamlToolkit.WinUI.Controls.lib" src="..\build\x64-release-static\XamlToolkit.WinUI.Controls\XamlToolkit.WinUI.Controls.lib" />
+		<file target="lib\native\arm64\XamlToolkit.WinUI.Controls.lib" src="..\build\arm64-release-static\XamlToolkit.WinUI.Controls\XamlToolkit.WinUI.Controls.lib" />
 		<file target="lib\native\XamlToolkit.WinUI.Controls.pri"                              src="..\build\x64-release\XamlToolkit.WinUI.Controls\XamlToolkit.WinUI.Controls.pri" />
 
 		<file target="runtimes\win-x86\native\XamlToolkit.WinUI.Controls.dll"                   src="..\build\win32-release\XamlToolkit.WinUI.Controls\XamlToolkit.WinUI.Controls.dll" />

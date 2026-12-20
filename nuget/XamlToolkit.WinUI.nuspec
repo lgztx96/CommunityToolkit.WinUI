@@ -26,6 +26,9 @@
 		<file target="build\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Native.targets"      src="XamlToolkit.WinUI.Managed.targets" />
 
 		<file target="lib\native\XamlToolkit.WinUI.winmd"                              src="..\build\x64-release\XamlToolkit.WinUI\XamlToolkit.WinUI.winmd" />
+		<file target="lib\native\x86\XamlToolkit.WinUI.lib" src="..\build\win32-release-static\XamlToolkit.WinUI\XamlToolkit.WinUI.lib" />
+		<file target="lib\native\x64\XamlToolkit.WinUI.lib" src="..\build\x64-release-static\XamlToolkit.WinUI\XamlToolkit.WinUI.lib" />
+		<file target="lib\native\arm64\XamlToolkit.WinUI.lib" src="..\build\arm64-release-static\XamlToolkit.WinUI\XamlToolkit.WinUI.lib" />
 
 		<file target="runtimes\win-x86\native\XamlToolkit.WinUI.dll"                   src="..\build\win32-release\XamlToolkit.WinUI\XamlToolkit.WinUI.dll" />
 		<file target="runtimes\win-x64\native\XamlToolkit.WinUI.dll"                   src="..\build\x64-release\XamlToolkit.WinUI\XamlToolkit.WinUI.dll" />

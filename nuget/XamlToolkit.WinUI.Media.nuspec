@@ -29,6 +29,9 @@
 		<file target="build\net10.0-windows10.0.26100.0\XamlToolkit.WinUI.Media.Native.targets"      src="XamlToolkit.WinUI.Media.Managed.targets" />
 
 		<file target="lib\native\XamlToolkit.WinUI.Media.winmd"                              src="..\build\x64-release\XamlToolkit.WinUI.Media\XamlToolkit.WinUI.Media.winmd" />
+		<file target="lib\native\x86\XamlToolkit.WinUI.Media.lib" src="..\build\win32-release-static\XamlToolkit.WinUI.Media\XamlToolkit.WinUI.Media.lib" />
+		<file target="lib\native\x64\XamlToolkit.WinUI.Media.lib" src="..\build\x64-release-static\XamlToolkit.WinUI.Media\XamlToolkit.WinUI.Media.lib" />
+		<file target="lib\native\arm64\XamlToolkit.WinUI.Media.lib" src="..\build\arm64-release-static\XamlToolkit.WinUI.Media\XamlToolkit.WinUI.Media.lib" />
 
 		<file target="runtimes\win-x86\native\XamlToolkit.WinUI.Media.dll"                   src="..\build\win32-release\XamlToolkit.WinUI.Media\XamlToolkit.WinUI.Media.dll" />
 		<file target="runtimes\win-x64\native\XamlToolkit.WinUI.Media.dll"                   src="..\build\x64-release\XamlToolkit.WinUI.Media\XamlToolkit.WinUI.Media.dll" />
