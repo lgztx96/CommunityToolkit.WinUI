@@ -113,16 +113,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		if (_autoSuggestBox)
 		{
 			_autoSuggestBox.get().Loaded(_autoSuggestBoxLoadedToken);
+			_autoSuggestBox.get().Unloaded(_autoSuggestBoxUnloadedToken);
 
-			_autoSuggestBox.get().QuerySubmitted(_autoSuggestBoxQuerySubmittedToken);
-			_autoSuggestBox.get().SuggestionChosen(_autoSuggestBoxSuggestionChosenToken);
-			_autoSuggestBox.get().TextChanged(_autoSuggestBoxTextChangedToken);
-			_autoSuggestBox.get().PointerEntered(_autoSuggestBoxPointerEnteredToken);
-			_autoSuggestBox.get().PointerExited(_autoSuggestBoxPointerExitedToken);
-			_autoSuggestBox.get().PointerCanceled(_autoSuggestBoxPointerCanceledToken);
-			_autoSuggestBox.get().PointerCaptureLost(_autoSuggestBoxPointerCaptureLostToken);
-			_autoSuggestBox.get().GotFocus(_autoSuggestBoxGotFocusToken);
-			_autoSuggestBox.get().LostFocus(_autoSuggestBoxLostFocusToken);
+			UnhookAutoSuggestBox();
+			UnhookAutoSuggestTextBox();
 
 			// Remove any previous QueryIcon
 			_autoSuggestBox.get().QueryIcon(nullptr);
@@ -133,16 +127,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		if (_autoSuggestBox)
 		{
 			_autoSuggestBoxLoadedToken = _autoSuggestBox.get().Loaded({ this, &TokenizingTextBoxItem::OnASBLoaded });
+			_autoSuggestBoxUnloadedToken = _autoSuggestBox.get().Unloaded({ this, &TokenizingTextBoxItem::OnASBUnloaded });
 
-			_autoSuggestBoxQuerySubmittedToken = _autoSuggestBox.get().QuerySubmitted({ this, &TokenizingTextBoxItem::AutoSuggestBox_QuerySubmitted });
-			_autoSuggestBoxSuggestionChosenToken = _autoSuggestBox.get().SuggestionChosen({ this, &TokenizingTextBoxItem::AutoSuggestBox_SuggestionChosen });
-			_autoSuggestBoxTextChangedToken = _autoSuggestBox.get().TextChanged({ this, &TokenizingTextBoxItem::AutoSuggestBox_TextChanged });
-			_autoSuggestBoxPointerEnteredToken = _autoSuggestBox.get().PointerEntered({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerEntered });
-			_autoSuggestBoxPointerExitedToken = _autoSuggestBox.get().PointerExited({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerExited });
-			_autoSuggestBoxPointerCanceledToken = _autoSuggestBox.get().PointerCanceled({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerExited });
-			_autoSuggestBoxPointerCaptureLostToken = _autoSuggestBox.get().PointerCaptureLost({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerExited });
-			_autoSuggestBoxGotFocusToken = _autoSuggestBox.get().GotFocus({ this, &TokenizingTextBoxItem::AutoSuggestBox_GotFocus });
-			_autoSuggestBoxLostFocusToken = _autoSuggestBox.get().LostFocus({ this, &TokenizingTextBoxItem::AutoSuggestBox_LostFocus });
+			HookAutoSuggestBox();
 
 			// Setup a binding to the QueryIcon of the Parent if we're the last box.
 			if (auto str = Content().try_as<ITokenStringContainer>())
@@ -154,6 +141,58 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			// The template doesn't bind the owner's appearance onto the AutoSuggestBox: push it in code.
 			UpdateAutoSuggestBoxAppearance();
 		}
+	}
+
+	void TokenizingTextBoxItem::HookAutoSuggestBox()
+	{
+		auto autoSuggestBox = _autoSuggestBox.safe_get();
+		if (!autoSuggestBox || _isAutoSuggestBoxHooked)
+		{
+			return;
+		}
+
+		_isAutoSuggestBoxHooked = true;
+
+		_autoSuggestBoxQuerySubmittedToken = autoSuggestBox.QuerySubmitted({ this, &TokenizingTextBoxItem::AutoSuggestBox_QuerySubmitted });
+		_autoSuggestBoxSuggestionChosenToken = autoSuggestBox.SuggestionChosen({ this, &TokenizingTextBoxItem::AutoSuggestBox_SuggestionChosen });
+		_autoSuggestBoxTextChangedToken = autoSuggestBox.TextChanged({ this, &TokenizingTextBoxItem::AutoSuggestBox_TextChanged });
+		_autoSuggestBoxPointerEnteredToken = autoSuggestBox.PointerEntered({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerEntered });
+		_autoSuggestBoxPointerExitedToken = autoSuggestBox.PointerExited({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerExited });
+		_autoSuggestBoxPointerCanceledToken = autoSuggestBox.PointerCanceled({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerExited });
+		_autoSuggestBoxPointerCaptureLostToken = autoSuggestBox.PointerCaptureLost({ this, &TokenizingTextBoxItem::AutoSuggestBox_PointerExited });
+		_autoSuggestBoxGotFocusToken = autoSuggestBox.GotFocus({ this, &TokenizingTextBoxItem::AutoSuggestBox_GotFocus });
+		_autoSuggestBoxLostFocusToken = autoSuggestBox.LostFocus({ this, &TokenizingTextBoxItem::AutoSuggestBox_LostFocus });
+	}
+
+	void TokenizingTextBoxItem::UnhookAutoSuggestBox()
+	{
+		auto autoSuggestBox = _autoSuggestBox.safe_get();
+		if (!autoSuggestBox || !_isAutoSuggestBoxHooked)
+		{
+			return;
+		}
+
+		_isAutoSuggestBoxHooked = false;
+
+		autoSuggestBox.QuerySubmitted(_autoSuggestBoxQuerySubmittedToken);
+		autoSuggestBox.SuggestionChosen(_autoSuggestBoxSuggestionChosenToken);
+		autoSuggestBox.TextChanged(_autoSuggestBoxTextChangedToken);
+		autoSuggestBox.PointerEntered(_autoSuggestBoxPointerEnteredToken);
+		autoSuggestBox.PointerExited(_autoSuggestBoxPointerExitedToken);
+		autoSuggestBox.PointerCanceled(_autoSuggestBoxPointerCanceledToken);
+		autoSuggestBox.PointerCaptureLost(_autoSuggestBoxPointerCaptureLostToken);
+		autoSuggestBox.GotFocus(_autoSuggestBoxGotFocusToken);
+		autoSuggestBox.LostFocus(_autoSuggestBoxLostFocusToken);
+
+		_autoSuggestBoxQuerySubmittedToken = {};
+		_autoSuggestBoxSuggestionChosenToken = {};
+		_autoSuggestBoxTextChangedToken = {};
+		_autoSuggestBoxPointerEnteredToken = {};
+		_autoSuggestBoxPointerExitedToken = {};
+		_autoSuggestBoxPointerCanceledToken = {};
+		_autoSuggestBoxPointerCaptureLostToken = {};
+		_autoSuggestBoxGotFocusToken = {};
+		_autoSuggestBoxLostFocusToken = {};
 	}
 
 	void TokenizingTextBoxItem::UpdateAutoSuggestBoxAppearance()
@@ -416,6 +455,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void TokenizingTextBoxItem::OnASBLoaded([[maybe_unused]] winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e)
 	{
+		// The handlers are removed when the box is unloaded, so put them back when it enters the tree again
+		HookAutoSuggestBox();
+
 		UpdateAutoSuggestBoxAppearance();
 		UpdateQueryIconVisibility();
 		UpdateTokensCounter(*this);
@@ -452,13 +494,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 		};
 
-		if (_autoSuggestTextBox)
-		{
-			_autoSuggestTextBox.get().PreviewKeyDown(_autoSuggestTextBoxPreviewKeyDownToken);
-			_autoSuggestTextBox.get().TextChanging(_autoSuggestTextBoxTextChangingToken);
-			_autoSuggestTextBox.get().SelectionChanged(_autoSuggestTextBoxSelectionChangedToken);
-			_autoSuggestTextBox.get().SelectionChanging(_autoSuggestTextBoxSelectionChangingToken);
-		}
+		UnhookAutoSuggestTextBox();
 
 		_autoSuggestTextBox = DependencyObjectEx::FindDescendant<winrt::TextBox>(_autoSuggestBox);
 
@@ -471,6 +507,43 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 			AutoSuggestTextBoxLoaded.invoke(*this, e);
 		}
+	}
+
+	void TokenizingTextBoxItem::OnASBUnloaded([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
+	{
+		// Events of the inner controls can still be raised by WinUI after the box has left the tree (for instance
+		// a pending 'TextChanged'). By then the item might be unreachable, so stop listening to them.
+		UnhookAutoSuggestBox();
+		UnhookAutoSuggestTextBox();
+
+		// 'Unloaded' is raised asynchronously, so it can arrive after the box was already added to the tree again
+		// (and 'Loaded' already ran). If that's the case, there will be no other 'Loaded' to hook the handlers back.
+		std::ignore = DispatcherQueue().TryEnqueue(winrt::Microsoft::UI::Dispatching::DispatcherQueuePriority::Normal, [weakThis = get_weak()]()
+		{
+			if (auto strongThis = weakThis.get())
+			{
+				if (auto autoSuggestBox = strongThis->_autoSuggestBox.safe_get(); autoSuggestBox && autoSuggestBox.IsLoaded())
+				{
+					strongThis->OnASBLoaded(autoSuggestBox, winrt::RoutedEventArgs{});
+				}
+			}
+		});
+	}
+
+	void TokenizingTextBoxItem::UnhookAutoSuggestTextBox()
+	{
+		if (auto autoSuggestTextBox = _autoSuggestTextBox.safe_get())
+		{
+			autoSuggestTextBox.PreviewKeyDown(_autoSuggestTextBoxPreviewKeyDownToken);
+			autoSuggestTextBox.TextChanging(_autoSuggestTextBoxTextChangingToken);
+			autoSuggestTextBox.SelectionChanged(_autoSuggestTextBoxSelectionChangedToken);
+			autoSuggestTextBox.SelectionChanging(_autoSuggestTextBoxSelectionChangingToken);
+		}
+
+		_autoSuggestTextBoxPreviewKeyDownToken = {};
+		_autoSuggestTextBoxTextChangingToken = {};
+		_autoSuggestTextBoxSelectionChangedToken = {};
+		_autoSuggestTextBoxSelectionChangingToken = {};
 	}
 
 	void TokenizingTextBoxItem::AutoSuggestTextBox_SelectionChanging([[maybe_unused]] winrt::TextBox const& sender, winrt::TextBoxSelectionChangingEventArgs const& args)
@@ -622,24 +695,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		if (auto autoSuggestBox = _autoSuggestBox.safe_get())
 		{
 			autoSuggestBox.Loaded(_autoSuggestBoxLoadedToken);
-			autoSuggestBox.QuerySubmitted(_autoSuggestBoxQuerySubmittedToken);
-			autoSuggestBox.SuggestionChosen(_autoSuggestBoxSuggestionChosenToken);
-			autoSuggestBox.TextChanged(_autoSuggestBoxTextChangedToken);
-			autoSuggestBox.PointerEntered(_autoSuggestBoxPointerEnteredToken);
-			autoSuggestBox.PointerExited(_autoSuggestBoxPointerExitedToken);
-			autoSuggestBox.PointerCanceled(_autoSuggestBoxPointerCanceledToken);
-			autoSuggestBox.PointerCaptureLost(_autoSuggestBoxPointerCaptureLostToken);
-			autoSuggestBox.GotFocus(_autoSuggestBoxGotFocusToken);
-			autoSuggestBox.LostFocus(_autoSuggestBoxLostFocusToken);
+			autoSuggestBox.Unloaded(_autoSuggestBoxUnloadedToken);
 		}
 
-		if (auto autoSuggestTextBox = _autoSuggestTextBox.safe_get())
-		{
-			autoSuggestTextBox.PreviewKeyDown(_autoSuggestTextBoxPreviewKeyDownToken);
-			autoSuggestTextBox.TextChanging(_autoSuggestTextBoxTextChangingToken);
-			autoSuggestTextBox.SelectionChanged(_autoSuggestTextBoxSelectionChangedToken);
-			autoSuggestTextBox.SelectionChanging(_autoSuggestTextBoxSelectionChangingToken);
-		}
+		UnhookAutoSuggestBox();
+		UnhookAutoSuggestTextBox();
 
 		if (const auto owner = Owner())
 		{

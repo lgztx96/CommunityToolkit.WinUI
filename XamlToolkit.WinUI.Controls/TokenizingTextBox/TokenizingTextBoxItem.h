@@ -117,6 +117,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnApplyTemplateAutoSuggestBox(winrt::AutoSuggestBox const& box);
 
+		void HookAutoSuggestBox();
+
+		void UnhookAutoSuggestBox();
+
 		winrt::IAsyncAction AutoSuggestBox_QuerySubmitted(winrt::AutoSuggestBox sender, winrt::AutoSuggestBoxQuerySubmittedEventArgs const& args);
 
 		void AutoSuggestBox_SuggestionChosen(winrt::AutoSuggestBox const& sender, winrt::AutoSuggestBoxSuggestionChosenEventArgs const& args) const;
@@ -132,6 +136,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		void AutoSuggestBox_GotFocus(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e) const;
 
 		void OnASBLoaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
+
+		void OnASBUnloaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
+
+		void UnhookAutoSuggestTextBox();
 
 		void AutoSuggestTextBox_SelectionChanging(winrt::TextBox const& sender, winrt::TextBoxSelectionChangingEventArgs const& args);
 
@@ -152,6 +160,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		tracker_ref<winrt::Button> _clearButton{ this };
 		tracker_ref<winrt::AutoSuggestBox> _autoSuggestBox{ this };
+		bool _isAutoSuggestBoxHooked = false;
 		bool _isSelectedFocusOnFirstCharacter = false;
 
 		bool _isSelectedFocusOnLastCharacter = false;
@@ -159,6 +168,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::event_token _buttonClickToken;
 
 		winrt::event_token _autoSuggestBoxLoadedToken;
+		winrt::event_token _autoSuggestBoxUnloadedToken;
 
 		winrt::event_token _autoSuggestBoxQuerySubmittedToken;
 		winrt::event_token _autoSuggestBoxSuggestionChosenToken;
