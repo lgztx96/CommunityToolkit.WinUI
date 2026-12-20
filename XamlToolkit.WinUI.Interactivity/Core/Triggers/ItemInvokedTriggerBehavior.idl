@@ -1,0 +1,41 @@
+import "Trigger.idl";
+
+namespace XamlToolkit.WinUI.Interactivity
+{
+    /// <summary>
+    /// A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.ItemsView.ItemInvoked"/> event of the <see cref="Microsoft.UI.Xaml.Controls.ItemsView"/> it is attached to is raised.
+    /// The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.ItemsViewItemInvokedEventArgs"/> of the event, or just its
+    /// <see cref="Microsoft.UI.Xaml.Controls.ItemsViewItemInvokedEventArgs.InvokedItem"/> if <see cref="UseInvokedItem"/> is set.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The event is only raised if <see cref="Microsoft.UI.Xaml.Controls.ItemsView.IsItemInvokedEnabled"/> is true, which is not the default and which the
+    /// trigger does not change.
+    /// </para>
+    /// <para>
+    /// The sender passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.ItemsView"/> that raised the event. Set <see cref="UseInvokedItem"/> to pass the invoked
+    /// item to an <see cref="InvokeCommandAction"/> without a converter. An <see cref="InvokeCommandAction.InputConverter"/> receives whatever
+    /// parameter the trigger passes.
+    /// </para>
+    /// </remarks>
+    [webhosthidden]
+    runtimeclass ItemInvokedTriggerBehavior : Trigger
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ItemInvokedTriggerBehavior"/> class.
+        /// </summary>
+        ItemInvokedTriggerBehavior();
+
+        /// <summary>
+        /// Identifies the <seealso cref="UseInvokedItem"/> dependency property.
+        /// </summary>
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty UseInvokedItemProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets whether the parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.ItemsViewItemInvokedEventArgs.InvokedItem"/> instead of the
+        /// <see cref="Microsoft.UI.Xaml.Controls.ItemsViewItemInvokedEventArgs"/>. This is a dependency property, and it is false by default.
+        /// </summary>
+        Boolean UseInvokedItem;
+    }
+}

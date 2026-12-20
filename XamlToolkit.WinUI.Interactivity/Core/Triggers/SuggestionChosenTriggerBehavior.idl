@@ -1,0 +1,43 @@
+import "Trigger.idl";
+
+namespace XamlToolkit.WinUI.Interactivity
+{
+    /// <summary>
+    /// A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBox.SuggestionChosen"/> event of the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBox"/> it is
+    /// attached to is raised. The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBoxSuggestionChosenEventArgs"/> of the event, or just its
+    /// <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBoxSuggestionChosenEventArgs.SelectedItem"/> if <see cref="UseSelectedItem"/> is set.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The event is raised when the user chooses a suggestion, and also for each suggestion that the user moves to with the keyboard, so that the
+    /// text of the box can follow it. It is not raised when the text is changed or submitted. To act only on the suggestion the user commits, use
+    /// a <see cref="QuerySubmittedTriggerBehavior"/> instead, and check the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBoxQuerySubmittedEventArgs.ChosenSuggestion"/> of its
+    /// event arguments, which is null if the user submitted the text without choosing a suggestion.
+    /// </para>
+    /// <para>
+    /// The sender passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBox"/> that raised the event. Set <see cref="UseSelectedItem"/> to pass the
+    /// suggestion to an <see cref="InvokeCommandAction"/> without a converter. An <see cref="InvokeCommandAction.InputConverter"/> receives whatever
+    /// parameter the trigger passes.
+    /// </para>
+    /// </remarks>
+    [webhosthidden]
+    runtimeclass SuggestionChosenTriggerBehavior : Trigger
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SuggestionChosenTriggerBehavior"/> class.
+        /// </summary>
+        SuggestionChosenTriggerBehavior();
+
+        /// <summary>
+        /// Identifies the <seealso cref="UseSelectedItem"/> dependency property.
+        /// </summary>
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty UseSelectedItemProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets whether the parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBoxSuggestionChosenEventArgs.SelectedItem"/> instead of the
+        /// <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBoxSuggestionChosenEventArgs"/>. This is a dependency property, and it is false by default.
+        /// </summary>
+        Boolean UseSelectedItem;
+    }
+}

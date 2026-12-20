@@ -9,6 +9,9 @@
 #include "Core/ChangeDependencyPropertyAction.h"
 #include "Core/Triggers/DataTriggerBehavior.h"
 #include "Core/Triggers/EventTriggerBehavior.h"
+#include "Core/Triggers/ItemClickTriggerBehavior.h"
+#include "Core/Triggers/ItemInvokedTriggerBehavior.h"
+#include "Core/Triggers/SuggestionChosenTriggerBehavior.h"
 #include "Core/GoToStateAction.h"
 #include "Core/IncrementalUpdateBehavior.h"
 #include "Core/InvokeCommandAction.h"
@@ -36,6 +39,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 			::winrt::XamlToolkit::WinUI::Interactivity::implementation::Interaction::EnsureProperties();
 			::winrt::XamlToolkit::WinUI::Interactivity::implementation::ControlStoryboardAction::EnsureProperties();
 			::winrt::XamlToolkit::WinUI::Interactivity::implementation::PlaySoundAction::EnsureProperties();
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::ItemClickTriggerBehavior::EnsureProperties();
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::ItemInvokedTriggerBehavior::EnsureProperties();
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::SuggestionChosenTriggerBehavior::EnsureProperties();
 			::winrt::XamlToolkit::WinUI::Interactivity::implementation::Trigger::EnsureProperties();
 		});
 	}
