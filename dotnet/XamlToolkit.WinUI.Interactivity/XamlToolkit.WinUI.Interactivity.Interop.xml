@@ -137,44 +137,6 @@
             This is a dependency property.
             </summary>
         </member>
-        <member name="T:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior">
-            <summary>
-            A behavior that performs actions when the bound data meets a specified condition.
-            </summary>
-        </member>
-        <member name="M:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.#ctor">
-            <summary>Initializes a new instance of the DataTriggerBehavior class.</summary>
-        </member>
-        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.BindingProperty">
-            <summary>
-            Identifies the <seealso cref="Binding"/> dependency property.
-            </summary>
-        </member>
-        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.ComparisonConditionProperty">
-            <summary>
-            Identifies the <seealso cref="ComparisonCondition"/> dependency property.
-            </summary>
-        </member>
-        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.ValueProperty">
-            <summary>
-            Identifies the <seealso cref="Value"/> dependency property.
-            </summary>
-        </member>
-        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.Binding">
-            <summary>
-            Gets or sets the bound object that the <see cref="DataTriggerBehavior"/> will listen to. This is a dependency property.
-            </summary>
-        </member>
-        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.ComparisonCondition">
-            <summary>
-            Gets or sets the type of comparison to be performed between <see cref="DataTriggerBehavior.Binding"/> and <see cref="DataTriggerBehavior.Value"/>. This is a dependency property.
-            </summary>
-        </member>
-        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.Value">
-            <summary>
-            Gets or sets the value to be compared with the value of <see cref="DataTriggerBehavior.Binding"/>. This is a dependency property.
-            </summary>
-        </member>
         <member name="T:XamlToolkit.WinUI.Interactivity.EventManager">
             <summary>
             Provides methods for registering and unregistering event handlers
@@ -202,37 +164,6 @@
             <param name="eventName">The name of the event to unregister.</param>
             <param name="sender">The object that raises the event.</param>
             <param name="token">The registration token returned by Register.</param>
-        </member>
-        <member name="T:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior">
-            <summary>
-            A behavior that listens for a specified event on its source and executes its actions when that event is fired.
-            </summary>
-        </member>
-        <member name="M:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.#ctor">
-            <summary>
-            Initializes a new instance of the <see cref="EventTriggerBehavior"/> class.
-            </summary>
-        </member>
-        <member name="P:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.EventNameProperty">
-            <summary>
-            Identifies the <seealso cref="EventName"/> dependency property.
-            </summary>
-        </member>
-        <member name="P:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.SourceObjectProperty">
-            <summary>
-            Identifies the <seealso cref="SourceObject"/> dependency property.
-            </summary>
-        </member>
-        <member name="P:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.EventName">
-            <summary>
-            Gets or sets the name of the event to listen for. This is a dependency property.
-            </summary>
-        </member>
-        <member name="P:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.SourceObject">
-            <summary>
-            Gets or sets the source object from which this behavior listens for events.
-            If <seealso cref="SourceObject"/> is not set, the source will default to <seealso cref="XamlToolkit.WinUI.Interactivity.Behavior.AssociatedObject"/>. This is a dependency property.
-            </summary>
         </member>
         <member name="T:XamlToolkit.WinUI.Interactivity.GoToStateAction">
             <summary>
@@ -389,6 +320,459 @@
         <member name="P:XamlToolkit.WinUI.Interactivity.NavigateToPageAction.Parameter">
             <summary>
             Gets or sets the parameter which will be passed to the <see cref="Frame.Navigate(global::System.Type,object)"/> method.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.CheckedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.Primitives.ToggleButton.Checked"/> event of the button it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.RoutedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.CheckedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="CheckedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.ClickTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.Primitives.ButtonBase.Click"/> event of the button it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.RoutedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.ClickTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ClickTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior">
+            <summary>
+            A behavior that performs actions when the bound data meets a specified condition.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.#ctor">
+            <summary>Initializes a new instance of the DataTriggerBehavior class.</summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.BindingProperty">
+            <summary>
+            Identifies the <seealso cref="Binding"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.ComparisonConditionProperty">
+            <summary>
+            Identifies the <seealso cref="ComparisonCondition"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.ValueProperty">
+            <summary>
+            Identifies the <seealso cref="Value"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.Binding">
+            <summary>
+            Gets or sets the bound object that the <see cref="DataTriggerBehavior"/> will listen to. This is a dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.ComparisonCondition">
+            <summary>
+            Gets or sets the type of comparison to be performed between <see cref="DataTriggerBehavior.Binding"/> and <see cref="DataTriggerBehavior.Value"/>. This is a dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.DataTriggerBehavior.Value">
+            <summary>
+            Gets or sets the value to be compared with the value of <see cref="DataTriggerBehavior.Binding"/>. This is a dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior">
+            <summary>
+            A behavior that listens for a specified event on its source and executes its actions when that event is fired.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="EventTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.EventNameProperty">
+            <summary>
+            Identifies the <seealso cref="EventName"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.SourceObjectProperty">
+            <summary>
+            Identifies the <seealso cref="SourceObject"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.EventName">
+            <summary>
+            Gets or sets the name of the event to listen for. This is a dependency property.
+            </summary>
+            <remarks>
+            The behavior doesn't listen for any event if this is null or empty. The default is <c>Loaded</c>.
+            </remarks>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.EventTriggerBehavior.SourceObject">
+            <summary>
+            Gets or sets the source object from which this behavior listens for events.
+            If <seealso cref="SourceObject"/> is not set, the source will default to <seealso cref="XamlToolkit.WinUI.Interactivity.Behavior.AssociatedObject"/>. This is a dependency property.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.GotFocusTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.UIElement.GotFocus"/> event of the element it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.RoutedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.GotFocusTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="GotFocusTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.ImageFailedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.Image.ImageFailed"/> event of the image it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.ExceptionRoutedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.ImageFailedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ImageFailedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.ImageOpenedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.Image.ImageOpened"/> event of the image it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.RoutedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.ImageOpenedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ImageOpenedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.ItemClickTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.ListViewBase.ItemClick"/> event of the <see cref="Microsoft.UI.Xaml.Controls.ListView"/> or <see cref="Microsoft.UI.Xaml.Controls.GridView"/>
+            it is attached to is raised. The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.ItemClickEventArgs"/> of the event, or just its
+            <see cref="Microsoft.UI.Xaml.Controls.ItemClickEventArgs.ClickedItem"/> if <see cref="UseClickedItem"/> is set.
+            </summary>
+            <remarks>
+            <para>
+            The event is only raised if <see cref="Microsoft.UI.Xaml.Controls.ListViewBase.IsItemClickEnabled"/> is true, which the trigger does not change.
+            </para>
+            <para>
+            The sender passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.ListViewBase"/> that raised the event. Set <see cref="UseClickedItem"/> to pass the clicked
+            item to an <see cref="InvokeCommandAction"/> without a converter. An <see cref="InvokeCommandAction.InputConverter"/> receives whatever
+            parameter the trigger passes.
+            </para>
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.ItemClickTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ItemClickTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ItemClickTriggerBehavior.UseClickedItemProperty">
+            <summary>
+            Identifies the <seealso cref="UseClickedItem"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ItemClickTriggerBehavior.UseClickedItem">
+            <summary>
+            Gets or sets whether the parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.ItemClickEventArgs.ClickedItem"/> instead of the
+            <see cref="Microsoft.UI.Xaml.Controls.ItemClickEventArgs"/>. This is a dependency property, and it is false by default.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.ItemInvokedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.ItemsView.ItemInvoked"/> event of the <see cref="Microsoft.UI.Xaml.Controls.ItemsView"/> it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.ItemsViewItemInvokedEventArgs"/> of the event, or just its
+            <see cref="Microsoft.UI.Xaml.Controls.ItemsViewItemInvokedEventArgs.InvokedItem"/> if <see cref="UseInvokedItem"/> is set.
+            </summary>
+            <remarks>
+            <para>
+            The event is only raised if <see cref="Microsoft.UI.Xaml.Controls.ItemsView.IsItemInvokedEnabled"/> is true, which is not the default and which the
+            trigger does not change.
+            </para>
+            <para>
+            The sender passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.ItemsView"/> that raised the event. Set <see cref="UseInvokedItem"/> to pass the invoked
+            item to an <see cref="InvokeCommandAction"/> without a converter. An <see cref="InvokeCommandAction.InputConverter"/> receives whatever
+            parameter the trigger passes.
+            </para>
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.ItemInvokedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ItemInvokedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ItemInvokedTriggerBehavior.UseInvokedItemProperty">
+            <summary>
+            Identifies the <seealso cref="UseInvokedItem"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.ItemInvokedTriggerBehavior.UseInvokedItem">
+            <summary>
+            Gets or sets whether the parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.ItemsViewItemInvokedEventArgs.InvokedItem"/> instead of the
+            <see cref="Microsoft.UI.Xaml.Controls.ItemsViewItemInvokedEventArgs"/>. This is a dependency property, and it is false by default.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.KeyboardAcceleratorInvokedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Input.KeyboardAccelerator.Invoked"/> event of the keyboard accelerator it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs"/> of the event.
+            </summary>
+            <remarks>
+            A <see cref="Microsoft.UI.Xaml.Input.KeyboardAccelerator"/> is not a <c>FrameworkElement</c>, so it has no <c>Loaded</c> and <c>Unloaded</c> events: the trigger
+            is attached as soon as it is added to the behaviors of the accelerator, and it is never detached automatically.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.KeyboardAcceleratorInvokedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="KeyboardAcceleratorInvokedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.LoadedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.FrameworkElement.Loaded"/> event of the element it is attached to is raised.
+            </summary>
+            <remarks>
+            <para>
+            The actions are executed once each time the element is loaded, including when it is loaded again after it was unloaded. If the trigger is
+            attached to an element that is already loaded (which is also what happens when a trigger declared in markup is attached again after its
+            element was unloaded and loaded again), the actions are executed immediately, and the parameter passed to them is null
+            (when the element is loaded after the trigger was attached it is the <see cref="Microsoft.UI.Xaml.RoutedEventArgs"/> of the event). This is different from an
+            <see cref="EventTriggerBehavior"/> for the <c>Loaded</c> event, which doesn't execute its actions when the element is loaded again.
+            </para>
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.LoadedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="LoadedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.LostFocusTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.UIElement.LostFocus"/> event of the element it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.RoutedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.LostFocusTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="LostFocusTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.ManipulationCompletedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.UIElement.ManipulationCompleted"/> event of the element it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Input.ManipulationCompletedRoutedEventArgs"/> of the event.
+            </summary>
+            <remarks>
+            The event is only raised if <see cref="Microsoft.UI.Xaml.UIElement.ManipulationMode"/> of the element enables a manipulation.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.ManipulationCompletedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ManipulationCompletedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.ManipulationStartedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.UIElement.ManipulationStarted"/> event of the element it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Input.ManipulationStartedRoutedEventArgs"/> of the event.
+            </summary>
+            <remarks>
+            The event is only raised if <see cref="Microsoft.UI.Xaml.UIElement.ManipulationMode"/> of the element enables a manipulation.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.ManipulationStartedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="ManipulationStartedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.PointerCanceledTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.UIElement.PointerCanceled"/> event of the element it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Input.PointerRoutedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.PointerCanceledTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="PointerCanceledTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.PointerCaptureLostTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.UIElement.PointerCaptureLost"/> event of the element it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Input.PointerRoutedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.PointerCaptureLostTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="PointerCaptureLostTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.PointerEnteredTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.UIElement.PointerEntered"/> event of the element it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Input.PointerRoutedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.PointerEnteredTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="PointerEnteredTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.PointerExitedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.UIElement.PointerExited"/> event of the element it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Input.PointerRoutedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.PointerExitedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="PointerExitedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.PointerMovedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.UIElement.PointerMoved"/> event of the element it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Input.PointerRoutedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.PointerMovedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="PointerMovedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.PointerPressedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.UIElement.PointerPressed"/> event of the element it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Input.PointerRoutedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.PointerPressedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="PointerPressedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.QuerySubmittedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBox.QuerySubmitted"/> event of the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBox"/> it is
+            attached to is raised. The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBoxQuerySubmittedEventArgs"/> of the event, which has
+            the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBoxQuerySubmittedEventArgs.QueryText"/> and the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBoxQuerySubmittedEventArgs.ChosenSuggestion"/>.
+            </summary>
+            <remarks>
+            The event is raised when the user commits a query, either by pressing Enter or by clicking the query button or a suggestion. The chosen
+            suggestion is null if the user submitted the text without choosing one. The sender passed to the actions is the
+            <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBox"/> that raised the event.
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.QuerySubmittedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="QuerySubmittedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.SelectionChangedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.Primitives.Selector.SelectionChanged"/> event of the control it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.SelectionChangedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.SelectionChangedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="SelectionChangedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.SizeChangedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.FrameworkElement.SizeChanged"/> event of the element it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.SizeChangedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.SizeChangedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="SizeChangedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.SuggestionChosenTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBox.SuggestionChosen"/> event of the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBox"/> it is
+            attached to is raised. The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBoxSuggestionChosenEventArgs"/> of the event, or just its
+            <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBoxSuggestionChosenEventArgs.SelectedItem"/> if <see cref="UseSelectedItem"/> is set.
+            </summary>
+            <remarks>
+            <para>
+            The event is raised when the user chooses a suggestion, and also for each suggestion that the user moves to with the keyboard, so that the
+            text of the box can follow it. It is not raised when the text is changed or submitted. To act only on the suggestion the user commits, use
+            a <see cref="QuerySubmittedTriggerBehavior"/> instead, and check the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBoxQuerySubmittedEventArgs.ChosenSuggestion"/> of its
+            event arguments, which is null if the user submitted the text without choosing a suggestion.
+            </para>
+            <para>
+            The sender passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBox"/> that raised the event. Set <see cref="UseSelectedItem"/> to pass the
+            suggestion to an <see cref="InvokeCommandAction"/> without a converter. An <see cref="InvokeCommandAction.InputConverter"/> receives whatever
+            parameter the trigger passes.
+            </para>
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.SuggestionChosenTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="SuggestionChosenTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.SuggestionChosenTriggerBehavior.UseSelectedItemProperty">
+            <summary>
+            Identifies the <seealso cref="UseSelectedItem"/> dependency property.
+            </summary>
+        </member>
+        <member name="P:XamlToolkit.WinUI.Interactivity.SuggestionChosenTriggerBehavior.UseSelectedItem">
+            <summary>
+            Gets or sets whether the parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBoxSuggestionChosenEventArgs.SelectedItem"/> instead of the
+            <see cref="Microsoft.UI.Xaml.Controls.AutoSuggestBoxSuggestionChosenEventArgs"/>. This is a dependency property, and it is false by default.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.TappedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.UIElement.Tapped"/> event of the element it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Input.TappedRoutedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.TappedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="TappedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.UncheckedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.Primitives.ToggleButton.Unchecked"/> event of the button it is attached to is raised.
+            The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.RoutedEventArgs"/> of the event.
+            </summary>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.UncheckedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="UncheckedTriggerBehavior"/> class.
+            </summary>
+        </member>
+        <member name="T:XamlToolkit.WinUI.Interactivity.UnloadedTriggerBehavior">
+            <summary>
+            A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.FrameworkElement.Unloaded"/> event of the element it is attached to is raised.
+            </summary>
+            <remarks>
+            <para>
+            The actions are executed once each time the element is unloaded, and the parameter passed to them is the <see cref="Microsoft.UI.Xaml.RoutedEventArgs"/>
+            of the event. The <c>Unloaded</c> event is raised asynchronously, so it can be raised for an element that was removed from the tree and added
+            back in the same tick: such a stale event is ignored. The sender passed to the actions is the element that raised the event, and not the
+            <see cref="Behavior.AssociatedObject"/> of the trigger: a trigger that is attached through <see cref="Interaction"/> is detached when its
+            element is unloaded, so its <see cref="Behavior.AssociatedObject"/> is already null when the actions are executed.
+            </para>
+            <para>
+            An element that is added to a <c>Popup</c> that is open and removed in the same tick raises <c>Unloaded</c> without
+            having raised <c>Loaded</c>, and the actions are executed once.
+            </para>
+            </remarks>
+        </member>
+        <member name="M:XamlToolkit.WinUI.Interactivity.UnloadedTriggerBehavior.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="UnloadedTriggerBehavior"/> class.
             </summary>
         </member>
         <member name="T:XamlToolkit.WinUI.Interactivity.Interaction">
