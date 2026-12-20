@@ -10,6 +10,8 @@ __CRT_UUID_DECL(IReferenceTrackerExtension,
 	0x4e897caa, 0x59d5, 0x4613, 0x8f, 0x8c, 0xf7, 0xeb, 0xd1, 0xf3, 0x99, 0xb0)
 #endif
 #endif
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -32,20 +34,22 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		~RegexStateTrigger();
 
+		static void EnsureProperties();
+
 		winrt::hstring Value() const { return winrt::unbox_value_or<winrt::hstring>(GetValue(ValueProperty()), L""); }
 		void Value(winrt::hstring const& value) const { SetValue(ValueProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ValueProperty;
+		static GlobalDependencyProperty ValueProperty;
 
 		winrt::hstring Expression() const { return winrt::unbox_value_or<winrt::hstring>(GetValue(ExpressionProperty()), L""); }
 		void Expression(winrt::hstring const& value) const { SetValue(ExpressionProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ExpressionProperty;
+		static GlobalDependencyProperty ExpressionProperty;
 
 		winrt::XamlToolkit::WinUI::RegexOptions Options() const { return winrt::unbox_value<winrt::XamlToolkit::WinUI::RegexOptions>(GetValue(OptionsProperty())); }
 		void Options(winrt::XamlToolkit::WinUI::RegexOptions const& value) const { SetValue(OptionsProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OptionsProperty;
+		static GlobalDependencyProperty OptionsProperty;
 
 	private:
 		static void OnValuePropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
@@ -60,5 +64,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct RegexStateTrigger : RegexStateTriggerT<RegexStateTrigger, implementation::RegexStateTrigger>
 	{
+		RegexStateTrigger()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

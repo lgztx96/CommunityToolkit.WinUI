@@ -1,6 +1,8 @@
 ﻿#pragma once
+#include <xtk/ComponentProperties.h>
 
 #include "UIElementExtensions.g.h"
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -22,13 +24,15 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct UIElementExtensions
 	{
+		static void EnsureProperties();
+
 		static bool GetClipToBounds(winrt::UIElement const& element);
 
 		static void SetClipToBounds(winrt::UIElement const& element, bool value);
 
 		static void OnClipToBoundsPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ClipToBoundsProperty;
+		static GlobalDependencyProperty ClipToBoundsProperty;
 
 		static winrt::Point CoordinatesFrom(winrt::UIElement const& target, winrt::UIElement const& parent);
 
@@ -41,7 +45,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		static void CursorChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CursorProperty;
+		static GlobalDependencyProperty CursorProperty;
 #pragma endregion
 	};
 }
@@ -50,5 +54,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct UIElementExtensions : UIElementExtensionsT<UIElementExtensions, implementation::UIElementExtensions>
 	{
+		UIElementExtensions()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

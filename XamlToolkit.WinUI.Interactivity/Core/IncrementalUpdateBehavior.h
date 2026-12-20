@@ -1,6 +1,8 @@
 ﻿#pragma once
 
 #include "IncrementalUpdateBehavior.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "../Behavior.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -90,14 +92,16 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// </summary>
 	struct IncrementalUpdateBehavior : IncrementalUpdateBehaviorT<IncrementalUpdateBehavior, winrt::XamlToolkit::WinUI::Interactivity::implementation::Behavior>
 	{
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Identifies the <seealso cref="Phase"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> PhaseProperty;
+		static GlobalDependencyProperty PhaseProperty;
 		/// <summary>
 		/// Identifies the <seealso cref="IncrementalUpdater"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> IncrementalUpdaterProperty;
+		static GlobalDependencyProperty IncrementalUpdaterProperty;
 
 		/// <summary>
 		/// Gets or sets the relative priority of this incremental update. Lower Phase values are addressed first.
@@ -152,5 +156,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct IncrementalUpdateBehavior : IncrementalUpdateBehaviorT<IncrementalUpdateBehavior, implementation::IncrementalUpdateBehavior>
 	{
+		IncrementalUpdateBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

@@ -1,4 +1,5 @@
 ﻿#include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "HyperlinkExtensions.h"
 #if __has_include("HyperlinkExtensions.g.cpp")
@@ -7,26 +8,11 @@
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> HyperlinkExtensions::CommandProperty =
-		DependencyProperty::RegisterAttached(
-			L"Command",
-			winrt::xaml_typename<winrt::ICommand>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::HyperlinkExtensions>(),
-			winrt::PropertyMetadata(nullptr, OnCommandPropertyChanged));
+	GlobalDependencyProperty HyperlinkExtensions::CommandProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> HyperlinkExtensions::CommandParameterProperty =
-		DependencyProperty::RegisterAttached(
-			L"CommandParameter",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::HyperlinkExtensions>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty HyperlinkExtensions::CommandParameterProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> HyperlinkExtensions::ClickEventTokenProperty =
-		DependencyProperty::RegisterAttached(
-			L"ClickEventToken",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::HyperlinkExtensions>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty HyperlinkExtensions::ClickEventTokenProperty{ nullptr };
 
 	winrt::ICommand HyperlinkExtensions::GetCommand(winrt::Hyperlink const& obj)
 	{

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "GradientSliderThumb.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -43,6 +45,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		void OnApplyTemplate();
 
+		static void EnsureProperties();
+
 		winrt::GradientStop GradientStop() const
 		{
 			return GetValue(GradientStopProperty()).try_as<winrt::GradientStop>();
@@ -53,12 +57,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			SetValue(GradientStopProperty(), winrt::box_value(value));
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> GradientStopProperty =
-			winrt::DependencyProperty::Register(
-				L"GradientStop",
-				winrt::xaml_typename<winrt::GradientStop>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty GradientStopProperty;
 
 		winrt::event_token DragStarted(winrt::DragStartedEventHandler const& handler);
 		void DragStarted(winrt::event_token const& token);
@@ -108,5 +107,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct GradientSliderThumb : GradientSliderThumbT<GradientSliderThumb, implementation::GradientSliderThumb>
 	{
+		GradientSliderThumb()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

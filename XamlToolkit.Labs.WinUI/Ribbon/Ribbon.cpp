@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "Ribbon.h"
 #if __has_include("Ribbon.g.cpp")
@@ -8,33 +9,13 @@
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> Ribbon::ScrollStepProperty =
-		winrt::DependencyProperty::Register(
-			L"ScrollStep",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::Ribbon>(),
-			winrt::PropertyMetadata{ winrt::box_value(20.0) });
+	GlobalDependencyProperty Ribbon::ScrollStepProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Ribbon::OptionsFlyoutProperty =
-		winrt::DependencyProperty::Register(
-			L"OptionsFlyout",
-			winrt::xaml_typename<winrt::FlyoutBase>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::Ribbon>(),
-			winrt::PropertyMetadata{ nullptr, &Ribbon::OnOptionsFlyoutPropertyChanged });
+	GlobalDependencyProperty Ribbon::OptionsFlyoutProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Ribbon::OptionsAccessibleNameProperty =
-		winrt::DependencyProperty::Register(
-			L"OptionsAccessibleName",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::Ribbon>(),
-			winrt::PropertyMetadata{ winrt::box_value(L"") });
+	GlobalDependencyProperty Ribbon::OptionsAccessibleNameProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Ribbon::OptionsAccessKeyProperty =
-		winrt::DependencyProperty::Register(
-			L"OptionsAccessKey",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::Ribbon>(),
-			winrt::PropertyMetadata{ winrt::box_value(L"") });
+	GlobalDependencyProperty Ribbon::OptionsAccessKeyProperty{ nullptr };
 
 	Ribbon::Ribbon()
 	{

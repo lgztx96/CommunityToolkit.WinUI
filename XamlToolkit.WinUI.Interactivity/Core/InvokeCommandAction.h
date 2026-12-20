@@ -1,6 +1,8 @@
 #pragma once
 
 #include "InvokeCommandAction.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -30,26 +32,28 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 
 		~InvokeCommandAction();
 
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Identifies the <seealso cref="Command"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> CommandProperty;
+		static GlobalDependencyProperty CommandProperty;
 		/// <summary>
 		/// Identifies the <seealso cref="CommandParameter"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> CommandParameterProperty;
+		static GlobalDependencyProperty CommandParameterProperty;
 		/// <summary>
 		/// Identifies the <seealso cref="InputConverter"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> InputConverterProperty;
+		static GlobalDependencyProperty InputConverterProperty;
 		/// <summary>
 		/// Identifies the <seealso cref="InputConverterParameter"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> InputConverterParameterProperty;
+		static GlobalDependencyProperty InputConverterParameterProperty;
 		/// <summary>
 		/// Identifies the <seealso cref="InputConverterLanguage"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> InputConverterLanguageProperty;
+		static GlobalDependencyProperty InputConverterLanguageProperty;
 
 		/// <summary>
 		/// Gets or sets the command this action should invoke. This is a dependency property.
@@ -102,5 +106,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct InvokeCommandAction : InvokeCommandActionT<InvokeCommandAction, implementation::InvokeCommandAction>
 	{
+		InvokeCommandAction()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

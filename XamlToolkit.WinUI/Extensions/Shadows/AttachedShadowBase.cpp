@@ -1,4 +1,5 @@
 ﻿#include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "AttachedShadowBase.h"
 #if __has_include("AttachedShadowBase.g.cpp")
@@ -18,40 +19,15 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AttachedShadowBase::ShadowElementContextProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"ShadowElementContext",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::AttachedShadowBase>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty AttachedShadowBase::ShadowElementContextProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AttachedShadowBase::BlurRadiusProperty =
-		winrt::DependencyProperty::Register(
-			L"BlurRadius",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(12.0), &AttachedShadowBase::OnDependencyPropertyChanged));
+	GlobalDependencyProperty AttachedShadowBase::BlurRadiusProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AttachedShadowBase::ColorProperty =
-		winrt::DependencyProperty::Register(
-			L"Color",
-			winrt::xaml_typename<winrt::Color>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::Microsoft::UI::Colors::Black()), &AttachedShadowBase::OnDependencyPropertyChanged));
+	GlobalDependencyProperty AttachedShadowBase::ColorProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AttachedShadowBase::OffsetProperty =
-		winrt::DependencyProperty::Register(
-			L"Offset",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(L""), &AttachedShadowBase::OnDependencyPropertyChanged));
+	GlobalDependencyProperty AttachedShadowBase::OffsetProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AttachedShadowBase::OpacityProperty =
-		winrt::DependencyProperty::Register(
-			L"Opacity",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(1.0), &AttachedShadowBase::OnDependencyPropertyChanged));
+	GlobalDependencyProperty AttachedShadowBase::OpacityProperty{ nullptr };
 
 	void AttachedShadowBase::OnDependencyPropertyChanged(winrt::IInspectable const& sender, winrt::DependencyPropertyChangedEventArgs const& args)
 	{

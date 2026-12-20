@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ViewportBehavior.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "../BehaviorBase.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -27,6 +29,8 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// </summary>
 	struct ViewportBehavior : ViewportBehaviorT<ViewportBehavior>, BehaviorBase<ViewportBehavior, winrt::FrameworkElement>
 	{
+		static void EnsureProperties();
+
 		ViewportBehavior();
 
 		~ViewportBehavior();
@@ -67,9 +71,9 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 			SetValue(IsAlwaysOnProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsInViewportProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsFullyInViewportProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsAlwaysOnProperty;
+		static GlobalDependencyProperty IsInViewportProperty;
+		static GlobalDependencyProperty IsFullyInViewportProperty;
+		static GlobalDependencyProperty IsAlwaysOnProperty;
 
 		/// <summary>
 		/// Associated element fully enter the ScrollViewer viewport event
@@ -138,5 +142,9 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::factory_implementation
 {
 	struct ViewportBehavior : ViewportBehaviorT<ViewportBehavior, implementation::ViewportBehavior>
 	{
+		ViewportBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Behaviors::implementation::EnsureProperties();
+		}
 	};
 }

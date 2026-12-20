@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "DoubleToObjectConverter.h"
 #if __has_include("DoubleToObjectConverter.g.cpp")
@@ -73,40 +74,15 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 		SetValue(LessThanProperty(), winrt::box_value(value));
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DoubleToObjectConverter::TrueValueProperty =
-		winrt::DependencyProperty::Register(
-			L"TrueValue",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty DoubleToObjectConverter::TrueValueProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DoubleToObjectConverter::FalseValueProperty =
-		winrt::DependencyProperty::Register(
-			L"FalseValue",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty DoubleToObjectConverter::FalseValueProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DoubleToObjectConverter::NullValueProperty =
-		winrt::DependencyProperty::Register(
-			L"NullValue",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty DoubleToObjectConverter::NullValueProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DoubleToObjectConverter::GreaterThanProperty =
-		winrt::DependencyProperty::Register(
-			L"GreaterThan",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(std::numeric_limits<double>::quiet_NaN()) });
+	GlobalDependencyProperty DoubleToObjectConverter::GreaterThanProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DoubleToObjectConverter::LessThanProperty =
-		winrt::DependencyProperty::Register(
-			L"LessThan",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(std::numeric_limits<double>::quiet_NaN()) });
+	GlobalDependencyProperty DoubleToObjectConverter::LessThanProperty{ nullptr };
 
 	winrt::IInspectable DoubleToObjectConverter::Convert(winrt::IInspectable const& value, winrt::TypeName targetType, winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
 	{

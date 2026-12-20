@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
@@ -13,49 +14,17 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> RangeSelector::MinimumProperty =
-		winrt::DependencyProperty::Register(
-			L"Minimum",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(DefaultMinimum), &RangeSelector::MinimumChangedCallback });
+	GlobalDependencyProperty RangeSelector::MinimumProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> RangeSelector::MaximumProperty =
-		winrt::DependencyProperty::Register(
-			L"Maximum",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(DefaultMaximum), &RangeSelector::MaximumChangedCallback });
+	GlobalDependencyProperty RangeSelector::MaximumProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> RangeSelector::RangeStartProperty =
-		winrt::DependencyProperty::Register(
-			L"RangeStart",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(DefaultMinimum), &RangeSelector::RangeMinChangedCallback });
+	GlobalDependencyProperty RangeSelector::RangeStartProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> RangeSelector::RangeEndProperty =
-		winrt::DependencyProperty::Register(
-			L"RangeEnd",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(DefaultMaximum), &RangeSelector::RangeMaxChangedCallback });
+	GlobalDependencyProperty RangeSelector::RangeEndProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> RangeSelector::StepFrequencyProperty =
-		winrt::DependencyProperty::Register(
-			L"StepFrequency",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(DefaultStepFrequency) });
+	GlobalDependencyProperty RangeSelector::StepFrequencyProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> RangeSelector::OrientationProperty =
-		winrt::DependencyProperty::Register(
-			L"Orientation",
-			winrt::xaml_typename<winrt::Orientation>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{
-				winrt::box_value(winrt::Orientation::Horizontal),
-				&RangeSelector::OrientationChangedCallback });
+	GlobalDependencyProperty RangeSelector::OrientationProperty{ nullptr };
 
 	RangeSelector::RangeSelector()
 	{

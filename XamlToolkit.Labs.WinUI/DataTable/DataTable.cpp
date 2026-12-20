@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
@@ -63,12 +64,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		SetValue(ColumnSpacingProperty(), winrt::box_value(value));
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DataTable::ColumnSpacingProperty =
-		winrt::DependencyProperty::Register(
-			L"ColumnSpacing",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(0.0)));
+	GlobalDependencyProperty DataTable::ColumnSpacingProperty{ nullptr };
 
 	winrt::Size DataTable::MeasureOverride(winrt::Size availableSize)
 	{

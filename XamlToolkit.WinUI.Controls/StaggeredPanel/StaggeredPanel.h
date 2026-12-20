@@ -1,6 +1,8 @@
 #pragma once
 
 #include "StaggeredPanel.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -24,17 +26,19 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~StaggeredPanel();
 
+		static void EnsureProperties();
+
 		winrt::Size MeasureOverride(winrt::Size availableSize);
 
 		winrt::Size ArrangeOverride(winrt::Size finalSize);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> DesiredColumnWidthProperty;
+		static GlobalDependencyProperty DesiredColumnWidthProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> PaddingProperty;
+		static GlobalDependencyProperty PaddingProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ColumnSpacingProperty;
+		static GlobalDependencyProperty ColumnSpacingProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> RowSpacingProperty;
+		static GlobalDependencyProperty RowSpacingProperty;
 
 		double DesiredColumnWidth() const
 		{
@@ -93,5 +97,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct StaggeredPanel : StaggeredPanelT<StaggeredPanel, implementation::StaggeredPanel>
 	{
+		StaggeredPanel()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

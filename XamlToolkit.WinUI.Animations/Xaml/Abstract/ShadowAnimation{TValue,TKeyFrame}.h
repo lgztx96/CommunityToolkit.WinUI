@@ -1,5 +1,5 @@
 #pragma once
-
+#include <xtk/GlobalDependencyProperty.h>
 #include "Animation{TValue,TKeyFrame}.h"
 #include "../Interfaces/IAttachedTimeline.h"
 #include "../Builders/NormalizedKeyFrameAnimationBuilder{T}.Composition.h"
@@ -26,17 +26,25 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	template<typename TTraits>
 	struct ShadowAnimationBase : AnimationBase<TTraits>
 	{
+		static void EnsureProperties()
+		{
+			AnimationBase<TTraits>::EnsureProperties();
+			if (!TargetProperty)
+			{
+				TargetProperty = winrt::DependencyProperty::Register(
+					L"Target",
+					winrt::xaml_typename<winrt::XamlToolkit::WinUI::IAttachedShadow>(),
+					winrt::xaml_typename<typename traits_type::class_type>(),
+					winrt::PropertyMetadata(nullptr));
+			}
+		}
+
 		using traits_type = TTraits;
 		using parsed_value_type = typename traits_type::parsed_value_type;
 
 		ShadowAnimationBase() = default;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> TargetProperty =
-			winrt::DependencyProperty::Register(
-				L"Target",
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::IAttachedShadow>(),
-				winrt::xaml_typename<typename traits_type::class_type>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty TargetProperty;
 
 		/// <summary>
 		/// Gets or sets the linked <see cref="IAttachedShadow"/> instance to animate.

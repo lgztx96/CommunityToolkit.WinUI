@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ColorPicker.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
@@ -51,20 +53,22 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~ColorPicker();
 
+		static void EnsureProperties();
+
 		static winrt::fire_and_forget final_release(std::unique_ptr<ColorPicker> self);
 
 		void OnApplyTemplate();
 
 		wil::single_threaded_rw_property<winrt::Color> CheckerBackgroundColor = winrt::Microsoft::UI::ColorHelper::FromArgb(0x19, 0x80, 0x80, 0x80); // Overridden later
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CustomPaletteColorsProperty;
+		static GlobalDependencyProperty CustomPaletteColorsProperty;
 
 		winrt::IObservableVector<winrt::Color> CustomPaletteColors() const
 		{
 			return GetValue(CustomPaletteColorsProperty()).try_as<winrt::IObservableVector<winrt::Color>>();
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CustomPaletteColumnCountProperty;
+		static GlobalDependencyProperty CustomPaletteColumnCountProperty;
 
 		int CustomPaletteColumnCount() const
 		{
@@ -79,7 +83,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CustomPaletteProperty;
+		static GlobalDependencyProperty CustomPaletteProperty;
 
 		winrt::XamlToolkit::WinUI::Controls::IColorPalette CustomPalette() const
 		{
@@ -94,7 +98,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsColorPaletteVisibleProperty;
+		static GlobalDependencyProperty IsColorPaletteVisibleProperty;
 
 		bool IsColorPaletteVisible() const
 		{
@@ -109,7 +113,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ShowAccentColorsProperty;
+		static GlobalDependencyProperty ShowAccentColorsProperty;
 
 		bool ShowAccentColors() const
 		{
@@ -432,5 +436,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct ColorPicker : ColorPickerT<ColorPicker, implementation::ColorPicker>
 	{
+		ColorPicker()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "RibbonGroup.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <wil/wistd_type_traits.h>
@@ -20,9 +22,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		~RibbonGroup();
 
+		static void EnsureProperties();
+
 		virtual void OnApplyTemplate();
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ContentProperty;
+		static GlobalDependencyProperty ContentProperty;
 
 		winrt::UIElement Content() const
 		{
@@ -34,7 +38,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			SetValue(ContentProperty(), value);
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> LabelProperty;
+		static GlobalDependencyProperty LabelProperty;
 
 		winrt::hstring Label() const
 		{
@@ -52,5 +56,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct RibbonGroup : RibbonGroupT<RibbonGroup, implementation::RibbonGroup>
 	{
+		RibbonGroup()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

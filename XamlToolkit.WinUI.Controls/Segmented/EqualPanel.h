@@ -1,6 +1,8 @@
 #pragma once
 
 #include "EqualPanel.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -21,13 +23,15 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct EqualPanel : EqualPanelT<EqualPanel>
 	{
-		static const wil::single_threaded_property<winrt::DependencyProperty> OrientationProperty;
+		static void EnsureProperties();
+
+		static GlobalDependencyProperty OrientationProperty;
 
 		winrt::Orientation Orientation() const;
 
 		void Orientation(winrt::Orientation const& value) const;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> SpacingProperty;
+		static GlobalDependencyProperty SpacingProperty;
 
 		double Spacing() const;
 
@@ -117,5 +121,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct EqualPanel : EqualPanelT<EqualPanel, implementation::EqualPanel>
 	{
+		EqualPanel()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
+
 	};
 }

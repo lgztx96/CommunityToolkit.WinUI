@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ImageBlendBrush.h"
 #if __has_include("ImageBlendBrush.g.cpp")
@@ -35,26 +36,11 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ImageBlendBrush::SourceProperty =
-		winrt::DependencyProperty::Register(
-			L"Source",
-			winrt::xaml_typename<ImageSource>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &ImageBlendBrush::OnSourceChanged });
+	GlobalDependencyProperty ImageBlendBrush::SourceProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ImageBlendBrush::StretchProperty =
-		winrt::DependencyProperty::Register(
-			L"Stretch",
-			winrt::xaml_typename<winrt::Stretch>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(Stretch::None), &ImageBlendBrush::OnStretchChanged });
+	GlobalDependencyProperty ImageBlendBrush::StretchProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ImageBlendBrush::ModeProperty =
-		winrt::DependencyProperty::Register(
-			L"Mode",
-			winrt::xaml_typename<ImageBlendMode>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(ImageBlendMode::Multiply), &ImageBlendBrush::OnModeChanged });
+	GlobalDependencyProperty ImageBlendBrush::ModeProperty{ nullptr };
 
 	winrt::ImageSource ImageBlendBrush::Source() const
 	{

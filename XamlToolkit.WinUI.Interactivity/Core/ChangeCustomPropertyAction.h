@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ChangeCustomPropertyAction.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -33,18 +35,20 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 
 		~ChangeCustomPropertyAction();
 
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Identifies the <seealso cref="PropertyName"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> PropertyNameProperty;
+		static GlobalDependencyProperty PropertyNameProperty;
 		/// <summary>
 		/// Identifies the <seealso cref="TargetObject"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> TargetObjectProperty;
+		static GlobalDependencyProperty TargetObjectProperty;
 		/// <summary>
 		/// Identifies the <seealso cref="Value"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> ValueProperty;
+		static GlobalDependencyProperty ValueProperty;
 
 		/// <summary>
 		/// Gets or sets the name of the property to change. This is a dependency property.
@@ -85,5 +89,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct ChangeCustomPropertyAction : ChangeCustomPropertyActionT<ChangeCustomPropertyAction, implementation::ChangeCustomPropertyAction>
 	{
+		ChangeCustomPropertyAction()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

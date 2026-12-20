@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "AcrylicBrush.h"
 #if __has_include("AcrylicBrush.g.cpp")
@@ -22,33 +23,13 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AcrylicBrush::BlurAmountProperty =
-		winrt::DependencyProperty::Register(
-			L"BlurAmount",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.0), &AcrylicBrush::OnBlurAmountPropertyChanged });
+	GlobalDependencyProperty AcrylicBrush::BlurAmountProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AcrylicBrush::TintColorProperty =
-		winrt::DependencyProperty::Register(
-			L"TintColor",
-			winrt::xaml_typename<winrt::Color>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(winrt::Color{}), &AcrylicBrush::OnTintColorPropertyChanged });
+	GlobalDependencyProperty AcrylicBrush::TintColorProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AcrylicBrush::TintOpacityProperty =
-		winrt::DependencyProperty::Register(
-			L"TintOpacity",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.5), &AcrylicBrush::OnTintOpacityPropertyChanged });
+	GlobalDependencyProperty AcrylicBrush::TintOpacityProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AcrylicBrush::TextureUriProperty =
-		winrt::DependencyProperty::Register(
-			L"TextureUri",
-			winrt::xaml_typename<winrt::Uri>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &AcrylicBrush::OnTextureUriPropertyChanged });
+	GlobalDependencyProperty AcrylicBrush::TextureUriProperty{ nullptr };
 
 	double AcrylicBrush::BlurAmount() const
 	{

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "TabbedCommandBarItem.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -28,14 +30,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~TabbedCommandBarItem();
 
+		static void EnsureProperties();
+
 		void OnApplyTemplate();
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> HeaderProperty =
-			winrt::DependencyProperty::Register(
-				L"Header",
-				winrt::xaml_typename<winrt::Windows::Foundation::IInspectable>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(L"") });
+		static inline GlobalDependencyProperty HeaderProperty;
 
 		winrt::IInspectable Header() const
 		{
@@ -47,12 +46,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(HeaderProperty(), value);
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> IsContextualProperty =
-			winrt::DependencyProperty::Register(
-				L"IsContextual",
-				winrt::xaml_typename<bool>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(false) });
+		static inline GlobalDependencyProperty IsContextualProperty;
 
 		bool IsContextual() const
 		{
@@ -64,12 +58,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(IsContextualProperty(), winrt::box_value(value));
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> OverflowButtonAlignmentProperty =
-			winrt::DependencyProperty::Register(
-				L"OverflowButtonAlignment",
-				winrt::xaml_typename<winrt::HorizontalAlignment>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(winrt::HorizontalAlignment::Left) });
+		static inline GlobalDependencyProperty OverflowButtonAlignmentProperty;
 
 		winrt::HorizontalAlignment OverflowButtonAlignment() const
 		{
@@ -81,12 +70,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(OverflowButtonAlignmentProperty(), winrt::box_value(value));
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> CommandAlignmentProperty =
-			winrt::DependencyProperty::Register(
-				L"CommandAlignment",
-				winrt::xaml_typename<winrt::HorizontalAlignment>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(winrt::HorizontalAlignment::Stretch) });
+		static inline GlobalDependencyProperty CommandAlignmentProperty;
 
 		winrt::HorizontalAlignment CommandAlignment() const
 		{
@@ -111,5 +95,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct TabbedCommandBarItem : TabbedCommandBarItemT<TabbedCommandBarItem, implementation::TabbedCommandBarItem>
 	{
+		TabbedCommandBarItem()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ResizeThumb.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -30,6 +32,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		~ResizeThumb();
 
+		static void EnsureProperties();
+
 		void OnApplyTemplate();
 
 		void OnManipulationStarting(winrt::ManipulationStartingRoutedEventArgs const& e);
@@ -45,13 +49,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		static void OnDirectionPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const&);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> DirectionProperty;
+		static GlobalDependencyProperty DirectionProperty;
 
 		ResizePositionMode PositionMode() const;
 
 		void PositionMode(ResizePositionMode value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> PositionModeProperty;
+		static GlobalDependencyProperty PositionModeProperty;
 
 		CursorEnum Cursor() const;
 
@@ -59,19 +63,19 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		static void OnCursorPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const&);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CursorProperty;
+		static GlobalDependencyProperty CursorProperty;
 
 		winrt::FrameworkElement TargetControl() const;
 
 		void TargetControl(winrt::FrameworkElement const& value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TargetControlProperty;
+		static GlobalDependencyProperty TargetControlProperty;
 
 		double DragIncrement() const;
 
 		void DragIncrement(double value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> DragIncrementProperty;
+		static GlobalDependencyProperty DragIncrementProperty;
 #pragma endregion
 
 #pragma region Helpers
@@ -94,5 +98,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct ResizeThumb : ResizeThumbT<ResizeThumb, implementation::ResizeThumb>
 	{
+		ResizeThumb()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

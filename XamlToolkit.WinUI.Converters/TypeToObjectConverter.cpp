@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "TypeToObjectConverter.h"
 #if __has_include("TypeToObjectConverter.g.cpp")
@@ -53,23 +54,11 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 		SetValue(TypeProperty(), winrt::box_value(value));
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TypeToObjectConverter::TrueValueProperty = winrt::DependencyProperty::Register(
-		L"TrueValue",
-		winrt::xaml_typename<winrt::IInspectable>(),
-		winrt::xaml_typename<class_type>(),
-		winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty TypeToObjectConverter::TrueValueProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TypeToObjectConverter::FalseValueProperty = winrt::DependencyProperty::Register(
-		L"FalseValue",
-		winrt::xaml_typename<winrt::IInspectable>(),
-		winrt::xaml_typename<class_type>(),
-		winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty TypeToObjectConverter::FalseValueProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TypeToObjectConverter::TypeProperty = winrt::DependencyProperty::Register(
-		L"Type",
-		winrt::xaml_typename<winrt::TypeName>(),
-		winrt::xaml_typename<class_type>(),
-		winrt::PropertyMetadata{ winrt::box_value(winrt::TypeName{ L"Object" }) });
+	GlobalDependencyProperty TypeToObjectConverter::TypeProperty{ nullptr };
 
 	winrt::IInspectable TypeToObjectConverter::Convert(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
 	{

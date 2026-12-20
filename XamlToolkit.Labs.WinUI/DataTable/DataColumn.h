@@ -1,6 +1,8 @@
 #pragma once
 
 #include "DataColumn.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <wil/wistd_type_traits.h>
@@ -24,15 +26,17 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		~DataColumn();
 
+		static void EnsureProperties();
+
 		bool CanResize() const;
 		void CanResize(bool value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CanResizeProperty;
+		static GlobalDependencyProperty CanResizeProperty;
 
 		winrt::GridLength DesiredWidth() const;
 		void DesiredWidth(winrt::GridLength value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> DesiredWidthProperty;
+		static GlobalDependencyProperty DesiredWidthProperty;
 
 		wil::single_threaded_rw_property<double> MaxChildDesiredWidth;
 
@@ -76,5 +80,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct DataColumn : DataColumnT<DataColumn, implementation::DataColumn>
 	{
+		DataColumn()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "GradientSlider.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Input.h>
@@ -59,6 +61,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		void OnApplyTemplate();
 
+		static void EnsureProperties();
+
 		winrt::GradientStopCollection GradientStops() const;
 
 		void GradientStops(winrt::GradientStopCollection const& value);
@@ -67,9 +71,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		void IsAddStopsEnabled(bool value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> GradientStopsProperty;
+		static GlobalDependencyProperty GradientStopsProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsAddStopsEnabledProperty;
+		static GlobalDependencyProperty IsAddStopsEnabledProperty;
 
 	private:
 		static void GradientStopsChangedCallback(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
@@ -134,5 +138,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct GradientSlider : GradientSliderT<GradientSlider, implementation::GradientSlider>
 	{
+		GradientSlider()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

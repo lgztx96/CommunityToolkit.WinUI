@@ -2,6 +2,8 @@
 
 #include "RangeChangedEventArgs.h"
 #include "RangeSelector.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Dispatching.h>
@@ -62,6 +64,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~RangeSelector();
 
+		static void EnsureProperties();
+
 		void OnApplyTemplate();
 
 		wil::untyped_event<winrt::XamlToolkit::WinUI::Controls::RangeChangedEventArgs> ValueChanged;
@@ -90,7 +94,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		static void OrientationChangedCallback(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> MinimumProperty;
+		static GlobalDependencyProperty MinimumProperty;
 
 		double Minimum() const
 		{
@@ -102,7 +106,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(MinimumProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> MaximumProperty;
+		static GlobalDependencyProperty MaximumProperty;
 
 		double Maximum() const
 		{
@@ -114,7 +118,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(MaximumProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> RangeStartProperty;
+		static GlobalDependencyProperty RangeStartProperty;
 
 		double RangeStart() const
 		{
@@ -126,7 +130,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(RangeStartProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> RangeEndProperty;
+		static GlobalDependencyProperty RangeEndProperty;
 
 		double RangeEnd() const
 		{
@@ -138,7 +142,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(RangeEndProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> StepFrequencyProperty;
+		static GlobalDependencyProperty StepFrequencyProperty;
 
 		double StepFrequency() const
 		{
@@ -150,7 +154,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(StepFrequencyProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OrientationProperty;
+		static GlobalDependencyProperty OrientationProperty;
 
 		winrt::Orientation Orientation() const
 		{
@@ -296,5 +300,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct RangeSelector : RangeSelectorT<RangeSelector, implementation::RangeSelector>
 	{
+		RangeSelector()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

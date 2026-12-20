@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ConstrainedBox.h"
 #if __has_include("ConstrainedBox.g.cpp")
@@ -18,40 +19,15 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ConstrainedBox::ScaleXProperty =
-		winrt::DependencyProperty::Register(
-			L"ScaleX",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(1.0), &ConstrainedBox::ConstraintPropertyChanged });
+	GlobalDependencyProperty ConstrainedBox::ScaleXProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ConstrainedBox::ScaleYProperty =
-		winrt::DependencyProperty::Register(
-			L"ScaleY",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(1.0), &ConstrainedBox::ConstraintPropertyChanged });
+	GlobalDependencyProperty ConstrainedBox::ScaleYProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ConstrainedBox::MultipleXProperty =
-		winrt::DependencyProperty::Register(
-			L"MultipleX",
-			winrt::xaml_typename<int>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &ConstrainedBox::ConstraintPropertyChanged });
+	GlobalDependencyProperty ConstrainedBox::MultipleXProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ConstrainedBox::MultipleYProperty =
-		winrt::DependencyProperty::Register(
-			L"MultipleY",
-			winrt::xaml_typename<int>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &ConstrainedBox::ConstraintPropertyChanged });
+	GlobalDependencyProperty ConstrainedBox::MultipleYProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ConstrainedBox::AspectRatioProperty =
-		winrt::DependencyProperty::Register(
-			L"AspectRatio",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::AspectRatio>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &ConstrainedBox::ConstraintPropertyChanged });
+	GlobalDependencyProperty ConstrainedBox::AspectRatioProperty{ nullptr };
 
 	winrt::Size ConstrainedBox::MeasureOverride(winrt::Size availableSize)
 	{

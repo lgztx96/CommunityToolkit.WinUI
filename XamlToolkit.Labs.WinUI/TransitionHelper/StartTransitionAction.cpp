@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "StartTransitionAction.h"
 #include "TransitionHelper.h"
@@ -19,12 +20,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> StartTransitionAction::TransitionProperty =
-		winrt::DependencyProperty::Register(
-			L"Transition",
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::TransitionHelper>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty StartTransitionAction::TransitionProperty{ nullptr };
 
 	winrt::IInspectable StartTransitionAction::Execute(
 		[[maybe_unused]] winrt::IInspectable const& sender,

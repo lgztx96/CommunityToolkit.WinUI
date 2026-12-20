@@ -5,6 +5,8 @@
 #pragma once
 
 #include "BackdropGammaTransferBrush.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "Base/XamlCompositionEffectBrushBase.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -27,6 +29,8 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 		BackdropGammaTransferBrush();
 
 		~BackdropGammaTransferBrush();
+
+		static void EnsureProperties();
 
 		// Alpha channel
 		double AlphaAmplitude() const;
@@ -69,22 +73,22 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 		void BlueOffset(double value);
 
 		// Dependency properties
-		static const wil::single_threaded_property<winrt::DependencyProperty> AlphaAmplitudeProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> AlphaDisableProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> AlphaExponentProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> AlphaOffsetProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> RedAmplitudeProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> RedDisableProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> RedExponentProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> RedOffsetProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> GreenAmplitudeProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> GreenDisableProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> GreenExponentProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> GreenOffsetProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> BlueAmplitudeProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> BlueDisableProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> BlueExponentProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> BlueOffsetProperty;
+		static GlobalDependencyProperty AlphaAmplitudeProperty;
+		static GlobalDependencyProperty AlphaDisableProperty;
+		static GlobalDependencyProperty AlphaExponentProperty;
+		static GlobalDependencyProperty AlphaOffsetProperty;
+		static GlobalDependencyProperty RedAmplitudeProperty;
+		static GlobalDependencyProperty RedDisableProperty;
+		static GlobalDependencyProperty RedExponentProperty;
+		static GlobalDependencyProperty RedOffsetProperty;
+		static GlobalDependencyProperty GreenAmplitudeProperty;
+		static GlobalDependencyProperty GreenDisableProperty;
+		static GlobalDependencyProperty GreenExponentProperty;
+		static GlobalDependencyProperty GreenOffsetProperty;
+		static GlobalDependencyProperty BlueAmplitudeProperty;
+		static GlobalDependencyProperty BlueDisableProperty;
+		static GlobalDependencyProperty BlueExponentProperty;
+		static GlobalDependencyProperty BlueOffsetProperty;
 
 	private:
 		static winrt::PropertyChangedCallback OnScalarPropertyChangedHelper(std::wstring_view propertyName);
@@ -100,5 +104,9 @@ namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct BackdropGammaTransferBrush : BackdropGammaTransferBrushT<BackdropGammaTransferBrush, implementation::BackdropGammaTransferBrush>
 	{
+		BackdropGammaTransferBrush()
+		{
+			::winrt::XamlToolkit::WinUI::Media::implementation::EnsureProperties();
+		}
 	};
 }

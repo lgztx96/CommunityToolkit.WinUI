@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "AnimationScope.h"
 #if __has_include("AnimationScope.g.cpp")
@@ -21,33 +22,13 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AnimationScope::DelayProperty =
-		winrt::DependencyProperty::Register(
-			L"Delay",
-			winrt::xaml_typename<winrt::IReference<winrt::TimeSpan>>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty AnimationScope::DelayProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AnimationScope::DurationProperty =
-		winrt::DependencyProperty::Register(
-			L"Duration",
-			winrt::xaml_typename<winrt::IReference<winrt::TimeSpan>>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty AnimationScope::DurationProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AnimationScope::EasingTypeProperty =
-		winrt::DependencyProperty::Register(
-			L"EasingType",
-			winrt::xaml_typename<winrt::IReference<enum EasingType>>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty AnimationScope::EasingTypeProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AnimationScope::EasingModeProperty =
-		winrt::DependencyProperty::Register(
-			L"EasingMode",
-			winrt::xaml_typename<winrt::IReference<winrt::EasingMode>>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty AnimationScope::EasingModeProperty{ nullptr };
 
 	Animations::AnimationBuilder& AnimationScope::AppendToBuilder(
 		Animations::AnimationBuilder& builder,

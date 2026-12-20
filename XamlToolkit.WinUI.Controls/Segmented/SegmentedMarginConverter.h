@@ -1,6 +1,8 @@
 #pragma once
 
 #include "SegmentedMarginConverter.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -27,17 +29,19 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~SegmentedMarginConverter();
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> LeftItemMarginProperty;
+		static void EnsureProperties();
+
+		static GlobalDependencyProperty LeftItemMarginProperty;
 
 		winrt::Thickness LeftItemMargin() const { return winrt::unbox_value<winrt::Thickness>(GetValue(LeftItemMarginProperty())); }
 		void LeftItemMargin(winrt::Thickness const& value) { SetValue(LeftItemMarginProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> MiddleItemMarginProperty;
+		static GlobalDependencyProperty MiddleItemMarginProperty;
 
 		winrt::Thickness MiddleItemMargin() const { return winrt::unbox_value<winrt::Thickness>(GetValue(MiddleItemMarginProperty())); }
 		void MiddleItemMargin(winrt::Thickness const& value) { SetValue(MiddleItemMarginProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> RightItemMarginProperty;
+		static GlobalDependencyProperty RightItemMarginProperty;
 
 		winrt::Thickness RightItemMargin() const { return winrt::unbox_value<winrt::Thickness>(GetValue(RightItemMarginProperty())); }
 		void RightItemMargin(winrt::Thickness const& value) { SetValue(RightItemMarginProperty(), winrt::box_value(value)); }
@@ -60,5 +64,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct SegmentedMarginConverter : SegmentedMarginConverterT<SegmentedMarginConverter, implementation::SegmentedMarginConverter>
 	{
+		SegmentedMarginConverter()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

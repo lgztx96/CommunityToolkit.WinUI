@@ -1,6 +1,8 @@
 #pragma once
 
 #include "LayoutTransformControl.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "PropertyChangeEventSource.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -70,6 +72,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		LayoutTransformControl();
 
 		~LayoutTransformControl();
+
+		static void EnsureProperties();
 
 		/// <summary>
 		/// Called whenever the control's template changes.
@@ -163,7 +167,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		/// <summary>
 		/// Identifies the ChildProperty.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> ChildProperty;
+		static GlobalDependencyProperty ChildProperty;
 
 		/// <summary>
 		/// Handles changes to the Transform DependencyProperty.
@@ -194,7 +198,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		/// <summary>
 		/// Identifies the TransformProperty dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> TransformProperty;
+		static GlobalDependencyProperty TransformProperty;
 
 	private:
 		/// <summary>
@@ -276,5 +280,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct LayoutTransformControl : LayoutTransformControlT<LayoutTransformControl, implementation::LayoutTransformControl>
 	{
+		LayoutTransformControl()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "NavigateToUriAction.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -26,6 +28,8 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 
 		~NavigateToUriAction();
 
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Gets or sets the Uniform Resource Identifier (URI) to navigate to when the object is clicked.
 		/// </summary>
@@ -41,7 +45,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		/// <summary>
 		/// Identifies the NavigateUri dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> NavigateUriProperty;
+		static GlobalDependencyProperty NavigateUriProperty;
 
 		/// <summary>
 		/// Executes the action.
@@ -54,5 +58,9 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::factory_implementation
 {
 	struct NavigateToUriAction : NavigateToUriActionT<NavigateToUriAction, implementation::NavigateToUriAction>
 	{
+		NavigateToUriAction()
+		{
+			::winrt::XamlToolkit::WinUI::Behaviors::implementation::EnsureProperties();
+		}
 	};
 }

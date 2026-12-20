@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "GradientSlider.h"
 
@@ -28,19 +29,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		SetValue(IsAddStopsEnabledProperty(), winrt::box_value(value));
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> GradientSlider::GradientStopsProperty =
-		winrt::DependencyProperty::Register(
-			L"GradientStops",
-			winrt::xaml_typename<winrt::GradientStopCollection>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &GradientSlider::GradientStopsChangedCallback));
+	GlobalDependencyProperty GradientSlider::GradientStopsProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> GradientSlider::IsAddStopsEnabledProperty =
-		winrt::DependencyProperty::Register(
-			L"IsAddStopsEnabled",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(true)));
+	GlobalDependencyProperty GradientSlider::IsAddStopsEnabledProperty{ nullptr };
 
 	void GradientSlider::GradientStopsChangedCallback(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const&)
 	{

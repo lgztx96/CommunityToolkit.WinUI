@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "TokenItem.h"
 #if __has_include("TokenItem.g.cpp")
@@ -9,31 +10,9 @@
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenItem::IsRemoveableProperty =
-		winrt::DependencyProperty::Register(
-			L"IsRemoveable",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::TokenItem>(),
-			winrt::PropertyMetadata(winrt::box_value(false), [](auto& d, auto& e)
-	{
-		auto self = winrt::get_self<TokenItem>(d.template try_as<class_type>());
-		auto oldValue = winrt::unbox_value<bool>(e.OldValue());
-		auto newValue = winrt::unbox_value<bool>(e.NewValue());
-		self->OnIsRemoveablePropertyChanged(oldValue, newValue);
-	}));
+	GlobalDependencyProperty TokenItem::IsRemoveableProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenItem::IconProperty =
-		winrt::DependencyProperty::Register(
-			L"Icon",
-			winrt::xaml_typename<winrt::IconElement>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::TokenItem>(),
-			winrt::PropertyMetadata(nullptr, [](auto& d, auto& e)
-	{
-		auto self = winrt::get_self<TokenItem>(d.template try_as<class_type>());
-		auto oldValue = e.OldValue().template try_as<winrt::IconElement>();
-		auto newValue = e.NewValue().template try_as<winrt::IconElement>();
-		self->OnIconPropertyChanged(oldValue, newValue);
-	}));
+	GlobalDependencyProperty TokenItem::IconProperty{ nullptr };
 
 	TokenItem::TokenItem()
 	{

@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "BackdropBlurBrush.h"
 #if __has_include("BackdropBlurBrush.g.cpp")
@@ -22,12 +23,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropBlurBrush::AmountProperty =
-		winrt::DependencyProperty::Register(
-			L"Amount",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.0), &BackdropBlurBrush::OnAmountChanged });
+	GlobalDependencyProperty BackdropBlurBrush::AmountProperty{ nullptr };
 
 	double BackdropBlurBrush::Amount() const
 	{

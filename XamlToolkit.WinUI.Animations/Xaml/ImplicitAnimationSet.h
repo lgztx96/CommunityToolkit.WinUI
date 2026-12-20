@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ImplicitAnimationSet.g.h"
+#include <xtk/ComponentProperties.h>
 #include "Interfaces/IImplicitTimeline.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -48,5 +49,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct ImplicitAnimationSet : ImplicitAnimationSetT<ImplicitAnimationSet, implementation::ImplicitAnimationSet>
 	{
+		ImplicitAnimationSet()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

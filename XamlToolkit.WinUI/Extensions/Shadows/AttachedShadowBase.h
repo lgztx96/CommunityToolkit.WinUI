@@ -1,6 +1,8 @@
 ﻿#pragma once
 
 #include "AttachedShadowBase.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "AttachedShadowElementContext.h"
 #include "Extensions/Text/StringExtensions.h"
 
@@ -32,26 +34,28 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		~AttachedShadowBase();
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ShadowElementContextProperty;
+		static void EnsureProperties();
+
+		static GlobalDependencyProperty ShadowElementContextProperty;
 
 		static void OnDependencyPropertyChanged(winrt::IInspectable const& sender, winrt::DependencyPropertyChangedEventArgs const& args);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> BlurRadiusProperty;
+		static GlobalDependencyProperty BlurRadiusProperty;
 
 		double BlurRadius() const { return winrt::unbox_value<double>(GetValue(BlurRadiusProperty())); }
 		void BlurRadius(double value) const { SetValue(BlurRadiusProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ColorProperty;
+		static GlobalDependencyProperty ColorProperty;
 
 		winrt::Color Color() const { return winrt::unbox_value<winrt::Color>(GetValue(ColorProperty())); }
 		void Color(winrt::Color value) const { SetValue(ColorProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OffsetProperty;
+		static GlobalDependencyProperty OffsetProperty;
 
 		winrt::hstring Offset() const { return winrt::unbox_value<winrt::hstring>(GetValue(OffsetProperty())); }
 		void Offset(winrt::hstring value) const { SetValue(OffsetProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OpacityProperty;
+		static GlobalDependencyProperty OpacityProperty;
 
 		double Opacity() const { return winrt::unbox_value<double>(GetValue(OpacityProperty())); }
 		void Opacity(double value) const { SetValue(OpacityProperty(), winrt::box_value(value)); }
@@ -102,5 +106,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct AttachedShadowBase : AttachedShadowBaseT<AttachedShadowBase, implementation::AttachedShadowBase>
 	{
+		AttachedShadowBase()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

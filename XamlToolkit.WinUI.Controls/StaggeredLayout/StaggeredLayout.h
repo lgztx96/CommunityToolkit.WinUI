@@ -4,6 +4,8 @@
 #pragma once
 
 #include "StaggeredLayout.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "StaggeredLayoutState.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -32,6 +34,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~StaggeredLayout();
 
+		static void EnsureProperties();
+
 		double DesiredColumnWidth() const;
 		void DesiredColumnWidth(double value);
 
@@ -56,34 +60,18 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		void OnItemsChangedCore(
 			winrt::VirtualizingLayoutContext const& context,
 			winrt::IInspectable const& source,
-			winrt::NotifyCollectionChangedEventArgs const& args);
+			winrt::Microsoft::UI::Xaml::Interop::NotifyCollectionChangedEventArgs const& args);
 #pragma endregion
 
 		static void OnDependencyPropertyChanged(winrt::DependencyObject const& sender, winrt::DependencyPropertyChangedEventArgs const& args);
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> DesiredColumnWidthProperty =
-			winrt::DependencyProperty::Register(L"DesiredColumnWidth",
-												winrt::xaml_typename<double>(),
-												winrt::xaml_typename<class_type>(),
-												winrt::PropertyMetadata(winrt::box_value(250.0), &StaggeredLayout::OnDependencyPropertyChanged));
+		static inline GlobalDependencyProperty DesiredColumnWidthProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ItemsStretchProperty =
-			winrt::DependencyProperty::Register(L"ItemsStretch",
-												winrt::xaml_typename<StaggeredLayoutItemsStretch>(),
-												winrt::xaml_typename<class_type>(),
-												winrt::PropertyMetadata(winrt::box_value(StaggeredLayoutItemsStretch::None), &StaggeredLayout::OnDependencyPropertyChanged));
+		static inline GlobalDependencyProperty ItemsStretchProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ColumnSpacingProperty =
-			winrt::DependencyProperty::Register(L"ColumnSpacing",
-												winrt::xaml_typename<double>(),
-												winrt::xaml_typename<class_type>(),
-												winrt::PropertyMetadata(winrt::box_value(0.0), &StaggeredLayout::OnDependencyPropertyChanged));
+		static inline GlobalDependencyProperty ColumnSpacingProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> RowSpacingProperty =
-			winrt::DependencyProperty::Register(L"RowSpacing",
-												winrt::xaml_typename<double>(),
-												winrt::xaml_typename<class_type>(),
-												winrt::PropertyMetadata(winrt::box_value(0.0), &StaggeredLayout::OnDependencyPropertyChanged));
+		static inline GlobalDependencyProperty RowSpacingProperty;
 
 	private:
 		static int GetColumnIndex(std::span<const double> columnHeights);
@@ -99,5 +87,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct StaggeredLayout : StaggeredLayoutT<StaggeredLayout, implementation::StaggeredLayout>
 	{
+		StaggeredLayout()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

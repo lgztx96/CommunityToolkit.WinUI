@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
@@ -13,14 +14,7 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> EqualPanel::OrientationProperty =
-		winrt::DependencyProperty::Register(
-			L"Orientation",
-			winrt::xaml_typename<winrt::Orientation>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{
-				winrt::box_value(winrt::Orientation::Horizontal),
-				&EqualPanel::OnEqualPanelPropertyChanged });
+	GlobalDependencyProperty EqualPanel::OrientationProperty{ nullptr };
 
 	winrt::Orientation EqualPanel::Orientation() const
 	{
@@ -32,12 +26,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		SetValue(OrientationProperty(), winrt::box_value(value));
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> EqualPanel::SpacingProperty =
-		winrt::DependencyProperty::Register(
-			L"Spacing",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(0.0), &EqualPanel::OnEqualPanelPropertyChanged));
+	GlobalDependencyProperty EqualPanel::SpacingProperty{ nullptr };
 
 	double EqualPanel::Spacing() const
 	{

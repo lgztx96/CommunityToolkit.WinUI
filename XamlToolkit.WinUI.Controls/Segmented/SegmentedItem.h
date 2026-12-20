@@ -1,6 +1,8 @@
 #pragma once
 
 #include "SegmentedItem.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -32,6 +34,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~SegmentedItem();
 
+		static void EnsureProperties();
+
 		void OnApplyTemplate();
 
 		static void OnVisibilityChanged(winrt::DependencyObject const& sender, winrt::DependencyProperty const& dp);
@@ -48,7 +52,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void Icon(winrt::IconElement const& value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IconProperty;
+		static GlobalDependencyProperty IconProperty;
 
 	private:
 		bool _isVertical = false;
@@ -59,5 +63,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct SegmentedItem : SegmentedItemT<SegmentedItem, implementation::SegmentedItem>
 	{
+		SegmentedItem()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

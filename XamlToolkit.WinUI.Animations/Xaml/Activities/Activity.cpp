@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "Activity.h"
 #if __has_include("Activity.g.cpp")
@@ -18,12 +19,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Activity::DelayProperty =
-		winrt::DependencyProperty::Register(
-			L"Delay",
-			winrt::xaml_typename<winrt::IReference<winrt::TimeSpan>>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty Activity::DelayProperty{ nullptr };
 
 	winrt::IReference<winrt::TimeSpan> Activity::Delay() const
 	{

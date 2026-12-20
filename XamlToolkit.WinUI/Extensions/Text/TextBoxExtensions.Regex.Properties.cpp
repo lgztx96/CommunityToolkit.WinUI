@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "TextBoxExtensions.h"
 
@@ -6,40 +7,15 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 #pragma region Regex - Dependency Properties Registration
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TextBoxExtensions::RegexProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Regex",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::TextBoxExtensions>(),
-			winrt::PropertyMetadata(winrt::box_value(L""), &TextBoxExtensions::TextBoxRegexPropertyOnChange));
+	GlobalDependencyProperty TextBoxExtensions::RegexProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TextBoxExtensions::IsValidProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"IsValid",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::TextBoxExtensions>(),
-			winrt::PropertyMetadata(winrt::box_value(false)));
+	GlobalDependencyProperty TextBoxExtensions::IsValidProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TextBoxExtensions::ValidationModeProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"ValidationMode",
-			winrt::xaml_typename<XamlToolkit::WinUI::ValidationMode>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::TextBoxExtensions>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::XamlToolkit::WinUI::ValidationMode::Normal), &TextBoxExtensions::TextBoxRegexPropertyOnChange));
+	GlobalDependencyProperty TextBoxExtensions::ValidationModeProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TextBoxExtensions::ValidationTypeProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"ValidationType",
-			winrt::xaml_typename<XamlToolkit::WinUI::ValidationType>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::TextBoxExtensions>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::XamlToolkit::WinUI::ValidationType::Custom), &TextBoxExtensions::TextBoxRegexPropertyOnChange));
+	GlobalDependencyProperty TextBoxExtensions::ValidationTypeProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TextBoxExtensions::RegexStateProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"RegexState",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::TextBoxExtensions>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty TextBoxExtensions::RegexStateProperty{ nullptr };
 
 #pragma endregion
 

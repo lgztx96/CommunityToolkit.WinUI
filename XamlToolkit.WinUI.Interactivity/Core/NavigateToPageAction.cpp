@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "NavigateToPageAction.h"
 #include "../Utility/WinUIVisualTreeHelper.h"
@@ -20,19 +21,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> NavigateToPageAction::TargetPageProperty =
-		winrt::DependencyProperty::Register(
-			L"TargetPage",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty NavigateToPageAction::TargetPageProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> NavigateToPageAction::ParameterProperty =
-		winrt::DependencyProperty::Register(
-			L"Parameter",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty NavigateToPageAction::ParameterProperty{ nullptr };
 
 	winrt::hstring NavigateToPageAction::TargetPage() const
 	{

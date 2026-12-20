@@ -1,4 +1,5 @@
 ﻿#include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "IsNotEqualStateTrigger.h"
 #include "IsEqualStateTrigger.h"
@@ -19,19 +20,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> IsNotEqualStateTrigger::ValueProperty =
-		winrt::DependencyProperty::Register(
-			L"Value",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &IsNotEqualStateTrigger::OnValuePropertyChanged));
+	GlobalDependencyProperty IsNotEqualStateTrigger::ValueProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> IsNotEqualStateTrigger::ToProperty =
-		winrt::DependencyProperty::Register(
-			L"To",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &IsNotEqualStateTrigger::OnValuePropertyChanged));
+	GlobalDependencyProperty IsNotEqualStateTrigger::ToProperty{ nullptr };
 
 	void IsNotEqualStateTrigger::UpdateTrigger()
 	{

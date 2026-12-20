@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "Vector3KeyFrame.h"
 #if __has_include("Vector3KeyFrame.g.cpp")
@@ -18,10 +19,5 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Vector3KeyFrame::ValueProperty =
-		winrt::DependencyProperty::Register(
-			L"Value",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty Vector3KeyFrame::ValueProperty{ nullptr };
 }

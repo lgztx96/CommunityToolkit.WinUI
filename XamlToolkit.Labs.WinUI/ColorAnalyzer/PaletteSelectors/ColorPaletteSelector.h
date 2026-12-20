@@ -1,6 +1,8 @@
 ﻿#pragma once
 
 #include "ColorPaletteSelector.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.Collections.h>
@@ -26,9 +28,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		~ColorPaletteSelector();
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> SelectedColorsProperty;
+		static void EnsureProperties();
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> MinColorCountProperty;
+		static GlobalDependencyProperty SelectedColorsProperty;
+
+		static GlobalDependencyProperty MinColorCountProperty;
 
 		winrt::IVector<winrt::Color> SelectedColors();
 
@@ -55,5 +59,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct ColorPaletteSelector : ColorPaletteSelectorT<ColorPaletteSelector, implementation::ColorPaletteSelector>
 	{
+		ColorPaletteSelector()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ItemsReorderAnimation.h"
 #if __has_include("ItemsReorderAnimation.g.cpp")
@@ -18,19 +19,9 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> ItemsReorderAnimation::DurationProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Duration",
-			winrt::xaml_typename<winrt::TimeSpan>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::ItemsReorderAnimation>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty ItemsReorderAnimation::DurationProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ItemsReorderAnimation::ReorderAnimationProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"ReorderAnimation",
-			winrt::xaml_typename<winrt::ImplicitAnimationCollection>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::ItemsReorderAnimation>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty ItemsReorderAnimation::ReorderAnimationProperty{ nullptr };
 
 	winrt::TimeSpan ItemsReorderAnimation::GetDuration(winrt::ListViewBase const& listView)
 	{

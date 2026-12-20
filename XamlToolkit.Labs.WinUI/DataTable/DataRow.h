@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "DataRow.g.h"
+#include <xtk/ComponentProperties.h>
 
 namespace winrt
 {
@@ -38,5 +39,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct DataRow : DataRowT<DataRow, implementation::DataRow>
 	{
+		DataRow()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

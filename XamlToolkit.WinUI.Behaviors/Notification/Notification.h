@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Notification.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -32,6 +34,8 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		Notification();
 
 		~Notification();
+
+		static void EnsureProperties();
 
 		/// <summary>
 		/// Gets or sets the notification title.
@@ -93,15 +97,15 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 
 		uint32_t Overrides() const noexcept { return _overrides; }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TitleProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> MessageProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> DurationProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> SeverityProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsIconVisibleProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> IconSourceProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> ContentProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> ContentTemplateProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> ActionButtonProperty;
+		static GlobalDependencyProperty TitleProperty;
+		static GlobalDependencyProperty MessageProperty;
+		static GlobalDependencyProperty DurationProperty;
+		static GlobalDependencyProperty SeverityProperty;
+		static GlobalDependencyProperty IsIconVisibleProperty;
+		static GlobalDependencyProperty IconSourceProperty;
+		static GlobalDependencyProperty ContentProperty;
+		static GlobalDependencyProperty ContentTemplateProperty;
+		static GlobalDependencyProperty ActionButtonProperty;
 
 	private:
 		uint32_t _overrides{ 0 };
@@ -112,5 +116,9 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::factory_implementation
 {
 	struct Notification : NotificationT<Notification, implementation::Notification>
 	{
+		Notification()
+		{
+			::winrt::XamlToolkit::WinUI::Behaviors::implementation::EnsureProperties();
+		}
 	};
 }

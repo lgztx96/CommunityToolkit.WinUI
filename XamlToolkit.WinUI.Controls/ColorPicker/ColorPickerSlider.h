@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Primitives.ColorPickerSlider.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.UI.h>
@@ -30,6 +32,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 		ColorPickerSlider();
 
 		~ColorPickerSlider();
+
+		static void EnsureProperties();
 
 		void UpdateColors();
 
@@ -66,7 +70,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			SetValue(ColorProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ColorProperty;
+		static GlobalDependencyProperty ColorProperty;
 
 		winrt::XamlToolkit::WinUI::Controls::ColorChannel ColorChannel() const
 		{
@@ -78,7 +82,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			SetValue(ColorChannelProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ColorChannelProperty;
+		static GlobalDependencyProperty ColorChannelProperty;
 
 		winrt::XamlToolkit::WinUI::Controls::ColorRepresentation ColorRepresentation() const
 		{
@@ -90,7 +94,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			SetValue(ColorRepresentationProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ColorRepresentationProperty;
+		static GlobalDependencyProperty ColorRepresentationProperty;
 
 		winrt::Brush DefaultForeground() const
 		{
@@ -102,7 +106,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			SetValue(DefaultForegroundProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> DefaultForegroundProperty;
+		static GlobalDependencyProperty DefaultForegroundProperty;
 
 		winrt::XamlToolkit::WinUI::HsvColor HsvColor() const
 		{
@@ -114,7 +118,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			SetValue(HsvColorProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> HsvColorProperty;
+		static GlobalDependencyProperty HsvColorProperty;
 
 		bool IsAlphaMaxForced() const
 		{
@@ -126,7 +130,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			SetValue(IsAlphaMaxForcedProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsAlphaMaxForcedProperty;
+		static GlobalDependencyProperty IsAlphaMaxForcedProperty;
 
 		bool IsAutoUpdatingEnabled() const
 		{
@@ -138,7 +142,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			SetValue(IsAutoUpdatingEnabledProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsAutoUpdatingEnabledProperty;
+		static GlobalDependencyProperty IsAutoUpdatingEnabledProperty;
 
 		bool IsSaturationValueMaxForced() const
 		{
@@ -150,7 +154,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			SetValue(IsSaturationValueMaxForcedProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsSaturationValueMaxForcedProperty;
+		static GlobalDependencyProperty IsSaturationValueMaxForcedProperty;
 
 	private:
 		winrt::fire_and_forget UpdateBackground(winrt::XamlToolkit::WinUI::HsvColor color);
@@ -165,5 +169,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::factory_implementatio
 {
 	struct ColorPickerSlider : ColorPickerSliderT<ColorPickerSlider, implementation::ColorPickerSlider>
 	{
+		ColorPickerSlider()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

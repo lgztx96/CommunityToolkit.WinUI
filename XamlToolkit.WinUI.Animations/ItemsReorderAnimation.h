@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ItemsReorderAnimation.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -24,6 +26,8 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	/// </summary>
 	struct ItemsReorderAnimation
 	{
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Gets the duration of the reorder animation.
 		/// </summary>
@@ -37,12 +41,12 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		/// <summary>
 		/// Identifies the DurationProperty dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> DurationProperty;
+		static GlobalDependencyProperty DurationProperty;
 
 		/// <summary>
 		/// Identifies the attached "ReorderAnimation" <see cref="DependencyProperty"/>.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> ReorderAnimationProperty;
+		static GlobalDependencyProperty ReorderAnimationProperty;
 
 	private:
 		static void OnDurationChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
@@ -57,5 +61,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct ItemsReorderAnimation : ItemsReorderAnimationT<ItemsReorderAnimation, implementation::ItemsReorderAnimation>
 	{
+		ItemsReorderAnimation()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

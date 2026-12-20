@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ImageCropper.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "ImageCropperThumb.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -82,6 +84,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		ImageCropper();
 
 		~ImageCropper();
+
+		static void EnsureProperties();
 
 		void OnApplyTemplate();
 
@@ -189,63 +193,21 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::XamlToolkit::WinUI::Controls::ThumbPlacement ThumbPlacement() const { return winrt::unbox_value<winrt::XamlToolkit::WinUI::Controls::ThumbPlacement>(GetValue(ThumbPlacementProperty())); }
 		void ThumbPlacement(winrt::XamlToolkit::WinUI::Controls::ThumbPlacement value) { SetValue(ThumbPlacementProperty(), winrt::box_value(value)); }
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> AspectRatioProperty =
-			winrt::DependencyProperty::Register(
-				L"AspectRatio",
-				winrt::xaml_typename<winrt::IReference<double>>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(nullptr, &ImageCropper::OnAspectRatioChanged));
+		static inline GlobalDependencyProperty AspectRatioProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> SourceProperty =
-			winrt::DependencyProperty::Register(
-				L"Source",
-				winrt::xaml_typename<winrt::Uri>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(nullptr, &ImageCropper::OnSourceChanged));
+		static inline GlobalDependencyProperty SourceProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> CropShapeProperty =
-			winrt::DependencyProperty::Register(
-				L"CropShape",
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::CropShape>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(CropShape::
-															 Rectangular),
-										OnCropShapeChanged));
+		static inline GlobalDependencyProperty CropShapeProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> MaskProperty =
-			winrt::DependencyProperty::Register(
-				L"Mask",
-				winrt::xaml_typename<winrt::Brush>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty MaskProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> OverlayProperty =
-			winrt::DependencyProperty::Register(
-				L"Overlay",
-				winrt::xaml_typename<winrt::Brush>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty OverlayProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> PrimaryThumbStyleProperty =
-			winrt::DependencyProperty::Register(
-				L"PrimaryThumbStyle",
-				winrt::xaml_typename<winrt::Style>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty PrimaryThumbStyleProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> SecondaryThumbStyleProperty =
-			winrt::DependencyProperty::Register(
-				L"SecondaryThumbStyle",
-				winrt::xaml_typename<winrt::Style>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty SecondaryThumbStyleProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ThumbPlacementProperty =
-			winrt::DependencyProperty::Register(
-				L"ThumbPlacement",
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::ThumbPlacement>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(ThumbPlacement::All), &ImageCropper::OnThumbPlacementChanged));
+		static inline GlobalDependencyProperty ThumbPlacementProperty;
 
 	private:
 		winrt::CompositeTransform _imageTransform;
@@ -450,5 +412,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct ImageCropper : ImageCropperT<ImageCropper, implementation::ImageCropper>
 	{
+		ImageCropper()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

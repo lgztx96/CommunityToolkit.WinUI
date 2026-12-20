@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "SettingsCard.h"
 #if __has_include("SettingsCard.g.cpp")
@@ -8,81 +9,21 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsCard::HeaderProperty =
-		winrt::DependencyProperty::Register(
-			L"Header",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
-			winrt::PropertyMetadata(nullptr, [](auto&& d, auto&& e)
-	{
-		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
-		self->OnHeaderPropertyChanged(e.OldValue().template as<winrt::IInspectable>(), e.NewValue().template as<winrt::IInspectable>());
-	}));
+	GlobalDependencyProperty SettingsCard::HeaderProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsCard::DescriptionProperty =
-		winrt::DependencyProperty::Register(
-			L"Description",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
-			winrt::PropertyMetadata(nullptr, [](auto&& d, auto&& e)
-	{
-		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
-		self->OnDescriptionPropertyChanged(e.OldValue().template as<winrt::IInspectable>(), e.NewValue().template as<winrt::IInspectable>());
-	}));
+	GlobalDependencyProperty SettingsCard::DescriptionProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsCard::HeaderIconProperty =
-		winrt::DependencyProperty::Register(
-			L"HeaderIcon",
-			winrt::xaml_typename<winrt::IconElement>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
-			winrt::PropertyMetadata(nullptr, [](auto&& d, auto&& e)
-	{
-		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
-		self->OnHeaderIconPropertyChanged(e.OldValue().template as<winrt::IconElement>(), e.NewValue().template as<winrt::IconElement>());
-	}));
+	GlobalDependencyProperty SettingsCard::HeaderIconProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsCard::ActionIconProperty =
-		winrt::DependencyProperty::Register(
-			L"ActionIcon",
-			winrt::xaml_typename<winrt::IconElement>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty SettingsCard::ActionIconProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsCard::ActionIconToolTipProperty =
-		winrt::DependencyProperty::Register(
-			L"ActionIconToolTip",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty SettingsCard::ActionIconToolTipProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsCard::IsClickEnabledProperty =
-		winrt::DependencyProperty::Register(
-			L"IsClickEnabled",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
-			winrt::PropertyMetadata(winrt::box_value(false), [](auto&& d, auto&& e)
-	{
-		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
-		self->OnIsClickEnabledPropertyChanged(e.OldValue().template as<bool>(), e.NewValue().template as<bool>());
-	}));
+	GlobalDependencyProperty SettingsCard::IsClickEnabledProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsCard::ContentAlignmentProperty =
-		winrt::DependencyProperty::Register(
-			L"ContentAlignment",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::ContentAlignment>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::XamlToolkit::WinUI::Controls::ContentAlignment::Right)));
+	GlobalDependencyProperty SettingsCard::ContentAlignmentProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SettingsCard::IsActionIconVisibleProperty =
-		winrt::DependencyProperty::Register(
-			L"IsActionIconVisible",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::SettingsCard>(),
-			winrt::PropertyMetadata(winrt::box_value(true), [](auto&& d, auto&& e)
-	{
-		auto self = winrt::get_self<SettingsCard>(d.template as<winrt::XamlToolkit::WinUI::Controls::SettingsCard>());
-		self->OnIsActionIconVisiblePropertyChanged(e.OldValue().template as<bool>(), e.NewValue().template as<bool>());
-	}));
+	GlobalDependencyProperty SettingsCard::IsActionIconVisibleProperty{ nullptr };
 
 	SettingsCard::SettingsCard()
 	{

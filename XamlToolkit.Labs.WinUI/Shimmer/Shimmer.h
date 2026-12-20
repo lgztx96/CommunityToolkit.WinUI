@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Shimmer.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -40,16 +42,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		void OnApplyTemplate();
 
+		static void EnsureProperties();
+
 		static void PropertyChanged(winrt::DependencyObject const& s, winrt::DependencyPropertyChangedEventArgs e);
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> DurationProperty =
-			winrt::DependencyProperty::Register(
-				L"Duration",
-				winrt::xaml_typename<winrt::TimeSpan>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{
-					winrt::box_value(winrt::TimeSpan{ std::chrono::milliseconds(1600) }),
-					&Shimmer::PropertyChanged });
+		static inline GlobalDependencyProperty DurationProperty;
 
 		winrt::TimeSpan Duration() const
 		{
@@ -61,12 +58,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			SetValue(DurationProperty(), winrt::box_value(value));
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> IsActiveProperty =
-			winrt::DependencyProperty::Register(
-				L"IsActive",
-				winrt::xaml_typename<bool>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(true), &Shimmer::PropertyChanged });
+		static inline GlobalDependencyProperty IsActiveProperty;
 
 		bool IsActive() const
 		{
@@ -119,5 +111,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct Shimmer : ShimmerT<Shimmer, implementation::Shimmer>
 	{
+		Shimmer()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

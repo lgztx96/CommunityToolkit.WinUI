@@ -1,6 +1,8 @@
 #pragma once
 
 #include "SettingsCard.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "../Helpers/ControlHelper.h"
 #include "SettingsCardAutomationPeer.h"
 
@@ -61,6 +63,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnApplyTemplate();
 
+		static void EnsureProperties();
+
 		void CheckInitialVisualState();
 
 		// We automatically set the AutomationProperties.Name of the Content if not configured.
@@ -120,21 +124,21 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnIsActionIconVisiblePropertyChanged(bool oldValue, bool newValue);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> HeaderProperty;
+		static GlobalDependencyProperty HeaderProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> DescriptionProperty;
+		static GlobalDependencyProperty DescriptionProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> HeaderIconProperty;
+		static GlobalDependencyProperty HeaderIconProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ActionIconProperty;
+		static GlobalDependencyProperty ActionIconProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ActionIconToolTipProperty;
+		static GlobalDependencyProperty ActionIconToolTipProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsClickEnabledProperty;
+		static GlobalDependencyProperty IsClickEnabledProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ContentAlignmentProperty;
+		static GlobalDependencyProperty ContentAlignmentProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsActionIconVisibleProperty;
+		static GlobalDependencyProperty IsActionIconVisibleProperty;
 
 		winrt::IInspectable Header() const { return GetValue(HeaderProperty()); }
 
@@ -194,5 +198,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct SettingsCard : SettingsCardT<SettingsCard, implementation::SettingsCard>
 	{
+		SettingsCard()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

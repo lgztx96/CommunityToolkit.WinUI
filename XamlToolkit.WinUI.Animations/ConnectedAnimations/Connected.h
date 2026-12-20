@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Connected.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "ConnectedAnimationHelper.h"
 #include "ConnectedAnimationProperties.h"
 
@@ -43,6 +45,8 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct Connected
 	{
+		static void EnsureProperties();
+
 		static winrt::hstring GetKey(winrt::DependencyObject const& obj);
 		static void SetKey(winrt::DependencyObject const& obj, winrt::hstring const& value);
 
@@ -96,13 +100,13 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 		static winrt::com_ptr<ConnectedAnimationHelper> GetConnectedAnimationHelper(winrt::Frame const& frame);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> KeyProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> AnchorElementProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> ListItemKeyProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> ListItemElementNameProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> ConnectedAnimationHelperProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> PageConnectedAnimationPropertiesProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> PageCoordinatedAnimationElementsProperty;
+		static GlobalDependencyProperty KeyProperty;
+		static GlobalDependencyProperty AnchorElementProperty;
+		static GlobalDependencyProperty ListItemKeyProperty;
+		static GlobalDependencyProperty ListItemElementNameProperty;
+		static GlobalDependencyProperty ConnectedAnimationHelperProperty;
+		static GlobalDependencyProperty PageConnectedAnimationPropertiesProperty;
+		static GlobalDependencyProperty PageCoordinatedAnimationElementsProperty;
 
 	private:
 		static void OnKeyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
@@ -124,5 +128,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct Connected : ConnectedT<Connected, implementation::Connected>
 	{
+		Connected()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

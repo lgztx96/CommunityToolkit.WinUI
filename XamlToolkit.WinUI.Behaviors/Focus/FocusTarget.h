@@ -1,6 +1,8 @@
 #pragma once
 
 #include "FocusTarget.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -28,6 +30,8 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 
 		~FocusTarget();
 
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Gets or sets the control that will receive the focus.
 		/// </summary>
@@ -46,7 +50,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		/// </summary>
 		wil::untyped_event<winrt::IInspectable> ControlChanged;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ControlProperty;
+		static GlobalDependencyProperty ControlProperty;
 
 	private:
 		static void OnControlChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& args);
@@ -57,5 +61,9 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::factory_implementation
 {
 	struct FocusTarget : FocusTargetT<FocusTarget, implementation::FocusTarget>
 	{
+		FocusTarget()
+		{
+			::winrt::XamlToolkit::WinUI::Behaviors::implementation::EnsureProperties();
+		}
 	};
 }

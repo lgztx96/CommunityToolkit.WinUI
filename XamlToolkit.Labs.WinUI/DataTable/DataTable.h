@@ -1,6 +1,8 @@
 #pragma once
+#include <xtk/ComponentProperties.h>
 
 #include "DataTable.g.h"
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -24,6 +26,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		~DataTable();
 
+		static void EnsureProperties();
+
 		// TODO: We should cache this result and update if column properties change
 		bool IsAnyColumnAuto();
 
@@ -36,7 +40,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		double ColumnSpacing() const;
 		void ColumnSpacing(double value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ColumnSpacingProperty;
+		static GlobalDependencyProperty ColumnSpacingProperty;
 
 		winrt::Size MeasureOverride(winrt::Size availableSize);
 
@@ -51,5 +55,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct DataTable : DataTableT<DataTable, implementation::DataTable>
 	{
+		DataTable()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

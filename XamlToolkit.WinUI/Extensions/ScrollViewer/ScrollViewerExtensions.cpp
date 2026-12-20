@@ -1,4 +1,5 @@
 ﻿#include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ScrollViewerExtensions.h"
 #if __has_include("ScrollViewerExtensions.g.cpp")
@@ -15,19 +16,9 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> ScrollViewerExtensions::HorizontalScrollBarMarginProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"HorizontalScrollBarMargin",
-			winrt::xaml_typename<winrt::Thickness>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::ScrollViewerExtensions>(),
-			winrt::PropertyMetadata(nullptr, &ScrollViewerExtensions::OnHorizontalScrollBarMarginPropertyChanged));
+	GlobalDependencyProperty ScrollViewerExtensions::HorizontalScrollBarMarginProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ScrollViewerExtensions::VerticalScrollBarMarginProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"VerticalScrollBarMargin",
-			winrt::xaml_typename<winrt::Thickness>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::ScrollViewerExtensions>(),
-			winrt::PropertyMetadata(nullptr, &ScrollViewerExtensions::OnVerticalScrollBarMarginPropertyChanged));
+	GlobalDependencyProperty ScrollViewerExtensions::VerticalScrollBarMarginProperty{ nullptr };
 
 	void ScrollViewerExtensions::OnHorizontalScrollBarMarginPropertyChanged(winrt::DependencyObject const& sender, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& args)
 	{

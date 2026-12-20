@@ -1,6 +1,8 @@
 #pragma once
 
 #include "StartTransitionAction.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "TransitionHelper.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -24,7 +26,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		~StartTransitionAction();
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TransitionProperty;
+		static void EnsureProperties();
+
+		static GlobalDependencyProperty TransitionProperty;
 
 		winrt::XamlToolkit::Labs::WinUI::TransitionHelper Transition() const
 		{
@@ -68,5 +72,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct StartTransitionAction : StartTransitionActionT<StartTransitionAction, implementation::StartTransitionAction>
 	{
+		StartTransitionAction()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

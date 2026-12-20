@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ControlStoryboardAction.h"
 #if __has_include("ControlStoryboardAction.g.cpp")
@@ -18,26 +19,11 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ControlStoryboardAction::ControlStoryboardOptionProperty =
-		winrt::DependencyProperty::Register(
-			L"ControlStoryboardOption",
-			winrt::xaml_typename<enum ControlStoryboardOption>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(ControlStoryboardOption::Play)));
+	GlobalDependencyProperty ControlStoryboardAction::ControlStoryboardOptionProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ControlStoryboardAction::StoryboardProperty =
-		winrt::DependencyProperty::Register(
-			L"Storyboard",
-			winrt::xaml_typename<winrt::Storyboard>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty ControlStoryboardAction::StoryboardProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ControlStoryboardAction::IsPausedProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"IsPaused",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<winrt::Storyboard>(),
-			winrt::PropertyMetadata(winrt::box_value(false)));
+	GlobalDependencyProperty ControlStoryboardAction::IsPausedProperty{ nullptr };
 
 	ControlStoryboardOption ControlStoryboardAction::ControlStoryboardOption() const
 	{

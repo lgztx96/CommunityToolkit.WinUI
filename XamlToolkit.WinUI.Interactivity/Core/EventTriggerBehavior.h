@@ -1,6 +1,8 @@
 #pragma once
 
 #include "EventTriggerBehavior.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "../Trigger.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -25,15 +27,17 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// </summary>
 	struct EventTriggerBehavior : EventTriggerBehaviorT<EventTriggerBehavior, winrt::XamlToolkit::WinUI::Interactivity::implementation::Trigger>
 	{
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Identifies the <seealso cref="EventName"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> EventNameProperty;
+		static GlobalDependencyProperty EventNameProperty;
 
 		/// <summary>
 		/// Identifies the <seealso cref="SourceObject"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> SourceObjectProperty;
+		static GlobalDependencyProperty SourceObjectProperty;
 
 		EventTriggerBehavior();
 
@@ -86,5 +90,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct EventTriggerBehavior : EventTriggerBehaviorT<EventTriggerBehavior, implementation::EventTriggerBehavior>
 	{
+		EventTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

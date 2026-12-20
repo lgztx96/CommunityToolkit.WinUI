@@ -1,6 +1,8 @@
 ﻿#pragma once
 
 #include "VisualExtensions.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <limits>
@@ -21,6 +23,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct VisualExtensions
 	{
+		static void EnsureProperties();
+
 		static winrt::Visual GetVisual(winrt::UIElement const& element);
 
 		static winrt::hstring GetAnchorPoint(winrt::DependencyObject const& obj);
@@ -90,92 +94,37 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		static void OnNormalizedCenterPointChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
 		// AnchorPoint
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> AnchorPointProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"AnchorPoint",
-				winrt::xaml_typename<winrt::hstring>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::VisualExtensions>(),
-				winrt::PropertyMetadata{ nullptr, &VisualExtensions::OnAnchorPointChanged });
+		static inline GlobalDependencyProperty AnchorPointProperty;
 
 		// CenterPoint
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> CenterPointProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"CenterPoint",
-				winrt::xaml_typename<winrt::hstring>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::VisualExtensions>(),
-				winrt::PropertyMetadata{ nullptr, &VisualExtensions::OnCenterPointChanged });
+		static inline GlobalDependencyProperty CenterPointProperty;
 
 		// Offset
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> OffsetProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"Offset",
-				winrt::xaml_typename<winrt::hstring>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::VisualExtensions>(),
-				winrt::PropertyMetadata{ nullptr, &VisualExtensions::OnOffsetChanged });
+		static inline GlobalDependencyProperty OffsetProperty;
 
 		// Translation
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> TranslationProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"Translation",
-				winrt::xaml_typename<winrt::hstring>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::VisualExtensions>(),
-				winrt::PropertyMetadata{ nullptr, &VisualExtensions::OnTranslationChanged });
+		static inline GlobalDependencyProperty TranslationProperty;
 
 		// Opacity
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> OpacityProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"Opacity",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::VisualExtensions>(),
-				winrt::PropertyMetadata{ winrt::box_value(std::numeric_limits<double>::quiet_NaN()), &VisualExtensions::OnOpacityChanged });
+		static inline GlobalDependencyProperty OpacityProperty;
 
 		// RotationAngle
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> RotationAngleProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"RotationAngle",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::VisualExtensions>(),
-				winrt::PropertyMetadata{ winrt::box_value(std::numeric_limits<double>::quiet_NaN()), &VisualExtensions::OnRotationAngleChanged });
+		static inline GlobalDependencyProperty RotationAngleProperty;
 
 		// RotationAngleInDegrees
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> RotationAngleInDegreesProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"RotationAngleInDegrees",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::VisualExtensions>(),
-				winrt::PropertyMetadata{ winrt::box_value(std::numeric_limits<double>::quiet_NaN()), &VisualExtensions::OnRotationAngleInDegreesChanged });
+		static inline GlobalDependencyProperty RotationAngleInDegreesProperty;
 
 		// RotationAxis
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> RotationAxisProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"RotationAxis",
-				winrt::xaml_typename<winrt::hstring>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::VisualExtensions>(),
-				winrt::PropertyMetadata{ nullptr, &VisualExtensions::OnRotationAxisChanged });
+		static inline GlobalDependencyProperty RotationAxisProperty;
 
 		// Scale
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ScaleProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"Scale",
-				winrt::xaml_typename<winrt::hstring>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::VisualExtensions>(),
-				winrt::PropertyMetadata{ nullptr, &VisualExtensions::OnScaleChanged });
+		static inline GlobalDependencyProperty ScaleProperty;
 
 		// Size
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> SizeProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"Size",
-				winrt::xaml_typename<winrt::hstring>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::VisualExtensions>(),
-				winrt::PropertyMetadata{ nullptr, &VisualExtensions::OnSizeChanged });
+		static inline GlobalDependencyProperty SizeProperty;
 
 		// NormalizedCenterPoint
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> NormalizedCenterPointProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"NormalizedCenterPoint",
-				winrt::xaml_typename<bool>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::VisualExtensions>(),
-				winrt::PropertyMetadata{ winrt::box_value(false), &VisualExtensions::OnNormalizedCenterPointChanged });
+		static inline GlobalDependencyProperty NormalizedCenterPointProperty;
 
 	private:
 		static winrt::hstring GetAnchorPointForElement(winrt::UIElement const& element);
@@ -224,5 +173,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct VisualExtensions : VisualExtensionsT<VisualExtensions, implementation::VisualExtensions>
 	{
+		VisualExtensions()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

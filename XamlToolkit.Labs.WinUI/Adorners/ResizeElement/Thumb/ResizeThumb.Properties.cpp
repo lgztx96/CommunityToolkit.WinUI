@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ResizeThumb.h"
 
@@ -48,12 +49,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		}
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ResizeThumb::DirectionProperty =
-		winrt::DependencyProperty::Register(
-			L"Direction",
-			winrt::xaml_typename<ResizeDirection>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(ResizeDirection::None), &ResizeThumb::OnDirectionPropertyChanged));
+	GlobalDependencyProperty ResizeThumb::DirectionProperty{ nullptr };
 
 	ResizePositionMode ResizeThumb::PositionMode() const
 	{
@@ -65,12 +61,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		SetValue(PositionModeProperty(), winrt::box_value(value));
 	}
 
-	const wil::single_threaded_property<DependencyProperty> ResizeThumb::PositionModeProperty =
-		winrt::DependencyProperty::Register(
-			L"PositionMode",
-			winrt::xaml_typename<ResizePositionMode>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(ResizePositionMode::Canvas)));
+	GlobalDependencyProperty ResizeThumb::PositionModeProperty{ nullptr };
 
 	CursorEnum ResizeThumb::Cursor() const
 	{
@@ -138,12 +129,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		}
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ResizeThumb::CursorProperty =
-		winrt::DependencyProperty::Register(
-			L"Cursor",
-			winrt::xaml_typename<CursorEnum>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &ResizeThumb::OnCursorPropertyChanged));
+	GlobalDependencyProperty ResizeThumb::CursorProperty{ nullptr };
 
 	winrt::FrameworkElement ResizeThumb::TargetControl() const
 	{
@@ -155,12 +141,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		SetValue(TargetControlProperty(), value);
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ResizeThumb::TargetControlProperty =
-		winrt::DependencyProperty::Register(
-			L"TargetControl",
-			winrt::xaml_typename<winrt::FrameworkElement>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty ResizeThumb::TargetControlProperty{ nullptr };
 
 	double ResizeThumb::DragIncrement() const
 	{
@@ -172,10 +153,5 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		SetValue(DragIncrementProperty(), winrt::box_value(value));
 	}
 
-	const wil::single_threaded_property<DependencyProperty> ResizeThumb::DragIncrementProperty =
-		winrt::DependencyProperty::Register(
-			L"DragIncrement",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(1.0)));
+	GlobalDependencyProperty ResizeThumb::DragIncrementProperty{ nullptr };
 }

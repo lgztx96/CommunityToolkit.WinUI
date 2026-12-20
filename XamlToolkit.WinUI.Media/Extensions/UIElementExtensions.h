@@ -5,6 +5,8 @@
 #pragma once
 
 #include "UIElementExtensions.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Numerics.h>
@@ -27,13 +29,15 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
 	struct UIElementExtensions
 	{
+		static void EnsureProperties();
+
 		static winrt::fire_and_forget OnVisualFactoryPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
 		static AttachedVisualFactoryBase GetVisualFactory(winrt::UIElement const& element);
 
 		static void SetVisualFactory(winrt::UIElement const& element, AttachedVisualFactoryBase const& value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> VisualFactoryProperty;
+		static GlobalDependencyProperty VisualFactoryProperty;
 	};
 }
 
@@ -41,5 +45,9 @@ namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct UIElementExtensions : UIElementExtensionsT<UIElementExtensions, implementation::UIElementExtensions>
 	{
+		UIElementExtensions()
+		{
+			::winrt::XamlToolkit::WinUI::Media::implementation::EnsureProperties();
+		}
 	};
 }

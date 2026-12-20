@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ColorPickerButton.h"
 #if __has_include("ColorPickerButton.g.cpp")
@@ -10,26 +11,11 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPickerButton::ColorPickerStyleProperty =
-		winrt::DependencyProperty::Register(
-			L"ColorPickerStyle",
-			winrt::xaml_typename<winrt::Style>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty ColorPickerButton::ColorPickerStyleProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPickerButton::FlyoutPresenterStyleProperty =
-		winrt::DependencyProperty::Register(
-			L"FlyoutPresenterStyle",
-			winrt::xaml_typename<winrt::Style>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty ColorPickerButton::FlyoutPresenterStyleProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPickerButton::SelectedColorProperty =
-		winrt::DependencyProperty::Register(
-			L"SelectedColor",
-			winrt::xaml_typename<winrt::Color>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &ColorPickerButton::SelectedColorChanged));
+	GlobalDependencyProperty ColorPickerButton::SelectedColorProperty{ nullptr };
 
 	ColorPickerButton::ColorPickerButton() : ColorPicker(nullptr)
 	{

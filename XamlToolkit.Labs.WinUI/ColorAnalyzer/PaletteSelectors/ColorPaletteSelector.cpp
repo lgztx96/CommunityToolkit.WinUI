@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ColorPaletteSelector.h"
 #if __has_include("ColorPaletteSelector.g.cpp")
@@ -18,19 +19,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPaletteSelector::SelectedColorsProperty =
-		winrt::DependencyProperty::Register(
-			L"SelectedColors",
-			winrt::xaml_typename<winrt::IVector<winrt::Color>>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty ColorPaletteSelector::SelectedColorsProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPaletteSelector::MinColorCountProperty =
-		winrt::DependencyProperty::Register(
-			L"MinColorCount",
-			winrt::xaml_typename<int32_t>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(1), &ColorPaletteSelector::OnMinColorCountChanged });
+	GlobalDependencyProperty ColorPaletteSelector::MinColorCountProperty{ nullptr };
 
 	winrt::IVector<winrt::Color> ColorPaletteSelector::SelectedColors()
 	{

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "TokenView.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "TokenItem.h"
 #include "TokenViewAutomationPeer.h"
 
@@ -46,6 +48,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		~TokenView();
 
+		static void EnsureProperties();
+
 		wil::untyped_event<winrt::XamlToolkit::Labs::WinUI::TokenItemRemovingEventArgs> TokenItemRemoving;
 
 		winrt::DependencyObject GetContainerForItemOverride() { return winrt::make<TokenItem>(); }
@@ -64,9 +68,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		virtual void OnCanRemoveTokensPropertyChanged(bool oldValue, bool newValue);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsWrappedProperty;
+		static GlobalDependencyProperty IsWrappedProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CanRemoveTokensProperty;
+		static GlobalDependencyProperty CanRemoveTokensProperty;
 
 		bool IsWrapped() const
 		{
@@ -149,5 +153,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct TokenView : TokenViewT<TokenView, implementation::TokenView>
 	{
+		TokenView()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

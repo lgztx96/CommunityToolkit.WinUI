@@ -1,6 +1,8 @@
 #pragma once
 
 #include "StartAnimationAction.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -27,6 +29,8 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 
 		~StartAnimationAction();
 
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Gets or sets the linked AnimationSet instance to invoke.
 		/// </summary>
@@ -42,7 +46,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		/// <summary>
 		/// Identifies the Animation dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> AnimationProperty;
+		static GlobalDependencyProperty AnimationProperty;
 
 		/// <summary>
 		/// Gets or sets the object to start the specified animation on. If not specified, will use the current object the parent animation is running on.
@@ -59,7 +63,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		/// <summary>
 		/// Identifies the TargetObject dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> TargetObjectProperty;
+		static GlobalDependencyProperty TargetObjectProperty;
 
 		/// <summary>
 		/// Executes the action.
@@ -72,5 +76,9 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::factory_implementation
 {
 	struct StartAnimationAction : StartAnimationActionT<StartAnimationAction, implementation::StartAnimationAction>
 	{
+		StartAnimationAction()
+		{
+			::winrt::XamlToolkit::WinUI::Behaviors::implementation::EnsureProperties();
+		}
 	};
 }

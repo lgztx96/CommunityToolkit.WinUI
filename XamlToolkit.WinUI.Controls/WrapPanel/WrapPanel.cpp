@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <cmath>
@@ -21,40 +22,15 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> WrapPanel::HorizontalSpacingProperty =
-		winrt::DependencyProperty::Register(
-			L"HorizontalSpacing",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(0.0), &WrapPanel::LayoutPropertyChanged));
+	GlobalDependencyProperty WrapPanel::HorizontalSpacingProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> WrapPanel::VerticalSpacingProperty =
-		winrt::DependencyProperty::Register(
-			L"VerticalSpacing",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(0.0), &WrapPanel::LayoutPropertyChanged));
+	GlobalDependencyProperty WrapPanel::VerticalSpacingProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> WrapPanel::OrientationProperty =
-		winrt::DependencyProperty::Register(
-			L"Orientation",
-			winrt::xaml_typename<winrt::Orientation>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::Orientation::Horizontal), &WrapPanel::LayoutPropertyChanged));
+	GlobalDependencyProperty WrapPanel::OrientationProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> WrapPanel::PaddingProperty =
-		winrt::DependencyProperty::Register(
-			L"Padding",
-			winrt::xaml_typename<winrt::Thickness>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::Thickness{ 0, 0, 0, 0 }), &WrapPanel::LayoutPropertyChanged));
+	GlobalDependencyProperty WrapPanel::PaddingProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> WrapPanel::StretchChildProperty =
-		winrt::DependencyProperty::Register(
-			L"StretchChild",
-			winrt::xaml_typename<enum StretchChild>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(StretchChild::None), &WrapPanel::LayoutPropertyChanged));
+	GlobalDependencyProperty WrapPanel::StretchChildProperty{ nullptr };
 
 	void WrapPanel::LayoutPropertyChanged(winrt::DependencyObject const& d, [[maybe_unused]] DependencyPropertyChangedEventArgs const& e)
 	{

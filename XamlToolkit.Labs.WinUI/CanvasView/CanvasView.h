@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "CanvasView.g.h"
+#include <xtk/ComponentProperties.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -68,5 +69,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct CanvasView : CanvasViewT<CanvasView, implementation::CanvasView>
 	{
+		CanvasView()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

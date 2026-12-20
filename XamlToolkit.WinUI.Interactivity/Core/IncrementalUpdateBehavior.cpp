@@ -1,4 +1,5 @@
 ﻿#include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "IncrementalUpdateBehavior.h"
 #if __has_include("IncrementalUpdateBehavior.g.cpp")
@@ -18,19 +19,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> IncrementalUpdateBehavior::PhaseProperty =
-		winrt::DependencyProperty::Register(
-			L"Phase",
-			winrt::xaml_typename<int>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(1), &IncrementalUpdateBehavior::OnPhaseChanged));
+	GlobalDependencyProperty IncrementalUpdateBehavior::PhaseProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> IncrementalUpdateBehavior::IncrementalUpdaterProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"IncrementalUpdater",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &IncrementalUpdateBehavior::OnIncrementalUpdaterChanged));
+	GlobalDependencyProperty IncrementalUpdateBehavior::IncrementalUpdaterProperty{ nullptr };
 
 	int IncrementalUpdateBehavior::Phase() const
 	{

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "InvokeActionsActivity.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -26,10 +28,12 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 
 		~InvokeActionsActivity();
 
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Identifies the Actions dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> ActionsProperty;
+		static GlobalDependencyProperty ActionsProperty;
 
 		/// <summary>
 		/// Gets the collection of actions associated with the behavior. This is a dependency property.
@@ -48,5 +52,9 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::factory_implementation
 {
 	struct InvokeActionsActivity : InvokeActionsActivityT<InvokeActionsActivity, implementation::InvokeActionsActivity>
 	{
+		InvokeActionsActivity()
+		{
+			::winrt::XamlToolkit::WinUI::Behaviors::implementation::EnsureProperties();
+		}
 	};
 }

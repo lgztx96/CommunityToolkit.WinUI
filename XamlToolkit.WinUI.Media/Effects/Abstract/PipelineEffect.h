@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 #pragma once
+
 #include "PipelineEffect.g.h"
 #include "../Pipelines/PipelineBuilder.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)

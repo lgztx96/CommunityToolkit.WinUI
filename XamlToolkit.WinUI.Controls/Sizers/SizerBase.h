@@ -1,6 +1,8 @@
 #pragma once
 
 #include "SizerBase.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -43,6 +45,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		SizerBase();
 
 		~SizerBase();
+
+		static void EnsureProperties();
 
 		virtual void OnLoaded([[maybe_unused]] winrt::RoutedEventArgs const& e) {}
 
@@ -87,27 +91,27 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		CursorEnum Cursor() const { return winrt::unbox_value<CursorEnum>(GetValue(CursorProperty())); }
 		void Cursor(CursorEnum const& value) { SetValue(CursorProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CursorProperty;
+		static GlobalDependencyProperty CursorProperty;
 
 		double DragIncrement() const { return winrt::unbox_value<double>(GetValue(DragIncrementProperty())); }
 		void DragIncrement(double value) { SetValue(DragIncrementProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> DragIncrementProperty;
+		static GlobalDependencyProperty DragIncrementProperty;
 
 		double KeyboardIncrement() const { return winrt::unbox_value<double>(GetValue(KeyboardIncrementProperty())); }
 		void KeyboardIncrement(double value) { SetValue(KeyboardIncrementProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> KeyboardIncrementProperty;
+		static GlobalDependencyProperty KeyboardIncrementProperty;
 
 		winrt::Orientation Orientation() const { return winrt::unbox_value<winrt::Orientation>(GetValue(OrientationProperty())); }
 		void Orientation(winrt::Orientation const& value) { SetValue(OrientationProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OrientationProperty;
+		static GlobalDependencyProperty OrientationProperty;
 
 		bool IsThumbVisible() const { return winrt::unbox_value<bool>(GetValue(IsThumbVisibleProperty())); }
 		void IsThumbVisible(bool value) { SetValue(IsThumbVisibleProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsThumbVisibleProperty;
+		static GlobalDependencyProperty IsThumbVisibleProperty;
 
 	private:
 		winrt::event_token _loadedToken;
@@ -132,5 +136,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct SizerBase : SizerBaseT<SizerBase, implementation::SizerBase>
 	{
+		SizerBase()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

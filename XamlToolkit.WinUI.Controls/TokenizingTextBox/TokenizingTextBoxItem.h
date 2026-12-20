@@ -1,6 +1,8 @@
 #pragma once
 
 #include "TokenizingTextBoxItem.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -37,6 +39,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~TokenizingTextBoxItem();
 
+		static void EnsureProperties();
+
 		static winrt::fire_and_forget final_release(std::unique_ptr<TokenizingTextBoxItem> self);
 
 		void OnApplyTemplate();
@@ -51,7 +55,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void UpdateText(winrt::hstring const& text);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ClearButtonStyleProperty;
+		static GlobalDependencyProperty ClearButtonStyleProperty;
 
 		winrt::Style ClearButtonStyle() const
 		{
@@ -184,5 +188,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct TokenizingTextBoxItem : TokenizingTextBoxItemT<TokenizingTextBoxItem, implementation::TokenizingTextBoxItem>
 	{
+		TokenizingTextBoxItem()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

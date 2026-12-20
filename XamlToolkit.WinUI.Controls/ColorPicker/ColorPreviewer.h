@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Primitives.ColorPreviewer.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -31,13 +33,15 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 
 		~ColorPreviewer();
 
+		static void EnsureProperties();
+
 		static winrt::fire_and_forget final_release(std::unique_ptr<ColorPreviewer> self);
 
 		void OnApplyTemplate();
 
 		wil::untyped_event<winrt::XamlToolkit::WinUI::HsvColor> ColorChangeRequested;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> HsvColorProperty;
+		static GlobalDependencyProperty HsvColorProperty;
 
 		winrt::XamlToolkit::WinUI::HsvColor HsvColor() const
 		{
@@ -49,7 +53,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 			SetValue(HsvColorProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ShowAccentColorsProperty;
+		static GlobalDependencyProperty ShowAccentColorsProperty;
 
 		bool ShowAccentColors() const
 		{
@@ -97,5 +101,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::factory_implementatio
 {
 	struct ColorPreviewer : ColorPreviewerT<ColorPreviewer, implementation::ColorPreviewer>
 	{
+		ColorPreviewer()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

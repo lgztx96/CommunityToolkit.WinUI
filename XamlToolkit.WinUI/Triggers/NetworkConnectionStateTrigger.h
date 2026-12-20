@@ -1,5 +1,6 @@
 #pragma once
 
+
 #include "NetworkConnectionStateTrigger.g.h"
 #include <microsoft.ui.xaml.hosting.referencetracker.h>
 
@@ -10,6 +11,8 @@ __CRT_UUID_DECL(IReferenceTrackerExtension,
 	0x4e897caa, 0x59d5, 0x4613, 0x8f, 0x8c, 0xf7, 0xeb, 0xd1, 0xf3, 0x99, 0xb0)
 #endif
 #endif
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -34,10 +37,12 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		NetworkConnectionStateTrigger();
 		~NetworkConnectionStateTrigger();
 
+		static void EnsureProperties();
+
 		winrt::XamlToolkit::WinUI::ConnectionState ConnectionState() const { return winrt::unbox_value<winrt::XamlToolkit::WinUI::ConnectionState>(GetValue(ConnectionStateProperty())); }
 		void ConnectionState(winrt::XamlToolkit::WinUI::ConnectionState const& value) const { SetValue(ConnectionStateProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ConnectionStateProperty;
+		static GlobalDependencyProperty ConnectionStateProperty;
 
 	private:
 		static void OnConnectionStatePropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
@@ -54,5 +59,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct NetworkConnectionStateTrigger : NetworkConnectionStateTriggerT<NetworkConnectionStateTrigger, implementation::NetworkConnectionStateTrigger>
 	{
+		NetworkConnectionStateTrigger()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

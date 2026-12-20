@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ThicknessKeyFrame.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "../Abstract/KeyFrame{TValue,TKeyFrame}.h"
 
 namespace winrt
@@ -18,6 +20,8 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 		~ThicknessKeyFrame();
 
+		static void EnsureProperties();
+
 		winrt::IReference<winrt::Thickness> Value() const
 		{
 			return GetValue(ValueProperty()).try_as<winrt::IReference<winrt::Thickness>>();
@@ -34,7 +38,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		}
 
 	public:
-		static const wil::single_threaded_property<winrt::DependencyProperty> ValueProperty;
+		static GlobalDependencyProperty ValueProperty;
 	};
 }
 
@@ -42,5 +46,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct ThicknessKeyFrame : ThicknessKeyFrameT<ThicknessKeyFrame, implementation::ThicknessKeyFrame>
 	{
+		ThicknessKeyFrame()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

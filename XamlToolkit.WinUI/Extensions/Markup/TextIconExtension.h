@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include <xtk/ComponentProperties.h>
 
 #include "TextIconExtension.g.h"
 

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "MetadataControl.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -31,7 +33,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnApplyTemplate();
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> SeparatorProperty;
+		static GlobalDependencyProperty SeparatorProperty;
+
+		static void EnsureProperties();
+
+		static void ClearProperties();
 
 		winrt::hstring Separator() const
 		{
@@ -43,7 +49,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(SeparatorProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> AccessibleSeparatorProperty;
+		static GlobalDependencyProperty AccessibleSeparatorProperty;
 
 		winrt::hstring AccessibleSeparator() const
 		{
@@ -55,7 +61,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(AccessibleSeparatorProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemsProperty;
+		static GlobalDependencyProperty ItemsProperty;
 
 		winrt::IVector<MetadataItem> Items()
 		{
@@ -67,7 +73,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(ItemsProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TextBlockStyleProperty;
+		static GlobalDependencyProperty TextBlockStyleProperty;
 
 		winrt::Style TextBlockStyle() const
 		{
@@ -100,5 +106,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct MetadataControl : MetadataControlT<MetadataControl, implementation::MetadataControl>
 	{
+		MetadataControl()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

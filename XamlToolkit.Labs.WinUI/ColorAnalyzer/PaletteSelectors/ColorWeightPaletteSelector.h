@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include <xtk/ComponentProperties.h>
 
 #include "ColorWeightPaletteSelector.g.h"
 #include "ColorPaletteSelector.h"
@@ -49,5 +50,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct ColorWeightPaletteSelector : ColorWeightPaletteSelectorT<ColorWeightPaletteSelector, implementation::ColorWeightPaletteSelector>
 	{
+		ColorWeightPaletteSelector()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

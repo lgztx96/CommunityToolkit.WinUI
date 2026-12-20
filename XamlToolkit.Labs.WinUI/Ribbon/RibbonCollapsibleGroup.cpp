@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
@@ -12,47 +13,17 @@
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> RibbonCollapsibleGroup::IconSourceProperty =
-		winrt::DependencyProperty::Register(
-			L"IconSource",
-			winrt::xaml_typename<winrt::IconSource>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::RibbonCollapsibleGroup>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty RibbonCollapsibleGroup::IconSourceProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> RibbonCollapsibleGroup::StateProperty =
-		winrt::DependencyProperty::Register(
-			L"State",
-			winrt::xaml_typename<winrt::Visibility>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::RibbonCollapsibleGroup>(),
-			winrt::PropertyMetadata{ winrt::box_value(winrt::Visibility::Visible), &RibbonCollapsibleGroup::OnStatePropertyChanged });
+	GlobalDependencyProperty RibbonCollapsibleGroup::StateProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> RibbonCollapsibleGroup::AutoCloseFlyoutProperty =
-		winrt::DependencyProperty::Register(
-			L"AutoCloseFlyout",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::RibbonCollapsibleGroup>(),
-			winrt::PropertyMetadata{ winrt::box_value(true) });
+	GlobalDependencyProperty RibbonCollapsibleGroup::AutoCloseFlyoutProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> RibbonCollapsibleGroup::PriorityProperty =
-		winrt::DependencyProperty::Register(
-			L"Priority",
-			winrt::xaml_typename<int>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::RibbonCollapsibleGroup>(),
-			winrt::PropertyMetadata{ winrt::box_value(0) });
+	GlobalDependencyProperty RibbonCollapsibleGroup::PriorityProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> RibbonCollapsibleGroup::CollapsedAccessKeyProperty =
-		winrt::DependencyProperty::Register(
-			L"CollapsedAccessKey",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::RibbonCollapsibleGroup>(),
-			winrt::PropertyMetadata{ winrt::box_value(L"") });
+	GlobalDependencyProperty RibbonCollapsibleGroup::CollapsedAccessKeyProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> RibbonCollapsibleGroup::RequestedWidthsProperty =
-		winrt::DependencyProperty::Register(
-			L"RequestedWidths",
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::DoubleVector>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::RibbonCollapsibleGroup>(),
-			winrt::PropertyMetadata{ nullptr, &RibbonCollapsibleGroup::OnRequestedWidthsChanged });
+	GlobalDependencyProperty RibbonCollapsibleGroup::RequestedWidthsProperty{ nullptr };
 
 	RibbonCollapsibleGroup::RibbonCollapsibleGroup()
 	{

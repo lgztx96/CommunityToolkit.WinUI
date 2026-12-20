@@ -1,6 +1,7 @@
 #pragma once
 
 #include "AnimationDictionary.g.h"
+#include <xtk/ComponentProperties.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -69,5 +70,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct AnimationDictionary : AnimationDictionaryT<AnimationDictionary, implementation::AnimationDictionary>
 	{
+		AnimationDictionary()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

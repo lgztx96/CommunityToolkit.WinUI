@@ -1,6 +1,8 @@
 ﻿#pragma once
 
 #include "ScrollViewerExtensions.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -19,15 +21,17 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct ScrollViewerExtensions
 	{
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Attached <see cref="DependencyProperty"/> for binding a <see cref="Thickness"/> for the horizontal <see cref="ScrollBar"/> of a <see cref="ScrollViewer"/>
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> HorizontalScrollBarMarginProperty;
+		static GlobalDependencyProperty HorizontalScrollBarMarginProperty;
 
 		/// <summary>
 		/// Attached <see cref="DependencyProperty"/> for binding a <see cref="Thickness"/> for the vertical <see cref="ScrollBar"/> of a <see cref="ScrollViewer"/>
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> VerticalScrollBarMarginProperty;
+		static GlobalDependencyProperty VerticalScrollBarMarginProperty;
 
 		/// <summary>
 		/// Gets the <see cref="Thickness"/> associated with the specified vertical <see cref="ScrollBar"/> of a <see cref="ScrollViewer"/>
@@ -84,5 +88,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct ScrollViewerExtensions : ScrollViewerExtensionsT<ScrollViewerExtensions, implementation::ScrollViewerExtensions>
 	{
+		ScrollViewerExtensions()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

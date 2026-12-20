@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "DataTriggerBehavior.h"
 #include "DataBindingHelper.h"
@@ -45,26 +46,11 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DataTriggerBehavior::BindingProperty =
-		winrt::DependencyProperty::Register(
-			L"Binding",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &DataTriggerBehavior::OnValueChanged));
+	GlobalDependencyProperty DataTriggerBehavior::BindingProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DataTriggerBehavior::ComparisonConditionProperty =
-		winrt::DependencyProperty::Register(
-			L"ComparisonCondition",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Interactivity::ComparisonConditionType>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::XamlToolkit::WinUI::Interactivity::ComparisonConditionType::Equal), &DataTriggerBehavior::OnValueChanged));
+	GlobalDependencyProperty DataTriggerBehavior::ComparisonConditionProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DataTriggerBehavior::ValueProperty =
-		winrt::DependencyProperty::Register(
-			L"Value",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &DataTriggerBehavior::OnValueChanged));
+	GlobalDependencyProperty DataTriggerBehavior::ValueProperty{ nullptr };
 
 	winrt::IInspectable DataTriggerBehavior::Binding() const
 	{

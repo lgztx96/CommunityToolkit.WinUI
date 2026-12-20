@@ -1,6 +1,8 @@
 #pragma once
 
 #include "TokenizingTextBox.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "InterspersedObservableVector.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -57,6 +59,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~TokenizingTextBox();
 
+		static void EnsureProperties();
+
 		static bool IsShiftPressed();
 
 		static bool IsControlPressed();
@@ -105,7 +109,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		winrt::AutomationPeer OnCreateAutomationPeer();
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> AutoSuggestBoxStyleProperty;
+		static GlobalDependencyProperty AutoSuggestBoxStyleProperty;
 
 		winrt::Style AutoSuggestBoxStyle() const
 		{
@@ -113,74 +117,74 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 		void AutoSuggestBoxStyle(winrt::Style const& value) const { SetValue(AutoSuggestBoxStyleProperty(), value); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> AutoSuggestBoxTextBoxStyleProperty;
+		static GlobalDependencyProperty AutoSuggestBoxTextBoxStyleProperty;
 
 		winrt::Style AutoSuggestBoxTextBoxStyle() const { return GetValue(AutoSuggestBoxTextBoxStyleProperty()).try_as<winrt::Style>(); }
 		void AutoSuggestBoxTextBoxStyle(winrt::Style const& value) const { SetValue(AutoSuggestBoxTextBoxStyleProperty(), value); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TextMemberPathProperty;
+		static GlobalDependencyProperty TextMemberPathProperty;
 
 		winrt::hstring TextMemberPath() const { return winrt::unbox_value<winrt::hstring>(GetValue(TextMemberPathProperty())); }
 		void TextMemberPath(winrt::hstring const& value) const { SetValue(TextMemberPathProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TokenItemTemplateProperty;
+		static GlobalDependencyProperty TokenItemTemplateProperty;
 
 		winrt::DataTemplate TokenItemTemplate() const { return GetValue(TokenItemTemplateProperty()).try_as<winrt::DataTemplate>(); }
 		void TokenItemTemplate(winrt::DataTemplate const& value) const { SetValue(TokenItemTemplateProperty(), value); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TokenItemTemplateSelectorProperty;
+		static GlobalDependencyProperty TokenItemTemplateSelectorProperty;
 
 		winrt::DataTemplateSelector TokenItemTemplateSelector() const { return GetValue(TokenItemTemplateSelectorProperty()).try_as<winrt::DataTemplateSelector>(); }
 		void TokenItemTemplateSelector(winrt::DataTemplateSelector const& value) const { SetValue(TokenItemTemplateSelectorProperty(), value); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TokenDelimiterProperty;
+		static GlobalDependencyProperty TokenDelimiterProperty;
 
 		winrt::hstring TokenDelimiter() const { return winrt::unbox_value<winrt::hstring>(GetValue(TokenDelimiterProperty())); }
 		void TokenDelimiter(winrt::hstring const& value) const { SetValue(TokenDelimiterProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TokenSpacingProperty;
+		static GlobalDependencyProperty TokenSpacingProperty;
 
 		double TokenSpacing() const { return winrt::unbox_value_or(GetValue(TokenSpacingProperty()), 0.0); }
 		void TokenSpacing(double value) const { SetValue(TokenSpacingProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> PlaceholderTextProperty;
+		static GlobalDependencyProperty PlaceholderTextProperty;
 
 		winrt::hstring PlaceholderText() const { return winrt::unbox_value<winrt::hstring>(GetValue(PlaceholderTextProperty())); }
 		void PlaceholderText(winrt::hstring const& value) const { SetValue(PlaceholderTextProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> QueryIconProperty;
+		static GlobalDependencyProperty QueryIconProperty;
 
 		winrt::IconSource QueryIcon() const { return GetValue(QueryIconProperty()).try_as<winrt::IconSource>(); }
 		void QueryIcon(winrt::IconSource const& value) const { SetValue(QueryIconProperty(), value); }
 
 		static void OnTextPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TextProperty;
+		static GlobalDependencyProperty TextProperty;
 
 		winrt::hstring Text() const { return winrt::unbox_value<winrt::hstring>(GetValue(TextProperty())); }
 		void Text(winrt::hstring const& value) const { SetValue(TextProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> SuggestedItemsSourceProperty;
+		static GlobalDependencyProperty SuggestedItemsSourceProperty;
 
 		winrt::IInspectable SuggestedItemsSource() const { return GetValue(SuggestedItemsSourceProperty()); }
 		void SuggestedItemsSource(winrt::IInspectable const& value) const { SetValue(SuggestedItemsSourceProperty(), value); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> SuggestedItemTemplateProperty;
+		static GlobalDependencyProperty SuggestedItemTemplateProperty;
 
 		winrt::DataTemplate SuggestedItemTemplate() const { return GetValue(SuggestedItemTemplateProperty()).try_as<winrt::DataTemplate>(); }
 		void SuggestedItemTemplate(winrt::DataTemplate const& value) const { SetValue(SuggestedItemTemplateProperty(), value); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> SuggestedItemTemplateSelectorProperty;
+		static GlobalDependencyProperty SuggestedItemTemplateSelectorProperty;
 
 		winrt::DataTemplateSelector SuggestedItemTemplateSelector() const { return GetValue(SuggestedItemTemplateSelectorProperty()).try_as<winrt::DataTemplateSelector>(); }
 		void SuggestedItemTemplateSelector(winrt::DataTemplateSelector const& value) const { SetValue(SuggestedItemTemplateSelectorProperty(), value); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> SuggestedItemContainerStyleProperty;
+		static GlobalDependencyProperty SuggestedItemContainerStyleProperty;
 
 		winrt::Style SuggestedItemContainerStyle() const { return GetValue(SuggestedItemContainerStyleProperty()).try_as<winrt::Style>(); }
 		void SuggestedItemContainerStyle(winrt::Style const& value) const { SetValue(SuggestedItemContainerStyleProperty(), value); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TabNavigateBackOnArrowProperty;
+		static GlobalDependencyProperty TabNavigateBackOnArrowProperty;
 
 		bool TabNavigateBackOnArrow() const { return winrt::unbox_value<bool>(GetValue(TabNavigateBackOnArrowProperty())); }
 		void TabNavigateBackOnArrow(bool value) const { SetValue(TabNavigateBackOnArrowProperty(), winrt::box_value(value)); }
@@ -191,7 +195,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void UpdateItemsAutoSuggestBoxAppearance(winrt::DependencyProperty const& property);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> MaximumTokensProperty;
+		static GlobalDependencyProperty MaximumTokensProperty;
 
 		int32_t MaximumTokens() const { return winrt::unbox_value_or(GetValue(MaximumTokensProperty()), 0); }
 		void MaximumTokens(int32_t value) const { SetValue(MaximumTokensProperty(), winrt::box_value(value)); }
@@ -276,5 +280,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct TokenizingTextBox : TokenizingTextBoxT<TokenizingTextBox, implementation::TokenizingTextBox>
 	{
+		TokenizingTextBox()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

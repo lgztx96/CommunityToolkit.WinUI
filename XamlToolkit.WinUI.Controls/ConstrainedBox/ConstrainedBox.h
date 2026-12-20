@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ConstrainedBox.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -24,7 +26,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~ConstrainedBox();
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ScaleXProperty;
+		static void EnsureProperties();
+
+		static GlobalDependencyProperty ScaleXProperty;
 
 		double ScaleX() const
 		{
@@ -36,7 +40,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(ScaleXProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ScaleYProperty;
+		static GlobalDependencyProperty ScaleYProperty;
 
 		double ScaleY() const
 		{
@@ -48,7 +52,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(ScaleYProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> MultipleXProperty;
+		static GlobalDependencyProperty MultipleXProperty;
 
 		int MultipleX() const
 		{
@@ -60,7 +64,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(MultipleXProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> MultipleYProperty;
+		static GlobalDependencyProperty MultipleYProperty;
 
 		int MultipleY() const
 		{
@@ -72,7 +76,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(MultipleYProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> AspectRatioProperty;
+		static GlobalDependencyProperty AspectRatioProperty;
 
 		winrt::XamlToolkit::WinUI::Controls::AspectRatio AspectRatio() const
 		{
@@ -110,5 +114,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct ConstrainedBox : ConstrainedBoxT<ConstrainedBox, implementation::ConstrainedBox>
 	{
+		ConstrainedBox()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

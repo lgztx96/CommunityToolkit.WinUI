@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ContentSizer.h"
 #if __has_include("ContentSizer.g.cpp")
@@ -9,19 +10,9 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> ContentSizer::IsDragInvertedProperty =
-		winrt::DependencyProperty::Register(
-			L"IsDragInverted",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(false)));
+	GlobalDependencyProperty ContentSizer::IsDragInvertedProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ContentSizer::TargetControlProperty =
-		winrt::DependencyProperty::Register(
-			L"TargetControl",
-			winrt::xaml_typename<winrt::FrameworkElement>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty ContentSizer::TargetControlProperty{ nullptr };
 
 	ContentSizer::ContentSizer() : _currentSize(0.0)
 	{

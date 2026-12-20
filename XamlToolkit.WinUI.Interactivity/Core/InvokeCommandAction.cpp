@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "InvokeCommandAction.h"
 #if __has_include("InvokeCommandAction.g.cpp")
@@ -18,40 +19,15 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> InvokeCommandAction::CommandProperty =
-		winrt::DependencyProperty::Register(
-			L"Command",
-			winrt::xaml_typename<winrt::ICommand>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty InvokeCommandAction::CommandProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> InvokeCommandAction::CommandParameterProperty =
-		winrt::DependencyProperty::Register(
-			L"CommandParameter",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty InvokeCommandAction::CommandParameterProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> InvokeCommandAction::InputConverterProperty =
-		winrt::DependencyProperty::Register(
-			L"InputConverter",
-			winrt::xaml_typename<winrt::IValueConverter>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty InvokeCommandAction::InputConverterProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> InvokeCommandAction::InputConverterParameterProperty =
-		winrt::DependencyProperty::Register(
-			L"InputConverterParameter",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty InvokeCommandAction::InputConverterParameterProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> InvokeCommandAction::InputConverterLanguageProperty =
-		winrt::DependencyProperty::Register(
-			L"InputConverterLanguage",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(L"")));
+	GlobalDependencyProperty InvokeCommandAction::InputConverterLanguageProperty{ nullptr };
 
 	winrt::ICommand InvokeCommandAction::Command() const
 	{

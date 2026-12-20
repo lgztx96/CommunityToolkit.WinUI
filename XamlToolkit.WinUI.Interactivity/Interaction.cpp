@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "Interaction.h"
 #if __has_include("Interaction.g.cpp")
@@ -10,19 +11,9 @@
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> Interaction::BehaviorsProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Behaviors",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Interactivity::BehaviorCollection>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Interactivity::Interaction>(),
-			winrt::PropertyMetadata(nullptr, &Interaction::OnBehaviorsChanged));
+	GlobalDependencyProperty Interaction::BehaviorsProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Interaction::BehaviorTrackerProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"BehaviorTracker",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Interactivity::Interaction>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty Interaction::BehaviorTrackerProperty{ nullptr };
 
 	winrt::com_ptr<BehaviorTracker> Interaction::GetBehaviorTracker(winrt::FrameworkElement const& element)
 	{

@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
@@ -22,40 +23,15 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DockPanel::DockProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Dock",
-			winrt::xaml_typename<winrt::Dock>(),
-			winrt::xaml_typename<winrt::FrameworkElement>(),
-			winrt::PropertyMetadata{ winrt::box_value(winrt::Dock::Left), &DockPanel::DockChanged });
+	GlobalDependencyProperty DockPanel::DockProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DockPanel::LastChildFillProperty =
-		winrt::DependencyProperty::Register(
-			L"LastChildFill",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(true), &DockPanel::OnPropertyChanged });
+	GlobalDependencyProperty DockPanel::LastChildFillProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DockPanel::PaddingProperty =
-		winrt::DependencyProperty::Register(
-			L"Padding",
-			winrt::xaml_typename<winrt::Thickness>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(winrt::Thickness{ 0, 0, 0, 0 }), &DockPanel::OnPropertyChanged });
+	GlobalDependencyProperty DockPanel::PaddingProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DockPanel::HorizontalSpacingProperty =
-		winrt::DependencyProperty::Register(
-			L"HorizontalSpacing",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.0), &DockPanel::OnPropertyChanged });
+	GlobalDependencyProperty DockPanel::HorizontalSpacingProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DockPanel::VerticalSpacingProperty =
-		winrt::DependencyProperty::Register(
-			L"VerticalSpacing",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.0), &DockPanel::OnPropertyChanged });
+	GlobalDependencyProperty DockPanel::VerticalSpacingProperty{ nullptr };
 
 	void DockPanel::DockChanged(winrt::DependencyObject const& sender, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 	{

@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "Trigger.h"
 #include "ActionCollection.h"
@@ -19,12 +20,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Trigger::ActionsProperty =
-		winrt::DependencyProperty::Register(
-			L"Actions",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Interactivity::ActionCollection>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty Trigger::ActionsProperty{ nullptr };
 
 	winrt::XamlToolkit::WinUI::Interactivity::ActionCollection Trigger::Actions()
 	{

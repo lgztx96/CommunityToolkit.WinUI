@@ -1,6 +1,8 @@
 #pragma once
 
 #include "DataTriggerBehavior.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "../Trigger.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -33,18 +35,20 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 
 		~DataTriggerBehavior();
 
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Identifies the <seealso cref="Binding"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> BindingProperty;
+		static GlobalDependencyProperty BindingProperty;
 		/// <summary>
 		/// Identifies the <seealso cref="ComparisonCondition"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> ComparisonConditionProperty;
+		static GlobalDependencyProperty ComparisonConditionProperty;
 		/// <summary>
 		/// Identifies the <seealso cref="Value"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> ValueProperty;
+		static GlobalDependencyProperty ValueProperty;
 
 		/// <summary>
 		/// Gets or sets the bound object that the <see cref="DataTriggerBehavior"/> will listen to. This is a dependency property.
@@ -89,5 +93,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct DataTriggerBehavior : DataTriggerBehaviorT<DataTriggerBehavior, implementation::DataTriggerBehavior>
 	{
+		DataTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

@@ -1,6 +1,8 @@
 ﻿#pragma once
 
 #include "Effects.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #include "AttachedShadowBase.h"
 
@@ -18,6 +20,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct Effects
 	{
+		static void EnsureProperties();
+
 		static XamlToolkit::WinUI::AttachedShadowBase GetShadow(winrt::FrameworkElement const& obj)
 		{
 			return obj.GetValue(ShadowProperty()).try_as<winrt::XamlToolkit::WinUI::AttachedShadowBase>();
@@ -28,7 +32,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			obj.SetValue(ShadowProperty(), value);
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ShadowProperty;
+		static GlobalDependencyProperty ShadowProperty;
 
 	private:
 		static void OnShadowChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
@@ -39,5 +43,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct Effects : EffectsT<Effects, implementation::Effects>
 	{
+		Effects()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

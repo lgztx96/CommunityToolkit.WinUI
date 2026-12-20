@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "InvokeActionsActivity.h"
 #if __has_include("InvokeActionsActivity.g.cpp")
@@ -18,12 +19,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> InvokeActionsActivity::ActionsProperty =
-		winrt::DependencyProperty::Register(
-			L"Actions",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Interactivity::ActionCollection>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty InvokeActionsActivity::ActionsProperty{ nullptr };
 
 	winrt::XamlToolkit::WinUI::Interactivity::ActionCollection InvokeActionsActivity::Actions()
 	{

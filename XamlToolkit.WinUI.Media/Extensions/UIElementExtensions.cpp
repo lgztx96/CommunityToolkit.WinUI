@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "UIElementExtensions.h"
 #if __has_include("UIElementExtensions.g.cpp")
@@ -11,12 +12,7 @@
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> UIElementExtensions::VisualFactoryProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"VisualFactory",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Media::AttachedVisualFactoryBase>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Media::UIElementExtensions>(),
-			winrt::PropertyMetadata(nullptr, &UIElementExtensions::OnVisualFactoryPropertyChanged));
+	GlobalDependencyProperty UIElementExtensions::VisualFactoryProperty{ nullptr };
 
 	AttachedVisualFactoryBase UIElementExtensions::GetVisualFactory(winrt::UIElement const& element)
 	{

@@ -4,6 +4,7 @@
 #pragma once
 
 #include "AnimationSet.g.h"
+#include <xtk/ComponentProperties.h>
 #include "../Builders/AnimationBuilder.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -78,5 +79,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct AnimationSet : AnimationSetT<AnimationSet, implementation::AnimationSet>
 	{
+		AnimationSet()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

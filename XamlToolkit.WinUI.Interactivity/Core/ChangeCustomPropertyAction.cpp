@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ChangeCustomPropertyAction.h"
 #include "ResourceHelper.h"
@@ -19,26 +20,11 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ChangeCustomPropertyAction::PropertyNameProperty =
-		winrt::DependencyProperty::Register(
-			L"PropertyName",
-			winrt::xaml_typename<winrt::PropertyPath>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty ChangeCustomPropertyAction::PropertyNameProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ChangeCustomPropertyAction::TargetObjectProperty =
-		winrt::DependencyProperty::Register(
-			L"TargetObject",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty ChangeCustomPropertyAction::TargetObjectProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ChangeCustomPropertyAction::ValueProperty =
-		winrt::DependencyProperty::Register(
-			L"Value",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty ChangeCustomPropertyAction::ValueProperty{ nullptr };
 
 	winrt::PropertyPath ChangeCustomPropertyAction::PropertyName() const
 	{

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "OpacityMaskView.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -27,13 +29,15 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		~OpacityMaskView();
 
+		static void EnsureProperties();
+
 		winrt::UIElement OpacityMask() const;
 
 		void OpacityMask(winrt::UIElement const& value);
 
 		static void OnOpacityMaskChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OpacityMaskProperty;
+		static GlobalDependencyProperty OpacityMaskProperty;
 
 		void OnApplyTemplate();
 
@@ -54,5 +58,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct OpacityMaskView : OpacityMaskViewT<OpacityMaskView, implementation::OpacityMaskView>
 	{
+		OpacityMaskView()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

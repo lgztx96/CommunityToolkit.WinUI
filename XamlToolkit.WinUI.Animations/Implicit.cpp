@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <unordered_map>
@@ -36,26 +37,11 @@ namespace
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> Implicit::ShowAnimationsProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"ShowAnimations",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::ImplicitAnimationSet>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::Implicit>(),
-			winrt::PropertyMetadata(nullptr, &Implicit::OnShowAnimationsPropertyChanged));
+	GlobalDependencyProperty Implicit::ShowAnimationsProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Implicit::HideAnimationsProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"HideAnimations",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::ImplicitAnimationSet>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::Implicit>(),
-			winrt::PropertyMetadata(nullptr, &Implicit::OnHideAnimationsPropertyChanged));
+	GlobalDependencyProperty Implicit::HideAnimationsProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Implicit::AnimationsProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Animations",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::ImplicitAnimationSet>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::Implicit>(),
-			winrt::PropertyMetadata(nullptr, &Implicit::OnAnimationsPropertyChanged));
+	GlobalDependencyProperty Implicit::AnimationsProperty{ nullptr };
 
 	winrt::XamlToolkit::WinUI::Animations::ImplicitAnimationSet Implicit::GetShowAnimations(winrt::UIElement const& element)
 	{

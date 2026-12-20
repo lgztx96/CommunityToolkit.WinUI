@@ -1,6 +1,8 @@
 #pragma once
 
 #include "FocusBehavior.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "../BehaviorBase.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -35,6 +37,8 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 
 		~FocusBehavior();
 
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Gets or sets the ordered list of controls which should receive the focus when the associated object is loaded.
 		/// </summary>
@@ -48,8 +52,8 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		winrt::TimeSpan FocusEngagementTimeout() const;
 		void FocusEngagementTimeout(winrt::TimeSpan const& value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TargetsProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> FocusEngagementTimeoutProperty;
+		static GlobalDependencyProperty TargetsProperty;
+		static GlobalDependencyProperty FocusEngagementTimeoutProperty;
 
 	protected:
 		/// <summary>
@@ -85,5 +89,9 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::factory_implementation
 {
 	struct FocusBehavior : FocusBehaviorT<FocusBehavior, implementation::FocusBehavior>
 	{
+		FocusBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Behaviors::implementation::EnsureProperties();
+		}
 	};
 }

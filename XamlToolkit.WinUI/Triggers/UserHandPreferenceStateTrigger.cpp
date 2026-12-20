@@ -1,4 +1,5 @@
 ﻿#include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "UserHandPreferenceStateTrigger.h"
 #if __has_include("UserHandPreferenceStateTrigger.g.cpp")
@@ -11,12 +12,7 @@
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> UserHandPreferenceStateTrigger::HandPreferenceProperty =
-		winrt::DependencyProperty::Register(
-			L"HandPreference",
-			winrt::xaml_typename<winrt::HandPreference>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::HandPreference::RightHanded), &UserHandPreferenceStateTrigger::OnHandPreferencePropertyChanged));
+	GlobalDependencyProperty UserHandPreferenceStateTrigger::HandPreferenceProperty{ nullptr };
 
 	UserHandPreferenceStateTrigger::UserHandPreferenceStateTrigger()
 	{

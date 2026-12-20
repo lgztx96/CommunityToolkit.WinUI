@@ -1,15 +1,11 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "UIElementExtensions.h"
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> UIElementExtensions::CursorProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Cursor",
-			winrt::xaml_typename<winrt::InputSystemCursorShape>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::UIElementExtensions>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::InputSystemCursorShape::Arrow), &UIElementExtensions::CursorChanged));
+	GlobalDependencyProperty UIElementExtensions::CursorProperty{ nullptr };
 
 	winrt::InputSystemCursorShape UIElementExtensions::GetCursor(winrt::FrameworkElement const& element)
 	{

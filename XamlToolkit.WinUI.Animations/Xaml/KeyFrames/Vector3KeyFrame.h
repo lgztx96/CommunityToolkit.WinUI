@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Vector3KeyFrame.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "../Abstract/KeyFrame{TValue,TKeyFrame}.h"
 #include "../Extensions/AnimationExtensions.h"
 
@@ -18,6 +20,8 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		Vector3KeyFrame();
 
 		~Vector3KeyFrame();
+
+		static void EnsureProperties();
 
 		winrt::hstring Value() const
 		{
@@ -41,7 +45,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		}
 
 	public:
-		static const wil::single_threaded_property<winrt::DependencyProperty> ValueProperty;
+		static GlobalDependencyProperty ValueProperty;
 	};
 }
 
@@ -49,5 +53,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct Vector3KeyFrame : Vector3KeyFrameT<Vector3KeyFrame, implementation::Vector3KeyFrame>
 	{
+		Vector3KeyFrame()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

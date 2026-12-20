@@ -1,6 +1,8 @@
 #pragma once
 
 #include "SwitchPresenter.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -19,6 +21,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct SwitchPresenter : SwitchPresenterT<SwitchPresenter>
 	{
+		static void EnsureProperties();
+
 		winrt::XamlToolkit::WinUI::Controls::Case CurrentCase() const
 		{
 			return GetValue(CurrentCaseProperty()).try_as<winrt::XamlToolkit::WinUI::Controls::Case>();
@@ -29,12 +33,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(CurrentCaseProperty(), value);
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> CurrentCaseProperty =
-			winrt::DependencyProperty::Register(
-				L"CurrentCase",
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::Case>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty CurrentCaseProperty;
 
 		winrt::XamlToolkit::WinUI::Controls::CaseCollection SwitchCases() const
 		{
@@ -48,12 +47,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		static void OnSwitchCasesPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> SwitchCasesProperty =
-			winrt::DependencyProperty::Register(
-				L"SwitchCases",
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::CaseCollection>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(nullptr, &SwitchPresenter::OnSwitchCasesPropertyChanged));
+		static inline GlobalDependencyProperty SwitchCasesProperty;
 
 		winrt::IInspectable Value() const
 		{
@@ -67,12 +61,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		static void OnValuePropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ValueProperty =
-			winrt::DependencyProperty::Register(
-				L"Value",
-				winrt::xaml_typename<winrt::IInspectable>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(nullptr, &SwitchPresenter::OnValuePropertyChanged));
+		static inline GlobalDependencyProperty ValueProperty;
 
 		/*winrt::IReference<winrt::TypeName> TargetType()
 		{
@@ -84,12 +73,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(TargetTypeProperty(), value);
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> TargetTypeProperty =
-			winrt::DependencyProperty::Register(
+		static inline const GlobalDependencyProperty TargetTypeProperty =
+			[] { return winrt::DependencyProperty::Register(
 				L"TargetType",
 				winrt::xaml_typename<winrt::TypeName>(),
 				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(nullptr));*/
+				winrt::PropertyMetadata(nullptr)); };*/
 
 		SwitchPresenter();
 
@@ -108,5 +97,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct SwitchPresenter : SwitchPresenterT<SwitchPresenter, implementation::SwitchPresenter>
 	{
+		SwitchPresenter()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

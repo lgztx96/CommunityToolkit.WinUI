@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "DataColumn.h"
 #if __has_include("DataColumn.g.cpp")
@@ -20,12 +21,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		SetValue(DesiredWidthProperty(), winrt::box_value(value));
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DataColumn::DesiredWidthProperty =
-		winrt::DependencyProperty::Register(
-			L"DesiredWidth",
-			winrt::xaml_typename<winrt::GridLength>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::GridLengthHelper::Auto()), &DataColumn::DesiredWidth_PropertyChanged));
+	GlobalDependencyProperty DataColumn::DesiredWidthProperty{ nullptr };
 
 	bool DataColumn::CanResize() const
 	{
@@ -37,12 +33,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		SetValue(CanResizeProperty(), winrt::box_value(value));
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> DataColumn::CanResizeProperty =
-		winrt::DependencyProperty::Register(
-			L"CanResize",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(false)));
+	GlobalDependencyProperty DataColumn::CanResizeProperty{ nullptr };
 
 	DataColumn::DataColumn()
 	{

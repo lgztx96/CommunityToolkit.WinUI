@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <string_view>
@@ -11,16 +12,7 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> SegmentedItem::IconProperty =
-		winrt::DependencyProperty::Register(
-			L"Icon",
-			winrt::xaml_typename<winrt::IconElement>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, [](auto& d, auto& e)
-	{
-		auto self = winrt::get_self<SegmentedItem>(d.template as<class_type>());
-		self->OnIconPropertyChanged(winrt::unbox_value<winrt::IconElement>(e.OldValue()), winrt::unbox_value<winrt::IconElement>(e.NewValue()));
-	}));
+	GlobalDependencyProperty SegmentedItem::IconProperty{ nullptr };
 
 	winrt::IconElement SegmentedItem::Icon() const
 	{

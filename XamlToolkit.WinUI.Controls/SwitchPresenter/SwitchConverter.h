@@ -1,6 +1,8 @@
 #pragma once
 
 #include "SwitchConverter.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -24,6 +26,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~SwitchConverter();
 
+		static void EnsureProperties();
+
 		winrt::XamlToolkit::WinUI::Controls::CaseCollection SwitchCases() const
 		{
 			return GetValue(SwitchCasesProperty())
@@ -35,12 +39,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(SwitchCasesProperty(), value);
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> SwitchCasesProperty =
-			winrt::DependencyProperty::Register(
-				L"SwitchCases",
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::CaseCollection>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr });
+		static inline GlobalDependencyProperty SwitchCasesProperty;
 
 		//winrt::IReference<winrt::TypeName> TargetType() const
 		//{
@@ -52,7 +51,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		//	SetValue(TargetTypeProperty(), value);
 		//}
 
-		//static inline const wil::single_threaded_property<winrt::DependencyProperty> TargetTypeProperty =
+		//static inline const GlobalDependencyProperty TargetTypeProperty =
 		//	winrt::DependencyProperty::Register(
 		//		L"TargetType",
 		//		winrt::xaml_typename<winrt::TypeName>(),
@@ -69,5 +68,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct SwitchConverter : SwitchConverterT<SwitchConverter, implementation::SwitchConverter>
 	{
+		SwitchConverter()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

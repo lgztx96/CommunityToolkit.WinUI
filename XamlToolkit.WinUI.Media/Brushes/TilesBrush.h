@@ -5,6 +5,8 @@
 #pragma once
 
 #include "TilesBrush.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "Base/XamlCompositionEffectBrushBase.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -30,15 +32,17 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
 		~TilesBrush();
 
+		static void EnsureProperties();
+
 		winrt::Uri TextureUri() const;
 		void TextureUri(winrt::Uri const& value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TextureUriProperty;
+		static GlobalDependencyProperty TextureUriProperty;
 
 		DpiMode DpiMode() const;
 		void DpiMode(Media::DpiMode value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> DpiModeProperty;
+		static GlobalDependencyProperty DpiModeProperty;
 
 		Pipelines::PipelineBuilder OnPipelineRequested() override;
 
@@ -53,5 +57,9 @@ namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct TilesBrush : TilesBrushT<TilesBrush, implementation::TilesBrush>
 	{
+		TilesBrush()
+		{
+			::winrt::XamlToolkit::WinUI::Media::implementation::EnsureProperties();
+		}
 	};
 }

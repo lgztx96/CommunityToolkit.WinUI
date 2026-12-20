@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "FocusTarget.h"
 #if __has_include("FocusTarget.g.cpp")
@@ -18,12 +19,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> FocusTarget::ControlProperty =
-		winrt::DependencyProperty::Register(
-			L"Control",
-			winrt::xaml_typename<winrt::Control>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &FocusTarget::OnControlChanged));
+	GlobalDependencyProperty FocusTarget::ControlProperty{ nullptr };
 
 	void FocusTarget::OnControlChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& args)
 	{

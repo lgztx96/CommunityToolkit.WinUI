@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ViewportBehavior.h"
 #include "../Helper.h"
@@ -19,26 +20,11 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ViewportBehavior::IsInViewportProperty =
-		winrt::DependencyProperty::Register(
-			L"IsInViewport",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(false), &ViewportBehavior::OnIsInViewportChanged));
+	GlobalDependencyProperty ViewportBehavior::IsInViewportProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ViewportBehavior::IsFullyInViewportProperty =
-		winrt::DependencyProperty::Register(
-			L"IsFullyInViewport",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(false), &ViewportBehavior::OnIsFullyInViewportChanged));
+	GlobalDependencyProperty ViewportBehavior::IsFullyInViewportProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ViewportBehavior::IsAlwaysOnProperty =
-		winrt::DependencyProperty::Register(
-			L"IsAlwaysOn",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(false)));
+	GlobalDependencyProperty ViewportBehavior::IsAlwaysOnProperty{ nullptr };
 
 	void ViewportBehavior::OnAttached()
 	{

@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "StyleExtensions.h"
 #if __has_include("StyleExtensions.g.cpp")
@@ -7,12 +8,7 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> StyleExtensions::ResourcesProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Resources",
-			winrt::xaml_typename<winrt::ResourceDictionary>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::StyleExtensions>(),
-			winrt::PropertyMetadata(nullptr, &StyleExtensions::ResourcesChanged));
+	GlobalDependencyProperty StyleExtensions::ResourcesProperty{ nullptr };
 
 	winrt::ResourceDictionary StyleExtensions::GetResources(winrt::Style const& obj)
 	{

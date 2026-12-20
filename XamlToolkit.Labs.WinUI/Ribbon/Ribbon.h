@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Ribbon.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -45,27 +47,29 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		void OnApplyTemplate();
 
+		static void EnsureProperties();
+
 		winrt::IVector<winrt::UIElement> Items() const noexcept { return _items; }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ScrollStepProperty;
+		static GlobalDependencyProperty ScrollStepProperty;
 
 		double ScrollStep() const { return winrt::unbox_value<double>(GetValue(ScrollStepProperty())); }
 
 		void ScrollStep(double value) { SetValue(ScrollStepProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OptionsFlyoutProperty;
+		static GlobalDependencyProperty OptionsFlyoutProperty;
 
 		winrt::FlyoutBase OptionsFlyout() const { return GetValue(OptionsFlyoutProperty()).try_as<winrt::FlyoutBase>(); }
 
 		void OptionsFlyout(winrt::FlyoutBase const& value) { SetValue(OptionsFlyoutProperty(), value); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OptionsAccessibleNameProperty;
+		static GlobalDependencyProperty OptionsAccessibleNameProperty;
 
 		winrt::hstring OptionsAccessibleName() const { return winrt::unbox_value<winrt::hstring>(GetValue(OptionsAccessibleNameProperty())); }
 
 		void OptionsAccessibleName(winrt::hstring const& value) { SetValue(OptionsAccessibleNameProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OptionsAccessKeyProperty;
+		static GlobalDependencyProperty OptionsAccessKeyProperty;
 
 		winrt::hstring OptionsAccessKey() const { return winrt::unbox_value<winrt::hstring>(GetValue(OptionsAccessKeyProperty())); }
 
@@ -106,5 +110,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct Ribbon : RibbonT<Ribbon, implementation::Ribbon>
 	{
+		Ribbon()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

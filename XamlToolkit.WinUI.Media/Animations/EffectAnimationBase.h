@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 #pragma once
+#include <xtk/GlobalDependencyProperty.h>
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Composition.h>
@@ -48,6 +49,42 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 	template<AnimationBaseTraits TTraits>
 	struct EffectAnimationBase
 	{
+		static void EnsureProperties()
+		{
+			if (!TargetProperty)
+			{
+				TargetProperty = winrt::DependencyProperty::Register(
+					L"Target",
+					winrt::xaml_typename<effect_type>(),
+					winrt::xaml_typename<typename traits_type::class_type>(),
+					winrt::PropertyMetadata(nullptr));
+			}
+			if (!ToProperty)
+			{
+				ToProperty = winrt::DependencyProperty::Register(
+					L"To",
+					winrt::xaml_typename<public_value_type>(),
+					winrt::xaml_typename<typename traits_type::class_type>(),
+					winrt::PropertyMetadata(nullptr));
+			}
+			if (!FromProperty)
+			{
+				FromProperty = winrt::DependencyProperty::Register(
+					L"From",
+					winrt::xaml_typename<public_value_type>(),
+					winrt::xaml_typename<typename traits_type::class_type>(),
+					winrt::PropertyMetadata(nullptr));
+			}
+			if (!KeyFramesProperty)
+			{
+				KeyFramesProperty = winrt::DependencyProperty::Register(
+					L"KeyFrames",
+					winrt::xaml_typename<winrt::IVector<keyframe_type>>(),
+					winrt::xaml_typename<typename traits_type::class_type>(),
+					winrt::PropertyMetadata(nullptr));
+			}
+		}
+
 		using traits_type = TTraits;
 		using effect_type = typename traits_type::effect_type;
 		using public_value_type = typename traits_type::public_value_type;
@@ -56,33 +93,13 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 
 		EffectAnimationBase() = default;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> TargetProperty =
-			winrt::DependencyProperty::Register(
-				L"Target",
-				winrt::xaml_typename<effect_type>(),
-				winrt::xaml_typename<typename traits_type::class_type>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty TargetProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ToProperty =
-			winrt::DependencyProperty::Register(
-				L"To",
-				winrt::xaml_typename<public_value_type>(),
-				winrt::xaml_typename<typename traits_type::class_type>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty ToProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> FromProperty =
-			winrt::DependencyProperty::Register(
-				L"From",
-				winrt::xaml_typename<public_value_type>(),
-				winrt::xaml_typename<typename traits_type::class_type>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty FromProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> KeyFramesProperty =
-			winrt::DependencyProperty::Register(
-				L"KeyFrames",
-				winrt::xaml_typename<winrt::IVector<keyframe_type>>(),
-				winrt::xaml_typename<typename traits_type::class_type>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty KeyFramesProperty;
 
 		effect_type Target(this const auto& self)
 		{

@@ -1,4 +1,5 @@
 #pragma once
+#include <xtk/GlobalDependencyProperty.h>
 
 #include "Animation.h"
 #include "../Extensions/AnimationExtensions.h"
@@ -42,6 +43,34 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	template<AnimationBaseTraits TTraits>
 	struct AnimationBase : public Animation
 	{
+		static void EnsureProperties()
+		{
+			if (!ToProperty)
+			{
+				ToProperty = winrt::DependencyProperty::Register(
+					L"To",
+					winrt::xaml_typename<public_value_type>(),
+					winrt::xaml_typename<typename traits_type::class_type>(),
+					winrt::PropertyMetadata(nullptr));
+			}
+			if (!FromProperty)
+			{
+				FromProperty = winrt::DependencyProperty::Register(
+					L"From",
+					winrt::xaml_typename<public_value_type>(),
+					winrt::xaml_typename<typename traits_type::class_type>(),
+					winrt::PropertyMetadata(nullptr));
+			}
+			if (!KeyFramesProperty)
+			{
+				KeyFramesProperty = winrt::DependencyProperty::Register(
+					L"KeyFrames",
+					winrt::xaml_typename<winrt::IVector<keyframe_type>>(),
+					winrt::xaml_typename<typename traits_type::class_type>(),
+					winrt::PropertyMetadata(nullptr));
+			}
+		}
+
 		using traits_type = TTraits;
 		using public_value_type = typename traits_type::public_value_type;
 		using parsed_value_type = typename traits_type::parsed_value_type;
@@ -50,26 +79,11 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 		AnimationBase() = default;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ToProperty =
-			winrt::DependencyProperty::Register(
-				L"To",
-				winrt::xaml_typename<public_value_type>(),
-				winrt::xaml_typename<typename traits_type::class_type>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty ToProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> FromProperty =
-			winrt::DependencyProperty::Register(
-				L"From",
-				winrt::xaml_typename<public_value_type>(),
-				winrt::xaml_typename<typename traits_type::class_type>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty FromProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> KeyFramesProperty =
-			winrt::DependencyProperty::Register(
-				L"KeyFrames",
-				winrt::xaml_typename<winrt::IVector<keyframe_type>>(),
-				winrt::xaml_typename<typename traits_type::class_type>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty KeyFramesProperty;
 
 		/// <summary>
 		/// Gets or sets the final value for the animation.

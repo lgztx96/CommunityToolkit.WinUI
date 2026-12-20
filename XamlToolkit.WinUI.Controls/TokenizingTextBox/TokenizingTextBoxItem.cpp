@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "TokenizingTextBoxItem.h"
 #if __has_include("TokenizingTextBoxItem.g.cpp")

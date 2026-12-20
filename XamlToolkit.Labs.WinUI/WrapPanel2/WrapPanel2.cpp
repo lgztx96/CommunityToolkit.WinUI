@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <ranges>
@@ -24,47 +25,17 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> WrapPanel2::LayoutLengthProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"LayoutLength",
-			winrt::xaml_typename<GridLength>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(GridLengthHelper::Auto()) });
+	GlobalDependencyProperty WrapPanel2::LayoutLengthProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> WrapPanel2::OrientationProperty =
-		winrt::DependencyProperty::Register(
-			L"Orientation",
-			winrt::xaml_typename<Controls::Orientation>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(Controls::Orientation::Horizontal), &WrapPanel2::OnPropertyChanged });
+	GlobalDependencyProperty WrapPanel2::OrientationProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> WrapPanel2::ItemSpacingProperty =
-		winrt::DependencyProperty::Register(
-			L"ItemSpacing",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.0), &WrapPanel2::OnPropertyChanged });
+	GlobalDependencyProperty WrapPanel2::ItemSpacingProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> WrapPanel2::LineSpacingProperty =
-		winrt::DependencyProperty::Register(
-			L"LineSpacing",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.0), &WrapPanel2::OnPropertyChanged });
+	GlobalDependencyProperty WrapPanel2::LineSpacingProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> WrapPanel2::ItemsJustificationProperty =
-		winrt::DependencyProperty::Register(
-			L"ItemsJustification",
-			winrt::xaml_typename<WrapPanelItemsJustification>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(WrapPanelItemsJustification::Start), &WrapPanel2::OnPropertyChanged });
+	GlobalDependencyProperty WrapPanel2::ItemsJustificationProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> WrapPanel2::ItemsStretchProperty =
-		winrt::DependencyProperty::Register(
-			L"ItemsStretch",
-			winrt::xaml_typename<WrapPanelItemsStretch>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(WrapPanelItemsStretch::None), &WrapPanel2::OnPropertyChanged });
+	GlobalDependencyProperty WrapPanel2::ItemsStretchProperty{ nullptr };
 
 	void WrapPanel2::OnPropertyChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 	{

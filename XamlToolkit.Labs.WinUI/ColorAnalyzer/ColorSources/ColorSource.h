@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ColorSource.g.h"
+#include <xtk/ComponentProperties.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -35,5 +36,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct ColorSource : ColorSourceT<ColorSource, implementation::ColorSource>
 	{
+		ColorSource()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

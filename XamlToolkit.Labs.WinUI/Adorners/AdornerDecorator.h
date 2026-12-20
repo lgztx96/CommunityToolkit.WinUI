@@ -1,6 +1,8 @@
 #pragma once
 
 #include "AdornerDecorator.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -29,12 +31,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			SetValue(ChildProperty(), value);
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ChildProperty =
-			winrt::DependencyProperty::Register(
-				L"Child",
-				winrt::xaml_typename<winrt::UIElement>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr });
+		static inline GlobalDependencyProperty ChildProperty;
 
 		wil::single_threaded_rw_property<winrt::XamlToolkit::Labs::WinUI::AdornerLayer> AdornerLayer;
 
@@ -43,6 +40,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		~AdornerDecorator();
 
 		void OnApplyTemplate();
+
+		static void EnsureProperties();
 
 	private:
 		static constexpr std::wstring_view PartAdornerLayer = L"AdornerLayer";
@@ -53,5 +52,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct AdornerDecorator : AdornerDecoratorT<AdornerDecorator, implementation::AdornerDecorator>
 	{
+		AdornerDecorator()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

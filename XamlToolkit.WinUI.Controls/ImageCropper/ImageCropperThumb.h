@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ImageCropperThumb.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -43,6 +45,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~ImageCropperThumb();
 
+		static void EnsureProperties();
+
 		void OnApplyTemplate();
 
 		void UpdatePosition();
@@ -51,19 +55,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		static void OnYChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> XProperty =
-			winrt::DependencyProperty::Register(
-				L"X",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(0.0), &ImageCropperThumb::OnXChanged));
+		static inline GlobalDependencyProperty XProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> YProperty =
-			winrt::DependencyProperty::Register(
-				L"Y",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(0.0), &ImageCropperThumb::OnYChanged));
+		static inline GlobalDependencyProperty YProperty;
 
 		void Control_PointerEntered(winrt::IInspectable const& sender, winrt::PointerRoutedEventArgs const& e);
 
@@ -88,5 +82,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct ImageCropperThumb : ImageCropperThumbT<ImageCropperThumb, implementation::ImageCropperThumb>
 	{
+		ImageCropperThumb()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

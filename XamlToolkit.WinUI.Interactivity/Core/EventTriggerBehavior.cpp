@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "EventTriggerBehavior.h"
 #include "EventManager.h"
@@ -21,19 +22,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> EventTriggerBehavior::EventNameProperty =
-		winrt::DependencyProperty::Register(
-			L"EventName",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(L"Loaded"), &EventTriggerBehavior::OnEventNameChanged));
+	GlobalDependencyProperty EventTriggerBehavior::EventNameProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> EventTriggerBehavior::SourceObjectProperty =
-		winrt::DependencyProperty::Register(
-			L"SourceObject",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &EventTriggerBehavior::OnSourceObjectChanged));
+	GlobalDependencyProperty EventTriggerBehavior::SourceObjectProperty{ nullptr };
 
 	winrt::hstring EventTriggerBehavior::EventName() const
 	{

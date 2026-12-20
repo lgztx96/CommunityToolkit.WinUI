@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
@@ -34,117 +35,37 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		return (static_cast<uint32_t>(ctrlState) & static_cast<uint32_t>(winrt::CoreVirtualKeyStates::Down)) == static_cast<uint32_t>(winrt::CoreVirtualKeyStates::Down);
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::AutoSuggestBoxStyleProperty =
-		winrt::DependencyProperty::Register(
-			L"AutoSuggestBoxStyle",
-			winrt::xaml_typename<winrt::Style>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &TokenizingTextBox::OnAutoSuggestBoxAppearanceChanged });
+	GlobalDependencyProperty TokenizingTextBox::AutoSuggestBoxStyleProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::AutoSuggestBoxTextBoxStyleProperty =
-		winrt::DependencyProperty::Register(
-			L"AutoSuggestBoxTextBoxStyle",
-			winrt::xaml_typename<winrt::Style>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty TokenizingTextBox::AutoSuggestBoxTextBoxStyleProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::TextMemberPathProperty =
-		winrt::DependencyProperty::Register(
-			L"TextMemberPath",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &TokenizingTextBox::OnAutoSuggestBoxAppearanceChanged });
+	GlobalDependencyProperty TokenizingTextBox::TextMemberPathProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::TokenItemTemplateProperty =
-		winrt::DependencyProperty::Register(
-			L"TokenItemTemplate",
-			winrt::xaml_typename<winrt::DataTemplate>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty TokenizingTextBox::TokenItemTemplateProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::TokenItemTemplateSelectorProperty =
-		winrt::DependencyProperty::Register(
-			L"TokenItemTemplateSelector",
-			winrt::xaml_typename<winrt::DataTemplateSelector>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty TokenizingTextBox::TokenItemTemplateSelectorProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::TokenDelimiterProperty =
-		winrt::DependencyProperty::Register(
-			L"TokenDelimiter",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(L" ") });
+	GlobalDependencyProperty TokenizingTextBox::TokenDelimiterProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::TokenSpacingProperty =
-		winrt::DependencyProperty::Register(
-			L"TokenSpacing",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty TokenizingTextBox::TokenSpacingProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::PlaceholderTextProperty =
-		winrt::DependencyProperty::Register(
-			L"PlaceholderText",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(L""), &TokenizingTextBox::OnAutoSuggestBoxAppearanceChanged });
+	GlobalDependencyProperty TokenizingTextBox::PlaceholderTextProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::QueryIconProperty =
-		winrt::DependencyProperty::Register(
-			L"QueryIcon",
-			winrt::xaml_typename<winrt::IconSource>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &TokenizingTextBox::OnAutoSuggestBoxAppearanceChanged });
+	GlobalDependencyProperty TokenizingTextBox::QueryIconProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::TextProperty =
-		winrt::DependencyProperty::Register(
-			L"Text",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(L""), &TokenizingTextBox::OnTextPropertyChanged });
+	GlobalDependencyProperty TokenizingTextBox::TextProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::SuggestedItemsSourceProperty =
-		winrt::DependencyProperty::Register(
-			L"SuggestedItemsSource",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &TokenizingTextBox::OnAutoSuggestBoxAppearanceChanged });
+	GlobalDependencyProperty TokenizingTextBox::SuggestedItemsSourceProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::SuggestedItemTemplateProperty =
-		winrt::DependencyProperty::Register(
-			L"SuggestedItemTemplate",
-			winrt::xaml_typename<winrt::DataTemplate>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &TokenizingTextBox::OnAutoSuggestBoxAppearanceChanged });
+	GlobalDependencyProperty TokenizingTextBox::SuggestedItemTemplateProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::SuggestedItemTemplateSelectorProperty =
-		winrt::DependencyProperty::Register(
-			L"SuggestedItemTemplateSelector",
-			winrt::xaml_typename<winrt::DataTemplateSelector>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty TokenizingTextBox::SuggestedItemTemplateSelectorProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::SuggestedItemContainerStyleProperty =
-		winrt::DependencyProperty::Register(
-			L"SuggestedItemContainerStyle",
-			winrt::xaml_typename<winrt::Style>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty TokenizingTextBox::SuggestedItemContainerStyleProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::TabNavigateBackOnArrowProperty =
-		winrt::DependencyProperty::Register(
-			L"TabNavigateBackOnArrow",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(false) });
+	GlobalDependencyProperty TokenizingTextBox::TabNavigateBackOnArrowProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::MaximumTokensProperty =
-		winrt::DependencyProperty::Register(
-			L"MaximumTokens",
-			winrt::xaml_typename<int32_t>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &TokenizingTextBox::OnMaximumTokensChanged });
+	GlobalDependencyProperty TokenizingTextBox::MaximumTokensProperty{ nullptr };
 
 	TokenizingTextBox::TokenizingTextBox()
 	{

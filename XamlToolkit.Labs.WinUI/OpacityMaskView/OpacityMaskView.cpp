@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "OpacityMaskView.h"
 #if __has_include("OpacityMaskView.g.cpp")
@@ -25,12 +26,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> OpacityMaskView::OpacityMaskProperty =
-		winrt::DependencyProperty::Register(
-			L"OpacityMask",
-			winrt::xaml_typename<winrt::UIElement>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &OpacityMaskView::OnOpacityMaskChanged));
+	GlobalDependencyProperty OpacityMaskView::OpacityMaskProperty{ nullptr };
 
 	winrt::UIElement OpacityMaskView::OpacityMask() const
 	{

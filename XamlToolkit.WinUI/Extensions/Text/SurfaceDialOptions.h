@@ -1,6 +1,7 @@
 #pragma once
 
 #include "SurfaceDialOptions.g.h"
+#include <xtk/ComponentProperties.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>

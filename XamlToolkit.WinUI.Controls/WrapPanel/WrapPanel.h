@@ -1,6 +1,8 @@
 #pragma once
 
 #include "WrapPanel.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -28,6 +30,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~WrapPanel();
 
+		static void EnsureProperties();
+
 		winrt::Size MeasureOverride(winrt::Size availableSize);
 
 		winrt::Size ArrangeOverride(winrt::Size finalSize);
@@ -44,7 +48,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(HorizontalSpacingProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> HorizontalSpacingProperty;
+		static GlobalDependencyProperty HorizontalSpacingProperty;
 
 		double VerticalSpacing() const
 		{
@@ -56,7 +60,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(VerticalSpacingProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> VerticalSpacingProperty;
+		static GlobalDependencyProperty VerticalSpacingProperty;
 
 		winrt::Orientation Orientation() const
 		{
@@ -68,7 +72,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(OrientationProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OrientationProperty;
+		static GlobalDependencyProperty OrientationProperty;
 
 		winrt::Thickness Padding() const
 		{
@@ -80,7 +84,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(PaddingProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> PaddingProperty;
+		static GlobalDependencyProperty PaddingProperty;
 
 		winrt::XamlToolkit::WinUI::Controls::StretchChild StretchChild() const
 		{
@@ -92,7 +96,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(StretchChildProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> StretchChildProperty;
+		static GlobalDependencyProperty StretchChildProperty;
 
 	private:
 		struct UvMeasure

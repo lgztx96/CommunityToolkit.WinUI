@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "TextBoxExtensions.h"
 #if __has_include("TextBoxExtensions.g.cpp")
@@ -9,12 +10,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 #pragma region SurfaceDial - Dependency Property Registration
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TextBoxExtensions::SurfaceDialOptionsProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"SurfaceDialOptions",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::SurfaceDialOptions>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::TextBoxExtensions>(),
-			winrt::PropertyMetadata(nullptr, &TextBoxExtensions::OnSurfaceDialOptionsPropertyChanged));
+	GlobalDependencyProperty TextBoxExtensions::SurfaceDialOptionsProperty{ nullptr };
 
 #pragma endregion
 

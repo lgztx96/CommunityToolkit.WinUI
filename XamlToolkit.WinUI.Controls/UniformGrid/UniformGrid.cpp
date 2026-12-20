@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
@@ -24,40 +25,15 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> UniformGrid::AutoLayoutProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"AutoLayout",
-			winrt::xaml_typename<winrt::IReference<bool>>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty UniformGrid::AutoLayoutProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> UniformGrid::ColumnsProperty =
-		winrt::DependencyProperty::Register(
-			L"Columns",
-			winrt::xaml_typename<int32_t>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0), &UniformGrid::OnPropertyChanged });
+	GlobalDependencyProperty UniformGrid::ColumnsProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> UniformGrid::FirstColumnProperty =
-		winrt::DependencyProperty::Register(
-			L"FirstColumn",
-			winrt::xaml_typename<int32_t>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0), &UniformGrid::OnPropertyChanged });
+	GlobalDependencyProperty UniformGrid::FirstColumnProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> UniformGrid::OrientationProperty =
-		winrt::DependencyProperty::Register(
-			L"Orientation",
-			winrt::xaml_typename<winrt::Orientation>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(winrt::Orientation::Horizontal), &UniformGrid::OnPropertyChanged });
+	GlobalDependencyProperty UniformGrid::OrientationProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> UniformGrid::RowsProperty =
-		winrt::DependencyProperty::Register(
-			L"Rows",
-			winrt::xaml_typename<int32_t>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0), &UniformGrid::OnPropertyChanged });
+	GlobalDependencyProperty UniformGrid::RowsProperty{ nullptr };
 
 	void UniformGrid::OnPropertyChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::IInspectable const& newValue)
 	{

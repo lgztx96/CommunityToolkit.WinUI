@@ -10,6 +10,8 @@ __CRT_UUID_DECL(IReferenceTrackerExtension,
 	0x4e897caa, 0x59d5, 0x4613, 0x8f, 0x8c, 0xf7, 0xeb, 0xd1, 0xf3, 0x99, 0xb0)
 #endif
 #endif
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.Collections.h>
@@ -45,6 +47,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~SettingsExpander();
 
+		static void EnsureProperties();
+
 		void OnApplyTemplate();
 
 		void SetAccessibleName();
@@ -55,27 +59,27 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnIsExpandedPropertyChanged(bool oldValue, bool newValue);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> HeaderProperty;
+		static GlobalDependencyProperty HeaderProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> DescriptionProperty;
+		static GlobalDependencyProperty DescriptionProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> HeaderIconProperty;
+		static GlobalDependencyProperty HeaderIconProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ContentProperty;
+		static GlobalDependencyProperty ContentProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemsHeaderProperty;
+		static GlobalDependencyProperty ItemsHeaderProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemsFooterProperty;
+		static GlobalDependencyProperty ItemsFooterProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsExpandedProperty;
+		static GlobalDependencyProperty IsExpandedProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemsProperty;
+		static GlobalDependencyProperty ItemsProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemsSourceProperty;
+		static GlobalDependencyProperty ItemsSourceProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemTemplateProperty;
+		static GlobalDependencyProperty ItemTemplateProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemContainerStyleSelectorProperty;
+		static GlobalDependencyProperty ItemContainerStyleSelectorProperty;
 
 		winrt::IInspectable Header() { return GetValue(HeaderProperty()); }
 		void Header(winrt::IInspectable const& value) { SetValue(HeaderProperty(), value); }
@@ -124,5 +128,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct SettingsExpander : SettingsExpanderT<SettingsExpander, implementation::SettingsExpander>
 	{
+		SettingsExpander()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }
