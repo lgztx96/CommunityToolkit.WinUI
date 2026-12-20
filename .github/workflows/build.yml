@@ -17,10 +17,13 @@ jobs:
         include:
           - arch: x86
             preset: win32-release
+            static_preset: win32-release-static
           - arch: x64
             preset: x64-release
+            static_preset: x64-release-static
           - arch: arm64
             preset: arm64-release
+            static_preset: arm64-release-static
 
     steps:
       - name: Checkout source
@@ -44,12 +47,21 @@ jobs:
           cmake --build --preset ${{ matrix.preset }}
           exit $LASTEXITCODE
 
+      - name: Configure and build static libraries
+        shell: pwsh
+        run: |
+          cmake --preset ${{ matrix.static_preset }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build --preset ${{ matrix.static_preset }}
+          exit $LASTEXITCODE
+
       - name: Package artifacts
         shell: pwsh
         run: |
           $stage = Join-Path 'package' '${{ matrix.arch }}'
           New-Item -ItemType Directory -Force $stage | Out-Null
           $buildRoot = Join-Path 'build' '${{ matrix.preset }}'
+          $staticBuildRoot = Join-Path 'build' '${{ matrix.static_preset }}'
           Get-ChildItem $buildRoot -Directory -Filter 'XamlToolkit.*' | ForEach-Object {
             $name = $_.Name
             $dll = Join-Path $_.FullName ($name + '.dll')
@@ -63,6 +75,8 @@ jobs:
             }
             $resources = Join-Path $_.FullName $name
             if (Test-Path $resources) { Copy-Item $resources $dest -Recurse }
+            $lib = Join-Path (Join-Path $staticBuildRoot $name) ($name + '.lib')
+            if (Test-Path $lib) { Copy-Item $lib $dest }
           }
           Compress-Archive -Path "$stage\*" -DestinationPath "package/XamlToolkit.WinUI-${{ matrix.arch }}.zip" -Force
 
