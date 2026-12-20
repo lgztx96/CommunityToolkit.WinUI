@@ -71,9 +71,10 @@ function(toolkit_generate_pri target)
     </default>")
     set(_index_entries "")
     if(ARG_PAGES)
-        string(APPEND _index_entries "  <index root=\"\\\" startIndexAt=\"embed/embed.resfiles\">
+        string(APPEND _index_entries "  <index root=\"embed\" startIndexAt=\"embed.resfiles\">
 ${_default_qualifiers}
     <indexer-config type=\"RESFILES\" qualifierDelimiter=\".\" />
+    <indexer-config type=\"EMBEDFILES\" />
   </index>
 ")
     endif()
@@ -113,6 +114,11 @@ ${_index_entries}</resources>
     if(NOT _result EQUAL 0 OR NOT EXISTS "${ARG_OUTPUT}")
         message(FATAL_ERROR
             "makepri failed for ${target} (${_result})\n${_stdout}\n${_stderr}")
+    endif()
+    configure_file("${ARG_OUTPUT}" "${CMAKE_CURRENT_BINARY_DIR}/${ARG_PROJECT_NAME}.pri" COPYONLY)
+    if(ARG_PAGES)
+        file(COPY "${ARG_STAGE_DIR}/embed/${ARG_PRI_INDEX_NAME}/"
+            DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/${ARG_PRI_INDEX_NAME}")
     endif()
 endfunction()
 
