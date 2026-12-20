@@ -3,7 +3,7 @@
 #include "DataTriggerBehavior.g.h"
 #include <xtk/ComponentProperties.h>
 #include <xtk/GlobalDependencyProperty.h>
-#include "../Trigger.h"
+#include "../../Trigger.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>

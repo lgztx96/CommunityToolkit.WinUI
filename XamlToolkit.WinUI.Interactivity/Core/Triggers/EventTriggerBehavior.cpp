@@ -2,9 +2,10 @@
 #include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "EventTriggerBehavior.h"
-#include "EventManager.h"
-#include "../ActionCollection.h"
-#include "../Interaction.h"
+#include "../ElementLoadState.h"
+#include "../EventManager.h"
+#include "../../ActionCollection.h"
+#include "../../Interaction.h"
 #if __has_include("EventTriggerBehavior.g.cpp")
 #include "EventTriggerBehavior.g.cpp"
 #endif
@@ -104,7 +105,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		else if (!_isLoadedEventRegistered)
 		{
 			const auto element = _resolvedSource.try_as<winrt::FrameworkElement>();
-			if (element && !IsElementLoaded(element))
+			if (element && !ElementLoadState::HasRaisedLoaded(element))
 			{
 				_isLoadedEventRegistered = true;
 				_loadedToken = element.Loaded({ this, &EventTriggerBehavior::OnEvent });
@@ -162,29 +163,5 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		behavior->_currentEventName = newEventName;
 		behavior->UnregisterEvent(oldEventName);
 		behavior->RegisterEvent(newEventName);
-	}
-
-	bool EventTriggerBehavior::IsElementLoaded(winrt::FrameworkElement const& element)
-	{
-		if (!element)
-		{
-			return false;
-		}
-
-		winrt::UIElement rootVisual{ nullptr };
-		if (const auto xamlRoot = element.XamlRoot())
-		{
-			rootVisual = xamlRoot.Content();
-		}
-
-		winrt::DependencyObject parent = element.Parent();
-		if (!parent)
-		{
-			// If the element is the child of a ControlTemplate it will have a null parent even when it is loaded.
-			// To catch that scenario, also check its parent in the visual tree.
-			parent = winrt::VisualTreeHelper::GetParent(element);
-		}
-
-		return (parent || (rootVisual && element == rootVisual));
 	}
 }

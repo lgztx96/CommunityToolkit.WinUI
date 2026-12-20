@@ -2,7 +2,7 @@
 #include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "GoToStateAction.h"
-#include "EventTriggerBehavior.h"
+#include "ElementLoadState.h"
 #include "ResourceHelper.h"
 #include "../VisualStateUtilities.h"
 #if __has_include("GoToStateAction.g.cpp")
@@ -78,7 +78,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		}
 
 		const auto element = sender.try_as<winrt::FrameworkElement>();
-		if (!element || !EventTriggerBehavior::IsElementLoaded(element))
+		if (!element || !ElementLoadState::IsInLiveTree(element))
 		{
 			return winrt::box_value(false);
 		}

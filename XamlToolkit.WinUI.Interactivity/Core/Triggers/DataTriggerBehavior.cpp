@@ -2,9 +2,9 @@
 #include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "DataTriggerBehavior.h"
-#include "DataBindingHelper.h"
-#include "ResourceHelper.h"
-#include "../Interaction.h"
+#include "../DataBindingHelper.h"
+#include "../ResourceHelper.h"
+#include "../../Interaction.h"
 #if __has_include("DataTriggerBehavior.g.cpp")
 #include "DataTriggerBehavior.g.cpp"
 #endif

@@ -7,8 +7,8 @@
 
 #include "Core/ChangeCustomPropertyAction.h"
 #include "Core/ChangeDependencyPropertyAction.h"
-#include "Core/DataTriggerBehavior.h"
-#include "Core/EventTriggerBehavior.h"
+#include "Core/Triggers/DataTriggerBehavior.h"
+#include "Core/Triggers/EventTriggerBehavior.h"
 #include "Core/GoToStateAction.h"
 #include "Core/IncrementalUpdateBehavior.h"
 #include "Core/InvokeCommandAction.h"

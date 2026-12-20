@@ -1,0 +1,17 @@
+import "Trigger.idl";
+
+namespace XamlToolkit.WinUI.Interactivity
+{
+    /// <summary>
+    /// A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.Image.ImageFailed"/> event of the image it is attached to is raised.
+    /// The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.ExceptionRoutedEventArgs"/> of the event.
+    /// </summary>
+    [webhosthidden]
+    runtimeclass ImageFailedTriggerBehavior : Trigger
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ImageFailedTriggerBehavior"/> class.
+        /// </summary>
+        ImageFailedTriggerBehavior();
+    }
+}

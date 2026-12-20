@@ -1,0 +1,20 @@
+import "Trigger.idl";
+
+namespace XamlToolkit.WinUI.Interactivity
+{
+    /// <summary>
+    /// A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.UIElement.ManipulationStarted"/> event of the element it is attached to is raised.
+    /// The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Input.ManipulationStartedRoutedEventArgs"/> of the event.
+    /// </summary>
+    /// <remarks>
+    /// The event is only raised if <see cref="Microsoft.UI.Xaml.UIElement.ManipulationMode"/> of the element enables a manipulation.
+    /// </remarks>
+    [webhosthidden]
+    runtimeclass ManipulationStartedTriggerBehavior : Trigger
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ManipulationStartedTriggerBehavior"/> class.
+        /// </summary>
+        ManipulationStartedTriggerBehavior();
+    }
+}

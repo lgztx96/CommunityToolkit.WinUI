@@ -1,0 +1,17 @@
+import "Trigger.idl";
+
+namespace XamlToolkit.WinUI.Interactivity
+{
+    /// <summary>
+    /// A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.UIElement.Tapped"/> event of the element it is attached to is raised.
+    /// The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Input.TappedRoutedEventArgs"/> of the event.
+    /// </summary>
+    [webhosthidden]
+    runtimeclass TappedTriggerBehavior : Trigger
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TappedTriggerBehavior"/> class.
+        /// </summary>
+        TappedTriggerBehavior();
+    }
+}

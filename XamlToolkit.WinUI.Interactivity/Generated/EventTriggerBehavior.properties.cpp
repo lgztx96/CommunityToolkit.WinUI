@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "winrt_module_imports.h"
-#include "../Core/EventTriggerBehavior.h"
+#include "../Core/Triggers/EventTriggerBehavior.h"
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {

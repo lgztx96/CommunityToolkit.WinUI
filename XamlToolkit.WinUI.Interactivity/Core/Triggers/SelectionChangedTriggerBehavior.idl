@@ -1,0 +1,17 @@
+import "Trigger.idl";
+
+namespace XamlToolkit.WinUI.Interactivity
+{
+    /// <summary>
+    /// A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.Primitives.Selector.SelectionChanged"/> event of the control it is attached to is raised.
+    /// The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.SelectionChangedEventArgs"/> of the event.
+    /// </summary>
+    [webhosthidden]
+    runtimeclass SelectionChangedTriggerBehavior : Trigger
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SelectionChangedTriggerBehavior"/> class.
+        /// </summary>
+        SelectionChangedTriggerBehavior();
+    }
+}

@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "winrt_module_imports.h"
-#include "../Core/DataTriggerBehavior.h"
+#include "../Core/Triggers/DataTriggerBehavior.h"
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {
