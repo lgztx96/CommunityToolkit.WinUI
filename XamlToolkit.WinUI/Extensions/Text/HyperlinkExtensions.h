@@ -1,6 +1,8 @@
 ﻿#pragma once
 
 #include "HyperlinkExtensions.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -21,15 +23,17 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct HyperlinkExtensions
 	{
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Attached <see cref="DependencyProperty"/> for binding an <see cref="ICommand"/> instance to a <see cref="Hyperlink"/>
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> CommandProperty;
+		static GlobalDependencyProperty CommandProperty;
 
 		/// <summary>
 		/// Attached <see cref="DependencyProperty"/> for binding a command parameter to a <see cref="Hyperlink"/>
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> CommandParameterProperty;
+		static GlobalDependencyProperty CommandParameterProperty;
 
 		/// <summary>
 		/// Gets the <see cref="ICommand"/> instance associated with the specified <see cref="Hyperlink"/>
@@ -64,7 +68,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		static void OnHyperlinkClicked(winrt::Hyperlink const& sender, winrt::HyperlinkClickEventArgs const& args);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ClickEventTokenProperty;
+		static GlobalDependencyProperty ClickEventTokenProperty;
 	};
 }
 
@@ -72,5 +76,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct HyperlinkExtensions : HyperlinkExtensionsT<HyperlinkExtensions, implementation::HyperlinkExtensions>
 	{
+		HyperlinkExtensions()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

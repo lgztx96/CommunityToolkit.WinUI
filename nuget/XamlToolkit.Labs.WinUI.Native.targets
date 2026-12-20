@@ -2,6 +2,10 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
 	<PropertyGroup>
+		<XamlToolkitUseStaticLibraries Condition="'$(XamlToolkitUseStaticLibraries)' == ''">false</XamlToolkitUseStaticLibraries>
+	</PropertyGroup>
+
+	<PropertyGroup>
 		<WinUIToolkitPlatform Condition="'$(Platform)' == 'Win32'">x86</WinUIToolkitPlatform>
 		<WinUIToolkitPlatform Condition="'$(Platform)' != 'Win32'">$(Platform)</WinUIToolkitPlatform>
 	</PropertyGroup>
@@ -14,4 +18,9 @@
 		<ReferenceCopyLocalPaths Include="$(MSBuildThisFileDirectory)..\..\lib\native\XamlToolkit.Labs.WinUI.pri" />
 	</ItemGroup>
 
+	<ItemDefinitionGroup Condition="'$(XamlToolkitUseStaticLibraries)' == 'true'">
+		<Link>
+			<AdditionalDependencies>$(MSBuildThisFileDirectory)..\..\lib\native\$(WinUIToolkitPlatform)\XamlToolkit.Labs.WinUI.lib;%(AdditionalDependencies)</AdditionalDependencies>
+		</Link>
+	</ItemDefinitionGroup>
 </Project>

@@ -1,26 +1,28 @@
 ﻿#include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "BoolToObjectConverter.h"
 #if __has_include("BoolToObjectConverter.g.cpp")
 #include "BoolToObjectConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "ConverterTools.h"
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> BoolToObjectConverter::TrueValueProperty =
-		winrt::DependencyProperty::Register(
-			L"TrueValue",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	BoolToObjectConverter::BoolToObjectConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> BoolToObjectConverter::FalseValueProperty =
-		winrt::DependencyProperty::Register(
-			L"FalseValue",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	BoolToObjectConverter::~BoolToObjectConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
+	GlobalDependencyProperty BoolToObjectConverter::TrueValueProperty{ nullptr };
+
+	GlobalDependencyProperty BoolToObjectConverter::FalseValueProperty{ nullptr };
 
 	winrt::IInspectable BoolToObjectConverter::TrueValue() const
 	{

@@ -55,18 +55,18 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 
 		auto imageScale = viewport.Width / viewportImageRect.Width;
-		_imageTransform.ScaleY(imageScale);
-		_imageTransform.ScaleX(imageScale);
+		_imageTransform.get().ScaleY(imageScale);
+		_imageTransform.get().ScaleX(imageScale);
 		const auto translateX = viewport.X - (viewportImageRect.X * imageScale);
 		const auto translateY = viewport.Y - (viewportImageRect.Y * imageScale);
-		_imageTransform.TranslateX(translateX);
-		_imageTransform.TranslateY(translateY);
+		_imageTransform.get().TranslateX(translateX);
+		_imageTransform.get().TranslateY(translateY);
 		const auto inverseScale = 1 / imageScale;
-		_inverseImageTransform.ScaleY(inverseScale);
-		_inverseImageTransform.ScaleX(inverseScale);
-		_inverseImageTransform.TranslateX(-translateX / imageScale);
-		_inverseImageTransform.TranslateY(-translateY / imageScale);
-		_restrictedSelectRect = _imageTransform.TransformBounds(_restrictedCropRect);
+		_inverseImageTransform.get().ScaleY(inverseScale);
+		_inverseImageTransform.get().ScaleX(inverseScale);
+		_inverseImageTransform.get().TranslateX(-translateX / imageScale);
+		_inverseImageTransform.get().TranslateY(-translateY / imageScale);
+		_restrictedSelectRect = _imageTransform.get().TransformBounds(_restrictedCropRect);
 
 		if (animate)
 		{
@@ -269,11 +269,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		selectedRect = winrt::RectHelper::Union(selectedRect, CanvasRect());
 		if (selectedRect != CanvasRect())
 		{
-			auto croppedRect = _inverseImageTransform.TransformBounds(ToRect(startPoint, endPoint));
+			auto croppedRect = _inverseImageTransform.get().TransformBounds(ToRect(startPoint, endPoint));
 			croppedRect = winrt::RectHelper::Intersect(croppedRect, _restrictedCropRect);
 			_currentCroppedRect = croppedRect;
 			auto viewportRect = GetUniformRect(CanvasRect(), selectedRect.Width / selectedRect.Height);
-			auto viewportImgRect = _inverseImageTransform.TransformBounds(selectedRect);
+			auto viewportImgRect = _inverseImageTransform.get().TransformBounds(selectedRect);
 
 			if (TryUpdateImageLayoutWithViewport(viewportRect, viewportImgRect))
 			{
@@ -290,7 +290,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void ImageCropper::UpdateSelectionThumbs(bool animate)
 	{
-		auto selectedRect = _imageTransform.TransformBounds(_currentCroppedRect);
+		auto selectedRect = _imageTransform.get().TransformBounds(_currentCroppedRect);
 		auto startPoint = GetSafePoint(_restrictedSelectRect, winrt::Point(selectedRect.X, selectedRect.Y));
 		auto endPoint = GetSafePoint(_restrictedSelectRect, winrt::Point(selectedRect.X + selectedRect.Width, selectedRect.Y + selectedRect.Height));
 
@@ -325,8 +325,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 			else
 			{
-				_topThumb.X(center.X);
-				_topThumb.Y(_startY);
+				_topThumb.get().X(center.X);
+				_topThumb.get().Y(_startY);
 			}
 		}
 
@@ -342,8 +342,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 			else
 			{
-				_bottomThumb.X(center.X);
-				_bottomThumb.Y(_endY);
+				_bottomThumb.get().X(center.X);
+				_bottomThumb.get().Y(_endY);
 			}
 		}
 
@@ -359,8 +359,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 			else
 			{
-				_leftThumb.X(_startX);
-				_leftThumb.Y(center.Y);
+				_leftThumb.get().X(_startX);
+				_leftThumb.get().Y(center.Y);
 			}
 		}
 
@@ -376,8 +376,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 			else
 			{
-				_rightThumb.X(_endX);
-				_rightThumb.Y(center.Y);
+				_rightThumb.get().X(_endX);
+				_rightThumb.get().Y(center.Y);
 			}
 		}
 
@@ -393,8 +393,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 			else
 			{
-				_upperLeftThumb.X(_startX);
-				_upperLeftThumb.Y(_startY);
+				_upperLeftThumb.get().X(_startX);
+				_upperLeftThumb.get().Y(_startY);
 			}
 		}
 
@@ -410,8 +410,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 			else
 			{
-				_upperRightThumb.X(_endX);
-				_upperRightThumb.Y(_startY);
+				_upperRightThumb.get().X(_endX);
+				_upperRightThumb.get().Y(_startY);
 			}
 		}
 
@@ -427,8 +427,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 			else
 			{
-				_lowerLeftThumb.X(_startX);
-				_lowerLeftThumb.Y(_endY);
+				_lowerLeftThumb.get().X(_startX);
+				_lowerLeftThumb.get().Y(_endY);
 			}
 		}
 
@@ -444,8 +444,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 			else
 			{
-				_lowerRightThumb.X(_endX);
-				_lowerRightThumb.Y(_endY);
+				_lowerRightThumb.get().X(_endX);
+				_lowerRightThumb.get().Y(_endY);
 			}
 		}
 
@@ -457,7 +457,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void ImageCropper::UpdateCropShape()
 	{
-		auto children = _maskAreaGeometryGroup.Children();
+		auto children = _maskAreaGeometryGroup.get().Children();
 		children.Clear();
 		_outerGeometry = winrt::RectangleGeometry();
 		switch (CropShape())
@@ -476,20 +476,20 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		children.Append(_innerGeometry);
 		if (_overlayAreaPath)
 		{
-			_overlayAreaPath.Data(_overlayGeometry);
+			_overlayAreaPath.get().Data(_overlayGeometry);
 		}
 	}
 
 	void ImageCropper::UpdateMaskArea(bool animate)
 	{
-		if (_layoutGrid == nullptr || _maskAreaGeometryGroup.Children().Size() < 2)
+		if (_layoutGrid == nullptr || _maskAreaGeometryGroup.get().Children().Size() < 2)
 		{
 			return;
 		}
 
-		const auto layoutGridPadding = _layoutGrid.Padding();
-		const auto layoutGridWidth = static_cast<float>(_layoutGrid.ActualWidth());
-		const auto layoutGridHeight = static_cast<float>(_layoutGrid.ActualHeight());
+		const auto layoutGridPadding = _layoutGrid.get().Padding();
+		const auto layoutGridWidth = static_cast<float>(_layoutGrid.get().ActualWidth());
+		const auto layoutGridHeight = static_cast<float>(_layoutGrid.get().ActualHeight());
 
 		_outerGeometry.Rect(
 			{ static_cast<float>(-layoutGridPadding.Left),
@@ -515,11 +515,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					rectangleGeometry.Rect(to);
 				}
 			};
-			if (auto innerRectangleGeometry = _innerGeometry.try_as<winrt::RectangleGeometry>())
+			if (auto innerRectangleGeometry = _innerGeometry.get().try_as<winrt::RectangleGeometry>())
 			{
 				updateRectangleGeometry(innerRectangleGeometry);
 			}
-			if (auto overlayRectangleGeometry = _overlayGeometry.try_as<winrt::RectangleGeometry>())
+			if (auto overlayRectangleGeometry = _overlayGeometry.get().try_as<winrt::RectangleGeometry>())
 			{
 				updateRectangleGeometry(overlayRectangleGeometry);
 			}
@@ -549,11 +549,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 					ellipseGeometry.RadiusY(radiusY);
 				}
 			};
-			if (auto innerEllipseGeometry = _innerGeometry.try_as<winrt::EllipseGeometry>())
+			if (auto innerEllipseGeometry = _innerGeometry.get().try_as<winrt::EllipseGeometry>())
 			{
 				updateEllipseGeometry(innerEllipseGeometry);
 			}
-			if (auto overlayEllipseGeometry = _overlayGeometry.try_as<winrt::EllipseGeometry>())
+			if (auto overlayEllipseGeometry = _overlayGeometry.get().try_as<winrt::EllipseGeometry>())
 			{
 				updateEllipseGeometry(overlayEllipseGeometry);
 			}
@@ -564,7 +564,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		winrt::RectangleGeometry geometry;
 		geometry.Rect({ 0, 0, layoutGridWidth, layoutGridHeight });
-		_layoutGrid.Clip(geometry);
+		_layoutGrid.get().Clip(geometry);
 	}
 
 	bool ImageCropper::TryUpdateAspectRatio()
@@ -575,7 +575,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 
 		auto center = SelectionAreaCenter();
-		auto restrictedMinLength = MinCroppedPixelLength * _imageTransform.ScaleX();
+		auto restrictedMinLength = MinCroppedPixelLength * _imageTransform.get().ScaleX();
 		auto maxSelectedLength = std::max<float>(_endX - _startX, _endY - _startY);
 		auto viewRect = winrt::Rect(center.X - (maxSelectedLength / 2), center.Y - (maxSelectedLength / 2), maxSelectedLength, maxSelectedLength);
 
@@ -625,7 +625,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 
 		// Apply transformation
-		auto croppedRect = _inverseImageTransform.TransformBounds(uniformSelectedRect);
+		auto croppedRect = _inverseImageTransform.get().TransformBounds(uniformSelectedRect);
 		croppedRect = winrt::RectHelper::Intersect(croppedRect, _restrictedCropRect);
 		_currentCroppedRect = croppedRect;
 
@@ -662,42 +662,42 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_topThumb)
 		{
-			_topThumb.Visibility(otherThumbsVisibility);
+			_topThumb.get().Visibility(otherThumbsVisibility);
 		}
 
 		if (_bottomThumb)
 		{
-			_bottomThumb.Visibility(otherThumbsVisibility);
+			_bottomThumb.get().Visibility(otherThumbsVisibility);
 		}
 
 		if (_leftThumb)
 		{
-			_leftThumb.Visibility(otherThumbsVisibility);
+			_leftThumb.get().Visibility(otherThumbsVisibility);
 		}
 
 		if (_rightThumb)
 		{
-			_rightThumb.Visibility(otherThumbsVisibility);
+			_rightThumb.get().Visibility(otherThumbsVisibility);
 		}
 
 		if (_upperLeftThumb)
 		{
-			_upperLeftThumb.Visibility(cornerThumbsVisibility);
+			_upperLeftThumb.get().Visibility(cornerThumbsVisibility);
 		}
 
 		if (_upperRightThumb)
 		{
-			_upperRightThumb.Visibility(cornerThumbsVisibility);
+			_upperRightThumb.get().Visibility(cornerThumbsVisibility);
 		}
 
 		if (_lowerLeftThumb)
 		{
-			_lowerLeftThumb.Visibility(cornerThumbsVisibility);
+			_lowerLeftThumb.get().Visibility(cornerThumbsVisibility);
 		}
 
 		if (_lowerRightThumb)
 		{
-			_lowerRightThumb.Visibility(cornerThumbsVisibility);
+			_lowerRightThumb.get().Visibility(cornerThumbsVisibility);
 		}
 	}
 

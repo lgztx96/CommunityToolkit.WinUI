@@ -1,6 +1,9 @@
 ﻿#pragma once
 
 #include "IsEqualStateTrigger.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -17,21 +20,25 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	struct IsEqualStateTrigger : IsEqualStateTriggerT<IsEqualStateTrigger>
+	struct IsEqualStateTrigger : ReferenceTracker<IsEqualStateTrigger, IsEqualStateTriggerT>
 	{
-		IsEqualStateTrigger() = default;
+		IsEqualStateTrigger();
+
+		~IsEqualStateTrigger();
+
+		static void EnsureProperties();
 
 		void UpdateTrigger();
 
 		winrt::IInspectable Value() const { return GetValue(ValueProperty()); }
 		void Value(winrt::IInspectable const& value) const { SetValue(ValueProperty(), value); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ValueProperty;
+		static GlobalDependencyProperty ValueProperty;
 
 		winrt::IInspectable To() const { return GetValue(ToProperty()); }
 		void To(winrt::IInspectable const& value) const { SetValue(ToProperty(), value); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ToProperty;
+		static GlobalDependencyProperty ToProperty;
 
 		static bool AreValuesEqual(winrt::IInspectable const& value1, winrt::IInspectable const& value2, bool convertType);
 
@@ -44,5 +51,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct IsEqualStateTrigger : IsEqualStateTriggerT<IsEqualStateTrigger, implementation::IsEqualStateTrigger>
 	{
+		IsEqualStateTrigger()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

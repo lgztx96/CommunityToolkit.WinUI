@@ -30,6 +30,10 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct AnchorPointAnimation : AnchorPointAnimationT<AnchorPointAnimation, ImplicitAnimationBase<AnchorPointAnimationTraits>>
 	{
+		AnchorPointAnimation();
+
+		~AnchorPointAnimation();
+
 		winrt::hstring ExplicitTarget() const noexcept override
 		{
 			return L"AnchorPoint";

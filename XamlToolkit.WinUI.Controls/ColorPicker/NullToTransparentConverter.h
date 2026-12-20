@@ -17,7 +17,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct NullToTransparentConverter : NullToTransparentConverterT<NullToTransparentConverter>
 	{
-		NullToTransparentConverter() = default;
+		NullToTransparentConverter();
+
+		~NullToTransparentConverter();
 
 		winrt::IInspectable Convert(winrt::IInspectable const& value, winrt::TypeName targetType, winrt::IInspectable const& parameter, winrt::hstring const& language);
 

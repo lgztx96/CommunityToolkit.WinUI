@@ -1,6 +1,9 @@
 #pragma once
 
 #include "PretokenStringContainer.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -17,17 +20,21 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct PretokenStringContainer : PretokenStringContainerT<PretokenStringContainer>
+	struct PretokenStringContainer : ReferenceTracker<PretokenStringContainer, PretokenStringContainerT>
 	{
+		static void EnsureProperties();
+
 		winrt::hstring Text() const { return winrt::unbox_value<winrt::hstring>(GetValue(TextProperty())); }
 		void Text(winrt::hstring const& value) { SetValue(TextProperty(), winrt::box_value(value)); }
 
 		// Using a DependencyProperty as the backing store for Text.  This enables animation, styling, binding, etc...
-		static const wil::single_threaded_property<winrt::DependencyProperty> TextProperty;
+		static GlobalDependencyProperty TextProperty;
 
 		wil::single_threaded_property<bool> IsLast;
 
-		PretokenStringContainer(bool isLast = false) : IsLast(isLast) {}
+		PretokenStringContainer(bool isLast = false);
+
+		~PretokenStringContainer();
 
 		winrt::hstring ToString() const;
 	};
@@ -37,5 +44,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct PretokenStringContainer : PretokenStringContainerT<PretokenStringContainer, implementation::PretokenStringContainer>
 	{
+		PretokenStringContainer()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

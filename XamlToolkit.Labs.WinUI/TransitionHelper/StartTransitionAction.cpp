@@ -1,19 +1,26 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "StartTransitionAction.h"
 #include "TransitionHelper.h"
 #if __has_include("StartTransitionAction.g.cpp")
 #include "StartTransitionAction.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> StartTransitionAction::TransitionProperty =
-		winrt::DependencyProperty::Register(
-			L"Transition",
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::TransitionHelper>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	StartTransitionAction::StartTransitionAction()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	StartTransitionAction::~StartTransitionAction()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
+	GlobalDependencyProperty StartTransitionAction::TransitionProperty{ nullptr };
 
 	winrt::IInspectable StartTransitionAction::Execute(
 		[[maybe_unused]] winrt::IInspectable const& sender,

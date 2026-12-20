@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <string>
@@ -52,19 +53,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> PlaySoundAction::SourceProperty =
-		winrt::DependencyProperty::Register(
-			L"Source",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(L"")));
+	GlobalDependencyProperty PlaySoundAction::SourceProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> PlaySoundAction::VolumeProperty =
-		winrt::DependencyProperty::Register(
-			L"Volume",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(0.5)));
+	GlobalDependencyProperty PlaySoundAction::VolumeProperty{ nullptr };
 
 	winrt::hstring PlaySoundAction::Source() const
 	{
@@ -105,12 +96,12 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		{
 			if (const auto xamlRoot = element.XamlRoot())
 			{
-				_popup.XamlRoot(xamlRoot);
+				_popup.get().XamlRoot(xamlRoot);
 			}
 		}
 
 		winrt::MediaPlayerElement mediaElement;
-		_popup.Child(mediaElement);
+		_popup.get().Child(mediaElement);
 
 		// It is legal (although not advisable) to provide a video file. By setting visibility to collapsed, only the sound track should play.
 		mediaElement.Visibility(winrt::Visibility::Collapsed);
@@ -122,7 +113,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		mediaPlayer.MediaEnded({ get_weak(), &PlaySoundAction::MediaElement_MediaEnded });
 		mediaPlayer.MediaFailed({ get_weak(), &PlaySoundAction::MediaPlayer_MediaFailed });
 
-		_popup.IsOpen(true);
+		_popup.get().IsOpen(true);
 		return winrt::box_value(true);
 	}
 
@@ -146,8 +137,8 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 			{
 				if (strong->_popup)
 				{
-					strong->_popup.IsOpen(false);
-					strong->_popup.Child(nullptr);
+					strong->_popup.get().IsOpen(false);
+					strong->_popup.get().Child(nullptr);
 					strong->_popup = nullptr;
 				}
 			}

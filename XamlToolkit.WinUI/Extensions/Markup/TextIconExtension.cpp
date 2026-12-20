@@ -1,18 +1,28 @@
 ﻿#include "pch.h"
+#include <new>
 #include "winrt_module_imports.h"
 #include "TextIconExtension.h"
 #if __has_include("TextIconExtension.g.cpp")
 #include "TextIconExtension.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	// Out-of-line definition: an inline thread_local member would emit a TLS
-	// init function in every TU and MinGW's ld rejects the duplicates.
-	thread_local winrt::FontFamily TextIconExtension::symbolThemeFontFamily{ nullptr };
+	TextIconExtension::TextIconExtension()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	TextIconExtension::~TextIconExtension()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 
 	winrt::FontFamily TextIconExtension::SymbolThemeFontFamily()
 	{
+		thread_local winrt::FontFamily symbolThemeFontFamily{ nullptr };
+
 		if (!symbolThemeFontFamily)
 		{
 			symbolThemeFontFamily = winrt::FontFamily(L"Segoe Fluent Icons,Segoe MDL2 Assets");

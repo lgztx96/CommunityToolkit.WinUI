@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "RibbonGroup.h"
 #if __has_include("RibbonGroup.g.cpp")
@@ -8,19 +9,9 @@
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> RibbonGroup::ContentProperty =
-		winrt::DependencyProperty::Register(
-			L"Content",
-			winrt::xaml_typename<winrt::UIElement>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::RibbonGroup>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty RibbonGroup::ContentProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> RibbonGroup::LabelProperty =
-		winrt::DependencyProperty::Register(
-			L"Label",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::RibbonGroup>(),
-			winrt::PropertyMetadata{ winrt::box_value(L"") });
+	GlobalDependencyProperty RibbonGroup::LabelProperty{ nullptr };
 
 	RibbonGroup::RibbonGroup()
 	{

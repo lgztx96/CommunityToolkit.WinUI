@@ -1,5 +1,5 @@
 #pragma once
-
+#include <xtk/ComponentProperties.h>
 #include "ResizeElementAdorner.g.h"
 #include "../Adorner.h"
 
@@ -69,5 +69,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct ResizeElementAdorner : ResizeElementAdornerT<ResizeElementAdorner, implementation::ResizeElementAdorner>
 	{
+		ResizeElementAdorner()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

@@ -19,7 +19,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct SuggestionChosenEventArgs : SuggestionChosenEventArgsT<SuggestionChosenEventArgs>, winrt::deferrable_event_args<SuggestionChosenEventArgs>
 	{
-		SuggestionChosenEventArgs() = default;
+		SuggestionChosenEventArgs();
+
+		~SuggestionChosenEventArgs();
 
 		wil::single_threaded_rw_property<winrt::hstring> QueryText;
 

@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "KeyDownTriggerBehavior.h"
 #if __has_include("KeyDownTriggerBehavior.g.cpp")
@@ -18,33 +19,13 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> KeyDownTriggerBehavior::KeyProperty =
-		winrt::DependencyProperty::Register(
-			L"Key",
-			winrt::xaml_typename<winrt::VirtualKey>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::VirtualKey::None)));
+	GlobalDependencyProperty KeyDownTriggerBehavior::KeyProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> KeyDownTriggerBehavior::ModifiersProperty =
-		winrt::DependencyProperty::Register(
-			L"Modifiers",
-			winrt::xaml_typename<winrt::VirtualKeyModifiers>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::VirtualKeyModifiers::None)));
+	GlobalDependencyProperty KeyDownTriggerBehavior::ModifiersProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> KeyDownTriggerBehavior::ModifiersEnabledProperty =
-		winrt::DependencyProperty::Register(
-			L"ModifiersEnabled",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(false)));
+	GlobalDependencyProperty KeyDownTriggerBehavior::ModifiersEnabledProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> KeyDownTriggerBehavior::HandledEventsTooProperty =
-		winrt::DependencyProperty::Register(
-			L"HandledEventsToo",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(true)));
+	GlobalDependencyProperty KeyDownTriggerBehavior::HandledEventsTooProperty{ nullptr };
 
 	void KeyDownTriggerBehavior::OnAttached()
 	{

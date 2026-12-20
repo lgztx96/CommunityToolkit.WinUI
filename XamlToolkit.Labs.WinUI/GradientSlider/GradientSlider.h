@@ -1,6 +1,10 @@
 #pragma once
 
 #include "GradientSlider.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Input.h>
@@ -30,7 +34,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct GradientSlider : GradientSliderT<GradientSlider>
+	struct GradientSlider : ReferenceTracker<GradientSlider, GradientSliderT>
 	{
 	private:
 		static constexpr auto ContainerCanvasPartName = L"ContainerCanvas";
@@ -42,22 +46,23 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		static constexpr auto PointerOverStateName = L"PointerOver";
 		static constexpr auto DisabledStateName = L"Disabled";
 
-		winrt::Canvas _containerCanvas{ nullptr };
-		winrt::Thumb _placeholderThumb{ nullptr };
+		tracker_ref<winrt::Canvas> _containerCanvas{ this };
+		tracker_ref<winrt::Thumb> _placeholderThumb{ this };
 		winrt::Rectangle _backgroundRectangle{ nullptr };
 
 		std::map<winrt::GradientStop, winrt::XamlToolkit::Labs::WinUI::GradientSliderThumb> _stopThumbs;
 		std::map<winrt::GradientStop, int64_t> _stopCallbacks;
 
 		winrt::Point _dragPosition;
-		winrt::XamlToolkit::Labs::WinUI::GradientSliderThumb _draggingThumb{ nullptr };
-
+		tracker_ref<winrt::XamlToolkit::Labs::WinUI::GradientSliderThumb> _draggingThumb{ this };
 	public:
 		GradientSlider();
 
 		~GradientSlider();
 
 		void OnApplyTemplate();
+
+		static void EnsureProperties();
 
 		winrt::GradientStopCollection GradientStops() const;
 
@@ -67,9 +72,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		void IsAddStopsEnabled(bool value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> GradientStopsProperty;
+		static GlobalDependencyProperty GradientStopsProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsAddStopsEnabledProperty;
+		static GlobalDependencyProperty IsAddStopsEnabledProperty;
 
 	private:
 		static void GradientStopsChangedCallback(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
@@ -113,7 +118,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		winrt::event_token ThumbDragCompleted(winrt::DragCompletedEventHandler const& handler);
 		void ThumbDragCompleted(winrt::event_token const& token);
 
-		wil::untyped_event<winrt::IInspectable> ValueChanged;
+		xtk::untyped_event<winrt::IInspectable> ValueChanged{ this };
 
 		void Refresh();
 
@@ -125,8 +130,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		winrt::event_token _containerCanvasPointerPressedToken;
 		winrt::event_token _containerCanvasPointerReleasedToken;
 
-		winrt::event<winrt::DragStartedEventHandler> _thumbDragStarted;
-		winrt::event<winrt::DragCompletedEventHandler> _thumbDragCompleted;
+		::event_source<winrt::DragStartedEventHandler> _thumbDragStarted{ this };
+		::event_source<winrt::DragCompletedEventHandler> _thumbDragCompleted{ this };
 	};
 }
 
@@ -134,5 +139,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct GradientSlider : GradientSliderT<GradientSlider, implementation::GradientSlider>
 	{
+		GradientSlider()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

@@ -28,7 +28,7 @@ namespace winrt::XamlToolkit::WinUI::Controls
 
 	winrt::Color ColorPickerRenderingHelpers::CheckerBackgroundColor()
 	{
-		return winrt::Microsoft::UI::ColorHelper::FromArgb(0x19, 0x80, 0x80, 0x80);
+		return winrt::Color{ 0x19, 0x80, 0x80, 0x80 };
 	}
 
 	winrt::IAsyncOperation<winrt::IVector<uint8_t>> ColorPickerRenderingHelpers::CreateChannelBitmapAsync(
@@ -120,11 +120,12 @@ namespace winrt::XamlToolkit::WinUI::Controls
 				}
 				else
 				{
-					newRgbColor = winrt::Microsoft::UI::ColorHelper::FromArgb(
+					newRgbColor = winrt::Color{
 						baseRgbColor.A,
 						static_cast<uint8_t>(std::clamp(channelValue, 0.0, 255.0)),
 						baseRgbColor.G,
-						baseRgbColor.B);
+						baseRgbColor.B
+					};
 				}
 				break;
 
@@ -139,11 +140,12 @@ namespace winrt::XamlToolkit::WinUI::Controls
 				}
 				else
 				{
-					newRgbColor = winrt::Microsoft::UI::ColorHelper::FromArgb(
+					newRgbColor = winrt::Color{
 						baseRgbColor.A,
 						baseRgbColor.R,
 						static_cast<uint8_t>(std::clamp(channelValue, 0.0, 255.0)),
-						baseRgbColor.B);
+						baseRgbColor.B
+					};
 				}
 				break;
 
@@ -158,11 +160,12 @@ namespace winrt::XamlToolkit::WinUI::Controls
 				}
 				else
 				{
-					newRgbColor = winrt::Microsoft::UI::ColorHelper::FromArgb(
+					newRgbColor = winrt::Color{
 						baseRgbColor.A,
 						baseRgbColor.R,
 						baseRgbColor.G,
-						static_cast<std::uint8_t>(std::clamp(channelValue, 0.0, 255.0)));
+						static_cast<std::uint8_t>(std::clamp(channelValue, 0.0, 255.0))
+					};
 				}
 				break;
 
@@ -177,11 +180,12 @@ namespace winrt::XamlToolkit::WinUI::Controls
 				}
 				else
 				{
-					newRgbColor = winrt::Microsoft::UI::ColorHelper::FromArgb(
+					newRgbColor = winrt::Color{
 						static_cast<std::uint8_t>(std::clamp(channelValue, 0.0, 255.0)),
 						baseRgbColor.R,
 						baseRgbColor.G,
-						baseRgbColor.B);
+						baseRgbColor.B
+					};
 				}
 				break;
 			}

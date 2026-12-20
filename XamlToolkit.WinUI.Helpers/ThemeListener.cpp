@@ -4,6 +4,7 @@
 #if __has_include("ThemeListener.g.cpp")
 #include "ThemeListener.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt
 {
@@ -22,6 +23,12 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 		}
 
 		DispatcherQueue = dispatcherQueue ? dispatcherQueue : winrt::DispatcherQueue::GetForCurrentThread();
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	ThemeListener::~ThemeListener()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	void ThemeListener::Accessible_HighContrastChanged([[maybe_unused]] winrt::AccessibilitySettings const& sender, [[maybe_unused]] winrt::IInspectable const& args)

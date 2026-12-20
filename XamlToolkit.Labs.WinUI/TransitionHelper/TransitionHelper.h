@@ -1,6 +1,9 @@
 #pragma once
 
 #include "TransitionHelper.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -33,7 +36,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct TransitionHelper : TransitionHelperT<TransitionHelper>
+	struct TransitionHelper : ReferenceTracker<TransitionHelper, TransitionHelperT>
 	{
 		static constexpr float AlmostZero = 0.01f;
 		static constexpr std::wstring_view TranslationPropertyName = L"Translation";
@@ -50,7 +53,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		using WeakAnimatedElements = AnimatedElements<winrt::weak_ref<winrt::UIElement>>;
 
-		TransitionHelper() = default;
+		TransitionHelper();
+
+		~TransitionHelper();
+
+		static void EnsureProperties();
 
 		winrt::XamlToolkit::Labs::WinUI::TransitionConfig DefaultConfig() const;
 
@@ -64,10 +71,10 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		void Reset(bool toInitialState = true);
 
 #pragma region Attached Property
-		static const wil::single_threaded_property<winrt::DependencyProperty> IdProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsIndependentProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> IndependentTranslationProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> CoordinatedTargetProperty;
+		static GlobalDependencyProperty IdProperty;
+		static GlobalDependencyProperty IsIndependentProperty;
+		static GlobalDependencyProperty IndependentTranslationProperty;
+		static GlobalDependencyProperty CoordinatedTargetProperty;
 
 		static winrt::hstring GetId(winrt::DependencyObject const& obj);
 		static void SetId(winrt::DependencyObject const& obj, winrt::hstring const& value);
@@ -428,5 +435,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct TransitionHelper : TransitionHelperT<TransitionHelper, implementation::TransitionHelper>
 	{
+		TransitionHelper()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

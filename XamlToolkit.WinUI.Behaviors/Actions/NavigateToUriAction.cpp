@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "NavigateToUriAction.h"
 #if __has_include("NavigateToUriAction.g.cpp")
@@ -22,12 +23,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> NavigateToUriAction::NavigateUriProperty =
-		winrt::DependencyProperty::Register(
-			L"NavigateUri",
-			winrt::xaml_typename<winrt::Uri>(),
-			winrt::xaml_typename<class_type>(),
-			nullptr);
+	GlobalDependencyProperty NavigateToUriAction::NavigateUriProperty{ nullptr };
 
 	winrt::IInspectable NavigateToUriAction::Execute(
 		[[maybe_unused]] winrt::IInspectable const& sender,

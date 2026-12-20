@@ -105,10 +105,10 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		_gradientStop4 = compositor.CreateColorGradientStop();
 		SetGradientAndStops();
 		SetGradientStopColorsByTheme();
-		_rectangleGeometry.CornerRadius(winrt::float2(static_cast<float>(CornerRadius().TopLeft)));
+		_rectangleGeometry.get().CornerRadius(winrt::float2(static_cast<float>(CornerRadius().TopLeft)));
 		auto spriteShape = compositor.CreateSpriteShape(_rectangleGeometry);
 		spriteShape.FillBrush(_shimmerMaskGradient);
-		_shapeVisual.Shapes().Append(spriteShape);
+		_shapeVisual.get().Shapes().Append(spriteShape);
 		winrt::ElementCompositionPreview::SetElementChildVisual(_shape, _shapeVisual);
 
 		_initialized = true;
@@ -117,15 +117,15 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 	void Shimmer::SetGradientAndStops()
 	{
-		_shimmerMaskGradient.StartPoint(winrt::float2(InitialStartPointX, 0.0f));
-		_shimmerMaskGradient.EndPoint(winrt::float2(0.0f, 1.0f)); //Vector2.One
+		_shimmerMaskGradient.get().StartPoint(winrt::float2(InitialStartPointX, 0.0f));
+		_shimmerMaskGradient.get().EndPoint(winrt::float2(0.0f, 1.0f)); //Vector2.One
 
-		_gradientStop1.Offset(0.273f);
-		_gradientStop2.Offset(0.436f);
-		_gradientStop3.Offset(0.482f);
-		_gradientStop4.Offset(0.643f);
+		_gradientStop1.get().Offset(0.273f);
+		_gradientStop2.get().Offset(0.436f);
+		_gradientStop3.get().Offset(0.482f);
+		_gradientStop4.get().Offset(0.643f);
 
-		auto colorStops = _shimmerMaskGradient.ColorStops();
+		auto colorStops = _shimmerMaskGradient.get().ColorStops();
 		colorStops.Append(_gradientStop1);
 		colorStops.Append(_gradientStop2);
 		colorStops.Append(_gradientStop3);
@@ -138,16 +138,16 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		{
 		case winrt::ElementTheme::Default:
 		case winrt::ElementTheme::Dark:
-			_gradientStop1.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 6.05 / 100), 255, 255, 255));
-			_gradientStop2.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 3.26 / 100), 255, 255, 255));
-			_gradientStop3.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 3.26 / 100), 255, 255, 255));
-			_gradientStop4.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 6.05 / 100), 255, 255, 255));
+			_gradientStop1.get().Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 6.05 / 100), 255, 255, 255 });
+			_gradientStop2.get().Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 3.26 / 100), 255, 255, 255 });
+			_gradientStop3.get().Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 3.26 / 100), 255, 255, 255 });
+			_gradientStop4.get().Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 6.05 / 100), 255, 255, 255 });
 			break;
 		case winrt::ElementTheme::Light:
-			_gradientStop1.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 5.37 / 100), 0, 0, 0));
-			_gradientStop2.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 2.89 / 100), 0, 0, 0));
-			_gradientStop3.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 2.89 / 100), 0, 0, 0));
-			_gradientStop4.Color(winrt::Microsoft::UI::ColorHelper::FromArgb((uint8_t)(255 * 5.37 / 100), 0, 0, 0));
+			_gradientStop1.get().Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 5.37 / 100), 0, 0, 0 });
+			_gradientStop2.get().Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 2.89 / 100), 0, 0, 0 });
+			_gradientStop3.get().Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 2.89 / 100), 0, 0, 0 });
+			_gradientStop4.get().Color(winrt::Windows::UI::Color{ (uint8_t)(255 * 5.37 / 100), 0, 0, 0 });
 			break;
 		}
 	}
@@ -164,24 +164,24 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		const auto duration = Duration();
 
 		_sizeAnimation = compositor.CreateExpressionAnimation(L"rootVisual.Size");
-		_sizeAnimation.SetReferenceParameter(L"rootVisual", rootVisual);
+		_sizeAnimation.get().SetReferenceParameter(L"rootVisual", rootVisual);
 
-		_shapeVisual.StartAnimation(L"Size", _sizeAnimation);
-		_rectangleGeometry.StartAnimation(L"Size", _sizeAnimation);
+		_shapeVisual.get().StartAnimation(L"Size", _sizeAnimation);
+		_rectangleGeometry.get().StartAnimation(L"Size", _sizeAnimation);
 
 		_gradientStartPointAnimation = compositor.CreateVector2KeyFrameAnimation();
-		_gradientStartPointAnimation.Duration(duration);
-		_gradientStartPointAnimation.IterationBehavior(winrt::AnimationIterationBehavior::Forever);
-		_gradientStartPointAnimation.InsertKeyFrame(0.0f, winrt::float2(InitialStartPointX, 0.0f));
-		_gradientStartPointAnimation.InsertKeyFrame(1.0f, winrt::float2::zero());
-		_shimmerMaskGradient.StartAnimation(L"StartPoint", _gradientStartPointAnimation);
+		_gradientStartPointAnimation.get().Duration(duration);
+		_gradientStartPointAnimation.get().IterationBehavior(winrt::AnimationIterationBehavior::Forever);
+		_gradientStartPointAnimation.get().InsertKeyFrame(0.0f, winrt::float2(InitialStartPointX, 0.0f));
+		_gradientStartPointAnimation.get().InsertKeyFrame(1.0f, winrt::float2::zero());
+		_shimmerMaskGradient.get().StartAnimation(L"StartPoint", _gradientStartPointAnimation);
 
 		_gradientEndPointAnimation = compositor.CreateVector2KeyFrameAnimation();
-		_gradientEndPointAnimation.Duration(duration);
-		_gradientEndPointAnimation.IterationBehavior(winrt::AnimationIterationBehavior::Forever);
-		_gradientEndPointAnimation.InsertKeyFrame(0.0f, winrt::float2(1.0f, 0.0f)); //Vector2.One
-		_gradientEndPointAnimation.InsertKeyFrame(1.0f, winrt::float2(-InitialStartPointX, 1.0f));
-		_shimmerMaskGradient.StartAnimation(L"EndPoint", _gradientEndPointAnimation);
+		_gradientEndPointAnimation.get().Duration(duration);
+		_gradientEndPointAnimation.get().IterationBehavior(winrt::AnimationIterationBehavior::Forever);
+		_gradientEndPointAnimation.get().InsertKeyFrame(0.0f, winrt::float2(1.0f, 0.0f)); //Vector2.One
+		_gradientEndPointAnimation.get().InsertKeyFrame(1.0f, winrt::float2(-InitialStartPointX, 1.0f));
+		_shimmerMaskGradient.get().StartAnimation(L"EndPoint", _gradientEndPointAnimation);
 
 		_animationStarted = true;
 	}
@@ -193,10 +193,10 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			return;
 		}
 
-		_shapeVisual.StopAnimation(L"Size");
-		_rectangleGeometry.StopAnimation(L"Size");
-		_shimmerMaskGradient.StopAnimation(L"StartPoint");
-		_shimmerMaskGradient.StopAnimation(L"EndPoint");
+		_shapeVisual.get().StopAnimation(L"Size");
+		_rectangleGeometry.get().StopAnimation(L"Size");
+		_shimmerMaskGradient.get().StopAnimation(L"StartPoint");
+		_shimmerMaskGradient.get().StopAnimation(L"EndPoint");
 
 		_sizeAnimation = nullptr;
 		_gradientStartPointAnimation = nullptr;

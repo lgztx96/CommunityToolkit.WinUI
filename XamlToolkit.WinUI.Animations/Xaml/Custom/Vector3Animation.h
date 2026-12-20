@@ -30,6 +30,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct Vector3Animation : Vector3AnimationT<Vector3Animation, CustomAnimationBase<Vector3AnimationTraits>>
 	{
+		Vector3Animation();
+
+		~Vector3Animation();
 	};
 }
 

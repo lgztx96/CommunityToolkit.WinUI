@@ -201,10 +201,10 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		if (!_currentNotification) return;
 
 		auto infoBar = BehaviorBase::AssociatedObject();
-		auto impl = winrt::get_self<Notification>(_currentNotification);
+		auto impl = winrt::get_self<Notification>(_currentNotification.get());
 		uint32_t overrides = impl->Overrides();
 
-		if (!_currentNotification.Title().empty())
+		if (!_currentNotification.get().Title().empty())
 		{
 			infoBar.Title(_initialTitle.empty() ? L"" : _initialTitle);
 		}
@@ -268,7 +268,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	{
 		if (_currentNotification)
 		{
-			StartTimer(_currentNotification.Duration());
+			StartTimer(_currentNotification.get().Duration());
 		}
 	}
 

@@ -1,6 +1,8 @@
 ﻿#pragma once
 
 #include "UIColorSource.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "ColorSource.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -25,9 +27,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct UIColorSource : UIColorSourceT<UIColorSource, implementation::ColorSource>
 	{
-		UIColorSource() = default;
+		UIColorSource();
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> SourceProperty;
+		~UIColorSource();
+
+		static void EnsureProperties();
+
+		static GlobalDependencyProperty SourceProperty;
 
 		winrt::UIElement Source() const;
 		void Source(winrt::UIElement const& value);
@@ -43,5 +49,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct UIColorSource : UIColorSourceT<UIColorSource, implementation::UIColorSource>
 	{
+		UIColorSource()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

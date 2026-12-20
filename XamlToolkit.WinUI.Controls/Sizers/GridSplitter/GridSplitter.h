@@ -1,12 +1,16 @@
 #pragma once
 
 #include "GridSplitter.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "../SizerBase.h"
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct GridSplitter : GridSplitterT<GridSplitter, implementation::SizerBase>
 	{
+		static void EnsureProperties();
+
 		GridSplitter();
 
 		~GridSplitter();
@@ -16,17 +20,17 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		GridResizeDirection ResizeDirection() const { return winrt::unbox_value<GridResizeDirection>(GetValue(ResizeDirectionProperty())); }
 		void ResizeDirection(GridResizeDirection const& value) { SetValue(ResizeDirectionProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ResizeDirectionProperty;
+		static GlobalDependencyProperty ResizeDirectionProperty;
 
 		GridResizeBehavior ResizeBehavior() const { return winrt::unbox_value<GridResizeBehavior>(GetValue(ResizeBehaviorProperty())); }
 		void ResizeBehavior(GridResizeBehavior const& value) { SetValue(ResizeBehaviorProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ResizeBehaviorProperty;
+		static GlobalDependencyProperty ResizeBehaviorProperty;
 
 		int ParentLevel() const { return winrt::unbox_value<int>(GetValue(ParentLevelProperty())); }
 		void ParentLevel(int value) { SetValue(ParentLevelProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ParentLevelProperty;
+		static GlobalDependencyProperty ParentLevelProperty;
 
 		static bool IsStarColumn(winrt::ColumnDefinition const& definition);
 
@@ -97,5 +101,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct GridSplitter : GridSplitterT<GridSplitter, implementation::GridSplitter>
 	{
+		GridSplitter()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

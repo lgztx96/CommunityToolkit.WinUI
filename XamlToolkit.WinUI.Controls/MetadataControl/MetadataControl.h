@@ -1,6 +1,9 @@
 #pragma once
 
 #include "MetadataControl.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -21,7 +24,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct MetadataControl : MetadataControlT<MetadataControl>
+	struct MetadataControl : ReferenceTracker<MetadataControl, MetadataControlT>
 	{
 		static constexpr std::wstring_view TextContainerPart = L"TextContainer";
 
@@ -31,7 +34,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnApplyTemplate();
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> SeparatorProperty;
+		static GlobalDependencyProperty SeparatorProperty;
+
+		static void EnsureProperties();
+
+		static void ClearProperties();
 
 		winrt::hstring Separator() const
 		{
@@ -43,7 +50,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(SeparatorProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> AccessibleSeparatorProperty;
+		static GlobalDependencyProperty AccessibleSeparatorProperty;
 
 		winrt::hstring AccessibleSeparator() const
 		{
@@ -55,7 +62,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(AccessibleSeparatorProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemsProperty;
+		static GlobalDependencyProperty ItemsProperty;
 
 		winrt::IVector<MetadataItem> Items()
 		{
@@ -67,7 +74,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(ItemsProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TextBlockStyleProperty;
+		static GlobalDependencyProperty TextBlockStyleProperty;
 
 		winrt::Style TextBlockStyle() const
 		{
@@ -90,7 +97,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void NotifyLiveRegionChanged();
 
-		winrt::TextBlock _textContainer;
+		tracker_ref<winrt::TextBlock> _textContainer{ this, winrt::TextBlock{} };
 
 		winrt::event_token _vectorChangedToken;
 	};
@@ -100,5 +107,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct MetadataControl : MetadataControlT<MetadataControl, implementation::MetadataControl>
 	{
+		MetadataControl()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

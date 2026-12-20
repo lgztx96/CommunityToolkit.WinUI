@@ -4,6 +4,7 @@
 #if __has_include("CameraHelper.g.cpp")
 #include "CameraHelper.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "FrameEventArgs.h"
 
 namespace winrt
@@ -15,6 +16,27 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 {
+	struct FrameSourceGroupsCache
+	{
+		winrt::IVectorView<winrt::MediaFrameSourceGroup> Value{ nullptr };
+	};
+
+	static FrameSourceGroupsCache& GetFrameSourceGroupsCache()
+	{
+		static FrameSourceGroupsCache cache;
+		return cache;
+	}
+
+	CameraHelper::CameraHelper()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	CameraHelper::~CameraHelper()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::fire_and_forget CameraHelper::final_release(std::unique_ptr<CameraHelper> self)
 	{
 		co_await self->CleanUpAsync();
@@ -22,7 +44,7 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 
 	winrt::IAsyncOperation<winrt::IVectorView<winrt::MediaFrameSourceGroup>> CameraHelper::GetFrameSourceGroupsAsync()
 	{
-		if (!_frameSourceGroups)
+		if (!GetFrameSourceGroupsCache().Value)
 		{
 			auto videoDevices = co_await winrt::DeviceInformation::FindAllAsync(winrt::DeviceClass::VideoCapture);
 			auto groups = co_await winrt::MediaFrameSourceGroup::FindAllAsync();
@@ -58,10 +80,10 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 				}
 			}
 
-			_frameSourceGroups = winrt::single_threaded_vector(std::move(result)).GetView();
+			GetFrameSourceGroupsCache().Value = winrt::single_threaded_vector(std::move(result)).GetView();
 		}
 
-		co_return _frameSourceGroups;
+		co_return GetFrameSourceGroupsCache().Value;
 	}
 
 	winrt::MediaFrameSourceGroup CameraHelper::FrameSourceGroup() const
@@ -111,20 +133,20 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 				_mediaCapture = nullptr;
 			}
 
-			if (_frameSourceGroups == nullptr)
+			if (GetFrameSourceGroupsCache().Value == nullptr)
 			{
-				_frameSourceGroups = co_await GetFrameSourceGroupsAsync();
+				GetFrameSourceGroupsCache().Value = co_await GetFrameSourceGroupsAsync();
 			}
 
 			if (_group == nullptr)
 			{
-				_group = _frameSourceGroups.Size() > 0 ? _frameSourceGroups.GetAt(0) : nullptr;
+				_group = GetFrameSourceGroupsCache().Value.Size() > 0 ? GetFrameSourceGroupsCache().Value.GetAt(0) : nullptr;
 			}
 			else
 			{
 				// Verify selected group is part of existing FrameSourceGroups
 				const auto groupId = _group.Id();
-				for (const auto& group : _frameSourceGroups)
+				for (const auto& group : GetFrameSourceGroupsCache().Value)
 				{
 					if (group.Id() == groupId)
 					{

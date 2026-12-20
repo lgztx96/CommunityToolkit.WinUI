@@ -4,9 +4,26 @@
 #if __has_include("RichSuggestToken.g.cpp")
 #include "RichSuggestToken.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
+	RichSuggestToken::RichSuggestToken()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	RichSuggestToken::RichSuggestToken(winrt::guid const& id, winrt::hstring const& displayText)
+		: Id(id), DisplayText(displayText)
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	RichSuggestToken::~RichSuggestToken()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	int RichSuggestToken::Position() const
 	{
 		return _range ? _range.GetIndex(winrt::Microsoft::UI::Text::TextRangeUnit::Character) - 1 : 0;

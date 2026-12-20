@@ -1,6 +1,9 @@
 #pragma once
 
 #include "DockPanel.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -19,17 +22,19 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct DockPanel : DockPanelT<DockPanel>
+	struct DockPanel : ReferenceTracker<DockPanel, DockPanelT>
 	{
 		DockPanel();
 
 		~DockPanel();
 
+		static void EnsureProperties();
+
 		winrt::Size ArrangeOverride(winrt::Size finalSize);
 
 		winrt::Size MeasureOverride(winrt::Size availableSize);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> DockProperty;
+		static GlobalDependencyProperty DockProperty;
 
 		static winrt::Dock GetDock(winrt::FrameworkElement const& obj)
 		{
@@ -41,7 +46,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			obj.SetValue(DockProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> LastChildFillProperty;
+		static GlobalDependencyProperty LastChildFillProperty;
 
 		bool LastChildFill() const
 		{
@@ -53,7 +58,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(LastChildFillProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> PaddingProperty;
+		static GlobalDependencyProperty PaddingProperty;
 
 		winrt::Thickness Padding() const
 		{
@@ -65,7 +70,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(PaddingProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> HorizontalSpacingProperty;
+		static GlobalDependencyProperty HorizontalSpacingProperty;
 
 		double HorizontalSpacing() const
 		{
@@ -77,7 +82,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(HorizontalSpacingProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> VerticalSpacingProperty;
+		static GlobalDependencyProperty VerticalSpacingProperty;
 
 		double VerticalSpacing() const
 		{
@@ -100,5 +105,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct DockPanel : DockPanelT<DockPanel, implementation::DockPanel>
 	{
+		DockPanel()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

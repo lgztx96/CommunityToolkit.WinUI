@@ -22,7 +22,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	{
 		if (_tokenViewScroller)
 		{
-			_tokenViewScroller.ChangeView(_tokenViewScroller.HorizontalOffset() - _tokenViewScroller.ViewportWidth(), nullptr, nullptr);
+			_tokenViewScroller.get().ChangeView(_tokenViewScroller.get().HorizontalOffset() - _tokenViewScroller.get().ViewportWidth(), nullptr, nullptr);
 		}
 	}
 
@@ -30,7 +30,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	{
 		if (_tokenViewScroller)
 		{
-			_tokenViewScroller.ChangeView(_tokenViewScroller.HorizontalOffset() + _tokenViewScroller.ViewportWidth(), nullptr, nullptr);
+			_tokenViewScroller.get().ChangeView(_tokenViewScroller.get().HorizontalOffset() + _tokenViewScroller.get().ViewportWidth(), nullptr, nullptr);
 		}
 	}
 
@@ -42,11 +42,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		{
 			if (horizontalOffset < 1)
 			{
-				_tokenViewScrollBackButton.Visibility(winrt::Visibility::Collapsed);
+				_tokenViewScrollBackButton.get().Visibility(winrt::Visibility::Collapsed);
 			}
 			else if (horizontalOffset > 1)
 			{
-				_tokenViewScrollBackButton.Visibility(winrt::Visibility::Visible);
+				_tokenViewScrollBackButton.get().Visibility(winrt::Visibility::Visible);
 			}
 		}
 
@@ -54,14 +54,14 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		{
 			if (_tokenViewScroller)
 			{
-				const auto scrollableWidth = _tokenViewScroller.ScrollableWidth();
+				const auto scrollableWidth = _tokenViewScroller.get().ScrollableWidth();
 				if (horizontalOffset > scrollableWidth - 1)
 				{
-					_tokenViewScrollForwardButton.Visibility(winrt::Visibility::Collapsed);
+					_tokenViewScrollForwardButton.get().Visibility(winrt::Visibility::Collapsed);
 				}
 				else if (horizontalOffset < scrollableWidth - 1)
 				{
-					_tokenViewScrollForwardButton.Visibility(winrt::Visibility::Visible);
+					_tokenViewScrollForwardButton.get().Visibility(winrt::Visibility::Visible);
 				}
 			}
 		}
@@ -71,35 +71,35 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	{
 		if (_tokenViewScroller)
 		{
-			_tokenViewScroller.Loaded(_tokenViewScrollerLoadedToken);
-			_tokenViewScroller.ViewChanging(_scrollViewChangingClickToken);
+			_tokenViewScroller.get().Loaded(_tokenViewScrollerLoadedToken);
+			_tokenViewScroller.get().ViewChanging(_scrollViewChangingClickToken);
 		}
 
 		if (_tokenViewScrollBackButton)
 		{
-			_tokenViewScrollBackButton.Click(_scrollBackButtonClickToken);
+			_tokenViewScrollBackButton.get().Click(_scrollBackButtonClickToken);
 		}
 
 		if (_tokenViewScrollForwardButton)
 		{
-			_tokenViewScrollForwardButton.Click(_scrollForwardButtonClickToken);
+			_tokenViewScrollForwardButton.get().Click(_scrollForwardButtonClickToken);
 		}
 
 		if (_tokenViewScroller)
 		{
-			_scrollViewChangingClickToken = _tokenViewScroller.ViewChanging({ get_weak(), &TokenView::TokenViewScroller_ViewChanging });
+			_scrollViewChangingClickToken = _tokenViewScroller.get().ViewChanging({ get_weak(), &TokenView::TokenViewScroller_ViewChanging });
 			_tokenViewScrollBackButton = winrt::DependencyObjectEx::FindDescendant(_tokenViewScroller, TokenViewScrollBackButtonName).try_as<winrt::ButtonBase>();
 			_tokenViewScrollForwardButton = winrt::DependencyObjectEx::FindDescendant(_tokenViewScroller, TokenViewScrollForwardButtonName).try_as<winrt::ButtonBase>();
 		}
 
 		if (_tokenViewScrollBackButton)
 		{
-			_scrollBackButtonClickToken = _tokenViewScrollBackButton.Click({ get_weak(), &TokenView::ScrollTabBackButton_Click });
+			_scrollBackButtonClickToken = _tokenViewScrollBackButton.get().Click({ get_weak(), &TokenView::ScrollTabBackButton_Click });
 		}
 
 		if (_tokenViewScrollForwardButton)
 		{
-			_scrollForwardButtonClickToken = _tokenViewScrollForwardButton.Click({ get_weak(), &TokenView::ScrollTabForwardButton_Click });
+			_scrollForwardButtonClickToken = _tokenViewScrollForwardButton.get().Click({ get_weak(), &TokenView::ScrollTabForwardButton_Click });
 		}
 
 		UpdateScrollButtonsVisibility();
@@ -125,7 +125,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			{
 				if (_tokenViewScroller)
 				{
-					_tokenViewScroller.UpdateLayout();
+					_tokenViewScroller.get().UpdateLayout();
 				}
 
 				if (auto items = Items())
@@ -148,11 +148,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		{
 			if (IsWrapped())
 			{
-				_tokenViewScroller.HorizontalScrollBarVisibility(winrt::ScrollBarVisibility::Disabled);
+				_tokenViewScroller.get().HorizontalScrollBarVisibility(winrt::ScrollBarVisibility::Disabled);
 			}
 			else
 			{
-				_tokenViewScroller.HorizontalScrollBarVisibility(winrt::ScrollBarVisibility::Hidden);
+				_tokenViewScroller.get().HorizontalScrollBarVisibility(winrt::ScrollBarVisibility::Hidden);
 			}
 		}
 	}

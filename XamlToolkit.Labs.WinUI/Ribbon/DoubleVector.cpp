@@ -9,15 +9,33 @@
 #if __has_include("DoubleVector.g.cpp")
 #include "DoubleVector.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
+	DoubleVector::DoubleVector()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
 	DoubleVector::DoubleVector(winrt::Windows::Foundation::Collections::IIterable<double> const& values)
 	{
 		for (double v : values)
 		{
 			_values.push_back(v);
 		}
+
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	DoubleVector::DoubleVector(std::vector<double>&& values) : _values(values)
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	DoubleVector::~DoubleVector()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	winrt::XamlToolkit::Labs::WinUI::DoubleVector DoubleVector::CreateFromString(winrt::hstring const& value)

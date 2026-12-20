@@ -8,8 +8,17 @@
 #if __has_include("Animations.ColorEffectAnimation.g.cpp")
 #include "Animations.ColorEffectAnimation.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 {
+	ColorEffectAnimation::ColorEffectAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
+	ColorEffectAnimation::~ColorEffectAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

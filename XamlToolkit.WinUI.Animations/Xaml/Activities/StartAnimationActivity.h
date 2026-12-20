@@ -1,6 +1,8 @@
 #pragma once
 
 #include "StartAnimationActivity.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "Activity.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -18,8 +20,11 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
 	struct StartAnimationActivity : StartAnimationActivityT<StartAnimationActivity, Activity>
 	{
-	public:
-		StartAnimationActivity() = default;
+		StartAnimationActivity();
+
+		~StartAnimationActivity();
+
+		static void EnsureProperties();
 
 		winrt::XamlToolkit::WinUI::Animations::AnimationSet Animation() const
 		{
@@ -42,8 +47,8 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 		winrt::IAsyncAction InvokeAsync(winrt::UIElement element) override;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> AnimationProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> TargetObjectProperty;
+		static GlobalDependencyProperty AnimationProperty;
+		static GlobalDependencyProperty TargetObjectProperty;
 	};
 }
 
@@ -51,5 +56,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct StartAnimationActivity : StartAnimationActivityT<StartAnimationActivity, implementation::StartAnimationActivity>
 	{
+		StartAnimationActivity()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

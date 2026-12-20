@@ -1,6 +1,7 @@
 #pragma once
 
 #include "SettingsExpanderAutomationPeer.g.h"
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -17,13 +18,15 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct SettingsExpanderAutomationPeer : SettingsExpanderAutomationPeerT<SettingsExpanderAutomationPeer>
+	struct SettingsExpanderAutomationPeer : ReferenceTracker<SettingsExpanderAutomationPeer, SettingsExpanderAutomationPeerT>
 	{
 		using owner_type = winrt::XamlToolkit::WinUI::Controls::SettingsExpander;
 
-		SettingsExpanderAutomationPeer() = default;
+		SettingsExpanderAutomationPeer();
 
 		SettingsExpanderAutomationPeer(owner_type const& owner);
+
+		~SettingsExpanderAutomationPeer();
 
 		winrt::AutomationControlType GetAutomationControlTypeCore();
 

@@ -4,6 +4,9 @@
 #pragma once
 
 #include "AnimationSet.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 #include "../Builders/AnimationBuilder.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -28,8 +31,12 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	/// <summary>
 	/// A collection of animations that can be grouped together.
 	/// </summary>
-	struct AnimationSet : AnimationSetT<AnimationSet, winrt::cloaked<winrt::XamlToolkit::WinUI::Animations::IAnimationSetOwner>>
+	struct AnimationSet : ReferenceTracker<AnimationSet, AnimationSetT, winrt::cloaked<winrt::XamlToolkit::WinUI::Animations::IAnimationSetOwner>>
 	{
+		AnimationSet();
+
+		~AnimationSet();
+
 		struct ExecutionContext
 		{
 			winrt::IAsyncAction operation{ nullptr };
@@ -41,9 +48,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		winrt::UIElement ParentReference() const noexcept { return parentReference.get(); }
 		void ParentReference(winrt::weak_ref<winrt::UIElement> const& value) noexcept { parentReference = value; }
 
-		wil::untyped_event<winrt::IInspectable> Started;
+		xtk::untyped_event<winrt::IInspectable> Started{ this };
 
-		wil::untyped_event<winrt::IInspectable> Completed;
+		xtk::untyped_event<winrt::IInspectable> Completed{ this };
 
 		void Start();
 		void Start(winrt::UIElement const& element);
@@ -74,5 +81,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct AnimationSet : AnimationSetT<AnimationSet, implementation::AnimationSet>
 	{
+		AnimationSet()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

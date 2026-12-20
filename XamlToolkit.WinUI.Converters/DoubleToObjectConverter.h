@@ -1,6 +1,9 @@
 #pragma once
 
 #include "DoubleToObjectConverter.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -26,9 +29,13 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// Otherwise the logic looks for the value to be GreaterThan or LessThan the specified value.
 	/// The ConverterParameter can be used to invert the logic.
 	/// </summary>
-	struct DoubleToObjectConverter : DoubleToObjectConverterT<DoubleToObjectConverter>
+	struct DoubleToObjectConverter : ReferenceTracker<DoubleToObjectConverter, DoubleToObjectConverterT>
 	{
-		DoubleToObjectConverter() = default;
+		DoubleToObjectConverter();
+
+		~DoubleToObjectConverter();
+
+		static void EnsureProperties();
 
 		/// <summary>
 		/// Gets or sets the value to be returned when the expression is true.
@@ -60,11 +67,11 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 		double LessThan() const;
 		void LessThan(double value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TrueValueProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> FalseValueProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> NullValueProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> GreaterThanProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> LessThanProperty;
+		static GlobalDependencyProperty TrueValueProperty;
+		static GlobalDependencyProperty FalseValueProperty;
+		static GlobalDependencyProperty NullValueProperty;
+		static GlobalDependencyProperty GreaterThanProperty;
+		static GlobalDependencyProperty LessThanProperty;
 
 		/// <summary>
 		/// Convert a boolean value to an other object.
@@ -92,5 +99,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::factory_implementation
 {
 	struct DoubleToObjectConverter : DoubleToObjectConverterT<DoubleToObjectConverter, implementation::DoubleToObjectConverter>
 	{
+		DoubleToObjectConverter()
+		{
+			::winrt::XamlToolkit::WinUI::Converters::implementation::EnsureProperties();
+		}
 	};
 }

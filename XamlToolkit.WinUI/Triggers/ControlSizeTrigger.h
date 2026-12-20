@@ -1,6 +1,9 @@
 #pragma once
 
 #include "ControlSizeTrigger.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <limits>
@@ -20,41 +23,45 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	struct ControlSizeTrigger : ControlSizeTriggerT<ControlSizeTrigger>
+	struct ControlSizeTrigger : ReferenceTracker<ControlSizeTrigger, ControlSizeTriggerT>
 	{
-		ControlSizeTrigger() = default;
+		ControlSizeTrigger();
+
+		~ControlSizeTrigger();
+
+		static void EnsureProperties();
 
 		static winrt::fire_and_forget final_release(std::unique_ptr<ControlSizeTrigger> self);
 
 		bool CanTrigger() const { return winrt::unbox_value<bool>(GetValue(CanTriggerProperty())); }
 		void CanTrigger(bool value) const { SetValue(CanTriggerProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CanTriggerProperty;
+		static GlobalDependencyProperty CanTriggerProperty;
 
 		double MaxWidth() const { return winrt::unbox_value<double>(GetValue(MaxWidthProperty())); }
 		void MaxWidth(double value) const { SetValue(MaxWidthProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> MaxWidthProperty;
+		static GlobalDependencyProperty MaxWidthProperty;
 
 		double MinWidth() const { return winrt::unbox_value<double>(GetValue(MinWidthProperty())); }
 		void MinWidth(double value) const { SetValue(MinWidthProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> MinWidthProperty;
+		static GlobalDependencyProperty MinWidthProperty;
 
 		double MaxHeight() const { return winrt::unbox_value<double>(GetValue(MaxHeightProperty())); }
 		void MaxHeight(double value) const { SetValue(MaxHeightProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> MaxHeightProperty;
+		static GlobalDependencyProperty MaxHeightProperty;
 
 		double MinHeight() const { return winrt::unbox_value<double>(GetValue(MinHeightProperty())); }
 		void MinHeight(double value) const { SetValue(MinHeightProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> MinHeightProperty;
+		static GlobalDependencyProperty MinHeightProperty;
 
 		winrt::FrameworkElement TargetElement() const { return winrt::unbox_value<winrt::FrameworkElement>(GetValue(TargetElementProperty())); }
 		void TargetElement(winrt::FrameworkElement const& value) const { SetValue(TargetElementProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TargetElementProperty;
+		static GlobalDependencyProperty TargetElementProperty;
 
 		wil::single_threaded_property<bool> IsActive;
 
@@ -81,5 +88,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct ControlSizeTrigger : ControlSizeTriggerT<ControlSizeTrigger, implementation::ControlSizeTrigger>
 	{
+		ControlSizeTrigger()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

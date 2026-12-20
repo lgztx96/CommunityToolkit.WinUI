@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
@@ -12,61 +13,21 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPickerSlider::ColorProperty =
-		winrt::DependencyProperty::Register(
-			L"Color",
-			winrt::xaml_typename<winrt::Windows::UI::Color>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::Microsoft::UI::Colors::White()), &ColorPickerSlider::OnDependencyPropertyChanged));
+	GlobalDependencyProperty ColorPickerSlider::ColorProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPickerSlider::ColorChannelProperty =
-		winrt::DependencyProperty::Register(
-			L"ColorChannel",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::ColorChannel>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(ColorChannel::Channel1), &ColorPickerSlider::OnDependencyPropertyChanged));
+	GlobalDependencyProperty ColorPickerSlider::ColorChannelProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPickerSlider::ColorRepresentationProperty =
-		winrt::DependencyProperty::Register(
-			L"ColorRepresentation",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Controls::ColorRepresentation>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(ColorRepresentation::Rgba), &ColorPickerSlider::OnDependencyPropertyChanged));
+	GlobalDependencyProperty ColorPickerSlider::ColorRepresentationProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPickerSlider::DefaultForegroundProperty =
-		winrt::DependencyProperty::Register(
-			L"DefaultForeground",
-			winrt::xaml_typename<winrt::Brush>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &ColorPickerSlider::OnDependencyPropertyChanged));
+	GlobalDependencyProperty ColorPickerSlider::DefaultForegroundProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPickerSlider::HsvColorProperty =
-		winrt::DependencyProperty::Register(
-			L"HsvColor",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::HsvColor>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::XamlToolkit::WinUI::Helpers::ColorHelper::ToHsv(winrt::Microsoft::UI::Colors::White())), &ColorPickerSlider::OnDependencyPropertyChanged));
+	GlobalDependencyProperty ColorPickerSlider::HsvColorProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPickerSlider::IsAlphaMaxForcedProperty =
-		winrt::DependencyProperty::Register(
-			L"IsAlphaMaxForced",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(true), &ColorPickerSlider::OnDependencyPropertyChanged));
+	GlobalDependencyProperty ColorPickerSlider::IsAlphaMaxForcedProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPickerSlider::IsAutoUpdatingEnabledProperty =
-		winrt::DependencyProperty::Register(
-			L"IsAutoUpdatingEnabled",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(true), &ColorPickerSlider::OnDependencyPropertyChanged));
+	GlobalDependencyProperty ColorPickerSlider::IsAutoUpdatingEnabledProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPickerSlider::IsSaturationValueMaxForcedProperty =
-		winrt::DependencyProperty::Register(
-			L"IsSaturationValueMaxForced",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(true), &ColorPickerSlider::OnDependencyPropertyChanged));
+	GlobalDependencyProperty ColorPickerSlider::IsSaturationValueMaxForcedProperty{ nullptr };
 
 	/***************************************************************************************
 	 *

@@ -8,8 +8,17 @@
 #if __has_include("SolidColorSourceExtension.g.cpp")
 #include "SolidColorSourceExtension.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	SolidColorSourceExtension::SolidColorSourceExtension()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
+	SolidColorSourceExtension::~SolidColorSourceExtension()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

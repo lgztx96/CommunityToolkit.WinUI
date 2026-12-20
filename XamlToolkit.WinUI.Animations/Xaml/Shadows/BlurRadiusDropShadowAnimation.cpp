@@ -4,9 +4,20 @@
 #if __has_include("BlurRadiusDropShadowAnimation.g.cpp")
 #include "BlurRadiusDropShadowAnimation.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
+	BlurRadiusDropShadowAnimation::BlurRadiusDropShadowAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	BlurRadiusDropShadowAnimation::~BlurRadiusDropShadowAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::hstring BlurRadiusDropShadowAnimation::ExplicitTarget() const noexcept
 	{
 		return L"BlurRadius";

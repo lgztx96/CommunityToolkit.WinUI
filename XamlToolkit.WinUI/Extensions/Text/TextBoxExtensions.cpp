@@ -1,5 +1,7 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
+#include <xtk/XamlShutdown.h>
 #include "TextBoxExtensions.h"
 #if __has_include("TextBoxExtensions.g.cpp")
 #include "TextBoxExtensions.g.cpp"
@@ -7,14 +9,29 @@
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
+	TextBoxExtensions::SurfaceDialState& TextBoxExtensions::DialState()
+	{
+		thread_local SurfaceDialState state;
+		[[maybe_unused]] thread_local const bool registered =
+			xtk::RegisterXamlShutdownCleanup(&TextBoxExtensions::CleanupSurfaceDialState, &state);
+		return state;
+	}
+
+	void TextBoxExtensions::CleanupSurfaceDialState(void* context) noexcept
+	{
+		auto& state = *static_cast<SurfaceDialState*>(context);
+		state.TextBox = nullptr;
+		state.StepTextMenuItem = nullptr;
+		state.Controller = nullptr;
+		state.GotFocusToken = {};
+		state.LostFocusToken = {};
+		state.RotationToken = {};
+		state.ButtonToken = {};
+	}
+
 #pragma region SurfaceDial - Dependency Property Registration
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TextBoxExtensions::SurfaceDialOptionsProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"SurfaceDialOptions",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::SurfaceDialOptions>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::TextBoxExtensions>(),
-			winrt::PropertyMetadata(nullptr, &TextBoxExtensions::OnSurfaceDialOptionsPropertyChanged));
+	GlobalDependencyProperty TextBoxExtensions::SurfaceDialOptionsProperty{ nullptr };
 
 #pragma endregion
 
@@ -37,16 +54,17 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	winrt::RadialController TextBoxExtensions::Controller()
 	{
-		if (!_controller)
+	    auto& dialState = DialState();
+		if (!dialState.Controller)
 		{
-			_controller = winrt::RadialController::CreateForCurrentView();
+			dialState.Controller = winrt::RadialController::CreateForCurrentView();
 		}
-		return _controller;
+		return dialState.Controller;
 	}
 
 	void TextBoxExtensions::Controller(winrt::RadialController const& value)
 	{
-		_controller = value;
+		DialState().Controller = value;
 	}
 
 #pragma endregion

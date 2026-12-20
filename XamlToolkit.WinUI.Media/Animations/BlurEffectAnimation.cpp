@@ -8,8 +8,17 @@
 #if __has_include("Animations.BlurEffectAnimation.g.cpp")
 #include "Animations.BlurEffectAnimation.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 {
+	BlurEffectAnimation::BlurEffectAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
+	BlurEffectAnimation::~BlurEffectAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

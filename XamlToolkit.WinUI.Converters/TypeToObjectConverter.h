@@ -1,6 +1,9 @@
 #pragma once
 
 #include "TypeToObjectConverter.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -22,9 +25,13 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// <summary>
 	/// This class returns an object or another, depending on whether the type of the provided value matches another provided Type.
 	/// </summary>
-	struct TypeToObjectConverter : TypeToObjectConverterT<TypeToObjectConverter>
+	struct TypeToObjectConverter : ReferenceTracker<TypeToObjectConverter, TypeToObjectConverterT>
 	{
-		TypeToObjectConverter() = default;
+		TypeToObjectConverter();
+
+		~TypeToObjectConverter();
+
+		static void EnsureProperties();
 
 		/// <summary>
 		/// Gets or sets the value to be returned when the type of the provided value matches Type.
@@ -44,9 +51,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 		winrt::TypeName Type() const;
 		void Type(winrt::TypeName const& value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TrueValueProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> FalseValueProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> TypeProperty;
+		static GlobalDependencyProperty TrueValueProperty;
+		static GlobalDependencyProperty FalseValueProperty;
+		static GlobalDependencyProperty TypeProperty;
 
 		/// <summary>
 		/// Convert the value's Type to an other object.
@@ -74,5 +81,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::factory_implementation
 {
 	struct TypeToObjectConverter : TypeToObjectConverterT<TypeToObjectConverter, implementation::TypeToObjectConverter>
 	{
+		TypeToObjectConverter()
+		{
+			::winrt::XamlToolkit::WinUI::Converters::implementation::EnsureProperties();
+		}
 	};
 }

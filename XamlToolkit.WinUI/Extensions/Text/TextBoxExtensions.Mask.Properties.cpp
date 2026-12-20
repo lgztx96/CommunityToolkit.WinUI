@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "TextBoxExtensions.h"
 
@@ -6,33 +7,13 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 #pragma region Mask - Dependency Properties Registration
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TextBoxExtensions::MaskProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Mask",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::TextBoxExtensions>(),
-			winrt::PropertyMetadata(winrt::box_value(L""), &TextBoxExtensions::InitTextBoxMask));
+	GlobalDependencyProperty TextBoxExtensions::MaskProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TextBoxExtensions::MaskPlaceholderProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"MaskPlaceholder",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::TextBoxExtensions>(),
-			winrt::PropertyMetadata(winrt::box_value(L"_"), &TextBoxExtensions::InitTextBoxMask));
+	GlobalDependencyProperty TextBoxExtensions::MaskPlaceholderProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TextBoxExtensions::CustomMaskProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"CustomMask",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::TextBoxExtensions>(),
-			winrt::PropertyMetadata(winrt::box_value(L""), &TextBoxExtensions::InitTextBoxMask));
+	GlobalDependencyProperty TextBoxExtensions::CustomMaskProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TextBoxExtensions::MaskStateProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"MaskState",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::TextBoxExtensions>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty TextBoxExtensions::MaskStateProperty{ nullptr };
 
 #pragma endregion
 

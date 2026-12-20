@@ -1,6 +1,7 @@
 #pragma once
 
 #include "SettingsExpanderItemStyleSelector.g.h"
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -16,9 +17,11 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct SettingsExpanderItemStyleSelector : SettingsExpanderItemStyleSelectorT<SettingsExpanderItemStyleSelector>
+	struct SettingsExpanderItemStyleSelector : ReferenceTracker<SettingsExpanderItemStyleSelector, SettingsExpanderItemStyleSelectorT>
 	{
-		SettingsExpanderItemStyleSelector() = default;
+		SettingsExpanderItemStyleSelector();
+
+		~SettingsExpanderItemStyleSelector();
 
 		wil::single_threaded_rw_property<winrt::Style> DefaultStyle{ nullptr };
 

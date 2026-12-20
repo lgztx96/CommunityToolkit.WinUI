@@ -1,23 +1,27 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "IsNullOrEmptyStateTrigger.h"
 #if __has_include("IsNullOrEmptyStateTrigger.g.cpp")
 #include "IsNullOrEmptyStateTrigger.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
 	IsNullOrEmptyStateTrigger::IsNullOrEmptyStateTrigger()
 	{
 		UpdateTrigger();
+
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> IsNullOrEmptyStateTrigger::ValueProperty =
-		winrt::DependencyProperty::Register(
-			L"Value",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &IsNullOrEmptyStateTrigger::OnValuePropertyChanged));
+	IsNullOrEmptyStateTrigger::~IsNullOrEmptyStateTrigger()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
+	GlobalDependencyProperty IsNullOrEmptyStateTrigger::ValueProperty{ nullptr };
 
 	void IsNullOrEmptyStateTrigger::OnValuePropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{

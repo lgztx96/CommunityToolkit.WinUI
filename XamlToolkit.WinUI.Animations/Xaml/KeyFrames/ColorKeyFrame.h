@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ColorKeyFrame.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "../Abstract/KeyFrame{TValue,TKeyFrame}.h"
 
 namespace winrt
@@ -14,8 +16,11 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
 	struct ColorKeyFrame : ColorKeyFrameT<ColorKeyFrame, KeyFrameBase<winrt::IReference<winrt::Color>, winrt::Color>>
 	{
-	public:
-		ColorKeyFrame() = default;
+		ColorKeyFrame();
+
+		~ColorKeyFrame();
+
+		static void EnsureProperties();
 
 		winrt::IReference<winrt::Color> Value() const
 		{
@@ -33,7 +38,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		}
 
 	public:
-		static const wil::single_threaded_property<winrt::DependencyProperty> ValueProperty;
+		static GlobalDependencyProperty ValueProperty;
 	};
 }
 
@@ -41,5 +46,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct ColorKeyFrame : ColorKeyFrameT<ColorKeyFrame, implementation::ColorKeyFrame>
 	{
+		ColorKeyFrame()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

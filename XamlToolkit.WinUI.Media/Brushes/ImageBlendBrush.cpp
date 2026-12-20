@@ -3,11 +3,13 @@
 // See the LICENSE file in the project root for more information.
 
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ImageBlendBrush.h"
 #if __has_include("ImageBlendBrush.g.cpp")
 #include "ImageBlendBrush.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
 #include <winrt/Microsoft.Graphics.Canvas.Effects.h>
@@ -24,26 +26,21 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> ImageBlendBrush::SourceProperty =
-		winrt::DependencyProperty::Register(
-			L"Source",
-			winrt::xaml_typename<ImageSource>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &ImageBlendBrush::OnSourceChanged });
+	ImageBlendBrush::ImageBlendBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ImageBlendBrush::StretchProperty =
-		winrt::DependencyProperty::Register(
-			L"Stretch",
-			winrt::xaml_typename<winrt::Stretch>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(Stretch::None), &ImageBlendBrush::OnStretchChanged });
+	ImageBlendBrush::~ImageBlendBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ImageBlendBrush::ModeProperty =
-		winrt::DependencyProperty::Register(
-			L"Mode",
-			winrt::xaml_typename<ImageBlendMode>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(ImageBlendMode::Multiply), &ImageBlendBrush::OnModeChanged });
+	GlobalDependencyProperty ImageBlendBrush::SourceProperty{ nullptr };
+
+	GlobalDependencyProperty ImageBlendBrush::StretchProperty{ nullptr };
+
+	GlobalDependencyProperty ImageBlendBrush::ModeProperty{ nullptr };
 
 	winrt::ImageSource ImageBlendBrush::Source() const
 	{
@@ -88,7 +85,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 			auto newSurface = winrt::LoadedImageSurface::StartLoadFromUri(uri);
 
 			brush->_surface = newSurface;
-			brush->_surfaceBrush.Surface(newSurface);
+			brush->_surfaceBrush.get().Surface(newSurface);
 		}
 		else
 		{
@@ -109,7 +106,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 		{
 			// Modify the stretch property on our brush.
 			auto stretchValue = winrt::unbox_value<winrt::Stretch>(e.NewValue());
-			brush->_surfaceBrush.Stretch(CompositionStretchFromStretch(stretchValue));
+			brush->_surfaceBrush.get().Stretch(CompositionStretchFromStretch(stretchValue));
 		}
 	}
 
@@ -158,7 +155,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
 			// Load Surface onto SurfaceBrush
 			_surfaceBrush = compositor.CreateSurfaceBrush(_surface);
-			_surfaceBrush.Stretch(CompositionStretchFromStretch(Stretch()));
+			_surfaceBrush.get().Stretch(CompositionStretchFromStretch(Stretch()));
 
 			// Check if effects are supported
 			winrt::CompositionCapabilities compositionCapabilities;
@@ -199,7 +196,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
 		if (_surfaceBrush)
 		{
-			_surfaceBrush.Close();
+			_surfaceBrush.get().Close();
 			_surfaceBrush = nullptr;
 		}
 

@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
@@ -13,33 +14,13 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> StaggeredPanel::DesiredColumnWidthProperty =
-		winrt::DependencyProperty::Register(
-			L"DesiredColumnWidth",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(250.0), &StaggeredPanel::OnDesiredColumnWidthChanged });
+	GlobalDependencyProperty StaggeredPanel::DesiredColumnWidthProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> StaggeredPanel::PaddingProperty =
-		winrt::DependencyProperty::Register(
-			L"Padding",
-			winrt::xaml_typename<winrt::Thickness>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(winrt::Thickness{ 0, 0, 0, 0 }), &StaggeredPanel::OnPaddingChanged });
+	GlobalDependencyProperty StaggeredPanel::PaddingProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> StaggeredPanel::ColumnSpacingProperty =
-		winrt::DependencyProperty::Register(
-			L"ColumnSpacing",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.0), &StaggeredPanel::OnPaddingChanged });
+	GlobalDependencyProperty StaggeredPanel::ColumnSpacingProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> StaggeredPanel::RowSpacingProperty =
-		winrt::DependencyProperty::Register(
-			L"RowSpacing",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.0), &StaggeredPanel::OnPaddingChanged });
+	GlobalDependencyProperty StaggeredPanel::RowSpacingProperty{ nullptr };
 
 	StaggeredPanel::StaggeredPanel()
 	{

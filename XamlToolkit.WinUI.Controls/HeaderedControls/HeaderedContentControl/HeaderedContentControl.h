@@ -1,6 +1,9 @@
 #pragma once
 
 #include "HeaderedContentControl.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -20,7 +23,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct HeaderedContentControl : HeaderedContentControlT<HeaderedContentControl>
+	struct HeaderedContentControl : ReferenceTracker<HeaderedContentControl, HeaderedContentControlT>
 	{
 	private:
 		static constexpr std::wstring_view PartHeaderPresenter = L"HeaderPresenter";
@@ -36,12 +39,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnApplyTemplate();
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> HeaderProperty =
-			winrt::DependencyProperty::Register(
-				L"Header",
-				winrt::xaml_typename<winrt::IInspectable>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr, &HeaderedContentControl::OnHeaderChanged });
+		static void EnsureProperties();
+
+		static inline GlobalDependencyProperty HeaderProperty;
 
 		winrt::IInspectable Header() const
 		{
@@ -53,12 +53,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(HeaderProperty(), value);
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> HeaderTemplateProperty =
-			winrt::DependencyProperty::Register(
-				L"HeaderTemplate",
-				winrt::xaml_typename<winrt::DataTemplate>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr });
+		static inline GlobalDependencyProperty HeaderTemplateProperty;
 
 		winrt::DataTemplate HeaderTemplate() const
 		{
@@ -70,12 +65,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(HeaderTemplateProperty(), value);
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> OrientationProperty =
-			winrt::DependencyProperty::Register(
-				L"Orientation",
-				winrt::xaml_typename<winrt::Orientation>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(winrt::Orientation::Vertical), &HeaderedContentControl::OnOrientationChanged });
+		static inline GlobalDependencyProperty OrientationProperty;
 
 		winrt::Orientation Orientation() const
 		{
@@ -100,5 +90,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct HeaderedContentControl : HeaderedContentControlT<HeaderedContentControl, implementation::HeaderedContentControl>
 	{
+		HeaderedContentControl()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

@@ -1,6 +1,10 @@
 #pragma once
 
 #include "CameraPreview.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -32,7 +36,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct CameraPreview : CameraPreviewT<CameraPreview>
+	struct CameraPreview : ReferenceTracker<CameraPreview, CameraPreviewT>
 	{
 	private:
 		static constexpr std::wstring_view Preview_MediaPlayerElementControl = L"MediaPlayerElementControl";
@@ -40,8 +44,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		winrt::MediaPlayer _mediaPlayer{ nullptr };
 		winrt::MediaPlayerElement _mediaPlayerElementControl{ nullptr };
-		winrt::Button _frameSourceGroupButton{ nullptr };
-
+		tracker_ref<winrt::Button> _frameSourceGroupButton{ this };
 		winrt::IVectorView<winrt::MediaFrameSourceGroup> _frameSourceGroups{ nullptr };
 
 		winrt::event_token _frameSourceGroupButtonClickToken;
@@ -51,12 +54,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		static void IsFrameSourceGroupButtonVisibleChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
 	public:
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> IsFrameSourceGroupButtonVisibleProperty =
-			winrt::DependencyProperty::Register(
-				L"IsFrameSourceGroupButtonVisible",
-				winrt::xaml_typename<bool>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(true), &CameraPreview::IsFrameSourceGroupButtonVisibleChanged });
+
+		static void EnsureProperties();
+
+		static inline GlobalDependencyProperty IsFrameSourceGroupButtonVisibleProperty;
 
 		bool IsFrameSourceGroupButtonVisible() const
 		{
@@ -70,7 +71,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		wil::single_threaded_rw_property<winrt::CameraHelper> CameraHelper{ nullptr };
 
-		wil::untyped_event<PreviewFailedEventArgs> PreviewFailed;
+		xtk::untyped_event<PreviewFailedEventArgs> PreviewFailed{ this };
 
 		winrt::IAsyncAction StartAsync();
 
@@ -103,5 +104,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct CameraPreview : CameraPreviewT<CameraPreview, implementation::CameraPreview>
 	{
+		CameraPreview()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

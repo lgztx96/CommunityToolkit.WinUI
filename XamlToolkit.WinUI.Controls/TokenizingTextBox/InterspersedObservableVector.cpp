@@ -8,6 +8,7 @@
 #if __has_include("InterspersedObservableVector.g.cpp")
 #include "InterspersedObservableVector.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
@@ -87,10 +88,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 			_sourceEventToken = observable.VectorChanged({ get_weak(), &InterspersedObservableVector::OnVectorChanged });
 		}
+
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
 	}
 
 	InterspersedObservableVector::~InterspersedObservableVector()
 	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+
 		if (_notifyCollectionChanged)
 		{
 			_notifyCollectionChanged.CollectionChanged(_sourceEventToken);

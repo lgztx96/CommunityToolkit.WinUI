@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "Ribbon.h"
 #if __has_include("Ribbon.g.cpp")
@@ -8,33 +9,13 @@
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> Ribbon::ScrollStepProperty =
-		winrt::DependencyProperty::Register(
-			L"ScrollStep",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::Ribbon>(),
-			winrt::PropertyMetadata{ winrt::box_value(20.0) });
+	GlobalDependencyProperty Ribbon::ScrollStepProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Ribbon::OptionsFlyoutProperty =
-		winrt::DependencyProperty::Register(
-			L"OptionsFlyout",
-			winrt::xaml_typename<winrt::FlyoutBase>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::Ribbon>(),
-			winrt::PropertyMetadata{ nullptr, &Ribbon::OnOptionsFlyoutPropertyChanged });
+	GlobalDependencyProperty Ribbon::OptionsFlyoutProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Ribbon::OptionsAccessibleNameProperty =
-		winrt::DependencyProperty::Register(
-			L"OptionsAccessibleName",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::Ribbon>(),
-			winrt::PropertyMetadata{ winrt::box_value(L"") });
+	GlobalDependencyProperty Ribbon::OptionsAccessibleNameProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Ribbon::OptionsAccessKeyProperty =
-		winrt::DependencyProperty::Register(
-			L"OptionsAccessKey",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::Ribbon>(),
-			winrt::PropertyMetadata{ winrt::box_value(L"") });
+	GlobalDependencyProperty Ribbon::OptionsAccessKeyProperty{ nullptr };
 
 	Ribbon::Ribbon()
 	{
@@ -53,54 +34,54 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	{
 		if (_panel)
 		{
-			_panel.SizeChanged(_panelSizeChangedToken);
+			_panel.get().SizeChanged(_panelSizeChangedToken);
 		}
 
 		if (_decrementButton)
 		{
-			_decrementButton.Click(_decrementButtonClickToken);
+			_decrementButton.get().Click(_decrementButtonClickToken);
 		}
 
 		if (_incrementButton)
 		{
-			_incrementButton.Click(_incrementButtonClickToken);
+			_incrementButton.get().Click(_incrementButtonClickToken);
 		}
 
 		if (_scrollViewer)
 		{
-			_scrollViewer.ViewChanged(_scrollViewerViewChangedToken);
-			_scrollViewer.SizeChanged(_scrollViewerSizeChangedToken);
+			_scrollViewer.get().ViewChanged(_scrollViewerViewChangedToken);
+			_scrollViewer.get().SizeChanged(_scrollViewerSizeChangedToken);
 		}
 
 		_panel = GetTemplateChild(PanelTemplatePart).try_as<winrt::Panel>();
 		if (_panel)
 		{
-			auto children = _panel.Children();
+			auto children = _panel.get().Children();
 			for (const auto& item : _items)
 			{
 				children.Append(item);
 			}
 
-			_panelSizeChangedToken = _panel.SizeChanged({ this, &Ribbon::OnSizeChanged });
+			_panelSizeChangedToken = _panel.get().SizeChanged({ this, &Ribbon::OnSizeChanged });
 		}
 
 		_decrementButton = GetTemplateChild(ScrollDecrementButtonTempatePart).try_as<winrt::ButtonBase>();
 		if (_decrementButton)
 		{
-			_decrementButtonClickToken = _decrementButton.Click({ this, &Ribbon::OnDecrementScrollViewer });
+			_decrementButtonClickToken = _decrementButton.get().Click({ this, &Ribbon::OnDecrementScrollViewer });
 		}
 
 		_incrementButton = GetTemplateChild(ScrollIncrementButtonTempatePart).try_as<winrt::ButtonBase>();
 		if (_incrementButton)
 		{
-			_incrementButtonClickToken = _incrementButton.Click({ this, &Ribbon::OnIncrementScrollViewer });
+			_incrementButtonClickToken = _incrementButton.get().Click({ this, &Ribbon::OnIncrementScrollViewer });
 		}
 
 		_scrollViewer = GetTemplateChild(ScrollViewerTemplatePart).try_as<winrt::ScrollViewer>();
 		if (_scrollViewer)
 		{
-			_scrollViewerViewChangedToken = _scrollViewer.ViewChanged({ this, &Ribbon::OnViewChanged });
-			_scrollViewerSizeChangedToken = _scrollViewer.SizeChanged({ this, &Ribbon::OnSizeChanged });
+			_scrollViewerViewChangedToken = _scrollViewer.get().ViewChanged({ this, &Ribbon::OnViewChanged });
+			_scrollViewerSizeChangedToken = _scrollViewer.get().SizeChanged({ this, &Ribbon::OnSizeChanged });
 			UpdateScrollButtonsState();
 		}
 
@@ -114,7 +95,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (_panel == nullptr)
 			return;
 
-		auto children = _panel.Children();
+		auto children = _panel.get().Children();
 		auto change = args.CollectionChange();
 		uint32_t index = args.Index();
 
@@ -176,15 +157,15 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			return;
 		}
 
-		const auto extentWidth = _scrollViewer.ExtentWidth();
-		const auto viewportWidth = _scrollViewer.ViewportWidth();
+		const auto extentWidth = _scrollViewer.get().ExtentWidth();
+		const auto viewportWidth = _scrollViewer.get().ViewportWidth();
 		if (extentWidth <= viewportWidth)
 		{
 			winrt::VisualStateManager::GoToState(*this, NoButtonsStateTemplatePart, true);
 			return;
 		}
 
-		const auto horizontalOffset = _scrollViewer.HorizontalOffset();
+		const auto horizontalOffset = _scrollViewer.get().HorizontalOffset();
 		auto showDecrement = horizontalOffset >= 1;
 		auto showIncrement = extentWidth - horizontalOffset - viewportWidth >= 1;
 		if (showDecrement && showIncrement)
@@ -207,12 +188,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 	void Ribbon::OnDecrementScrollViewer([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
-		if (_scrollViewer) _scrollViewer.ChangeView(_scrollViewer.HorizontalOffset() - ScrollStep(), nullptr, nullptr);
+		if (_scrollViewer) _scrollViewer.get().ChangeView(_scrollViewer.get().HorizontalOffset() - ScrollStep(), nullptr, nullptr);
 	}
 
 	void Ribbon::OnIncrementScrollViewer([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
-		if (_scrollViewer) _scrollViewer.ChangeView(_scrollViewer.HorizontalOffset() + ScrollStep(), nullptr, nullptr);
+		if (_scrollViewer) _scrollViewer.get().ChangeView(_scrollViewer.get().HorizontalOffset() + ScrollStep(), nullptr, nullptr);
 	}
 
 	void Ribbon::OnOptionsFlyoutPropertyChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)

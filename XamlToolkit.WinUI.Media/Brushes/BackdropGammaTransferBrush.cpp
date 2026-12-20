@@ -3,11 +3,13 @@
 // See the LICENSE file in the project root for more information.
 
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "BackdropGammaTransferBrush.h"
 #if __has_include("BackdropGammaTransferBrush.g.cpp")
 #include "BackdropGammaTransferBrush.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt
 {
@@ -16,121 +18,51 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	BackdropGammaTransferBrush::BackdropGammaTransferBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	BackdropGammaTransferBrush::~BackdropGammaTransferBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	// Alpha channel properties
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::AlphaAmplitudeProperty =
-		winrt::DependencyProperty::Register(
-			L"AlphaAmplitude",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(1.0), OnScalarPropertyChangedHelper(L"AlphaAmplitude") });
+	GlobalDependencyProperty BackdropGammaTransferBrush::AlphaAmplitudeProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::AlphaDisableProperty =
-		winrt::DependencyProperty::Register(
-			L"AlphaDisable",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(false), &BackdropGammaTransferBrush::OnBooleanPropertyChanged });
+	GlobalDependencyProperty BackdropGammaTransferBrush::AlphaDisableProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::AlphaExponentProperty =
-		winrt::DependencyProperty::Register(
-			L"AlphaExponent",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(1.0), OnScalarPropertyChangedHelper(L"AlphaExponent") });
+	GlobalDependencyProperty BackdropGammaTransferBrush::AlphaExponentProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::AlphaOffsetProperty =
-		winrt::DependencyProperty::Register(
-			L"AlphaOffset",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.0), OnScalarPropertyChangedHelper(L"AlphaOffset") });
+	GlobalDependencyProperty BackdropGammaTransferBrush::AlphaOffsetProperty{ nullptr };
 
 	// Red channel properties
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::RedAmplitudeProperty =
-		winrt::DependencyProperty::Register(
-			L"RedAmplitude",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(1.0), OnScalarPropertyChangedHelper(L"RedAmplitude") });
+	GlobalDependencyProperty BackdropGammaTransferBrush::RedAmplitudeProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::RedDisableProperty =
-		winrt::DependencyProperty::Register(
-			L"RedDisable",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(false), &BackdropGammaTransferBrush::OnBooleanPropertyChanged });
+	GlobalDependencyProperty BackdropGammaTransferBrush::RedDisableProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::RedExponentProperty =
-		winrt::DependencyProperty::Register(
-			L"RedExponent",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(1.0), OnScalarPropertyChangedHelper(L"RedExponent") });
+	GlobalDependencyProperty BackdropGammaTransferBrush::RedExponentProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::RedOffsetProperty =
-		winrt::DependencyProperty::Register(
-			L"RedOffset",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.0), OnScalarPropertyChangedHelper(L"RedOffset") });
+	GlobalDependencyProperty BackdropGammaTransferBrush::RedOffsetProperty{ nullptr };
 
 	// Green channel properties
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::GreenAmplitudeProperty =
-		winrt::DependencyProperty::Register(
-			L"GreenAmplitude",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(1.0), OnScalarPropertyChangedHelper(L"GreenAmplitude") });
+	GlobalDependencyProperty BackdropGammaTransferBrush::GreenAmplitudeProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::GreenDisableProperty =
-		winrt::DependencyProperty::Register(
-			L"GreenDisable",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(false), &BackdropGammaTransferBrush::OnBooleanPropertyChanged });
+	GlobalDependencyProperty BackdropGammaTransferBrush::GreenDisableProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::GreenExponentProperty =
-		winrt::DependencyProperty::Register(
-			L"GreenExponent",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(1.0), OnScalarPropertyChangedHelper(L"GreenExponent") });
+	GlobalDependencyProperty BackdropGammaTransferBrush::GreenExponentProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::GreenOffsetProperty =
-		winrt::DependencyProperty::Register(
-			L"GreenOffset",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.0), OnScalarPropertyChangedHelper(L"GreenOffset") });
+	GlobalDependencyProperty BackdropGammaTransferBrush::GreenOffsetProperty{ nullptr };
 
 	// Blue channel properties
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::BlueAmplitudeProperty =
-		winrt::DependencyProperty::Register(
-			L"BlueAmplitude",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(1.0), OnScalarPropertyChangedHelper(L"BlueAmplitude") });
+	GlobalDependencyProperty BackdropGammaTransferBrush::BlueAmplitudeProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::BlueDisableProperty =
-		winrt::DependencyProperty::Register(
-			L"BlueDisable",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(false), &BackdropGammaTransferBrush::OnBooleanPropertyChanged });
+	GlobalDependencyProperty BackdropGammaTransferBrush::BlueDisableProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::BlueExponentProperty =
-		winrt::DependencyProperty::Register(
-			L"BlueExponent",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(1.0), OnScalarPropertyChangedHelper(L"BlueExponent") });
+	GlobalDependencyProperty BackdropGammaTransferBrush::BlueExponentProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> BackdropGammaTransferBrush::BlueOffsetProperty =
-		winrt::DependencyProperty::Register(
-			L"BlueOffset",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.0), OnScalarPropertyChangedHelper(L"BlueOffset") });
+	GlobalDependencyProperty BackdropGammaTransferBrush::BlueOffsetProperty{ nullptr };
 
 	// Alpha channel setters
 	double BackdropGammaTransferBrush::AlphaAmplitude() const

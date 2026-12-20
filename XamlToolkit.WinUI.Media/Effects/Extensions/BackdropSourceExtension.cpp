@@ -8,7 +8,17 @@
 #if __has_include("BackdropSourceExtension.g.cpp")
 #include "BackdropSourceExtension.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	BackdropSourceExtension::BackdropSourceExtension()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	BackdropSourceExtension::~BackdropSourceExtension()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

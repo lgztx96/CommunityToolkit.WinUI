@@ -1,11 +1,14 @@
 ﻿#pragma once
 
 #include "AttachedShadowBase.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "AttachedShadowElementContext.h"
 #include "Extensions/Text/StringExtensions.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
-#include <unordered_map>
+#include <vector>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.UI.h>
@@ -26,63 +29,34 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	template<typename T>
-	struct WeakElementHash
+	struct AttachedShadowBase : ReferenceTracker<AttachedShadowBase, AttachedShadowBaseT>
 	{
-		size_t operator()(winrt::weak_ref<T> const& wref) const noexcept
-		{
-			if (auto ref = wref.get())
-			{
-				return std::hash<void*>{}(winrt::get_abi(ref));
-			}
+		AttachedShadowBase();
 
-			return 0;
-		}
-	};
+		~AttachedShadowBase();
 
-	struct AttachedShadowBase : AttachedShadowBaseT<AttachedShadowBase>
-	{
-		AttachedShadowBase() = default;
+		static void EnsureProperties();
 
-		std::unordered_map<winrt::weak_ref<winrt::FrameworkElement>, XamlToolkit::WinUI::AttachedShadowElementContext, WeakElementHash<winrt::FrameworkElement>> ShadowElementContextTable;
+		static GlobalDependencyProperty ShadowElementContextProperty;
 
 		static void OnDependencyPropertyChanged(winrt::IInspectable const& sender, winrt::DependencyPropertyChangedEventArgs const& args);
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> BlurRadiusProperty =
-			winrt::DependencyProperty::Register(
-				L"BlurRadius",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(12.0), &AttachedShadowBase::OnDependencyPropertyChanged));
+		static GlobalDependencyProperty BlurRadiusProperty;
 
 		double BlurRadius() const { return winrt::unbox_value<double>(GetValue(BlurRadiusProperty())); }
 		void BlurRadius(double value) const { SetValue(BlurRadiusProperty(), winrt::box_value(value)); }
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ColorProperty =
-			winrt::DependencyProperty::Register(
-				L"Color",
-				winrt::xaml_typename<winrt::Color>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(winrt::Microsoft::UI::Colors::Black()), &AttachedShadowBase::OnDependencyPropertyChanged));
+		static GlobalDependencyProperty ColorProperty;
 
 		winrt::Color Color() const { return winrt::unbox_value<winrt::Color>(GetValue(ColorProperty())); }
 		void Color(winrt::Color value) const { SetValue(ColorProperty(), winrt::box_value(value)); }
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> OffsetProperty =
-			winrt::DependencyProperty::Register(
-				L"Offset",
-				winrt::xaml_typename<winrt::hstring>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(L""), &AttachedShadowBase::OnDependencyPropertyChanged));
+		static GlobalDependencyProperty OffsetProperty;
 
 		winrt::hstring Offset() const { return winrt::unbox_value<winrt::hstring>(GetValue(OffsetProperty())); }
 		void Offset(winrt::hstring value) const { SetValue(OffsetProperty(), winrt::box_value(value)); }
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> OpacityProperty =
-			winrt::DependencyProperty::Register(L"Opacity",
-												winrt::xaml_typename<double>(),
-												winrt::xaml_typename<class_type>(),
-												winrt::PropertyMetadata(winrt::box_value(1.0), &AttachedShadowBase::OnDependencyPropertyChanged));
+		static GlobalDependencyProperty OpacityProperty;
 
 		double Opacity() const { return winrt::unbox_value<double>(GetValue(OpacityProperty())); }
 		void Opacity(double value) const { SetValue(OpacityProperty(), winrt::box_value(value)); }
@@ -119,6 +93,13 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		void UpdateShadowClip(winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context);
 
 		virtual void OnPropertyChanged(winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context, winrt::DependencyProperty const& property, winrt::IInspectable const& oldValue, winrt::IInspectable const& newValue);
+
+	private:
+		std::vector<winrt::weak_ref<winrt::XamlToolkit::WinUI::AttachedShadowElementContext>> _elementContexts;
+
+		void PurgeExpiredContexts();
+
+		winrt::XamlToolkit::WinUI::AttachedShadowElementContext GetShadowContext(winrt::FrameworkElement const& element) const;
 	};
 }
 
@@ -126,5 +107,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct AttachedShadowBase : AttachedShadowBaseT<AttachedShadowBase, implementation::AttachedShadowBase>
 	{
+		AttachedShadowBase()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

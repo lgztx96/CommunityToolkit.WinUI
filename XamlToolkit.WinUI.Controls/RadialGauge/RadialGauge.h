@@ -1,15 +1,11 @@
 #pragma once
 
-#include "RadialGauge.g.h"
-#include <microsoft.ui.xaml.hosting.referencetracker.h>
 
-#if defined(__MINGW32__)
-#ifndef XTK_REFERENCE_TRACKER_EXTENSION_UUID
-#define XTK_REFERENCE_TRACKER_EXTENSION_UUID
-__CRT_UUID_DECL(IReferenceTrackerExtension,
-	0x4e897caa, 0x59d5, 0x4613, 0x8f, 0x8c, 0xf7, 0xeb, 0xd1, 0xf3, 0x99, 0xb0)
-#endif
-#endif
+
+#include "RadialGauge.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -45,7 +41,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct RadialGauge : RadialGaugeT<RadialGauge, ::IReferenceTrackerExtension>
+	struct RadialGauge : ReferenceTracker<RadialGauge, RadialGaugeT>
 	{
 		// States
 	private:
@@ -64,22 +60,20 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		static constexpr double Degrees2Radians = std::numbers::pi / 180;
 
 		// High-contrast accessibility
-		static inline winrt::XamlToolkit::WinUI::Helpers::ThemeListener ThemeListener;
-		winrt::SolidColorBrush _needleBrush{ nullptr };
-		winrt::SolidColorBrush _needleBorderBrush{ nullptr };
-		winrt::Brush _trailBrush{ nullptr };
-		winrt::Brush _scaleBrush{ nullptr };
-		winrt::SolidColorBrush _scaleTickBrush{ nullptr };
-		winrt::SolidColorBrush _tickBrush{ nullptr };
-		winrt::Brush _foreground{ nullptr };
-
+		winrt::XamlToolkit::WinUI::Helpers::ThemeListener ThemeListener;
+		tracker_ref<winrt::SolidColorBrush> _needleBrush{ this };
+		tracker_ref<winrt::SolidColorBrush> _needleBorderBrush{ this };
+		tracker_ref<winrt::Brush> _trailBrush{ this };
+		tracker_ref<winrt::Brush> _scaleBrush{ this };
+		tracker_ref<winrt::SolidColorBrush> _scaleTickBrush{ this };
+		tracker_ref<winrt::SolidColorBrush> _tickBrush{ this };
+		tracker_ref<winrt::Brush> _foreground{ this };
 		double _normalizedMinAngle;
 		double _normalizedMaxAngle;
 
 		winrt::Compositor _compositor{ nullptr };
-		winrt::ContainerVisual _root{ nullptr };
-		winrt::CompositionSpriteShape _needle{ nullptr };
-
+		tracker_ref<winrt::ContainerVisual> _root{ this };
+		tracker_ref<winrt::CompositionSpriteShape> _needle{ this };
 		winrt::event_token _pointerReleasedToken;
 		winrt::event_token _isEnabledChangedToken;
 		winrt::event_token _unloadedToken;
@@ -93,6 +87,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		RadialGauge();
 
 		~RadialGauge();
+
+		static void EnsureProperties();
 
 		void OnApplyTemplate();
 
@@ -117,192 +113,57 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		static void OnFaceChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
 #pragma region Properties
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> IsInteractiveProperty =
-			winrt::DependencyProperty::Register(
-				L"IsInteractive",
-				winrt::xaml_typename<bool>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(true), &RadialGauge::OnInteractivityChanged });
+		static inline GlobalDependencyProperty IsInteractiveProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ScaleWidthProperty =
-			winrt::DependencyProperty::Register(
-				L"ScaleWidth",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(12.0), &RadialGauge::OnScaleChanged });
+		static inline GlobalDependencyProperty ScaleWidthProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> StepSizeProperty =
-			winrt::DependencyProperty::Register(
-				L"StepSize",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(0.0) });
+		static inline GlobalDependencyProperty StepSizeProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> NeedleBrushProperty =
-			winrt::DependencyProperty::Register(
-				L"NeedleBrush",
-				winrt::xaml_typename<winrt::SolidColorBrush>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr, &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty NeedleBrushProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> NeedleBorderBrushProperty =
-			winrt::DependencyProperty::Register(
-				L"NeedleBorderBrush",
-				winrt::xaml_typename<winrt::SolidColorBrush>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr, &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty NeedleBorderBrushProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> UnitProperty =
-			winrt::DependencyProperty::Register(
-				L"Unit",
-				winrt::xaml_typename<winrt::hstring>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(L""), &RadialGauge::OnUnitChanged });
+		static inline GlobalDependencyProperty UnitProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> TrailBrushProperty =
-			winrt::DependencyProperty::Register(
-				L"TrailBrush",
-				winrt::xaml_typename<winrt::Brush>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr });
+		static inline GlobalDependencyProperty TrailBrushProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ScaleBrushProperty =
-			winrt::DependencyProperty::Register(
-				L"ScaleBrush",
-				winrt::xaml_typename<winrt::Brush>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr });
+		static inline GlobalDependencyProperty ScaleBrushProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ScaleTickBrushProperty =
-			winrt::DependencyProperty::Register(
-				L"ScaleTickBrush",
-				winrt::xaml_typename<winrt::SolidColorBrush>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr, &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty ScaleTickBrushProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> TickBrushProperty =
-			winrt::DependencyProperty::Register(
-				L"TickBrush",
-				winrt::xaml_typename<winrt::SolidColorBrush>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr, &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty TickBrushProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ValueStringFormatProperty =
-			winrt::DependencyProperty::Register(
-				L"ValueStringFormat",
-				winrt::xaml_typename<winrt::hstring>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(L"{:.0f}"), [](auto& s, auto&)
-		{
-			auto radialGauge = s.template try_as<class_type>();
-			auto self = winrt::get_self<RadialGauge>(radialGauge);
-			self->OnValueChanged(s);
-		} });
+		static inline GlobalDependencyProperty ValueStringFormatProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> NeedleLengthProperty =
-			winrt::DependencyProperty::Register(
-				L"NeedleLength",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(58.0), &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty NeedleLengthProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> NeedleBorderThicknessProperty =
-			winrt::DependencyProperty::Register(
-				L"NeedleBorderThickness",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(1.0), &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty NeedleBorderThicknessProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> NeedleWidthProperty =
-			winrt::DependencyProperty::Register(
-				L"NeedleWidth",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(5.0), &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty NeedleWidthProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ScalePaddingProperty =
-			winrt::DependencyProperty::Register(
-				L"ScalePadding",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(0.0), &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty ScalePaddingProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ScaleTickWidthProperty =
-			winrt::DependencyProperty::Register(
-				L"ScaleTickWidth",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(0.0), &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty ScaleTickWidthProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ScaleTickLengthProperty =
-			winrt::DependencyProperty::Register(
-				L"ScaleTickLength",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(12.0), &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty ScaleTickLengthProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ScaleTickCornerRadiusProperty =
-			winrt::DependencyProperty::Register(
-				L"ScaleTickCornerRadius",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(2.0), &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty ScaleTickCornerRadiusProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> TickSpacingProperty =
-			winrt::DependencyProperty::Register(
-				L"TickSpacing",
-				winrt::xaml_typename<int32_t>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(15), &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty TickSpacingProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> TickWidthProperty =
-			winrt::DependencyProperty::Register(
-				L"TickWidth",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(2.0), &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty TickWidthProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> TickLengthProperty =
-			winrt::DependencyProperty::Register(
-				L"TickLength",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(6.0), &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty TickLengthProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> TickPaddingProperty =
-			winrt::DependencyProperty::Register(
-				L"TickPadding",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(24.0), &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty TickPaddingProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> TickCornerRadiusProperty =
-			winrt::DependencyProperty::Register(
-				L"TickCornerRadius",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(2.0), &RadialGauge::OnFaceChanged });
+		static inline GlobalDependencyProperty TickCornerRadiusProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> MinAngleProperty =
-			winrt::DependencyProperty::Register(
-				L"MinAngle",
-				winrt::xaml_typename<int32_t>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(-150), &RadialGauge::OnScaleChanged });
+		static inline GlobalDependencyProperty MinAngleProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> MaxAngleProperty =
-			winrt::DependencyProperty::Register(
-				L"MaxAngle",
-				winrt::xaml_typename<int32_t>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(150), &RadialGauge::OnScaleChanged });
+		static inline GlobalDependencyProperty MaxAngleProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ValueAngleProperty =
-			winrt::DependencyProperty::Register(
-				L"ValueAngle",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr });
+		static inline GlobalDependencyProperty ValueAngleProperty;
 
 		bool IsInteractive() const
 		{
@@ -623,5 +484,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct RadialGauge : RadialGaugeT<RadialGauge, implementation::RadialGauge>
 	{
+		RadialGauge()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

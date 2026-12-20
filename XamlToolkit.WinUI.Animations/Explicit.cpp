@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "Explicit.h"
 #if __has_include("Explicit.g.cpp")
@@ -7,12 +8,7 @@
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> Explicit::AnimationsProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Animations",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::AnimationDictionary>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::Explicit>(),
-			winrt::PropertyMetadata(nullptr, &Explicit::OnAnimationsPropertyChanged));
+	GlobalDependencyProperty Explicit::AnimationsProperty{ nullptr };
 
 	winrt::XamlToolkit::WinUI::Animations::AnimationDictionary Explicit::GetAnimations(winrt::UIElement const& element)
 	{

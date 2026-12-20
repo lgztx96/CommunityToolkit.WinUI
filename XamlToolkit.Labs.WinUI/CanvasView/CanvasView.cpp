@@ -5,6 +5,7 @@
 #include "CanvasView.g.cpp"
 #endif
 #include <xtk/ToolkitProfilerTracing.h>
+#include <xtk/XamlShutdown.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.Data.h>
@@ -22,6 +23,40 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
+	struct CanvasView::LiftedPropertiesCache
+	{
+		std::array<std::pair<winrt::DependencyProperty, winrt::hstring>, 4> Values{
+			{
+				{ winrt::Canvas::LeftProperty(), L"(Canvas.Left)" },
+				{ winrt::Canvas::TopProperty(), L"(Canvas.Top)" },
+				{ winrt::Canvas::ZIndexProperty(), L"(Canvas.ZIndex)" },
+				{ winrt::UIElement::ManipulationModeProperty(), L"ManipulationMode" },
+			}
+		};
+
+		void Clear() noexcept
+		{
+			for (auto& [property, path] : Values)
+			{
+				property = nullptr;
+				path = {};
+			}
+		}
+	};
+
+	const std::array<std::pair<winrt::DependencyProperty, winrt::hstring>, 4>& CanvasView::LiftedProperties()
+	{
+		thread_local LiftedPropertiesCache cache;
+		[[maybe_unused]] thread_local const bool registered =
+			xtk::RegisterXamlShutdownCleanup(&CanvasView::ClearLiftedPropertiesCache, &cache);
+		return cache.Values;
+	}
+
+	void CanvasView::ClearLiftedPropertiesCache(void* context) noexcept
+	{
+		static_cast<LiftedPropertiesCache*>(context)->Clear();
+	}
+
 	CanvasView::CanvasView()
 	{
 		// TODO: Need to use XamlReader because of https://github.com/microsoft/microsoft-ui-xaml/issues/2898
@@ -129,7 +164,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			// TODO: Should we avoid doing this twice?
 
 			// Hook up any properties we care about from the templated children to its parent ContentPresenter.
-			for (const auto& [property, path] : lifted_properties)
+			for (const auto& [property, path] : LiftedProperties())
 			{
 				winrt::Binding binding;
 				binding.Source(child);

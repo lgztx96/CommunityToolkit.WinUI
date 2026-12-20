@@ -1,6 +1,10 @@
 #pragma once
 
 #include "ColorPaletteSampler.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -23,11 +27,15 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct ColorPaletteSampler : ColorPaletteSamplerT<ColorPaletteSampler>
+	struct ColorPaletteSampler : ReferenceTracker<ColorPaletteSampler, ColorPaletteSamplerT>
 	{
 		ColorPaletteSampler();
 
+		~ColorPaletteSampler();
+
 		void UpdatePalette();
+
+		static void EnsureProperties();
 
 		winrt::IAsyncAction UpdatePaletteAsync();
 
@@ -42,9 +50,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 #pragma endregion
 
 #pragma region Properties
-		static const wil::single_threaded_property<winrt::DependencyProperty> SourceProperty;
+		static GlobalDependencyProperty SourceProperty;
 
-		wil::untyped_event<winrt::IInspectable> PaletteUpdated;
+		xtk::untyped_event<winrt::IInspectable> PaletteUpdated{ this };
 
 		ColorSource Source() const;
 		void Source(ColorSource const& value);
@@ -72,5 +80,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct ColorPaletteSampler : ColorPaletteSamplerT<ColorPaletteSampler, implementation::ColorPaletteSampler>
 	{
+		ColorPaletteSampler()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

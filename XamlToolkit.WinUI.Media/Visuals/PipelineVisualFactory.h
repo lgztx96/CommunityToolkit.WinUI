@@ -5,6 +5,8 @@
 #pragma once
 
 #include "PipelineVisualFactory.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "PipelineVisualFactoryBase.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -31,7 +33,11 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct PipelineVisualFactory : PipelineVisualFactoryT<PipelineVisualFactory, PipelineVisualFactoryBase>
 	{
-		PipelineVisualFactory() = default;
+		PipelineVisualFactory();
+
+		~PipelineVisualFactory();
+
+		static void EnsureProperties();
 
 		/// <summary>
 		/// Gets or sets the source for the current pipeline.
@@ -58,7 +64,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 			SetValue(EffectsProperty(), value);
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> EffectsProperty;
+		static GlobalDependencyProperty EffectsProperty;
 
 		/// <summary>
 		/// Creates a <see cref="Visual"/> to attach to the target element.
@@ -100,5 +106,9 @@ namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct PipelineVisualFactory : PipelineVisualFactoryT<PipelineVisualFactory, implementation::PipelineVisualFactory>
 	{
+		PipelineVisualFactory()
+		{
+			::winrt::XamlToolkit::WinUI::Media::implementation::EnsureProperties();
+		}
 	};
 }

@@ -8,9 +8,21 @@
 #if __has_include("RadialGaugeAutomationPeer.g.cpp")
 #include "RadialGaugeAutomationPeer.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
+	RadialGaugeAutomationPeer::RadialGaugeAutomationPeer(owner_type const& owner)
+		: ReferenceTracker(owner)
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	RadialGaugeAutomationPeer::~RadialGaugeAutomationPeer()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	void RadialGaugeAutomationPeer::SetValue(double value)
 	{
 		Owner().as<owner_type>().Value(value);

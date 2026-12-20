@@ -4,9 +4,20 @@
 #if __has_include("OffsetDropShadowAnimation.g.cpp")
 #include "OffsetDropShadowAnimation.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
+	OffsetDropShadowAnimation::OffsetDropShadowAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	OffsetDropShadowAnimation::~OffsetDropShadowAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::hstring OffsetDropShadowAnimation::ExplicitTarget() const noexcept
 	{
 		return L"Offset";

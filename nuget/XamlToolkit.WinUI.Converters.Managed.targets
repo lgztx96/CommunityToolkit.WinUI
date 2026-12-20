@@ -20,6 +20,10 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
+		<XamlToolkitUseStaticLibraries Condition="'$(XamlToolkitUseStaticLibraries)' == ''">false</XamlToolkitUseStaticLibraries>
+	</PropertyGroup>
+
+	<PropertyGroup>
 		<WinUIToolkitWarnNoPlatform Condition="'$(WinUIToolkitWarnNoPlatform)' == ''">true</WinUIToolkitWarnNoPlatform>
 	</PropertyGroup>
 
@@ -33,4 +37,10 @@
 			Text="'XamlToolkit.WinUI.Converters.dll' cannot be referenced correctly, because the project is being built as 'AnyCPU'. Please specify a specific platform (eg. 'x64'), publish with a RID (runtime identifier, eg. 'win-x64'), or set 'WinUIToolkitWarnNoPlatform' to suppress this error (note: you'll need to manually handle referencing XamlToolkit.WinUI.Converters.dll in that case)." />
 	</Target>
 
+
+	<ItemGroup Condition="'$(XamlToolkitUseStaticLibraries)' == 'true'">
+		<DirectPInvoke Include="__Internal" Condition="'@(DirectPInvoke)' == ''" />
+		<NativeLibrary Include="windowsapp.lib" Condition="'@(NativeLibrary)' == ''" />
+		<NativeLibrary Include="$(MSBuildThisFileDirectory)..\..\lib\native\$(WinUIToolkitPlatform)\XamlToolkit.WinUI.Converters.lib" Condition="'$(WinUIToolkitPlatform)' != '' and Exists('$(MSBuildThisFileDirectory)..\..\lib\native\$(WinUIToolkitPlatform)\XamlToolkit.WinUI.Converters.lib')" />
+	</ItemGroup>
 </Project>

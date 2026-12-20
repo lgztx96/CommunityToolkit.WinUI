@@ -21,7 +21,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		static constexpr uint8_t AlphaThreshold = 128;
 
-		ContrastBrushConverter() = default;
+		ContrastBrushConverter();
+
+		~ContrastBrushConverter();
 
 		winrt::IInspectable Convert(winrt::IInspectable const& value, winrt::TypeName targetType, winrt::IInspectable const& parameter, winrt::hstring const& language);
 

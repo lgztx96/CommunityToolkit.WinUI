@@ -25,7 +25,9 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 {
 	struct CameraHelper : CameraHelperT<CameraHelper>
 	{
-		CameraHelper() = default;
+		CameraHelper();
+
+		~CameraHelper();
 
 		static winrt::fire_and_forget final_release(std::unique_ptr<CameraHelper> self);
 
@@ -49,8 +51,6 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 
 	private:
 		winrt::async_mutex _mutex;
-
-		static inline winrt::IVectorView<winrt::MediaFrameSourceGroup> _frameSourceGroups{ nullptr };
 
 		winrt::MediaCapture _mediaCapture{ nullptr };
 		winrt::MediaFrameReader _frameReader{ nullptr };

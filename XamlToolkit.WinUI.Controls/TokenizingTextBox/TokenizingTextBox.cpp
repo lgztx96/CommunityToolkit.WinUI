@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
@@ -34,124 +35,44 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		return (static_cast<uint32_t>(ctrlState) & static_cast<uint32_t>(winrt::CoreVirtualKeyStates::Down)) == static_cast<uint32_t>(winrt::CoreVirtualKeyStates::Down);
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::AutoSuggestBoxStyleProperty =
-		winrt::DependencyProperty::Register(
-			L"AutoSuggestBoxStyle",
-			winrt::xaml_typename<winrt::Style>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &TokenizingTextBox::OnAutoSuggestBoxAppearanceChanged });
+	GlobalDependencyProperty TokenizingTextBox::AutoSuggestBoxStyleProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::AutoSuggestBoxTextBoxStyleProperty =
-		winrt::DependencyProperty::Register(
-			L"AutoSuggestBoxTextBoxStyle",
-			winrt::xaml_typename<winrt::Style>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty TokenizingTextBox::AutoSuggestBoxTextBoxStyleProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::TextMemberPathProperty =
-		winrt::DependencyProperty::Register(
-			L"TextMemberPath",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &TokenizingTextBox::OnAutoSuggestBoxAppearanceChanged });
+	GlobalDependencyProperty TokenizingTextBox::TextMemberPathProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::TokenItemTemplateProperty =
-		winrt::DependencyProperty::Register(
-			L"TokenItemTemplate",
-			winrt::xaml_typename<winrt::DataTemplate>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty TokenizingTextBox::TokenItemTemplateProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::TokenItemTemplateSelectorProperty =
-		winrt::DependencyProperty::Register(
-			L"TokenItemTemplateSelector",
-			winrt::xaml_typename<winrt::DataTemplateSelector>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty TokenizingTextBox::TokenItemTemplateSelectorProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::TokenDelimiterProperty =
-		winrt::DependencyProperty::Register(
-			L"TokenDelimiter",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(L" ") });
+	GlobalDependencyProperty TokenizingTextBox::TokenDelimiterProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::TokenSpacingProperty =
-		winrt::DependencyProperty::Register(
-			L"TokenSpacing",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty TokenizingTextBox::TokenSpacingProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::PlaceholderTextProperty =
-		winrt::DependencyProperty::Register(
-			L"PlaceholderText",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(L""), &TokenizingTextBox::OnAutoSuggestBoxAppearanceChanged });
+	GlobalDependencyProperty TokenizingTextBox::PlaceholderTextProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::QueryIconProperty =
-		winrt::DependencyProperty::Register(
-			L"QueryIcon",
-			winrt::xaml_typename<winrt::IconSource>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &TokenizingTextBox::OnAutoSuggestBoxAppearanceChanged });
+	GlobalDependencyProperty TokenizingTextBox::QueryIconProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::TextProperty =
-		winrt::DependencyProperty::Register(
-			L"Text",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(L""), &TokenizingTextBox::OnTextPropertyChanged });
+	GlobalDependencyProperty TokenizingTextBox::TextProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::SuggestedItemsSourceProperty =
-		winrt::DependencyProperty::Register(
-			L"SuggestedItemsSource",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &TokenizingTextBox::OnAutoSuggestBoxAppearanceChanged });
+	GlobalDependencyProperty TokenizingTextBox::SuggestedItemsSourceProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::SuggestedItemTemplateProperty =
-		winrt::DependencyProperty::Register(
-			L"SuggestedItemTemplate",
-			winrt::xaml_typename<winrt::DataTemplate>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &TokenizingTextBox::OnAutoSuggestBoxAppearanceChanged });
+	GlobalDependencyProperty TokenizingTextBox::SuggestedItemTemplateProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::SuggestedItemTemplateSelectorProperty =
-		winrt::DependencyProperty::Register(
-			L"SuggestedItemTemplateSelector",
-			winrt::xaml_typename<winrt::DataTemplateSelector>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty TokenizingTextBox::SuggestedItemTemplateSelectorProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::SuggestedItemContainerStyleProperty =
-		winrt::DependencyProperty::Register(
-			L"SuggestedItemContainerStyle",
-			winrt::xaml_typename<winrt::Style>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty TokenizingTextBox::SuggestedItemContainerStyleProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::TabNavigateBackOnArrowProperty =
-		winrt::DependencyProperty::Register(
-			L"TabNavigateBackOnArrow",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(false) });
+	GlobalDependencyProperty TokenizingTextBox::TabNavigateBackOnArrowProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenizingTextBox::MaximumTokensProperty =
-		winrt::DependencyProperty::Register(
-			L"MaximumTokens",
-			winrt::xaml_typename<int32_t>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &TokenizingTextBox::OnMaximumTokensChanged });
+	GlobalDependencyProperty TokenizingTextBox::MaximumTokensProperty{ nullptr };
 
 	TokenizingTextBox::TokenizingTextBox()
 	{
 		// Setup our base state of our collection
 		_innerItemsSource = winrt::make<InterspersedObservableVector>(winrt::single_threaded_observable_vector<winrt::IInspectable>()); // TODO: Test this still will let us bind to ItemsSource in XAML?
 		_currentTextEdit = _lastTextEdit = winrt::make<PretokenStringContainer>(true);
-		_innerItemsSource.Insert(_innerItemsSource.Size(), _currentTextEdit);
+		_innerItemsSource.get().Insert(_innerItemsSource.get().Size(), _currentTextEdit);
 		ItemsSource(_innerItemsSource);
 		//// TODO: Consolidate with callback below for ItemsSourceProperty changed?
 
@@ -177,18 +98,18 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	void TokenizingTextBox::ItemsSource_PropertyChanged([[maybe_unused]] winrt::DependencyObject const& sender, [[maybe_unused]] winrt::DependencyProperty const& dp)
 	{
 		// If we're given a different ItemsSource, we need to wrap that collection in our helper class.
-		if (auto itemsSource = ItemsSource(); itemsSource && !itemsSource.try_as<InterspersedObservableVector>())
+		if (auto itemsSource = ItemsSource(); itemsSource && !itemsSource.try_as<winrt::XamlToolkit::WinUI::Controls::InterspersedObservableVector>())
 		{
 			_innerItemsSource = winrt::make<InterspersedObservableVector>(itemsSource);
 			int32_t maximumTokens = MaximumTokens();
-			int32_t itemSize = static_cast<int>(_innerItemsSource.ItemsSource().Size());
+			int32_t itemSize = static_cast<int>(_innerItemsSource.get().ItemsSource().Size());
 			if (ReadLocalValue(MaximumTokensProperty()) != winrt::DependencyProperty::UnsetValue() && itemSize >= maximumTokens)
 			{
 				// Reduce down to below the max as necessary.
 				int32_t endCount = maximumTokens > 0 ? maximumTokens : 0;
 				for (auto i = itemSize - 1; i >= endCount; --i)
 				{
-					_innerItemsSource.RemoveItem(_innerItemsSource.GetAt(i));
+					_innerItemsSource.get().RemoveItem(_innerItemsSource.get().GetAt(i));
 				}
 			}
 
@@ -196,7 +117,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			auto container = winrt::make<PretokenStringContainer>(true);
 			container.Text(Text());
 			_currentTextEdit = _lastTextEdit = container;
-			_innerItemsSource.Insert(_innerItemsSource.Size(), _currentTextEdit);
+			_innerItemsSource.get().Insert(_innerItemsSource.get().Size(), _currentTextEdit);
 			ItemsSource(_innerItemsSource);
 		}
 	}
@@ -363,7 +284,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			if (selectedItems.Size() > 0)
 			{
 				uint32_t index = 0;
-				if (!_innerItemsSource.IndexOf(selectedItems.GetAt(0), index))
+				if (!_innerItemsSource.get().IndexOf(selectedItems.GetAt(0), index))
 				{
 					co_return;
 				}
@@ -373,7 +294,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				std::ignore = dispatcherQueue.TryEnqueue(Microsoft::UI::Dispatching::DispatcherQueuePriority::Normal, [strongThis, dispatcherQueue, character, index]()
 				{
 					// If we're before the last textbox and it's empty, redirect focus to that one instead
-					if (index == strongThis->_innerItemsSource.Size() - 1 && IsNullOrWhiteSpace(strongThis->_lastTextEdit.Text()))
+					if (index == strongThis->_innerItemsSource.get().Size() - 1 && IsNullOrWhiteSpace(strongThis->_lastTextEdit.Text()))
 					{
 						if (auto lastContainer = strongThis->ContainerFromItem(strongThis->_lastTextEdit).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
 						{
@@ -384,9 +305,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 							strongThis->UpdateCurrentTextEdit(strongThis->_lastTextEdit);
 
-							lastSelf->_autoSuggestTextBox.SelectionStart(1); // Set position to after our new character inserted
+							lastSelf->_autoSuggestTextBox.get().SelectionStart(1); // Set position to after our new character inserted
 
-							lastSelf->_autoSuggestTextBox.Focus(winrt::FocusState::Keyboard);
+							lastSelf->_autoSuggestTextBox.get().Focus(winrt::FocusState::Keyboard);
 						}
 					}
 					else
@@ -396,7 +317,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 						container.Text((::iswspace(character) ? L"" : winrt::hstring{ character }));
 						strongThis->UpdateCurrentTextEdit(container); // Trim so that 'space' isn't inserted and can be used to insert a new box.
 
-						strongThis->_innerItemsSource.InsertAt(index, strongThis->_currentTextEdit);
+						strongThis->_innerItemsSource.get().InsertAt(index, strongThis->_currentTextEdit);
 
 						std::ignore = dispatcherQueue.TryEnqueue(winrt::Microsoft::UI::Dispatching::DispatcherQueuePriority::Normal, [strongThis, index]()
 						{
@@ -412,9 +333,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 										auto self = winrt::get_self<TokenizingTextBoxItem>(container);
 										if (self->_autoSuggestTextBox)
 										{
-											self->_autoSuggestTextBox.SelectionStart(1); // Set position to after our new character inserted
+											self->_autoSuggestTextBox.get().SelectionStart(1); // Set position to after our new character inserted
 
-											self->_autoSuggestTextBox.Focus(winrt::FocusState::Keyboard);
+											self->_autoSuggestTextBox.get().Focus(winrt::FocusState::Keyboard);
 										}
 
 										self->AutoSuggestTextBoxLoaded(*waitForLoadToken);
@@ -431,21 +352,21 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			{
 				// If no items are selected, send input to the last active string container.
 				// This code is only fires during an edgecase where an item is in the process of being deleted and the user inputs a character before the focus has been redirected to a string container.
-				if (auto textToken = _innerItemsSource.GetAt(_innerItemsSource.Size() - 1).try_as<ITokenStringContainer>())
+				if (auto textToken = _innerItemsSource.get().GetAt(_innerItemsSource.get().Size() - 1).try_as<ITokenStringContainer>())
 				{
 					if (auto last = ContainerFromIndex(Items().Size() - 1)
 										.try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>()) // Should be our last text box
 					{
 						auto lastSelf = winrt::get_self<TokenizingTextBoxItem>(last);
-						std::wstring text{ lastSelf->_autoSuggestTextBox.Text() };
-						auto selectionStart = lastSelf->_autoSuggestTextBox.SelectionStart();
+						std::wstring text{ lastSelf->_autoSuggestTextBox.get().Text() };
+						auto selectionStart = lastSelf->_autoSuggestTextBox.get().SelectionStart();
 						auto position = selectionStart > static_cast<int>(text.size()) ? text.size() : selectionStart;
 						textToken.Text(
 							text.substr(0, position) + static_cast<wchar_t>(character) + text.substr(position));
 
-						lastSelf->_autoSuggestTextBox.SelectionStart(static_cast<int>(position) + 1); // Set position to after our new character inserted
+						lastSelf->_autoSuggestTextBox.get().SelectionStart(static_cast<int>(position) + 1); // Set position to after our new character inserted
 
-						lastSelf->_autoSuggestTextBox.Focus(winrt::FocusState::Keyboard);
+						lastSelf->_autoSuggestTextBox.get().Focus(winrt::FocusState::Keyboard);
 					}
 				}
 			}
@@ -566,7 +487,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				text && IsNullOrWhiteSpace(text.Text()) && text != _lastTextEdit)
 			{
 				// We're leaving an inner textbox that's blank, so we'll remove it
-				_innerItemsSource.RemoveItem(text);
+				_innerItemsSource.get().RemoveItem(text);
 
 				UpdateCurrentTextEdit(_lastTextEdit);
 
@@ -584,9 +505,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		auto strongThis = get_strong();
 
-		while (_innerItemsSource.Size() > 1)
+		while (_innerItemsSource.get().Size() > 1)
 		{
-			auto item = _innerItemsSource.GetAt(0);
+			auto item = _innerItemsSource.get().GetAt(0);
 			if (auto container = ContainerFromItem(item).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
 			{
 				if (!co_await RemoveTokenAsync(container, item))
@@ -607,7 +528,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		auto strongThis = get_strong();
 
 		const auto maximumTokens = MaximumTokens();
-		if (ReadLocalValue(MaximumTokensProperty()) != winrt::DependencyProperty::UnsetValue() && (maximumTokens <= 0 || maximumTokens <= static_cast<int>(_innerItemsSource.ItemsSource().Size())))
+		if (ReadLocalValue(MaximumTokensProperty()) != winrt::DependencyProperty::UnsetValue() && (maximumTokens <= 0 || maximumTokens <= static_cast<int>(_innerItemsSource.get().ItemsSource().Size())))
 		{
 			// No tokens for you
 			co_return;
@@ -636,28 +557,28 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		// If we've been typing in the last box, just add this to the end of our collection
 		if (atEnd == true || _currentTextEdit == _lastTextEdit)
 		{
-			_innerItemsSource.InsertAt(_innerItemsSource.Size() - 1, data);
+			_innerItemsSource.get().InsertAt(_innerItemsSource.get().Size() - 1, data);
 		}
 		else
 		{
 			// Otherwise, we'll insert before our current box
 			const auto& edit = _currentTextEdit;
 
-			if (uint32_t index; _innerItemsSource.IndexOf(edit, index))
+			if (uint32_t index; _innerItemsSource.get().IndexOf(edit, index))
 			{
 				// Insert our new data item at the location of our textbox
-				_innerItemsSource.InsertAt(index, data);
+				_innerItemsSource.get().InsertAt(index, data);
 			}
 
 			// Remove our textbox
-			_innerItemsSource.RemoveItem(edit);
+			_innerItemsSource.get().RemoveItem(edit);
 		}
 
 		// Focus back to our end box as Outlook does.
 		if (auto last = ContainerFromItem(_lastTextEdit).try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem>())
 		{
 			auto self = winrt::get_self<TokenizingTextBoxItem>(last);
-			self->_autoSuggestTextBox.Focus(winrt::FocusState::Keyboard);
+			self->_autoSuggestTextBox.get().Focus(winrt::FocusState::Keyboard);
 		}
 
 		TokenItemAdded.invoke(*this, data);
@@ -700,7 +621,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 		}
 
-		_innerItemsSource.RemoveItem(data);
+		_innerItemsSource.get().RemoveItem(data);
 
 		TokenItemRemoved.invoke(*this, data);
 
@@ -788,7 +709,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			if (auto newMaxTokens = e.NewValue().try_as<int>())
 			{
 				auto ttbSelf = winrt::get_self<TokenizingTextBox>(ttb);
-				const auto itemsSource = ttbSelf->_innerItemsSource.ItemsSource();
+				const auto itemsSource = ttbSelf->_innerItemsSource.get().ItemsSource();
 				int tokenCount = static_cast<int>(itemsSource.Size());
 				if (tokenCount > 0 && tokenCount > newMaxTokens.value())
 				{
@@ -802,7 +723,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 						if (token)
 						{
 							// Force remove the items. No warning and no option to cancel.
-							ttbSelf->_innerItemsSource.RemoveItem(token);
+							ttbSelf->_innerItemsSource.get().RemoveItem(token);
 
 							ttbSelf->TokenItemRemoved.invoke(ttb, token);
 						}

@@ -5,6 +5,7 @@
 #pragma once
 
 #include "AttachedVisualFactoryBase.g.h"
+#include <xtk/ReferenceTracker.h>
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -16,9 +17,11 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <summary>
 	/// A type responsible for creating <see cref="Visual"/> instances to attach to target elements.
 	/// </summary>
-	struct AttachedVisualFactoryBase : AttachedVisualFactoryBaseT<AttachedVisualFactoryBase>
+	struct AttachedVisualFactoryBase : ReferenceTracker<AttachedVisualFactoryBase, AttachedVisualFactoryBaseT>
 	{
-		AttachedVisualFactoryBase() = default;
+		AttachedVisualFactoryBase();
+
+		~AttachedVisualFactoryBase();
 
 		/// <summary>
 		/// Creates a <see cref="Visual"/> to attach to the target element.

@@ -1,6 +1,9 @@
 #pragma once
 
 #include "Animation.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "../Interfaces/ITimeline.h"
 #include "../Builders/AnimationBuilder.h"
 
@@ -25,10 +28,13 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	/// A base model representing an animation that can be used in XAML.
 	/// Implements ITimelineInternal as a C++ interface for AnimationBuilder integration.
 	/// </summary>
-	struct Animation : AnimationT<Animation, ITimeline>
+	struct Animation : ReferenceTracker<Animation, AnimationT, ITimeline>
 	{
-	public:
-		Animation() = default;
+		Animation();
+
+		~Animation();
+
+		static void EnsureProperties();
 
 		/// <summary>
 		/// Gets or sets the initial delay before the animation starts.
@@ -131,12 +137,12 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 			return builder;
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> DelayProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> DurationProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> EasingTypeProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> EasingModeProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> RepeatProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> DelayBehaviorProperty;
+		static GlobalDependencyProperty DelayProperty;
+		static GlobalDependencyProperty DurationProperty;
+		static GlobalDependencyProperty EasingTypeProperty;
+		static GlobalDependencyProperty EasingModeProperty;
+		static GlobalDependencyProperty RepeatProperty;
+		static GlobalDependencyProperty DelayBehaviorProperty;
 	};
 }
 
@@ -144,5 +150,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct Animation : AnimationT<Animation, implementation::Animation>
 	{
+		Animation()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

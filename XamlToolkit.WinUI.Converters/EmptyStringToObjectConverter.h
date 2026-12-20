@@ -20,7 +20,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// </summary>
 	struct EmptyStringToObjectConverter : EmptyStringToObjectConverterT<EmptyStringToObjectConverter, EmptyObjectToObjectConverter>
 	{
-		EmptyStringToObjectConverter() = default;
+		EmptyStringToObjectConverter();
+
+		~EmptyStringToObjectConverter();
 
 	protected:
 		/// <summary>

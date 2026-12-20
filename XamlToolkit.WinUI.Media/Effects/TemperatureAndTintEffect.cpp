@@ -8,8 +8,17 @@
 #if __has_include("TemperatureAndTintEffect.g.cpp")
 #include "TemperatureAndTintEffect.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	TemperatureAndTintEffect::TemperatureAndTintEffect()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
+	TemperatureAndTintEffect::~TemperatureAndTintEffect()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

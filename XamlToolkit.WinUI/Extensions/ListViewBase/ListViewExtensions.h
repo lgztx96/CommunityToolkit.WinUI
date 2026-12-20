@@ -1,6 +1,8 @@
 ﻿#pragma once
 
 #include "ListViewExtensions.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <optional>
@@ -40,16 +42,13 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	struct ListViewExtensions
 	{
+		static void EnsureProperties();
+
 		static void OnItemContainerStretchDirectionPropertyChanged(
 			winrt::DependencyObject const& d,
 			winrt::DependencyPropertyChangedEventArgs const& e);
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> ItemContainerStretchDirectionProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"ItemContainerStretchDirection",
-				winrt::xaml_typename<ItemContainerStretchDirection>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::ListViewExtensions>(),
-				winrt::PropertyMetadata{ nullptr, &ListViewExtensions::OnItemContainerStretchDirectionPropertyChanged });
+		static inline GlobalDependencyProperty ItemContainerStretchDirectionProperty;
 
 		static std::optional<ItemContainerStretchDirection> GetItemContainerStretchDirection(
 			winrt::ListViewBase const& obj)
@@ -70,12 +69,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 #pragma region AlternateRows
 	private:
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> EventContextProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"EventContext",
-				winrt::xaml_typename<winrt::IInspectable>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::ListViewExtensions>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty EventContextProperty;
 
 		static winrt::com_ptr<EventContext> GetEventContext(winrt::ListViewBase const& listViewBase);
 
@@ -84,19 +78,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		static void OnAlternateItemTemplatePropertyChanged(winrt::DependencyObject const& sender, winrt::DependencyPropertyChangedEventArgs const& args);
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> AlternateColorProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"AlternateColor",
-				winrt::xaml_typename<winrt::Brush>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::ListViewExtensions>(),
-				winrt::PropertyMetadata(nullptr, &ListViewExtensions::OnAlternateColorPropertyChanged));
+		static inline GlobalDependencyProperty AlternateColorProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> AlternateItemTemplateProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"AlternateItemTemplate",
-				winrt::xaml_typename<winrt::DataTemplate>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::ListViewExtensions>(),
-				winrt::PropertyMetadata(nullptr, &ListViewExtensions::OnAlternateItemTemplatePropertyChanged));
+		static inline GlobalDependencyProperty AlternateItemTemplateProperty;
 
 		static winrt::Brush GetAlternateColor(winrt::ListViewBase const& obj)
 		{
@@ -136,12 +120,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 	public:
 		static void OnCommandPropertyChanged(winrt::DependencyObject const& sender, winrt::DependencyPropertyChangedEventArgs const& args);
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> CommandProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"Command",
-				winrt::xaml_typename<winrt::ICommand>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::ListViewExtensions>(),
-				winrt::PropertyMetadata(nullptr, &ListViewExtensions::OnCommandPropertyChanged));
+		static inline GlobalDependencyProperty CommandProperty;
 
 		static winrt::ICommand GetCommand(winrt::ListViewBase obj)
 		{
@@ -154,12 +133,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		}
 
 	private:
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> CommandEventTokenProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"CommandEventToken",
-				winrt::xaml_typename<winrt::event_token>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::ListViewExtensions>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty CommandEventTokenProperty;
 
 		static std::optional<winrt::event_token> GetCommandEventToken(winrt::ListViewBase obj)
 		{
@@ -190,5 +164,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct ListViewExtensions : ListViewExtensionsT<ListViewExtensions, implementation::ListViewExtensions>
 	{
+		ListViewExtensions()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

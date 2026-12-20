@@ -1,0 +1,40 @@
+import "Trigger.idl";
+
+namespace XamlToolkit.WinUI.Interactivity
+{
+    /// <summary>
+    /// A trigger that executes its actions when the <see cref="Microsoft.UI.Xaml.Controls.ListViewBase.ItemClick"/> event of the <see cref="Microsoft.UI.Xaml.Controls.ListView"/> or <see cref="Microsoft.UI.Xaml.Controls.GridView"/>
+    /// it is attached to is raised. The parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.ItemClickEventArgs"/> of the event, or just its
+    /// <see cref="Microsoft.UI.Xaml.Controls.ItemClickEventArgs.ClickedItem"/> if <see cref="UseClickedItem"/> is set.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The event is only raised if <see cref="Microsoft.UI.Xaml.Controls.ListViewBase.IsItemClickEnabled"/> is true, which the trigger does not change.
+    /// </para>
+    /// <para>
+    /// The sender passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.ListViewBase"/> that raised the event. Set <see cref="UseClickedItem"/> to pass the clicked
+    /// item to an <see cref="InvokeCommandAction"/> without a converter. An <see cref="InvokeCommandAction.InputConverter"/> receives whatever
+    /// parameter the trigger passes.
+    /// </para>
+    /// </remarks>
+    [webhosthidden]
+    runtimeclass ItemClickTriggerBehavior : Trigger
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ItemClickTriggerBehavior"/> class.
+        /// </summary>
+        ItemClickTriggerBehavior();
+
+        /// <summary>
+        /// Identifies the <seealso cref="UseClickedItem"/> dependency property.
+        /// </summary>
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty UseClickedItemProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets whether the parameter passed to the actions is the <see cref="Microsoft.UI.Xaml.Controls.ItemClickEventArgs.ClickedItem"/> instead of the
+        /// <see cref="Microsoft.UI.Xaml.Controls.ItemClickEventArgs"/>. This is a dependency property, and it is false by default.
+        /// </summary>
+        Boolean UseClickedItem;
+    }
+}

@@ -8,8 +8,17 @@
 #if __has_include("ShadeEffect.g.cpp")
 #include "ShadeEffect.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	ShadeEffect::ShadeEffect()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
+	ShadeEffect::~ShadeEffect()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

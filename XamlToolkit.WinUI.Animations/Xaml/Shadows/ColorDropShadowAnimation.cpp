@@ -4,9 +4,20 @@
 #if __has_include("ColorDropShadowAnimation.g.cpp")
 #include "ColorDropShadowAnimation.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
+	ColorDropShadowAnimation::ColorDropShadowAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	ColorDropShadowAnimation::~ColorDropShadowAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::hstring ColorDropShadowAnimation::ExplicitTarget() const noexcept
 	{
 		return L"Color";

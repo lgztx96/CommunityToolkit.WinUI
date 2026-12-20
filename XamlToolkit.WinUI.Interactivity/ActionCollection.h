@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "ActionCollection.g.h"
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -19,7 +20,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// <summary>
 	/// Represents a collection of IActions.
 	/// </summary>
-	struct ActionCollection : ActionCollectionT<ActionCollection>
+	struct ActionCollection : ReferenceTracker<ActionCollection, ActionCollectionT>
 	{
 		/// <summary>
 		/// Initializes a new instance of the <see cref="ActionCollection"/> class.

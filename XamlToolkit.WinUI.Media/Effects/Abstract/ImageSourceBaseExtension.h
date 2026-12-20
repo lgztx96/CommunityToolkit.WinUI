@@ -5,6 +5,7 @@
 #pragma once
 
 #include "ImageSourceBaseExtension.g.h"
+#include <xtk/ReferenceTracker.h>
 #include "../Pipelines/PipelineBuilder.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -20,9 +21,11 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <summary>
 	/// An image based effect that loads an image at the specified location
 	/// </summary>
-	struct ImageSourceBaseExtension : ImageSourceBaseExtensionT<ImageSourceBaseExtension>
+	struct ImageSourceBaseExtension : ReferenceTracker<ImageSourceBaseExtension, ImageSourceBaseExtensionT>
 	{
-		ImageSourceBaseExtension() = default;
+		ImageSourceBaseExtension();
+
+		~ImageSourceBaseExtension();
 
 		/// <summary>
 		/// Gets or sets the Uri for the image to load

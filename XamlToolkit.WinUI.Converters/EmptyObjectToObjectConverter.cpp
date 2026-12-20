@@ -3,15 +3,27 @@
 // See the LICENSE file in the project root for more information.
 
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "EmptyObjectToObjectConverter.h"
 #if __has_include("EmptyObjectToObjectConverter.g.cpp")
 #include "EmptyObjectToObjectConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "ConverterTools.h"
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
+	EmptyObjectToObjectConverter::EmptyObjectToObjectConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	EmptyObjectToObjectConverter::~EmptyObjectToObjectConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::IInspectable EmptyObjectToObjectConverter::NotEmptyValue() const
 	{
 		return GetValue(NotEmptyValueProperty());
@@ -32,17 +44,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 		SetValue(EmptyValueProperty(), value);
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> EmptyObjectToObjectConverter::NotEmptyValueProperty = winrt::DependencyProperty::Register(
-		L"NotEmptyValue",
-		winrt::xaml_typename<winrt::IInspectable>(),
-		winrt::xaml_typename<class_type>(),
-		winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty EmptyObjectToObjectConverter::NotEmptyValueProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> EmptyObjectToObjectConverter::EmptyValueProperty = winrt::DependencyProperty::Register(
-		L"EmptyValue",
-		winrt::xaml_typename<winrt::IInspectable>(),
-		winrt::xaml_typename<class_type>(),
-		winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty EmptyObjectToObjectConverter::EmptyValueProperty{ nullptr };
 
 	winrt::IInspectable EmptyObjectToObjectConverter::Convert(winrt::IInspectable const& value, winrt::TypeName targetType, winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
 	{

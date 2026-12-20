@@ -30,6 +30,10 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct SizeAnimation : SizeAnimationT<SizeAnimation, ImplicitAnimationBase<SizeAnimationTraits>>
 	{
+		SizeAnimation();
+
+		~SizeAnimation();
+
 		winrt::hstring ExplicitTarget() const noexcept override
 		{
 			return L"Size";

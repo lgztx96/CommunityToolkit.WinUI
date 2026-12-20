@@ -1,6 +1,7 @@
 #pragma once
 
 #include "StickyHeaderBehavior.g.h"
+#include <xtk/ReferenceTracker.h>
 #include "HeaderBehaviorBase.h"
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
@@ -8,7 +9,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// <summary>
 	/// Performs an animation on a ListView or GridView Header to make it 'sticky' and remain in view using composition.
 	/// </summary>
-	struct StickyHeaderBehavior : StickyHeaderBehaviorT<StickyHeaderBehavior>, HeaderBehaviorBase<StickyHeaderBehavior>
+	struct StickyHeaderBehavior : ReferenceTracker<StickyHeaderBehavior, StickyHeaderBehaviorT>, HeaderBehaviorBase<StickyHeaderBehavior>
 	{
 		StickyHeaderBehavior();
 

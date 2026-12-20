@@ -1,6 +1,9 @@
 #pragma once
 
 #include "GoToStateAction.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -25,24 +28,26 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// the element tree in an attempt to locate an alternative target that defines states. <see cref="ControlTemplate"/> and <see cref="UserControl"/> are
 	/// two common results.
 	/// </remarks>
-	struct GoToStateAction : GoToStateActionT<GoToStateAction>
+	struct GoToStateAction : ReferenceTracker<GoToStateAction, GoToStateActionT>
 	{
 		GoToStateAction();
 
 		~GoToStateAction();
 
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Identifies the <seealso cref="UseTransitions"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> UseTransitionsProperty;
+		static GlobalDependencyProperty UseTransitionsProperty;
 		/// <summary>
 		/// Identifies the <seealso cref="StateName"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> StateNameProperty;
+		static GlobalDependencyProperty StateNameProperty;
 		/// <summary>
 		/// Identifies the <seealso cref="TargetObject"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> TargetObjectProperty;
+		static GlobalDependencyProperty TargetObjectProperty;
 
 		/// <summary>
 		/// Gets or sets whether or not to use a <see cref="VisualTransition"/> to transition between states. This is a dependency property.
@@ -76,5 +81,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct GoToStateAction : GoToStateActionT<GoToStateAction, implementation::GoToStateAction>
 	{
+		GoToStateAction()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

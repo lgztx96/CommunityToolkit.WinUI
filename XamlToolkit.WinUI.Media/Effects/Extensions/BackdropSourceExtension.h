@@ -5,6 +5,7 @@
 #pragma once
 
 #include "BackdropSourceExtension.g.h"
+#include <xtk/ReferenceTracker.h>
 #include "../Pipelines/PipelineBuilder.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -21,9 +22,11 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <summary>
 	/// A backdrop effect that can sample from a specified source
 	/// </summary>
-	struct BackdropSourceExtension : BackdropSourceExtensionT<BackdropSourceExtension>
+	struct BackdropSourceExtension : ReferenceTracker<BackdropSourceExtension, BackdropSourceExtensionT>
 	{
-		BackdropSourceExtension() = default;
+		BackdropSourceExtension();
+
+		~BackdropSourceExtension();
 
 		winrt::Windows::Foundation::IInspectable ProvideValue() const
 		{

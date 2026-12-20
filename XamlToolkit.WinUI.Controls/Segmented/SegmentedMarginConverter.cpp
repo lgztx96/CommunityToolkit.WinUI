@@ -1,32 +1,29 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "SegmentedMarginConverter.h"
 #if __has_include("SegmentedMarginConverter.g.cpp")
 #include "SegmentedMarginConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> SegmentedMarginConverter::LeftItemMarginProperty =
-		winrt::DependencyProperty::Register(
-			L"LeftItemMargin",
-			winrt::xaml_typename<winrt::Thickness>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	SegmentedMarginConverter::SegmentedMarginConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SegmentedMarginConverter::MiddleItemMarginProperty =
-		winrt::DependencyProperty::Register(
-			L"MiddleItemMargin",
-			winrt::xaml_typename<winrt::Thickness>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	SegmentedMarginConverter::~SegmentedMarginConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SegmentedMarginConverter::RightItemMarginProperty =
-		winrt::DependencyProperty::Register(
-			L"RightItemMargin",
-			winrt::xaml_typename<winrt::Thickness>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty SegmentedMarginConverter::LeftItemMarginProperty{ nullptr };
+
+	GlobalDependencyProperty SegmentedMarginConverter::MiddleItemMarginProperty{ nullptr };
+
+	GlobalDependencyProperty SegmentedMarginConverter::RightItemMarginProperty{ nullptr };
 
 	winrt::IInspectable SegmentedMarginConverter::Convert(
 		winrt::IInspectable const& value,

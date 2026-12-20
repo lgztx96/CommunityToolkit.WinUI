@@ -8,6 +8,7 @@
 #if __has_include("EmptyCollectionToObjectConverter.g.cpp")
 #include "EmptyCollectionToObjectConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.Collections.h>
@@ -26,6 +27,16 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
+	EmptyCollectionToObjectConverter::EmptyCollectionToObjectConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	EmptyCollectionToObjectConverter::~EmptyCollectionToObjectConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	bool EmptyCollectionToObjectConverter::CheckValueIsEmpty(winrt::IInspectable const& value) const
 	{
 		if (!value)

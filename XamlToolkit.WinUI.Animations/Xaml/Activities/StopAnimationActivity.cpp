@@ -1,26 +1,28 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "StopAnimationActivity.h"
 #if __has_include("StopAnimationActivity.g.cpp")
 #include "StopAnimationActivity.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "../AnimationSet.h"
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> StopAnimationActivity::AnimationProperty =
-		winrt::DependencyProperty::Register(
-			L"Animation",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::AnimationSet>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	StopAnimationActivity::StopAnimationActivity()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> StopAnimationActivity::TargetObjectProperty =
-		winrt::DependencyProperty::Register(
-			L"TargetObject",
-			winrt::xaml_typename<winrt::UIElement>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	StopAnimationActivity::~StopAnimationActivity()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
+	GlobalDependencyProperty StopAnimationActivity::AnimationProperty{ nullptr };
+
+	GlobalDependencyProperty StopAnimationActivity::TargetObjectProperty{ nullptr };
 
 	winrt::IAsyncAction StopAnimationActivity::InvokeAsync(winrt::UIElement element)
 	{

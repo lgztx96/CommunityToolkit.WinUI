@@ -5,6 +5,8 @@
 #pragma once
 
 #include "BackdropSaturationBrush.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "Base/XamlCompositionEffectBrushBase.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -24,12 +26,16 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct BackdropSaturationBrush : BackdropSaturationBrushT<BackdropSaturationBrush, XamlCompositionEffectBrushBase>
 	{
-		BackdropSaturationBrush() = default;
+		BackdropSaturationBrush();
+
+		~BackdropSaturationBrush();
+
+		static void EnsureProperties();
 
 		double Saturation() const;
 		void Saturation(double value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> SaturationProperty;
+		static GlobalDependencyProperty SaturationProperty;
 
 		Pipelines::PipelineBuilder OnPipelineRequested() override;
 
@@ -46,5 +52,9 @@ namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct BackdropSaturationBrush : BackdropSaturationBrushT<BackdropSaturationBrush, implementation::BackdropSaturationBrush>
 	{
+		BackdropSaturationBrush()
+		{
+			::winrt::XamlToolkit::WinUI::Media::implementation::EnsureProperties();
+		}
 	};
 }

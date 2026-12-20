@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "PropertySizer.h"
 #if __has_include("PropertySizer.g.cpp")
@@ -8,33 +9,13 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> PropertySizer::IsDragInvertedProperty =
-		winrt::DependencyProperty::Register(
-			L"IsDragInverted",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(false)));
+	GlobalDependencyProperty PropertySizer::IsDragInvertedProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> PropertySizer::BindingProperty =
-		winrt::DependencyProperty::Register(
-			L"Binding",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty PropertySizer::BindingProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> PropertySizer::MinimumProperty =
-		winrt::DependencyProperty::Register(
-			L"Minimum",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(0.0)));
+	GlobalDependencyProperty PropertySizer::MinimumProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> PropertySizer::MaximumProperty =
-		winrt::DependencyProperty::Register(
-			L"Maximum",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(0.0)));
+	GlobalDependencyProperty PropertySizer::MaximumProperty{ nullptr };
 
 	PropertySizer::PropertySizer() : _currentSize(0.0)
 	{

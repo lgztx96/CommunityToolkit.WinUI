@@ -1,6 +1,7 @@
 #pragma once
 
 #include "OnDeviceExtension.g.h"
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -17,9 +18,11 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	struct OnDeviceExtension : OnDeviceExtensionT<OnDeviceExtension>
+	struct OnDeviceExtension : ReferenceTracker<OnDeviceExtension, OnDeviceExtensionT>
 	{
-		OnDeviceExtension() = default;
+		OnDeviceExtension();
+
+		~OnDeviceExtension();
 
 		wil::single_threaded_rw_property<winrt::IInspectable> Default{ nullptr };
 		wil::single_threaded_rw_property<winrt::IInspectable> Desktop{ nullptr };

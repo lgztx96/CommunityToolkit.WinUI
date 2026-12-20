@@ -3,7 +3,9 @@
 // See the LICENSE file in the project root for more information.
 
 #pragma once
+
 #include "PipelineEffect.g.h"
+#include <xtk/ReferenceTracker.h>
 #include "../Pipelines/PipelineBuilder.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Composition.h>
@@ -19,9 +21,11 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <summary>
 	/// A base pipeline effect.
 	/// </summary>
-	struct PipelineEffect : PipelineEffectT<PipelineEffect>
+	struct PipelineEffect : ReferenceTracker<PipelineEffect, PipelineEffectT>
 	{
-		PipelineEffect() = default;
+		PipelineEffect();
+
+		~PipelineEffect();
 
 		/// <summary>
 		/// Gets the current CompositionBrush instance, if one is in use.

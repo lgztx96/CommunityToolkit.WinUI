@@ -20,9 +20,27 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\XamlToolkit.WinUI.Controls\XamlToolkit.WinUI.Controls.vcxproj" />
 		<ProjectReference Include="..\XamlToolkit.WinUI.Converters\XamlToolkit.WinUI.Converters.Interop.csproj" />
 		<ProjectReference Include="..\XamlToolkit.WinUI.Helpers\XamlToolkit.WinUI.Helpers.Interop.csproj" />
 		<ProjectReference Include="..\XamlToolkit.WinUI\XamlToolkit.WinUI.Interop.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="XamlToolkit.WinUI.Controls">
+			<HintPath>$(ToolkitWinmdRoot)\XamlToolkit.WinUI.Controls\XamlToolkit.WinUI.Controls.winmd</HintPath>
+			<IsWinMDFile>true</IsWinMDFile>
+		</Reference>
+		<Reference Include="XamlToolkit.WinUI">
+			<HintPath>$(ToolkitWinmdRoot)\XamlToolkit.WinUI\XamlToolkit.WinUI.winmd</HintPath>
+			<IsWinMDFile>true</IsWinMDFile>
+		</Reference>
+		<Reference Include="XamlToolkit.WinUI.Converters">
+			<HintPath>$(ToolkitWinmdRoot)\XamlToolkit.WinUI.Converters\XamlToolkit.WinUI.Converters.winmd</HintPath>
+			<IsWinMDFile>true</IsWinMDFile>
+		</Reference>
+		<Reference Include="XamlToolkit.WinUI.Helpers">
+			<HintPath>$(ToolkitWinmdRoot)\XamlToolkit.WinUI.Helpers\XamlToolkit.WinUI.Helpers.winmd</HintPath>
+			<IsWinMDFile>true</IsWinMDFile>
+		</Reference>
 	</ItemGroup>
 </Project>

@@ -7,12 +7,7 @@
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> Effects::ShadowProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Shadow",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::AttachedShadowBase>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Effects>(),
-			winrt::PropertyMetadata(nullptr, &Effects::OnShadowChanged));
+	GlobalDependencyProperty Effects::ShadowProperty{ nullptr };
 
 	void Effects::OnShadowChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{

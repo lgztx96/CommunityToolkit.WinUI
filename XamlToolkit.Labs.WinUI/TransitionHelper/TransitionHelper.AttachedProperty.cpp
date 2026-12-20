@@ -1,36 +1,17 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "TransitionHelper.h"
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> TransitionHelper::IdProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Id",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty TransitionHelper::IdProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TransitionHelper::IsIndependentProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"IsIndependent",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(false) });
+	GlobalDependencyProperty TransitionHelper::IsIndependentProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TransitionHelper::IndependentTranslationProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"IndependentTranslation",
-			winrt::xaml_typename<winrt::IReference<winrt::Point>>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty TransitionHelper::IndependentTranslationProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TransitionHelper::CoordinatedTargetProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"CoordinatedTarget",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty TransitionHelper::CoordinatedTargetProperty{ nullptr };
 
 	winrt::hstring TransitionHelper::GetId(winrt::DependencyObject const& obj)
 	{

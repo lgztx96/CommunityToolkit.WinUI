@@ -1,5 +1,5 @@
 ﻿#pragma once
-
+#include <xtk/ComponentProperties.h>
 #include "AccentColorPaletteSelector.g.h"
 #include "ColorPaletteSelector.h"
 #include "../ColorExtensions.h"
@@ -16,7 +16,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct AccentColorPaletteSelector : AccentColorPaletteSelectorT<AccentColorPaletteSelector, implementation::ColorPaletteSelector>
 	{
-		AccentColorPaletteSelector() = default;
+		AccentColorPaletteSelector();
+
+		~AccentColorPaletteSelector();
 
 		void SelectColors(winrt::Windows::Foundation::Collections::IIterable<PaletteColor> const& palette) override
 		{
@@ -45,5 +47,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct AccentColorPaletteSelector : AccentColorPaletteSelectorT<AccentColorPaletteSelector, implementation::AccentColorPaletteSelector>
 	{
+		AccentColorPaletteSelector()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

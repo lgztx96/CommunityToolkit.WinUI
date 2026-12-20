@@ -1,6 +1,8 @@
 #pragma once
 
 #include "StyleExtensions.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "ResourceDictionaryExtensions.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -26,6 +28,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	struct StyleExtensions
 	{
+		static void EnsureProperties();
+
 		static winrt::ResourceDictionary GetResources(winrt::Style const& obj);
 
 		static void SetResources(winrt::Style const& obj, winrt::ResourceDictionary const& value);
@@ -34,7 +38,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		static void ForceControlToReloadThemeResources(winrt::FrameworkElement const& frameworkElement);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ResourcesProperty;
+		static GlobalDependencyProperty ResourcesProperty;
 	};
 }
 
@@ -47,5 +51,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct StyleExtensions : StyleExtensionsT<StyleExtensions, implementation::StyleExtensions>
 	{
+		StyleExtensions()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

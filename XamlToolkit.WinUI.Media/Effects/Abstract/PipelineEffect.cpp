@@ -8,7 +8,17 @@
 #if __has_include("PipelineEffect.g.cpp")
 #include "PipelineEffect.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	PipelineEffect::PipelineEffect()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	PipelineEffect::~PipelineEffect()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

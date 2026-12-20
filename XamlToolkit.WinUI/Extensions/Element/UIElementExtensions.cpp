@@ -1,4 +1,5 @@
 ﻿#include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "UIElementExtensions.h"
 #if __has_include("UIElementExtensions.g.cpp")
@@ -7,11 +8,7 @@
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> UIElementExtensions::ClipToBoundsProperty =
-		winrt::DependencyProperty::RegisterAttached(L"ClipToBounds",
-													winrt::xaml_typename<bool>(),
-													winrt::xaml_typename<XamlToolkit::WinUI::UIElementExtensions>(),
-													winrt::PropertyMetadata(winrt::box_value(false), &UIElementExtensions::OnClipToBoundsPropertyChanged));
+	GlobalDependencyProperty UIElementExtensions::ClipToBoundsProperty{ nullptr };
 
 	void UIElementExtensions::OnClipToBoundsPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{

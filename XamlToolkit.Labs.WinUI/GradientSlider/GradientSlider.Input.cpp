@@ -112,7 +112,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		if (IsAddStopsEnabled())
 		{
-			_placeholderThumb.Visibility(winrt::Visibility::Visible);
+			_placeholderThumb.get().Visibility(winrt::Visibility::Visible);
 		}
 
 		winrt::VisualStateManager::GoToState(*this, PointerOverStateName, false);
@@ -129,16 +129,16 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (!_draggingThumb)
 		{
 			// NOTE: This check could be made O(log(n)) by tracking the thumbs positions in a sorted list and running a binary search
-			_placeholderThumb.IsEnabled(!IsPointerOverThumb(posX));
+			_placeholderThumb.get().IsEnabled(!IsPointerOverThumb(posX));
 
-			const auto placeholderWidth = _placeholderThumb.ActualWidth();
+			const auto placeholderWidth = _placeholderThumb.get().ActualWidth();
 			auto thumbPosition = posX - placeholderWidth / 2;
-			thumbPosition = std::clamp(thumbPosition, 0.0, _containerCanvas.ActualWidth() - placeholderWidth);
+			thumbPosition = std::clamp(thumbPosition, 0.0, _containerCanvas.get().ActualWidth() - placeholderWidth);
 			winrt::Canvas::SetLeft(_placeholderThumb, thumbPosition);
 		}
 		else
 		{
-			auto captures = _draggingThumb.PointerCaptures();
+			auto captures = _draggingThumb.get().PointerCaptures();
 			if (!captures || captures.Size() == 0)
 			{
 				HandleThumbDragging(_draggingThumb, position);
@@ -151,8 +151,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (!_placeholderThumb)
 			return;
 
-		_placeholderThumb.Visibility(winrt::Visibility::Collapsed);
-		_placeholderThumb.IsEnabled(false);
+		_placeholderThumb.get().Visibility(winrt::Visibility::Collapsed);
+		_placeholderThumb.get().IsEnabled(false);
 
 		winrt::VisualStateManager::GoToState(*this, NormalStateName, false);
 	}
@@ -169,12 +169,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (IsPointerOverThumb(positionX))
 			return;
 
-		_containerCanvas.CapturePointer(e.Pointer());
+		_containerCanvas.get().CapturePointer(e.Pointer());
 
-		_placeholderThumb.IsEnabled(false);
+		_placeholderThumb.get().IsEnabled(false);
 
 		winrt::GradientStop stop;
-		stop.Offset(positionX / _containerCanvas.ActualWidth());
+		stop.Offset(positionX / _containerCanvas.get().ActualWidth());
 		stop.Color(winrt::Colors::Black());
 
 		GradientStops().Append(stop);
@@ -187,7 +187,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			return;
 
 		_draggingThumb = nullptr;
-		_containerCanvas.ReleasePointerCapture(e.Pointer());
+		_containerCanvas.get().ReleasePointerCapture(e.Pointer());
 
 		OnValueChanged();
 	}
@@ -197,7 +197,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (!_containerCanvas)
 			return false;
 
-		for (const auto& child : _containerCanvas.Children())
+		for (const auto& child : _containerCanvas.get().Children())
 		{
 			auto thumb = child.try_as<winrt::XamlToolkit::Labs::WinUI::GradientSliderThumb>();
 			if (!thumb)
@@ -217,7 +217,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (!_containerCanvas)
 			return;
 
-		auto newPos = position.X / (_containerCanvas.ActualWidth() - thumb.ActualWidth());
+		auto newPos = position.X / (_containerCanvas.get().ActualWidth() - thumb.ActualWidth());
 		thumb.GradientStop().Offset(std::clamp(newPos, 0.0, 1.0));
 		UpdateThumbPosition(thumb);
 	}

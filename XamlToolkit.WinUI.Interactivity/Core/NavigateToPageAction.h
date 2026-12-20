@@ -1,6 +1,9 @@
 #pragma once
 
 #include "NavigateToPageAction.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "../Utility/IVisualTreeHelper.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -26,7 +29,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// <summary>
 	/// An action that switches the current visual to the specified <see cref="Page"/>.
 	/// </summary>
-	struct NavigateToPageAction : NavigateToPageActionT<NavigateToPageAction>
+	struct NavigateToPageAction : ReferenceTracker<NavigateToPageAction, NavigateToPageActionT>
 	{
 		/// <summary>
 		/// Initializes a new instance of the NavigateToPageAction class.
@@ -35,14 +38,16 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 
 		~NavigateToPageAction();
 
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Identifies the <seealso cref="TargetPage"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> TargetPageProperty;
+		static GlobalDependencyProperty TargetPageProperty;
 		/// <summary>
 		/// Identifies the <seealso cref="Parameter"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> ParameterProperty;
+		static GlobalDependencyProperty ParameterProperty;
 
 		/// <summary>
 		/// Gets or sets the fully qualified name of the <see cref="Page"/> to navigate to. This is a dependency property.
@@ -73,5 +78,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct NavigateToPageAction : NavigateToPageActionT<NavigateToPageAction, implementation::NavigateToPageAction>
 	{
+		NavigateToPageAction()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "Notification.h"
 #if __has_include("Notification.g.cpp")
@@ -30,68 +31,23 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Notification::TitleProperty =
-		winrt::DependencyProperty::Register(
-			L"Title",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			nullptr);
+	GlobalDependencyProperty Notification::TitleProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Notification::MessageProperty =
-		winrt::DependencyProperty::Register(
-			L"Message",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			nullptr);
+	GlobalDependencyProperty Notification::MessageProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Notification::DurationProperty =
-		winrt::DependencyProperty::Register(
-			L"Duration",
-			winrt::xaml_typename<winrt::IReference<winrt::TimeSpan>>(),
-			winrt::xaml_typename<class_type>(),
-			nullptr);
+	GlobalDependencyProperty Notification::DurationProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Notification::SeverityProperty =
-		winrt::DependencyProperty::Register(
-			L"Severity",
-			winrt::xaml_typename<winrt::IReference<winrt::InfoBarSeverity>>(),
-			winrt::xaml_typename<class_type>(),
-			nullptr);
+	GlobalDependencyProperty Notification::SeverityProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Notification::IsIconVisibleProperty =
-		winrt::DependencyProperty::Register(
-			L"IsIconVisible",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(true)));
+	GlobalDependencyProperty Notification::IsIconVisibleProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Notification::IconSourceProperty =
-		winrt::DependencyProperty::Register(
-			L"IconSource",
-			winrt::xaml_typename<winrt::IconSource>(),
-			winrt::xaml_typename<class_type>(),
-			nullptr);
+	GlobalDependencyProperty Notification::IconSourceProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Notification::ContentProperty =
-		winrt::DependencyProperty::Register(
-			L"Content",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			nullptr);
+	GlobalDependencyProperty Notification::ContentProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Notification::ContentTemplateProperty =
-		winrt::DependencyProperty::Register(
-			L"ContentTemplate",
-			winrt::xaml_typename<winrt::DataTemplate>(),
-			winrt::xaml_typename<class_type>(),
-			nullptr);
+	GlobalDependencyProperty Notification::ContentTemplateProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Notification::ActionButtonProperty =
-		winrt::DependencyProperty::Register(
-			L"ActionButton",
-			winrt::xaml_typename<winrt::ButtonBase>(),
-			winrt::xaml_typename<class_type>(),
-			nullptr);
+	GlobalDependencyProperty Notification::ActionButtonProperty{ nullptr };
 
 	winrt::hstring Notification::Title() const
 	{

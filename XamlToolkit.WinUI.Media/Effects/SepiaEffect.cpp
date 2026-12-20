@@ -8,8 +8,17 @@
 #if __has_include("SepiaEffect.g.cpp")
 #include "SepiaEffect.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	SepiaEffect::SepiaEffect()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
+	SepiaEffect::~SepiaEffect()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

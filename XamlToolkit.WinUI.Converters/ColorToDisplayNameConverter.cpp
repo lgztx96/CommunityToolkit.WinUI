@@ -4,9 +4,20 @@
 #if __has_include("ColorToDisplayNameConverter.g.cpp")
 #include "ColorToDisplayNameConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
+	ColorToDisplayNameConverter::ColorToDisplayNameConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	ColorToDisplayNameConverter::~ColorToDisplayNameConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::IInspectable ColorToDisplayNameConverter::Convert(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language)
 	{
 		winrt::Color color;

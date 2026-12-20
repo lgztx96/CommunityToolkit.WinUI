@@ -1,6 +1,9 @@
 #pragma once
 
 #include "AnimationScope.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "Interfaces/ITimeline.h"
 #include "Builders/AnimationBuilder.h"
 
@@ -26,10 +29,13 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	/// together and to assign shared properties to be applied to all the contained items automatically.
 	/// Implements ITimeline as a C++ interface for AnimationBuilder integration.
 	/// </summary>
-	struct AnimationScope : AnimationScopeT<AnimationScope, ITimeline>
+	struct AnimationScope : ReferenceTracker<AnimationScope, AnimationScopeT, ITimeline>
 	{
-	public:
-		AnimationScope() = default;
+		AnimationScope();
+
+		~AnimationScope();
+
+		static void EnsureProperties();
 
 		/// <summary>
 		/// Gets or sets the optional initial delay for the animation.
@@ -89,22 +95,22 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		/// <summary>
 		/// Dependency property for Delay.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> DelayProperty;
+		static GlobalDependencyProperty DelayProperty;
 
 		/// <summary>
 		/// Dependency property for Duration.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> DurationProperty;
+		static GlobalDependencyProperty DurationProperty;
 
 		/// <summary>
 		/// Dependency property for EasingType.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> EasingTypeProperty;
+		static GlobalDependencyProperty EasingTypeProperty;
 
 		/// <summary>
 		/// Dependency property for EasingMode.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> EasingModeProperty;
+		static GlobalDependencyProperty EasingModeProperty;
 	};
 }
 
@@ -112,5 +118,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct AnimationScope : AnimationScopeT<AnimationScope, implementation::AnimationScope>
 	{
+		AnimationScope()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

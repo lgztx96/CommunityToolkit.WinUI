@@ -3,20 +3,27 @@
 // See the LICENSE file in the project root for more information.
 
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "PipelineBrush.h"
 #if __has_include("PipelineBrush.g.cpp")
 #include "PipelineBrush.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> PipelineBrush::EffectsProperty =
-		winrt::DependencyProperty::Register(
-			L"Effects",
-			winrt::xaml_typename<winrt::IVector<IPipelineEffect>>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	PipelineBrush::PipelineBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	PipelineBrush::~PipelineBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
+	GlobalDependencyProperty PipelineBrush::EffectsProperty{ nullptr };
 
 	winrt::IVector<IPipelineEffect> PipelineBrush::Effects() const
 	{

@@ -1,0 +1,25 @@
+default_configuration = "x64-debug"
+
+[[rules]]
+configuration = "x64-debug"
+compile_commands = ["build/x64-debug"]
+
+[[rules]]
+configuration = "x64-release"
+compile_commands = ["build/x64-release"]
+
+[[rules]]
+configuration = "win32-debug"
+compile_commands = ["build/win32-debug"]
+
+[[rules]]
+configuration = "win32-release"
+compile_commands = ["build/win32-release"]
+
+[[rules]]
+configuration = "arm64-debug"
+compile_commands = ["build/arm64-debug"]
+
+[[rules]]
+configuration = "arm64-release"
+compile_commands = ["build/arm64-release"]

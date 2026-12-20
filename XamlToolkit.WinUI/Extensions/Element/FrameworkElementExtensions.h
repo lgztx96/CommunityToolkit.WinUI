@@ -1,6 +1,8 @@
 #pragma once
 
 #include "FrameworkElementExtensions.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -25,6 +27,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	struct FrameworkElementExtensions
 	{
+		static void EnsureProperties();
+
 		static void AncestorType_PropertyChanged(winrt::DependencyObject const& obj, winrt::DependencyPropertyChangedEventArgs const& args);
 
 		static void FrameworkElement_Loaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
@@ -41,26 +45,11 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		static winrt::com_ptr<AncestorTracker> GetAncestorTracker(winrt::FrameworkElement const& element);
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> AncestorProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"Ancestor",
-				winrt::xaml_typename<winrt::IInspectable>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::FrameworkElementExtensions>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty AncestorProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> AncestorTypeProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"AncestorType",
-				winrt::xaml_typename<winrt::TypeName>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::FrameworkElementExtensions>(),
-				winrt::PropertyMetadata(nullptr, &FrameworkElementExtensions::AncestorType_PropertyChanged));
+		static inline GlobalDependencyProperty AncestorTypeProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> AncestorTrackerProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"AncestorTracker",
-				winrt::xaml_typename<winrt::IInspectable>(),
-				winrt::xaml_typename<winrt::XamlToolkit::WinUI::FrameworkElementExtensions>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty AncestorTrackerProperty;
 	};
 }
 
@@ -68,5 +57,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct FrameworkElementExtensions : FrameworkElementExtensionsT<FrameworkElementExtensions, implementation::FrameworkElementExtensions>
 	{
+		FrameworkElementExtensions()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

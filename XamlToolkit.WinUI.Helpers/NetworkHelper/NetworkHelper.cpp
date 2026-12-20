@@ -4,6 +4,7 @@
 #if __has_include("NetworkHelper.g.cpp")
 #include "NetworkHelper.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "ConnectionInformation.h"
 
 namespace winrt
@@ -22,10 +23,12 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 		UpdateConnectionInformation();
 
 		_networkStatusChangedToken = NetworkInformation::NetworkStatusChanged({ this, &NetworkHelper::OnNetworkStatusChanged });
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
 	}
 
 	NetworkHelper::~NetworkHelper()
 	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 		NetworkInformation::NetworkStatusChanged(_networkStatusChangedToken);
 	}
 

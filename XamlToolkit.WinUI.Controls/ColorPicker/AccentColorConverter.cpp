@@ -10,6 +10,7 @@
 #if __has_include("AccentColorConverter.g.cpp")
 #include "AccentColorConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt
 {
@@ -20,6 +21,16 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
+	AccentColorConverter::AccentColorConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	AccentColorConverter::~AccentColorConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::HsvColor AccentColorConverter::GetAccent(winrt::HsvColor hsvColor, int accentStep) noexcept
 	{
 		if (accentStep != 0)

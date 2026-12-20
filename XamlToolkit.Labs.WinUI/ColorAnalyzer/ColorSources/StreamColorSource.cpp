@@ -1,18 +1,25 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "StreamColorSource.h"
 #if __has_include("StreamColorSource.g.cpp")
 #include "StreamColorSource.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> StreamColorSource::SourceProperty =
-		winrt::DependencyProperty::Register(
-			L"Source",
-			winrt::xaml_typename<winrt::IRandomAccessStream>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &StreamColorSource::OnSourceChanged });
+	StreamColorSource::StreamColorSource()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	StreamColorSource::~StreamColorSource()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
+	GlobalDependencyProperty StreamColorSource::SourceProperty{ nullptr };
 
 	winrt::IRandomAccessStream StreamColorSource::Source() const
 	{

@@ -1,6 +1,10 @@
 #pragma once
 
 #include "TokenizingTextBoxItem.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -23,10 +27,10 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct TokenizingTextBoxItem : TokenizingTextBoxItemT<TokenizingTextBoxItem>
+	struct TokenizingTextBoxItem : ReferenceTracker<TokenizingTextBoxItem, TokenizingTextBoxItemT>
 	{
-		winrt::TextBox _autoSuggestTextBox{ nullptr };
 
+		tracker_ref<winrt::TextBox> _autoSuggestTextBox{ this };
 		winrt::event_token _clearClickedToken;
 
 		winrt::event_token _clearAllActionToken;
@@ -37,21 +41,23 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		~TokenizingTextBoxItem();
 
+		static void EnsureProperties();
+
 		static winrt::fire_and_forget final_release(std::unique_ptr<TokenizingTextBoxItem> self);
 
 		void OnApplyTemplate();
 
-		wil::typed_event<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem, winrt::RoutedEventArgs> AutoSuggestTextBoxLoaded;
+		xtk::typed_event<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBoxItem, winrt::RoutedEventArgs> AutoSuggestTextBoxLoaded{ this };
 
-		wil::typed_event<Controls::TokenizingTextBoxItem, RoutedEventArgs> ClearClicked;
+		xtk::typed_event<Controls::TokenizingTextBoxItem, RoutedEventArgs> ClearClicked{ this };
 
-		wil::typed_event<Controls::TokenizingTextBoxItem, RoutedEventArgs> ClearAllAction;
+		xtk::typed_event<Controls::TokenizingTextBoxItem, RoutedEventArgs> ClearAllAction{ this };
 
 		wil::single_threaded_rw_property<bool> UseCharacterAsUser;
 
 		void UpdateText(winrt::hstring const& text);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ClearButtonStyleProperty;
+		static GlobalDependencyProperty ClearButtonStyleProperty;
 
 		winrt::Style ClearButtonStyle() const
 		{
@@ -84,16 +90,16 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void TokenizingTextBoxItem_KeyDown(winrt::IInspectable const& sender, winrt::KeyRoutedEventArgs const& e);
 
-		bool IsCaretAtStart() const { return _autoSuggestTextBox && _autoSuggestTextBox.SelectionStart() == 0; }
+		bool IsCaretAtStart() const { return _autoSuggestTextBox && _autoSuggestTextBox.get().SelectionStart() == 0; }
 
 		bool IsCaretAtEnd()
 		{
 			if (!_autoSuggestTextBox)
 				return false;
 
-			auto text = _autoSuggestTextBox.Text();
-			auto start = _autoSuggestTextBox.SelectionStart();
-			auto length = _autoSuggestTextBox.SelectionLength();
+			auto text = _autoSuggestTextBox.get().Text();
+			auto start = _autoSuggestTextBox.get().SelectionStart();
+			auto length = _autoSuggestTextBox.get().SelectionLength();
 
 			return (start == static_cast<int>(text.size())) || (start + length == static_cast<int>(text.size()));
 		}
@@ -103,13 +109,17 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			if (!_autoSuggestTextBox)
 				return false;
 
-			auto text = _autoSuggestTextBox.Text();
-			auto selected = _autoSuggestTextBox.SelectedText();
+			auto text = _autoSuggestTextBox.get().Text();
+			auto selected = _autoSuggestTextBox.get().SelectedText();
 
 			return (!text.empty() && selected == text);
 		}
 
 		void OnApplyTemplateAutoSuggestBox(winrt::AutoSuggestBox const& box);
+
+		void HookAutoSuggestBox();
+
+		void UnhookAutoSuggestBox();
 
 		winrt::IAsyncAction AutoSuggestBox_QuerySubmitted(winrt::AutoSuggestBox sender, winrt::AutoSuggestBoxQuerySubmittedEventArgs const& args);
 
@@ -126,6 +136,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		void AutoSuggestBox_GotFocus(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e) const;
 
 		void OnASBLoaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
+
+		void OnASBUnloaded(winrt::IInspectable const& sender, winrt::RoutedEventArgs const& e);
+
+		void UnhookAutoSuggestTextBox();
 
 		void AutoSuggestTextBox_SelectionChanging(winrt::TextBox const& sender, winrt::TextBoxSelectionChangingEventArgs const& args);
 
@@ -144,10 +158,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		static constexpr std::wstring_view PART_TokensCounter = L"PART_TokensCounter";
 		static constexpr std::wstring_view QueryButton = L"QueryButton";
 
-		winrt::Button _clearButton{ nullptr };
-
-		winrt::AutoSuggestBox _autoSuggestBox{ nullptr };
-
+		tracker_ref<winrt::Button> _clearButton{ this };
+		tracker_ref<winrt::AutoSuggestBox> _autoSuggestBox{ this };
+		bool _isAutoSuggestBoxHooked = false;
 		bool _isSelectedFocusOnFirstCharacter = false;
 
 		bool _isSelectedFocusOnLastCharacter = false;
@@ -155,6 +168,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::event_token _buttonClickToken;
 
 		winrt::event_token _autoSuggestBoxLoadedToken;
+		winrt::event_token _autoSuggestBoxUnloadedToken;
 
 		winrt::event_token _autoSuggestBoxQuerySubmittedToken;
 		winrt::event_token _autoSuggestBoxSuggestionChosenToken;
@@ -176,7 +190,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		winrt::weak_ref<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox> _owner{ nullptr };
 
-		winrt::IconSourceElement _queryIconElement{ nullptr };
+		tracker_ref<winrt::IconSourceElement> _queryIconElement{ this };
 	};
 }
 
@@ -184,5 +198,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct TokenizingTextBoxItem : TokenizingTextBoxItemT<TokenizingTextBoxItem, implementation::TokenizingTextBoxItem>
 	{
+		TokenizingTextBoxItem()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

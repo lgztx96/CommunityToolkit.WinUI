@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <cmath>
@@ -7,47 +8,29 @@
 #if __has_include("SizerBase.g.cpp")
 #include "SizerBase.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> SizerBase::CursorProperty =
-		winrt::DependencyProperty::Register(
-			L"Cursor",
-			winrt::xaml_typename<CursorEnum>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &SizerBase::OnOrientationPropertyChanged));
+	GlobalDependencyProperty SizerBase::CursorProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SizerBase::DragIncrementProperty =
-		winrt::DependencyProperty::Register(
-			L"DragIncrement",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(1.0)));
+	GlobalDependencyProperty SizerBase::DragIncrementProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SizerBase::KeyboardIncrementProperty =
-		winrt::DependencyProperty::Register(
-			L"KeyboardIncrement",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(8.0)));
+	GlobalDependencyProperty SizerBase::KeyboardIncrementProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SizerBase::OrientationProperty =
-		winrt::DependencyProperty::Register(
-			L"Orientation",
-			winrt::xaml_typename<winrt::Orientation>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::Orientation::Vertical), &SizerBase::OnOrientationPropertyChanged));
+	GlobalDependencyProperty SizerBase::OrientationProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> SizerBase::IsThumbVisibleProperty =
-		winrt::DependencyProperty::Register(
-			L"IsThumbVisible",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(true), &SizerBase::OnIsThumbVisiblePropertyChanged));
+	GlobalDependencyProperty SizerBase::IsThumbVisibleProperty{ nullptr };
 
 	SizerBase::SizerBase()
 	{
 		DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	SizerBase::~SizerBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	void SizerBase::OnApplyTemplate()

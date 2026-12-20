@@ -22,7 +22,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// </summary>
 	struct ResourceNameToResourceStringConverter : ResourceNameToResourceStringConverterT<ResourceNameToResourceStringConverter>
 	{
-		ResourceNameToResourceStringConverter() = default;
+		ResourceNameToResourceStringConverter();
+
+		~ResourceNameToResourceStringConverter();
 
 		/// <summary>
 		/// Take the source string as a resource name that will be looked up in the App Resources.

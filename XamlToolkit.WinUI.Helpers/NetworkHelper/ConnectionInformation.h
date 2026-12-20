@@ -19,7 +19,9 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 {
 	struct ConnectionInformation : ConnectionInformationT<ConnectionInformation, winrt::Windows::Foundation::Collections::IVectorView<winrt::hstring>>, winrt::vector_view_base<ConnectionInformation, winrt::hstring>
 	{
-		ConnectionInformation() = default;
+		ConnectionInformation();
+
+		~ConnectionInformation();
 
 		void UpdateConnectionInformation(winrt::Windows::Networking::Connectivity::ConnectionProfile const& profile);
 		void Reset();

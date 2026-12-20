@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <xtk/ReferenceTracker.h>
 #include "Animations.OpacityEffectAnimation.g.h"
 #include "EffectAnimationBase.h"
 #include "../Effects/OpacityEffect.h"
@@ -33,9 +34,11 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 		}
 	};
 
-	struct OpacityEffectAnimation : OpacityEffectAnimationT<OpacityEffectAnimation, ITimeline>, EffectAnimationBase<OpacityEffectAnimationTraits>
+	struct OpacityEffectAnimation : ReferenceTracker<OpacityEffectAnimation, OpacityEffectAnimationT, ITimeline>, EffectAnimationBase<OpacityEffectAnimationTraits>
 	{
-		OpacityEffectAnimation() = default;
+		OpacityEffectAnimation();
+
+		~OpacityEffectAnimation();
 
 		AnimationBuilder& AppendToBuilder(
 			AnimationBuilder& builder,

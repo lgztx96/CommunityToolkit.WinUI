@@ -1,6 +1,10 @@
 ﻿#pragma once
 
+
 #include "UserHandPreferenceStateTrigger.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -17,14 +21,18 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	struct UserHandPreferenceStateTrigger : UserHandPreferenceStateTriggerT<UserHandPreferenceStateTrigger>
+	struct UserHandPreferenceStateTrigger : ReferenceTracker<UserHandPreferenceStateTrigger, UserHandPreferenceStateTriggerT>
 	{
 		UserHandPreferenceStateTrigger();
+
+		~UserHandPreferenceStateTrigger();
+
+		static void EnsureProperties();
 
 		winrt::HandPreference HandPreference() const { return winrt::unbox_value<winrt::HandPreference>(GetValue(HandPreferenceProperty())); }
 		void HandPreference(winrt::HandPreference const& value) const { SetValue(HandPreferenceProperty(), winrt::box_value(value)); }
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> HandPreferenceProperty;
+		static GlobalDependencyProperty HandPreferenceProperty;
 
 	private:
 		static void OnHandPreferencePropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
@@ -37,5 +45,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct UserHandPreferenceStateTrigger : UserHandPreferenceStateTriggerT<UserHandPreferenceStateTrigger, implementation::UserHandPreferenceStateTrigger>
 	{
+		UserHandPreferenceStateTrigger()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

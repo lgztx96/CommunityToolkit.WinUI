@@ -1,6 +1,9 @@
 #pragma once
 
 #include "Segmented.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "SegmentedItem.h"
 #include "SegmentedAutomationPeer.h"
 
@@ -27,13 +30,15 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct Segmented : SegmentedT<Segmented>
+	struct Segmented : ReferenceTracker<Segmented, SegmentedT>
 	{
 		Segmented();
 
 		~Segmented();
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OrientationProperty;
+		static void EnsureProperties();
+
+		static GlobalDependencyProperty OrientationProperty;
 
 		winrt::Microsoft::UI::Xaml::Controls::Orientation Orientation() const;
 
@@ -71,5 +76,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct Segmented : SegmentedT<Segmented, implementation::Segmented>
 	{
+		Segmented()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

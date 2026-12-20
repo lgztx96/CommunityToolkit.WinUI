@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RadialGaugeAutomationPeer.g.h"
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -21,12 +22,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	using owner_type = winrt::XamlToolkit::WinUI::Controls::RadialGauge;
 
-	struct RadialGaugeAutomationPeer : RadialGaugeAutomationPeerT<RadialGaugeAutomationPeer>
+	struct RadialGaugeAutomationPeer : ReferenceTracker<RadialGaugeAutomationPeer, RadialGaugeAutomationPeerT>
 	{
-		RadialGaugeAutomationPeer(owner_type const& owner)
-			: RadialGaugeAutomationPeerT<RadialGaugeAutomationPeer>(owner)
-		{
-		}
+		RadialGaugeAutomationPeer(owner_type const& owner);
+
+		~RadialGaugeAutomationPeer();
 
 		bool IsReadOnly() { return !Owner().as<owner_type>().IsInteractive(); }
 

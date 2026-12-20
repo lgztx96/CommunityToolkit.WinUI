@@ -118,11 +118,9 @@ namespace winrt::XamlToolkit::WinUI::Media::Helpers
 		winrt::CanvasDevice::DeviceLost_revoker _deviceLostRevoker;
 		winrt::CompositionGraphicsDevice::RenderingDeviceReplaced_revoker _deviceReplacedRevoker;
 
-		static inline std::mutex _instanceMutex;
-		static inline std::map<winrt::Compositor, std::shared_ptr<SurfaceLoader>> Instances;
-
-		static inline winrt::async_mutex _win2dMutex;
-		static inline CompositionObjectCacheWithKey<winrt::Uri, winrt::CompositionBrush> Cache;
+		struct State;
+		static State& GetState();
+		static void CleanupState(void* context) noexcept;
 
 		static winrt::IAsyncOperation<winrt::CompositionBrush> LoadSurfaceBrushAsync(
 			winrt::CanvasDevice const& canvasDevice,

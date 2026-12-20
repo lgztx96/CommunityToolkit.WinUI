@@ -1,6 +1,9 @@
 #pragma once
 
 #include "ControlStoryboardAction.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -22,24 +25,26 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// <summary>
 	/// An action that will change the state of the specified <seealso cref="Storyboard"/> when executed.
 	/// </summary>
-	struct ControlStoryboardAction : ControlStoryboardActionT<ControlStoryboardAction>
+	struct ControlStoryboardAction : ReferenceTracker<ControlStoryboardAction, ControlStoryboardActionT>
 	{
 		ControlStoryboardAction();
 
 		~ControlStoryboardAction();
 
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Identifies the <seealso cref="ControlStoryboardOption"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> ControlStoryboardOptionProperty;
+		static GlobalDependencyProperty ControlStoryboardOptionProperty;
 		/// <summary>
 		/// Identifies the <seealso cref="Storyboard"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> StoryboardProperty;
+		static GlobalDependencyProperty StoryboardProperty;
 		/// <summary>
 		/// Stores the shared paused state for storyboard instances.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsPausedProperty;
+		static GlobalDependencyProperty IsPausedProperty;
 		/// <summary>
 		/// Gets or sets the action to execute on the <see cref="Storyboard"/>. This is a dependency property.
 		/// </summary>
@@ -79,5 +84,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct ControlStoryboardAction : ControlStoryboardActionT<ControlStoryboardAction, implementation::ControlStoryboardAction>
 	{
+		ControlStoryboardAction()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

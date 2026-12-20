@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ContrastHelper.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.UI.h>
@@ -23,20 +25,22 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct ContrastHelper
 	{
+		static void EnsureProperties();
+
 #pragma region Properties
-		static const wil::single_threaded_property<winrt::DependencyProperty> OpponentProperty;
+		static GlobalDependencyProperty OpponentProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> MinRatioProperty;
+		static GlobalDependencyProperty MinRatioProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ContrastRatioProperty;
+		static GlobalDependencyProperty ContrastRatioProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OriginalColorProperty;
+		static GlobalDependencyProperty OriginalColorProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OriginalContrastRatioProperty;
+		static GlobalDependencyProperty OriginalContrastRatioProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CallbackObjectProperty;
+		static GlobalDependencyProperty CallbackObjectProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CallbackProperty;
+		static GlobalDependencyProperty CallbackProperty;
 
 		static winrt::Color GetOpponent(winrt::DependencyObject const& obj);
 
@@ -97,5 +101,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct ContrastHelper : ContrastHelperT<ContrastHelper, implementation::ContrastHelper>
 	{
+		ContrastHelper()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

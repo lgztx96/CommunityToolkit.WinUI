@@ -1,6 +1,9 @@
 #pragma once
 
 #include "StopAnimationAction.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -21,11 +24,13 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// <summary>
 	/// An IAction implementation that can stop a target AnimationSet instance.
 	/// </summary>
-	struct StopAnimationAction : StopAnimationActionT<StopAnimationAction>
+	struct StopAnimationAction : ReferenceTracker<StopAnimationAction, StopAnimationActionT>
 	{
 		StopAnimationAction();
 
 		~StopAnimationAction();
+
+		static void EnsureProperties();
 
 		/// <summary>
 		/// Gets or sets the linked AnimationSet instance to stop.
@@ -42,7 +47,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		/// <summary>
 		/// Identifies the Animation dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> AnimationProperty;
+		static GlobalDependencyProperty AnimationProperty;
 
 		/// <summary>
 		/// Gets or sets the object to stop the specified animation on. If not specified, will use the current object the parent animation is running on.
@@ -59,7 +64,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		/// <summary>
 		/// Identifies the TargetObject dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> TargetObjectProperty;
+		static GlobalDependencyProperty TargetObjectProperty;
 
 		/// <summary>
 		/// Executes the action.
@@ -72,5 +77,9 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::factory_implementation
 {
 	struct StopAnimationAction : StopAnimationActionT<StopAnimationAction, implementation::StopAnimationAction>
 	{
+		StopAnimationAction()
+		{
+			::winrt::XamlToolkit::WinUI::Behaviors::implementation::EnsureProperties();
+		}
 	};
 }

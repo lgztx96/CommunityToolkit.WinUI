@@ -1,6 +1,10 @@
 #pragma once
 
 #include "Marquee.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -24,7 +28,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct Marquee : MarqueeT<Marquee>
+	struct Marquee : ReferenceTracker<Marquee, MarqueeT>
 	{
 	private:
 		static constexpr auto MarqueeContainerPartName = L"MarqueeContainer";
@@ -47,12 +51,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		static constexpr auto LoopingVisualStateName = L"Looping";
 		static constexpr auto BouncingVisualStateName = L"Bouncing";
 
-		winrt::Panel _marqueeContainer;
-		winrt::ContentPresenter _segment1;
-		winrt::ContentPresenter _segment2;
-		winrt::TranslateTransform _marqueeTransform;
-		winrt::Storyboard _marqueeStoryboard;
-
+		tracker_ref<winrt::Panel> _marqueeContainer{ this };
+		tracker_ref<winrt::ContentPresenter> _segment1{ this };
+		tracker_ref<winrt::ContentPresenter> _segment2{ this };
+		tracker_ref<winrt::TranslateTransform> _marqueeTransform{ this };
+		tracker_ref<winrt::Storyboard> _marqueeStoryboard{ this };
 		bool _isActive;
 		bool _isPaused;
 
@@ -68,6 +71,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		Marquee();
 
 		~Marquee();
+
+		static void EnsureProperties();
 
 		void OnApplyTemplate();
 
@@ -174,50 +179,25 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		}
 
 	public:
-		wil::typed_event<class_type, winrt::IInspectable> MarqueeStarted;
+		xtk::typed_event<class_type, winrt::IInspectable> MarqueeStarted{ this };
 
-		wil::typed_event<class_type, winrt::IInspectable> MarqueeStopped;
+		xtk::typed_event<class_type, winrt::IInspectable> MarqueeStopped{ this };
 
-		wil::typed_event<class_type, winrt::IInspectable> MarqueeResumed;
+		xtk::typed_event<class_type, winrt::IInspectable> MarqueeResumed{ this };
 
-		wil::typed_event<class_type, winrt::IInspectable> MarqueePaused;
+		xtk::typed_event<class_type, winrt::IInspectable> MarqueePaused{ this };
 
-		wil::typed_event<class_type, winrt::IInspectable> MarqueeCompleted;
+		xtk::typed_event<class_type, winrt::IInspectable> MarqueeCompleted{ this };
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> AutoPlayProperty =
-			winrt::DependencyProperty::Register(
-				L"AutoPlay",
-				winrt::xaml_typename<bool>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(false)));
+		static inline GlobalDependencyProperty AutoPlayProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> SpeedProperty =
-			winrt::DependencyProperty::Register(
-				L"Speed",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(32.0), &Marquee::PropertyChanged));
+		static inline GlobalDependencyProperty SpeedProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> RepeatBehaviorProperty =
-			winrt::DependencyProperty::Register(
-				L"RepeatBehavior",
-				winrt::xaml_typename<winrt::RepeatBehavior>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(winrt::RepeatBehaviorHelper::FromCount(1)), &Marquee::PropertyChanged));
+		static inline GlobalDependencyProperty RepeatBehaviorProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> BehaviorProperty =
-			winrt::DependencyProperty::Register(
-				L"Behavior",
-				winrt::xaml_typename<MarqueeBehavior>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(MarqueeBehavior::Ticker), &Marquee::BehaviorPropertyChanged));
+		static inline GlobalDependencyProperty BehaviorProperty;
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> DirectionProperty =
-			winrt::DependencyProperty::Register(
-				L"Direction",
-				winrt::xaml_typename<MarqueeDirection>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(MarqueeDirection::Left), &Marquee::DirectionPropertyChanged));
+		static inline GlobalDependencyProperty DirectionProperty;
 
 		static winrt::fire_and_forget final_release(std::unique_ptr<Marquee> self);
 
@@ -244,5 +224,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct Marquee : MarqueeT<Marquee, implementation::Marquee>
 	{
+		Marquee()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

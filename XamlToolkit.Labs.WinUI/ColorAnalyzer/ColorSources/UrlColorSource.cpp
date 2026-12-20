@@ -1,19 +1,26 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include <shcore.h>
 #include "UrlColorSource.h"
 #if __has_include("UrlColorSource.g.cpp")
 #include "UrlColorSource.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> UrlColorSource::SourceProperty =
-		winrt::DependencyProperty::Register(
-			L"Source",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ winrt::box_value(L""), &UrlColorSource::OnSourceChanged });
+	UrlColorSource::UrlColorSource()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	UrlColorSource::~UrlColorSource()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
+	GlobalDependencyProperty UrlColorSource::SourceProperty{ nullptr };
 
 	winrt::hstring UrlColorSource::Source() const
 	{

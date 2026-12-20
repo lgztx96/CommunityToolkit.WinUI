@@ -5,6 +5,8 @@
 #pragma once
 
 #include "PipelineBrush.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "Base/XamlCompositionEffectBrushBase.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -26,14 +28,18 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct PipelineBrush : PipelineBrushT<PipelineBrush, XamlCompositionEffectBrushBase>
 	{
-		PipelineBrush() = default;
+		PipelineBrush();
+
+		~PipelineBrush();
+
+		static void EnsureProperties();
 
 		wil::single_threaded_rw_property<Pipelines::PipelineBuilder> Source{ nullptr };
 
 		winrt::IVector<IPipelineEffect> Effects() const;
 		void Effects(winrt::IVector<IPipelineEffect> const& value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> EffectsProperty;
+		static GlobalDependencyProperty EffectsProperty;
 
 		Pipelines::PipelineBuilder OnPipelineRequested() override;
 		void OnCompositionBrushUpdated() override;
@@ -44,5 +50,9 @@ namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct PipelineBrush : PipelineBrushT<PipelineBrush, implementation::PipelineBrush>
 	{
+		PipelineBrush()
+		{
+			::winrt::XamlToolkit::WinUI::Media::implementation::EnsureProperties();
+		}
 	};
 }

@@ -8,8 +8,17 @@
 #if __has_include("Animations.ExposureEffectAnimation.g.cpp")
 #include "Animations.ExposureEffectAnimation.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 {
+	ExposureEffectAnimation::ExposureEffectAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
+	ExposureEffectAnimation::~ExposureEffectAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

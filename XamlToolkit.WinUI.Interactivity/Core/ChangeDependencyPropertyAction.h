@@ -1,6 +1,9 @@
 ﻿#pragma once
 
 #include "ChangeDependencyPropertyAction.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -24,21 +27,23 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// <summary>
 	/// An action that will change a specified dependency property to a specified value when invoked.
 	/// </summary>
-	struct ChangeDependencyPropertyAction : ChangeDependencyPropertyActionT<ChangeDependencyPropertyAction>
+	struct ChangeDependencyPropertyAction : ReferenceTracker<ChangeDependencyPropertyAction, ChangeDependencyPropertyActionT>
 	{
 		ChangeDependencyPropertyAction();
 
 		~ChangeDependencyPropertyAction();
 
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Identifies the <seealso cref="TargetObject"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> TargetObjectProperty;
+		static GlobalDependencyProperty TargetObjectProperty;
 
 		/// <summary>
 		/// Identifies the <seealso cref="Value"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> ValueProperty;
+		static GlobalDependencyProperty ValueProperty;
 
 		/// <summary>
 		/// Gets or sets the name of the property to change. This is a dependency property.
@@ -72,5 +77,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct ChangeDependencyPropertyAction : ChangeDependencyPropertyActionT<ChangeDependencyPropertyAction, implementation::ChangeDependencyPropertyAction>
 	{
+		ChangeDependencyPropertyAction()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

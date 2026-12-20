@@ -1,6 +1,9 @@
 #pragma once
 
 #include "ColorPicker.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <algorithm>
@@ -45,26 +48,28 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct ColorPicker : ColorPickerT<ColorPicker>
+	struct ColorPicker : ReferenceTracker<ColorPicker, ColorPickerT>
 	{
 		ColorPicker();
 
 		~ColorPicker();
 
+		static void EnsureProperties();
+
 		static winrt::fire_and_forget final_release(std::unique_ptr<ColorPicker> self);
 
 		void OnApplyTemplate();
 
-		wil::single_threaded_rw_property<winrt::Color> CheckerBackgroundColor = winrt::Microsoft::UI::ColorHelper::FromArgb(0x19, 0x80, 0x80, 0x80); // Overridden later
+		wil::single_threaded_rw_property<winrt::Color> CheckerBackgroundColor = winrt::Color{ 0x19, 0x80, 0x80, 0x80 }; // Overridden later
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CustomPaletteColorsProperty;
+		static GlobalDependencyProperty CustomPaletteColorsProperty;
 
 		winrt::IObservableVector<winrt::Color> CustomPaletteColors() const
 		{
 			return GetValue(CustomPaletteColorsProperty()).try_as<winrt::IObservableVector<winrt::Color>>();
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CustomPaletteColumnCountProperty;
+		static GlobalDependencyProperty CustomPaletteColumnCountProperty;
 
 		int CustomPaletteColumnCount() const
 		{
@@ -79,7 +84,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CustomPaletteProperty;
+		static GlobalDependencyProperty CustomPaletteProperty;
 
 		winrt::XamlToolkit::WinUI::Controls::IColorPalette CustomPalette() const
 		{
@@ -94,7 +99,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsColorPaletteVisibleProperty;
+		static GlobalDependencyProperty IsColorPaletteVisibleProperty;
 
 		bool IsColorPaletteVisible() const
 		{
@@ -109,7 +114,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			}
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ShowAccentColorsProperty;
+		static GlobalDependencyProperty ShowAccentColorsProperty;
 
 		bool ShowAccentColors() const
 		{
@@ -346,40 +351,34 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		std::optional<winrt::Color> updatedRgbColor;
 		std::optional<winrt::Microsoft::UI::Dispatching::DispatcherQueueTimer> dispatcherQueueTimer;
 
-		winrt::Segmented ColorPanelSelector{ nullptr };
-		winrt::SwitchPresenter ContentContainer{ nullptr };
-
-		winrt::ColorSpectrum ColorSpectrumControl{ nullptr };
-		winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider ColorSpectrumAlphaSlider{ nullptr };
-		winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider ColorSpectrumThirdDimensionSlider{ nullptr };
-		winrt::TextBox HexInputTextBox{ nullptr };
-		winrt::ComboBox ColorModeComboBox{ nullptr };
-		winrt::ListViewBase PaletteColorsView{ nullptr };
-
-		winrt::NumberBox Channel1NumberBox{ nullptr };
-		winrt::NumberBox Channel2NumberBox{ nullptr };
-		winrt::NumberBox Channel3NumberBox{ nullptr };
-		winrt::NumberBox AlphaChannelNumberBox{ nullptr };
-
-		winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider Channel1Slider{ nullptr };
-		winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider Channel2Slider{ nullptr };
-		winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider Channel3Slider{ nullptr };
-		winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider AlphaChannelSlider{ nullptr };
-
-		winrt::ColorPreviewer ColorPreviewer{ nullptr };
-
+		tracker_ref<winrt::Segmented> ColorPanelSelector{ this };
+		tracker_ref<winrt::SwitchPresenter> ContentContainer{ this };
+		tracker_ref<winrt::ColorSpectrum> ColorSpectrumControl{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider> ColorSpectrumAlphaSlider{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider> ColorSpectrumThirdDimensionSlider{ this };
+		tracker_ref<winrt::TextBox> HexInputTextBox{ this };
+		tracker_ref<winrt::ComboBox> ColorModeComboBox{ this };
+		tracker_ref<winrt::ListViewBase> PaletteColorsView{ this };
+		tracker_ref<winrt::NumberBox> Channel1NumberBox{ this };
+		tracker_ref<winrt::NumberBox> Channel2NumberBox{ this };
+		tracker_ref<winrt::NumberBox> Channel3NumberBox{ this };
+		tracker_ref<winrt::NumberBox> AlphaChannelNumberBox{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider> Channel1Slider{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider> Channel2Slider{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider> Channel3Slider{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::Primitives::ColorPickerSlider> AlphaChannelSlider{ this };
+		tracker_ref<winrt::ColorPreviewer> ColorPreviewer{ this };
 		// Up to 10 checkered backgrounds may be used by name anywhere in the template
-		winrt::Border CheckeredBackground1Border{ nullptr };
-		winrt::Border CheckeredBackground2Border{ nullptr };
-		winrt::Border CheckeredBackground3Border{ nullptr };
-		winrt::Border CheckeredBackground4Border{ nullptr };
-		winrt::Border CheckeredBackground5Border{ nullptr };
-		winrt::Border CheckeredBackground6Border{ nullptr };
-		winrt::Border CheckeredBackground7Border{ nullptr };
-		winrt::Border CheckeredBackground8Border{ nullptr };
-		winrt::Border CheckeredBackground9Border{ nullptr };
-		winrt::Border CheckeredBackground10Border{ nullptr };
-
+		tracker_ref<winrt::Border> CheckeredBackground1Border{ this };
+		tracker_ref<winrt::Border> CheckeredBackground2Border{ this };
+		tracker_ref<winrt::Border> CheckeredBackground3Border{ this };
+		tracker_ref<winrt::Border> CheckeredBackground4Border{ this };
+		tracker_ref<winrt::Border> CheckeredBackground5Border{ this };
+		tracker_ref<winrt::Border> CheckeredBackground6Border{ this };
+		tracker_ref<winrt::Border> CheckeredBackground7Border{ this };
+		tracker_ref<winrt::Border> CheckeredBackground8Border{ this };
+		tracker_ref<winrt::Border> CheckeredBackground9Border{ this };
+		tracker_ref<winrt::Border> CheckeredBackground10Border{ this };
 		winrt::IObservableVector<winrt::Color>::VectorChanged_revoker _vectorChangedRevoker;
 
 		winrt::Selector::SelectionChanged_revoker _colorPanelSelectorSelectionChangedRevoker;
@@ -432,5 +431,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct ColorPicker : ColorPickerT<ColorPicker, implementation::ColorPicker>
 	{
+		ColorPicker()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

@@ -22,7 +22,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <remarks>This effect maps to the Win2D BorderEffect effect</remarks>
 	struct TileSourceExtension : TileSourceExtensionT<TileSourceExtension, ImageSourceBaseExtension>
 	{
-		TileSourceExtension() = default;
+		TileSourceExtension();
+
+		~TileSourceExtension();
 
 		winrt::Windows::Foundation::IInspectable ProvideValue() override
 		{

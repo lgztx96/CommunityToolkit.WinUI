@@ -8,8 +8,17 @@
 #if __has_include("AttachedVisualFactoryBase.g.cpp")
 #include "AttachedVisualFactoryBase.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	AttachedVisualFactoryBase::AttachedVisualFactoryBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
+	AttachedVisualFactoryBase::~AttachedVisualFactoryBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

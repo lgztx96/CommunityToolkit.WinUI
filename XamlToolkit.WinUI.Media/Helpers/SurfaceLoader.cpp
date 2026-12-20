@@ -4,11 +4,40 @@
 
 #include "pch.h"
 #include "winrt_module_imports.h"
+#include <xtk/XamlShutdown.h>
 #include "SurfaceLoader.h"
 #include "../Extensions/System/UriExtensions.h"
 
 namespace winrt::XamlToolkit::WinUI::Media::Helpers
 {
+	struct SurfaceLoader::State
+	{
+		std::mutex InstanceMutex;
+		std::map<winrt::Compositor, std::shared_ptr<SurfaceLoader>> Instances;
+		winrt::async_mutex Win2dMutex;
+		CompositionObjectCacheWithKey<winrt::Uri, winrt::CompositionBrush> Cache;
+	};
+
+	SurfaceLoader::State& SurfaceLoader::GetState()
+	{
+		static State state;
+		[[maybe_unused]] static const bool registered =
+			xtk::RegisterXamlShutdownCleanup(&SurfaceLoader::CleanupState, &state);
+		return state;
+	}
+
+	void SurfaceLoader::CleanupState(void* context) noexcept
+	{
+		auto& state = *static_cast<State*>(context);
+		std::map<winrt::Compositor, std::shared_ptr<SurfaceLoader>> instances;
+		{
+			std::lock_guard<std::mutex> lock(state.InstanceMutex);
+			instances.swap(state.Instances);
+		}
+		instances.clear();
+		state.Cache.Clear();
+	}
+
 	std::shared_ptr<SurfaceLoader> SurfaceLoader::GetInstance()
 	{
 		auto compositor = winrt::CompositionTarget::GetCompositorForCurrentThread();
@@ -17,9 +46,10 @@ namespace winrt::XamlToolkit::WinUI::Media::Helpers
 
 	std::shared_ptr<SurfaceLoader> SurfaceLoader::GetInstance(winrt::Compositor const& compositor)
 	{
-		std::lock_guard<std::mutex> lock(_instanceMutex);
+		auto& state = GetState();
+		std::lock_guard<std::mutex> lock(state.InstanceMutex);
 
-		auto& instances = Instances;
+		auto& instances = state.Instances;
 		if (auto it = instances.find(compositor); it != instances.end())
 		{
 			return it->second;
@@ -70,13 +100,13 @@ namespace winrt::XamlToolkit::WinUI::Media::Helpers
 		auto compositor = winrt::CompositionTarget::GetCompositorForCurrentThread();
 
 		// Lock and check the cache first
-		auto lock = co_await _win2dMutex.lock_async();
+		auto lock = co_await GetState().Win2dMutex.lock_async();
 		uri = winrt::XamlToolkit::WinUI::Media::UriExtensions::ToAppxUri(uri);
 
 		if (cacheMode == Media::CacheMode::Default)
 		{
 			winrt::CompositionBrush cachedBrush{ nullptr };
-			if (Cache.TryGetValue(compositor, uri, cachedBrush))
+			if (GetState().Cache.TryGetValue(compositor, uri, cachedBrush))
 			{
 				co_return cachedBrush;
 			}
@@ -98,7 +128,7 @@ namespace winrt::XamlToolkit::WinUI::Media::Helpers
 		// Cache when needed and return the result
 		/*if (brush && cacheMode != Media::CacheMode::Disabled)
 		{
-			Cache.AddOrUpdate(compositor, uri, brush);
+			GetState().Cache.AddOrUpdate(compositor, uri, brush);
 		}*/
 
 		co_return brush;

@@ -8,6 +8,7 @@
 #if __has_include("XamlCompositionEffectBrushBase.g.cpp")
 #include "XamlCompositionEffectBrushBase.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt
 {
@@ -16,6 +17,16 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	XamlCompositionEffectBrushBase::XamlCompositionEffectBrushBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	XamlCompositionEffectBrushBase::~XamlCompositionEffectBrushBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	void XamlCompositionEffectBrushBase::IsEnabled(bool value)
 	{
 		OnEnabledToggled(value);

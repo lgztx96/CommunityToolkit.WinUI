@@ -23,7 +23,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <remarks>This effect maps to the Win2D ExposureEffect effect</remarks>
 	struct ExposureEffect : ExposureEffectT<ExposureEffect, implementation::PipelineEffect>
 	{
-		ExposureEffect() = default;
+		ExposureEffect();
+
+		~ExposureEffect();
 
 		/// <summary>
 		/// Gets or sets the amount of exposure to apply to the background (defaults to 0, should be in the [-2, 2] range).

@@ -22,7 +22,9 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct FontIconExtension : FontIconExtensionT<FontIconExtension, implementation::TextIconExtension>
 	{
-		FontIconExtension() = default;
+		FontIconExtension();
+
+		~FontIconExtension();
 
 		wil::single_threaded_rw_property<winrt::hstring> Glyph;
 

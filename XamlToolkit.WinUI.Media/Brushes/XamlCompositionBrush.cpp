@@ -8,12 +8,24 @@
 #if __has_include("XamlCompositionBrush.g.cpp")
 #include "XamlCompositionBrush.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	XamlCompositionBrush::XamlCompositionBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
 	XamlCompositionBrush::XamlCompositionBrush(Pipelines::PipelineBuilder const& pipeline)
 		: Pipeline(pipeline)
 	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	XamlCompositionBrush::~XamlCompositionBrush()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	Pipelines::PipelineBuilder XamlCompositionBrush::OnPipelineRequested()

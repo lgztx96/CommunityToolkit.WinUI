@@ -39,14 +39,14 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 
 		if (_animationSet)
 		{
-			_animationSet.Completed(_completedToken);
+			_animationSet.get().Completed(_completedToken);
 		}
 
 		_animationSet = animationSet;
 
 		if (_animationSet)
 		{
-			_completedToken = _animationSet.Completed({ this, &AnimationCompletedTriggerBehavior::OnAnimationCompleted });
+			_completedToken = _animationSet.get().Completed({ this, &AnimationCompletedTriggerBehavior::OnAnimationCompleted });
 		}
 	}
 

@@ -8,8 +8,17 @@
 #if __has_include("Animations.CrossFadeEffectAnimation.g.cpp")
 #include "Animations.CrossFadeEffectAnimation.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 {
+	CrossFadeEffectAnimation::CrossFadeEffectAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
+	CrossFadeEffectAnimation::~CrossFadeEffectAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

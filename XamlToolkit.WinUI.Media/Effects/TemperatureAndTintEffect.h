@@ -24,7 +24,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <remarks>This effect maps to the Win2D TemperatureAndTintEffect effect</remarks>
 	struct TemperatureAndTintEffect : TemperatureAndTintEffectT<TemperatureAndTintEffect, implementation::PipelineEffect>
 	{
-		TemperatureAndTintEffect() = default;
+		TemperatureAndTintEffect();
+
+		~TemperatureAndTintEffect();
 
 		/// <summary>
 		/// Gets or sets the value of the temperature for the current effect (defaults to 0, should be in the [-1, 1] range)

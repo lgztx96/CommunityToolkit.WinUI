@@ -1,6 +1,7 @@
 #pragma once
 
 #include "QuickReturnHeaderBehavior.g.h"
+#include <xtk/ReferenceTracker.h>
 #include "HeaderBehaviorBase.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -20,7 +21,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// <summary>
 	/// Performs an animation on a ListView or GridView Header to make it quick return using composition.
 	/// </summary>
-	struct QuickReturnHeaderBehavior : QuickReturnHeaderBehaviorT<QuickReturnHeaderBehavior>, HeaderBehaviorBase<QuickReturnHeaderBehavior>
+	struct QuickReturnHeaderBehavior : ReferenceTracker<QuickReturnHeaderBehavior, QuickReturnHeaderBehaviorT>, HeaderBehaviorBase<QuickReturnHeaderBehavior>
 	{
 		QuickReturnHeaderBehavior();
 

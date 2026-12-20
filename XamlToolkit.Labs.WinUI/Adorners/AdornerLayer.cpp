@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <memory>
@@ -15,12 +16,7 @@
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> AdornerLayer::XamlProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Xaml",
-			winrt::xaml_typename<winrt::UIElement>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &AdornerLayer::OnXamlPropertyChanged });
+	GlobalDependencyProperty AdornerLayer::XamlProperty{ nullptr };
 
 	AdornerLayer::AdornerLayer()
 	{

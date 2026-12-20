@@ -1,21 +1,25 @@
 ﻿#include "pch.h"
 #include "winrt_module_imports.h"
 #include "AttachedShadowElementContext.h"
+#include "AttachedShadowBase.h"
 #if __has_include("AttachedShadowElementContext.g.cpp")
 #include "AttachedShadowElementContext.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	AttachedShadowElementContext::AttachedShadowElementContext() : _isConnected(false), _element{ nullptr } {}
+	AttachedShadowElementContext::AttachedShadowElementContext() : _isConnected(false), _element{ nullptr }
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
-	AttachedShadowElementContext::AttachedShadowElementContext(winrt::XamlToolkit::WinUI::AttachedShadowBase const& parent, winrt::FrameworkElement const& element)
-		: _isConnected(false), _element{ nullptr }
+	AttachedShadowElementContext::AttachedShadowElementContext(AttachedShadowBase const* parent, winrt::FrameworkElement const& element)
+		: _parentImpl{ parent }, _isConnected(false), _element{ nullptr }
 	{
 		if (!parent) throw winrt::hresult_invalid_argument(L"parent");
 		if (!element) throw winrt::hresult_invalid_argument(L"element");
 
-		Parent = parent;
 		_element = element;
 
 		_isConnected = true;
@@ -23,6 +27,18 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		_loadedToken = element.Loaded({ get_weak(), &AttachedShadowElementContext::OnElementLoaded });
 		_unloadedToken = element.Unloaded({ get_weak(), &AttachedShadowElementContext::OnElementUnloaded });
 		Initialize();
+
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	AttachedShadowElementContext::~AttachedShadowElementContext()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
+	winrt::XamlToolkit::WinUI::AttachedShadowBase AttachedShadowElementContext::Parent() const noexcept
+	{
+		return *_parentImpl;
 	}
 
 	void AttachedShadowElementContext::DisconnectFromElement()

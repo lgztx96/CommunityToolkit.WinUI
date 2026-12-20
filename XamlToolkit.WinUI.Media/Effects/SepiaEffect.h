@@ -24,7 +24,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <remarks>This effect maps to the Win2D SepiaEffect effect</remarks>
 	struct SepiaEffect : SepiaEffectT<SepiaEffect, implementation::PipelineEffect>
 	{
-		SepiaEffect() = default;
+		SepiaEffect();
+
+		~SepiaEffect();
 
 		/// <summary>
 		/// Gets or sets the intensity of the effect (defaults to 0.5, should be in the [0, 1] range).

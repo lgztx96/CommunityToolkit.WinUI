@@ -4,9 +4,20 @@
 #if __has_include("OpacityDropShadowAnimation.g.cpp")
 #include "OpacityDropShadowAnimation.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
+	OpacityDropShadowAnimation::OpacityDropShadowAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	OpacityDropShadowAnimation::~OpacityDropShadowAnimation()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::hstring OpacityDropShadowAnimation::ExplicitTarget() const noexcept
 	{
 		return L"Opacity";

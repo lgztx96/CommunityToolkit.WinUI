@@ -5,6 +5,8 @@
 #pragma once
 
 #include "BackdropBlurBrush.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "Base/XamlCompositionEffectBrushBase.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -24,12 +26,16 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct BackdropBlurBrush : BackdropBlurBrushT<BackdropBlurBrush, XamlCompositionEffectBrushBase>
 	{
-		BackdropBlurBrush() = default;
+		BackdropBlurBrush();
+
+		~BackdropBlurBrush();
+
+		static void EnsureProperties();
 
 		double Amount() const;
 		void Amount(double value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> AmountProperty;
+		static GlobalDependencyProperty AmountProperty;
 
 		Pipelines::PipelineBuilder OnPipelineRequested() override;
 
@@ -46,5 +52,9 @@ namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct BackdropBlurBrush : BackdropBlurBrushT<BackdropBlurBrush, implementation::BackdropBlurBrush>
 	{
+		BackdropBlurBrush()
+		{
+			::winrt::XamlToolkit::WinUI::Media::implementation::EnsureProperties();
+		}
 	};
 }

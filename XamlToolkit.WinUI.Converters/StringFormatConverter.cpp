@@ -11,10 +11,21 @@
 #if __has_include("StringFormatConverter.g.cpp")
 #include "StringFormatConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "ConverterTools.h"
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
+	StringFormatConverter::StringFormatConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	StringFormatConverter::~StringFormatConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::IInspectable StringFormatConverter::Convert(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
 	{
 		if (!value)

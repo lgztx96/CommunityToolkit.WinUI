@@ -1,6 +1,9 @@
 ﻿#pragma once
 
 #include "BoolToObjectConverter.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -19,9 +22,13 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
-	struct BoolToObjectConverter : BoolToObjectConverterT<BoolToObjectConverter>
+	struct BoolToObjectConverter : ReferenceTracker<BoolToObjectConverter, BoolToObjectConverterT>
 	{
-		BoolToObjectConverter() = default;
+		BoolToObjectConverter();
+
+		~BoolToObjectConverter();
+
+		static void EnsureProperties();
 
 		winrt::IInspectable TrueValue() const;
 		void TrueValue(winrt::IInspectable const& value);
@@ -29,8 +36,8 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 		winrt::IInspectable FalseValue() const;
 		void FalseValue(winrt::IInspectable const& value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TrueValueProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> FalseValueProperty;
+		static GlobalDependencyProperty TrueValueProperty;
+		static GlobalDependencyProperty FalseValueProperty;
 
 		winrt::IInspectable Convert(winrt::IInspectable const& value, winrt::TypeName targetType, winrt::IInspectable const& parameter, winrt::hstring const& language) const;
 
@@ -42,5 +49,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::factory_implementation
 {
 	struct BoolToObjectConverter : BoolToObjectConverterT<BoolToObjectConverter, implementation::BoolToObjectConverter>
 	{
+		BoolToObjectConverter()
+		{
+			::winrt::XamlToolkit::WinUI::Converters::implementation::EnsureProperties();
+		}
 	};
 }

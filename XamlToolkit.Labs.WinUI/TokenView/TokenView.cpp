@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "TokenView.h"
 #if __has_include("TokenView.g.cpp")
@@ -9,31 +10,9 @@
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenView::IsWrappedProperty =
-		winrt::DependencyProperty::Register(
-			L"IsWrapped",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::TokenView>(),
-			winrt::PropertyMetadata(winrt::box_value(false), [](auto& d, auto& e)
-	{
-		auto self = winrt::get_self<TokenView>(d.template try_as<class_type>());
-		auto oldValue = winrt::unbox_value<bool>(e.OldValue());
-		auto newValue = winrt::unbox_value<bool>(e.NewValue());
-		self->OnIsWrappedPropertyChanged(oldValue, newValue);
-	}));
+	GlobalDependencyProperty TokenView::IsWrappedProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> TokenView::CanRemoveTokensProperty =
-		winrt::DependencyProperty::Register(
-			L"CanRemoveTokens",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::TokenView>(),
-			winrt::PropertyMetadata(winrt::box_value(false), [](auto& d, auto& e)
-	{
-		auto self = winrt::get_self<TokenView>(d.template try_as<class_type>());
-		auto oldValue = winrt::unbox_value<bool>(e.OldValue());
-		auto newValue = winrt::unbox_value<bool>(e.NewValue());
-		self->OnCanRemoveTokensPropertyChanged(oldValue, newValue);
-	}));
+	GlobalDependencyProperty TokenView::CanRemoveTokensProperty{ nullptr };
 
 	TokenView::TokenView()
 	{
@@ -57,7 +36,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 	bool TokenView::IsItemItsOwnContainerOverride(winrt::IInspectable const& item)
 	{
-		return static_cast<bool>(item.try_as<TokenItem>());
+		return static_cast<bool>(item.try_as<winrt::XamlToolkit::Labs::WinUI::TokenItem>());
 	}
 
 	void TokenView::OnApplyTemplate()
@@ -72,14 +51,14 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		if (_tokenViewScroller)
 		{
-			_tokenViewScroller.Loaded(_tokenViewScrollerLoadedToken);
+			_tokenViewScroller.get().Loaded(_tokenViewScrollerLoadedToken);
 		}
 
 		_tokenViewScroller = GetTemplateChild(TokenViewScrollViewerName).try_as<winrt::ScrollViewer>();
 
 		if (_tokenViewScroller)
 		{
-			_tokenViewScrollerLoadedToken = _tokenViewScroller.Loaded({ this, &TokenView::ScrollViewer_Loaded });
+			_tokenViewScrollerLoadedToken = _tokenViewScroller.get().Loaded({ this, &TokenView::ScrollViewer_Loaded });
 		}
 
 		if (!_previewKeyDownToken)
@@ -160,13 +139,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	{
 		if (_tokenViewScrollForwardButton && _tokenViewScroller)
 		{
-			if (_tokenViewScroller.ScrollableWidth() > 0)
+			if (_tokenViewScroller.get().ScrollableWidth() > 0)
 			{
-				_tokenViewScrollForwardButton.Visibility(winrt::Visibility::Visible);
+				_tokenViewScrollForwardButton.get().Visibility(winrt::Visibility::Visible);
 			}
 			else
 			{
-				_tokenViewScrollForwardButton.Visibility(winrt::Visibility::Collapsed);
+				_tokenViewScrollForwardButton.get().Visibility(winrt::Visibility::Collapsed);
 			}
 		}
 	}

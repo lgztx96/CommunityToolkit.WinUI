@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <xtk/ReferenceTracker.h>
 #include "Animations.SaturationEffectAnimation.g.h"
 #include "EffectAnimationBase.h"
 #include "../Effects/SaturationEffect.h"
@@ -33,9 +34,11 @@ namespace winrt::XamlToolkit::WinUI::Media::Animations::implementation
 		}
 	};
 
-	struct SaturationEffectAnimation : SaturationEffectAnimationT<SaturationEffectAnimation, ITimeline>, EffectAnimationBase<SaturationEffectAnimationTraits>
+	struct SaturationEffectAnimation : ReferenceTracker<SaturationEffectAnimation, SaturationEffectAnimationT, ITimeline>, EffectAnimationBase<SaturationEffectAnimationTraits>
 	{
-		SaturationEffectAnimation() = default;
+		SaturationEffectAnimation();
+
+		~SaturationEffectAnimation();
 
 		AnimationBuilder& AppendToBuilder(
 			AnimationBuilder& builder,

@@ -5,6 +5,7 @@
 #pragma once
 
 #include "XamlCompositionEffectBrushBase.g.h"
+#include <xtk/ReferenceTracker.h>
 #include "../../Pipelines/PipelineBuilder.h"
 #include <xtk/async_mutex.h>
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -18,9 +19,11 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <summary>
 	/// A custom <see cref="XamlCompositionBrushBase"/> that's ready to be used with a custom <see cref="PipelineBuilder"/> pipeline.
 	/// </summary>
-	struct XamlCompositionEffectBrushBase : XamlCompositionEffectBrushBaseT<XamlCompositionEffectBrushBase>
+	struct XamlCompositionEffectBrushBase : ReferenceTracker<XamlCompositionEffectBrushBase, XamlCompositionEffectBrushBaseT>
 	{
-		XamlCompositionEffectBrushBase() = default;
+		XamlCompositionEffectBrushBase();
+
+		~XamlCompositionEffectBrushBase();
 
 		bool IsEnabled() const noexcept { return _isEnabled; }
 		void IsEnabled(bool value);

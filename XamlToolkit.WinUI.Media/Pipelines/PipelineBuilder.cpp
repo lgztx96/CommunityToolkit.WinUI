@@ -10,6 +10,7 @@
 #if __has_include("Pipelines.PipelineBuilder.g.cpp")
 #include "Pipelines.PipelineBuilder.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt
 {
@@ -162,5 +163,23 @@ namespace winrt::XamlToolkit::WinUI::Media::Pipelines
 	winrt::XamlToolkit::WinUI::Media::XamlCompositionBrush PipelineBuilderImpl::AsBrush() const
 	{
 		return winrt::XamlToolkit::WinUI::Media::XamlCompositionBrush(winrt::make<implementation::PipelineBuilder>(*this));
+	}
+}
+
+namespace winrt::XamlToolkit::WinUI::Media::Pipelines::implementation
+{
+	PipelineBuilder::PipelineBuilder()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	PipelineBuilder::PipelineBuilder(PipelineBuilderImpl const& impl) : _impl(impl)
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	PipelineBuilder::~PipelineBuilder()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 }

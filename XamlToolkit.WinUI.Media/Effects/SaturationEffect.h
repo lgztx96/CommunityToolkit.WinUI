@@ -24,7 +24,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <remarks>This effect maps to the Win2D SaturationEffect effect</remarks>
 	struct SaturationEffect : SaturationEffectT<SaturationEffect, implementation::PipelineEffect>
 	{
-		SaturationEffect() = default;
+		SaturationEffect();
+
+		~SaturationEffect();
 
 		/// <summary>
 		/// Gets or sets the saturation amount to apply to the background (defaults to 1, should be in the [0, 1] range).

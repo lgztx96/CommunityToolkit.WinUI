@@ -20,7 +20,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// </summary>
 	struct BoolNegationConverter : BoolNegationConverterT<BoolNegationConverter>
 	{
-		BoolNegationConverter() = default;
+		BoolNegationConverter();
+
+		~BoolNegationConverter();
 
 		/// <summary>
 		/// Convert a boolean value to its negation.

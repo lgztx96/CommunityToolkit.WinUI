@@ -1,6 +1,9 @@
 #pragma once
 
 #include "PlaySoundAction.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -34,7 +37,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// This action is intended for use with short sound effects that don't need to be stopped or controlled. If you are trying
 	/// to create a music player or game, it may not meet your needs.
 	/// </remarks>
-	struct PlaySoundAction : PlaySoundActionT<PlaySoundAction>
+	struct PlaySoundAction : ReferenceTracker<PlaySoundAction, PlaySoundActionT>
 	{
 		/// <summary>
 		/// Initializes a new instance of the <see cref="PlaySoundAction"/> class.
@@ -43,14 +46,16 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 
 		~PlaySoundAction();
 
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Identifies the <seealso cref="Source"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> SourceProperty;
+		static GlobalDependencyProperty SourceProperty;
 		/// <summary>
 		/// Identifies the <seealso cref="Volume"/> dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> VolumeProperty;
+		static GlobalDependencyProperty VolumeProperty;
 
 		/// <summary>
 		/// Gets or sets the location of the sound file. This is used to set the source property of a <see cref="MediaPlayerElement"/>. This is a dependency property.
@@ -85,7 +90,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		void ClosePopup();
 
 		winrt::DispatcherQueue _queue{ nullptr };
-		winrt::Popup _popup{ nullptr };
+		tracker_ref<winrt::Popup> _popup{ this };
 	};
 }
 
@@ -93,5 +98,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct PlaySoundAction : PlaySoundActionT<PlaySoundAction, implementation::PlaySoundAction>
 	{
+		PlaySoundAction()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

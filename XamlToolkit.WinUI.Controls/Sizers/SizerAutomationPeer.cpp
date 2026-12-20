@@ -4,9 +4,21 @@
 #if __has_include("SizerAutomationPeer.g.cpp")
 #include "SizerAutomationPeer.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
+	SizerAutomationPeer::SizerAutomationPeer(winrt::XamlToolkit::WinUI::Controls::SizerBase const& owner)
+		: ReferenceTracker(owner)
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	SizerAutomationPeer::~SizerAutomationPeer()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	using owner_type = winrt::XamlToolkit::WinUI::Controls::SizerBase;
 
 	owner_type SizerAutomationPeer::OwningSizer() const

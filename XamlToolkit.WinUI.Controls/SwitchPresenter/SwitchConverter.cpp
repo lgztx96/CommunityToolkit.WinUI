@@ -4,6 +4,7 @@
 #if __has_include("SwitchConverter.g.cpp")
 #include "SwitchConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "SwitchHelpers.h"
 #include "CaseCollection.h"
 
@@ -12,6 +13,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	SwitchConverter::SwitchConverter()
 	{
 		SwitchCases(winrt::make<CaseCollection>());
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	SwitchConverter::~SwitchConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	winrt::IInspectable SwitchConverter::Convert(

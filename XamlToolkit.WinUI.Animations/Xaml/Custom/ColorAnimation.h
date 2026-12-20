@@ -24,6 +24,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct ColorAnimation : ColorAnimationT<ColorAnimation, CustomAnimationBase<ColorAnimationTraits>>
 	{
+		ColorAnimation();
+
+		~ColorAnimation();
 	};
 }
 

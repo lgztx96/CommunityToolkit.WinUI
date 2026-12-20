@@ -1,6 +1,9 @@
 #pragma once
 
 #include "EmptyObjectToObjectConverter.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -23,9 +26,13 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// This class converts an object value into a an object (if the value is null returns the false value).
 	/// Can be used to bind a visibility, a color or an image to the value of an object.
 	/// </summary>
-	struct EmptyObjectToObjectConverter : EmptyObjectToObjectConverterT<EmptyObjectToObjectConverter>
+	struct EmptyObjectToObjectConverter : ReferenceTracker<EmptyObjectToObjectConverter, EmptyObjectToObjectConverterT>
 	{
-		EmptyObjectToObjectConverter() = default;
+		EmptyObjectToObjectConverter();
+
+		~EmptyObjectToObjectConverter();
+
+		static void EnsureProperties();
 
 		/// <summary>
 		/// Gets or sets the value to be returned when the object is neither null nor empty.
@@ -39,8 +46,8 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 		winrt::IInspectable EmptyValue() const;
 		void EmptyValue(winrt::IInspectable const& value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> NotEmptyValueProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> EmptyValueProperty;
+		static GlobalDependencyProperty NotEmptyValueProperty;
+		static GlobalDependencyProperty EmptyValueProperty;
 
 		/// <summary>
 		/// Convert a boolean value to an other object.
@@ -75,5 +82,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::factory_implementation
 {
 	struct EmptyObjectToObjectConverter : EmptyObjectToObjectConverterT<EmptyObjectToObjectConverter, implementation::EmptyObjectToObjectConverter>
 	{
+		EmptyObjectToObjectConverter()
+		{
+			::winrt::XamlToolkit::WinUI::Converters::implementation::EnsureProperties();
+		}
 	};
 }

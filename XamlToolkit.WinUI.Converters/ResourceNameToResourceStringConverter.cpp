@@ -8,10 +8,21 @@
 #if __has_include("ResourceNameToResourceStringConverter.g.cpp")
 #include "ResourceNameToResourceStringConverter.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "ConverterTools.h"
 
 namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
+	ResourceNameToResourceStringConverter::ResourceNameToResourceStringConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	ResourceNameToResourceStringConverter::~ResourceNameToResourceStringConverter()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::IInspectable ResourceNameToResourceStringConverter::Convert(winrt::IInspectable const& value, [[maybe_unused]] winrt::TypeName targetType, [[maybe_unused]] winrt::IInspectable const& parameter, [[maybe_unused]] winrt::hstring const& language) const
 	{
 		auto stringValue = ConverterTools::TryConvertValue<winrt::hstring>(value);

@@ -46,67 +46,67 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		 * Yellow      └Violet┘      └Green─┘      Brown
 		 */
 	private:
-		static inline const winrt::Windows::UI::Color colorChart[6][8]{
+		static constexpr winrt::Windows::UI::Color colorChart[6][8]{
 			{
 				// Ordering reversed for this section only
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 255, 185, 0),	 /* #ffb900 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 209, 52, 56),	 /* #d13438 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 227, 0, 140),	 /* #e3008c */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 142, 140, 216), /* #8e8cd8 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 0, 153, 188),	 /* #0099bc */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 0, 204, 106),	 /* #00cc6a */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 86, 124, 115),	 /* #567c73 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 105, 121, 126), /* #69797e */
+				winrt::Windows::UI::Color{ 255, 255, 185, 0 },	 /* #ffb900 */
+				winrt::Windows::UI::Color{ 255, 209, 52, 56 },	 /* #d13438 */
+				winrt::Windows::UI::Color{ 255, 227, 0, 140 },	 /* #e3008c */
+				winrt::Windows::UI::Color{ 255, 142, 140, 216 }, /* #8e8cd8 */
+				winrt::Windows::UI::Color{ 255, 0, 153, 188 },	 /* #0099bc */
+				winrt::Windows::UI::Color{ 255, 0, 204, 106 },	 /* #00cc6a */
+				winrt::Windows::UI::Color{ 255, 86, 124, 115 },	 /* #567c73 */
+				winrt::Windows::UI::Color{ 255, 105, 121, 126 }, /* #69797e */
 			},
 			{
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 255, 140, 0),	 /* #ff8c00 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 255, 67, 67),	 /* #ff4343 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 191, 0, 119),	 /* #bf0077 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 107, 105, 214), /* #6b69d6 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 45, 125, 154),	 /* #2d7d9a */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 16, 137, 62),	 /* #10893e */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 72, 104, 96),	 /* #486860 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 74, 84, 89),	 /* #4a5459 */
+				winrt::Windows::UI::Color{ 255, 255, 140, 0 },	 /* #ff8c00 */
+				winrt::Windows::UI::Color{ 255, 255, 67, 67 },	 /* #ff4343 */
+				winrt::Windows::UI::Color{ 255, 191, 0, 119 },	 /* #bf0077 */
+				winrt::Windows::UI::Color{ 255, 107, 105, 214 }, /* #6b69d6 */
+				winrt::Windows::UI::Color{ 255, 45, 125, 154 },	 /* #2d7d9a */
+				winrt::Windows::UI::Color{ 255, 16, 137, 62 },	 /* #10893e */
+				winrt::Windows::UI::Color{ 255, 72, 104, 96 },	 /* #486860 */
+				winrt::Windows::UI::Color{ 255, 74, 84, 89 },	 /* #4a5459 */
 			},
 			{
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 247, 99, 12),	 /* #f7630c */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 231, 72, 86),	 /* #e74856 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 194, 57, 179),	 /* #c239b3 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 135, 100, 184), /* #8764b8 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 0, 183, 195),	 /* #00b7c3 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 122, 117, 116), /* #7a7574 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 73, 130, 5),	 /* #498205 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 100, 124, 100), /* #647c64 */
+				winrt::Windows::UI::Color{ 255, 247, 99, 12 },	 /* #f7630c */
+				winrt::Windows::UI::Color{ 255, 231, 72, 86 },	 /* #e74856 */
+				winrt::Windows::UI::Color{ 255, 194, 57, 179 },	 /* #c239b3 */
+				winrt::Windows::UI::Color{ 255, 135, 100, 184 }, /* #8764b8 */
+				winrt::Windows::UI::Color{ 255, 0, 183, 195 },	 /* #00b7c3 */
+				winrt::Windows::UI::Color{ 255, 122, 117, 116 }, /* #7a7574 */
+				winrt::Windows::UI::Color{ 255, 73, 130, 5 },	 /* #498205 */
+				winrt::Windows::UI::Color{ 255, 100, 124, 100 }, /* #647c64 */
 			},
 			{
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 202, 80, 16),	/* #ca5010 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 232, 17, 35),	/* #e81123 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 154, 0, 137),	/* #9a0089 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 116, 77, 169), /* #744da9 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 3, 131, 135),	/* #038387 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 93, 90, 88),	/* #5d5a58 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 16, 124, 16),	/* #107c10 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 82, 94, 84),	/* #525e54 */
+				winrt::Windows::UI::Color{ 255, 202, 80, 16 },	/* #ca5010 */
+				winrt::Windows::UI::Color{ 255, 232, 17, 35 },	/* #e81123 */
+				winrt::Windows::UI::Color{ 255, 154, 0, 137 },	/* #9a0089 */
+				winrt::Windows::UI::Color{ 255, 116, 77, 169 }, /* #744da9 */
+				winrt::Windows::UI::Color{ 255, 3, 131, 135 },	/* #038387 */
+				winrt::Windows::UI::Color{ 255, 93, 90, 88 },	/* #5d5a58 */
+				winrt::Windows::UI::Color{ 255, 16, 124, 16 },	/* #107c10 */
+				winrt::Windows::UI::Color{ 255, 82, 94, 84 },	/* #525e54 */
 			},
 			{
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 218, 59, 1),	 /* #da3b01 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 234, 0, 94),	 /* #ea005e */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 0, 120, 212),	 /* #0078d4 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 177, 70, 194),	 /* #b146c2 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 0, 178, 148),	 /* #00b294 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 104, 118, 138), /* #68768a */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 118, 118, 118), /* #767676 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 132, 117, 69),	 /* #847545 */
+				winrt::Windows::UI::Color{ 255, 218, 59, 1 },	 /* #da3b01 */
+				winrt::Windows::UI::Color{ 255, 234, 0, 94 },	 /* #ea005e */
+				winrt::Windows::UI::Color{ 255, 0, 120, 212 },	 /* #0078d4 */
+				winrt::Windows::UI::Color{ 255, 177, 70, 194 },	 /* #b146c2 */
+				winrt::Windows::UI::Color{ 255, 0, 178, 148 },	 /* #00b294 */
+				winrt::Windows::UI::Color{ 255, 104, 118, 138 }, /* #68768a */
+				winrt::Windows::UI::Color{ 255, 118, 118, 118 }, /* #767676 */
+				winrt::Windows::UI::Color{ 255, 132, 117, 69 },	 /* #847545 */
 			},
 			{
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 239, 105, 80), /* #ef6950 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 195, 0, 82),	/* #c30052 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 0, 99, 177),	/* #0063b1 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 136, 23, 152), /* #881798 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 1, 133, 116),	/* #018574 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 81, 92, 107),	/* #515c6b */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 76, 74, 72),	/* #4c4a48 */
-				winrt::Microsoft::UI::ColorHelper::FromArgb(255, 126, 115, 95), /* #7e735f */
+				winrt::Windows::UI::Color{ 255, 239, 105, 80 }, /* #ef6950 */
+				winrt::Windows::UI::Color{ 255, 195, 0, 82 },	/* #c30052 */
+				winrt::Windows::UI::Color{ 255, 0, 99, 177 },	/* #0063b1 */
+				winrt::Windows::UI::Color{ 255, 136, 23, 152 }, /* #881798 */
+				winrt::Windows::UI::Color{ 255, 1, 133, 116 },	/* #018574 */
+				winrt::Windows::UI::Color{ 255, 81, 92, 107 },	/* #515c6b */
+				winrt::Windows::UI::Color{ 255, 76, 74, 72 },	/* #4c4a48 */
+				winrt::Windows::UI::Color{ 255, 126, 115, 95 }, /* #7e735f */
 			}
 		};
 

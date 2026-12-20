@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <cmath>
@@ -11,26 +12,11 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> GridSplitter::ResizeDirectionProperty =
-		winrt::DependencyProperty::Register(
-			L"GridResizeDirection",
-			winrt::xaml_typename<GridResizeDirection>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(GridResizeDirection::Auto), &GridSplitter::OnResizeDirectionPropertyChanged));
+	GlobalDependencyProperty GridSplitter::ResizeDirectionProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> GridSplitter::ResizeBehaviorProperty =
-		winrt::DependencyProperty::Register(
-			L"GridResizeBehavior",
-			winrt::xaml_typename<GridResizeBehavior>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(GridResizeBehavior::BasedOnAlignment)));
+	GlobalDependencyProperty GridSplitter::ResizeBehaviorProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> GridSplitter::ParentLevelProperty =
-		winrt::DependencyProperty::Register(
-			L"ParentLevel",
-			winrt::xaml_typename<int>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(0)));
+	GlobalDependencyProperty GridSplitter::ParentLevelProperty{ nullptr };
 
 	GridSplitter::GridSplitter()
 		: _currentSize(0), _siblingSize(0), _resizeDirection(GridResizeDirection::Auto), _resizeBehavior(GridResizeBehavior::BasedOnAlignment)

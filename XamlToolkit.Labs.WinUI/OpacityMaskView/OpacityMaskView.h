@@ -1,6 +1,9 @@
 #pragma once
 
 #include "OpacityMaskView.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -21,11 +24,13 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct OpacityMaskView : OpacityMaskViewT<OpacityMaskView>
+	struct OpacityMaskView : ReferenceTracker<OpacityMaskView, OpacityMaskViewT>
 	{
 		OpacityMaskView();
 
 		~OpacityMaskView();
+
+		static void EnsureProperties();
 
 		winrt::UIElement OpacityMask() const;
 
@@ -33,7 +38,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		static void OnOpacityMaskChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OpacityMaskProperty;
+		static GlobalDependencyProperty OpacityMaskProperty;
 
 		void OnApplyTemplate();
 
@@ -43,9 +48,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		static constexpr std::wstring_view RootGridTemplateName = L"PART_RootGrid";
 
 		winrt::Compositor _compositor{ nullptr };
-		winrt::CompositionBrush _mask{ nullptr };
-		winrt::CompositionMaskBrush _maskBrush{ nullptr };
-
+		tracker_ref<winrt::CompositionBrush> _mask{ this };
+		tracker_ref<winrt::CompositionMaskBrush> _maskBrush{ this };
 		static winrt::CompositionBrush GetVisualBrush(winrt::UIElement const& element);
 	};
 }
@@ -54,5 +58,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct OpacityMaskView : OpacityMaskViewT<OpacityMaskView, implementation::OpacityMaskView>
 	{
+		OpacityMaskView()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

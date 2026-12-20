@@ -30,6 +30,10 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct OrientationAnimation : OrientationAnimationT<OrientationAnimation, ImplicitAnimationBase<OrientationAnimationTraits>>
 	{
+		OrientationAnimation();
+
+		~OrientationAnimation();
+
 		winrt::hstring ExplicitTarget() const noexcept override
 		{
 			return L"Orientation";

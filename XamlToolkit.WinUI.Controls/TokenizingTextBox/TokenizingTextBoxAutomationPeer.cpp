@@ -7,9 +7,21 @@
 #if __has_include("TokenizingTextBoxAutomationPeer.g.cpp")
 #include "TokenizingTextBoxAutomationPeer.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
+	TokenizingTextBoxAutomationPeer::TokenizingTextBoxAutomationPeer(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox const& owner)
+		: ReferenceTracker(owner)
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	TokenizingTextBoxAutomationPeer::~TokenizingTextBoxAutomationPeer()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox TokenizingTextBoxAutomationPeer::OwningTokenizingTextBox() const
 	{
 		return Owner().try_as<winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox>();

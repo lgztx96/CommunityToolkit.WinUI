@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include <xtk/ComponentProperties.h>
 
 #include "ColorWeightPaletteSelector.g.h"
 #include "ColorPaletteSelector.h"
@@ -16,7 +17,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct ColorWeightPaletteSelector : ColorWeightPaletteSelectorT<ColorWeightPaletteSelector, implementation::ColorPaletteSelector>
 	{
-		ColorWeightPaletteSelector() = default;
+		ColorWeightPaletteSelector();
+
+		~ColorWeightPaletteSelector();
 
 		void SelectColors(winrt::Windows::Foundation::Collections::IIterable<PaletteColor> const& palette) override
 		{
@@ -47,5 +50,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct ColorWeightPaletteSelector : ColorWeightPaletteSelectorT<ColorWeightPaletteSelector, implementation::ColorWeightPaletteSelector>
 	{
+		ColorWeightPaletteSelector()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

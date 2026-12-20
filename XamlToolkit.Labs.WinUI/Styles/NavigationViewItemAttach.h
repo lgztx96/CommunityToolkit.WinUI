@@ -1,6 +1,8 @@
 ﻿#pragma once
 
 #include "NavigationViewItemAttach.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <wil/wistd_type_traits.h>
@@ -17,33 +19,15 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct NavigationViewItemAttach
 	{
-		static inline wil::single_threaded_property<DependencyProperty> SelectedIconProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"SelectedIcon",
-				winrt::xaml_typename<winrt::IInspectable>(),
-				winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::NavigationViewItemAttach>(),
-				winrt::PropertyMetadata(nullptr));
+		static void EnsureProperties();
 
-		static inline wil::single_threaded_property<DependencyProperty> ShowNotificationDotProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"ShowNotificationDot",
-				winrt::xaml_typename<bool>(),
-				winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::NavigationViewItemAttach>(),
-				winrt::PropertyMetadata(winrt::box_value(false)));
+		static inline GlobalDependencyProperty SelectedIconProperty;
 
-		static inline wil::single_threaded_property<DependencyProperty> UnselectedIconProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"UnselectedIcon",
-				winrt::xaml_typename<winrt::IInspectable>(),
-				winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::NavigationViewItemAttach>(),
-				winrt::PropertyMetadata(nullptr));
+		static inline GlobalDependencyProperty ShowNotificationDotProperty;
 
-		static inline wil::single_threaded_property<DependencyProperty> StaticIconVisibilityProperty =
-			winrt::DependencyProperty::RegisterAttached(
-				L"StaticIconVisibility",
-				winrt::xaml_typename<Visibility>(),
-				winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::NavigationViewItemAttach>(),
-				winrt::PropertyMetadata(box_value(winrt::Visibility::Collapsed)));
+		static inline GlobalDependencyProperty UnselectedIconProperty;
+
+		static inline GlobalDependencyProperty StaticIconVisibilityProperty;
 
 		[[nodiscard]] static winrt::IInspectable GetSelectedIcon(winrt::DependencyObject const& obj);
 		static void SetSelectedIcon(winrt::DependencyObject const& obj, winrt::IInspectable const& value);
@@ -63,5 +47,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct NavigationViewItemAttach : NavigationViewItemAttachT<NavigationViewItemAttach, implementation::NavigationViewItemAttach>
 	{
+		NavigationViewItemAttach()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

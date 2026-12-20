@@ -4,6 +4,7 @@
 #if __has_include("AnimationSet.g.cpp")
 #include "AnimationSet.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "Abstract/Animation.h"
 #include "AnimationScope.h"
 #include "Interfaces/ITimeline.h"
@@ -11,6 +12,16 @@
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
+	AnimationSet::AnimationSet()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	AnimationSet::~AnimationSet()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	bool AnimationSet::IsSequential() const noexcept
 	{
 		return isSequential;

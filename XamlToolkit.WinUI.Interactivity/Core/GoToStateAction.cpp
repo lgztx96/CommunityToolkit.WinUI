@@ -1,7 +1,8 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "GoToStateAction.h"
-#include "EventTriggerBehavior.h"
+#include "ElementLoadState.h"
 #include "ResourceHelper.h"
 #include "../VisualStateUtilities.h"
 #if __has_include("GoToStateAction.g.cpp")
@@ -21,26 +22,11 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> GoToStateAction::UseTransitionsProperty =
-		winrt::DependencyProperty::Register(
-			L"UseTransitions",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(true)));
+	GlobalDependencyProperty GoToStateAction::UseTransitionsProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> GoToStateAction::StateNameProperty =
-		winrt::DependencyProperty::Register(
-			L"StateName",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty GoToStateAction::StateNameProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> GoToStateAction::TargetObjectProperty =
-		winrt::DependencyProperty::Register(
-			L"TargetObject",
-			winrt::xaml_typename<winrt::FrameworkElement>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty GoToStateAction::TargetObjectProperty{ nullptr };
 
 	bool GoToStateAction::UseTransitions() const
 	{
@@ -92,7 +78,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		}
 
 		const auto element = sender.try_as<winrt::FrameworkElement>();
-		if (!element || !EventTriggerBehavior::IsElementLoaded(element))
+		if (!element || !ElementLoadState::IsInLiveTree(element))
 		{
 			return winrt::box_value(false);
 		}

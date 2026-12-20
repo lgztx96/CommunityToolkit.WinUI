@@ -1,6 +1,9 @@
 #pragma once
 
 #include "AttachedCardShadow.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include <xtk/TypedResourceKey.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -30,7 +33,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
-	struct AttachedCardShadow : AttachedCardShadowT<AttachedCardShadow>
+	struct AttachedCardShadow : ReferenceTracker<AttachedCardShadow, AttachedCardShadowT>
 	{
 		static constexpr float MaxBlurRadius = 72;
 
@@ -66,21 +69,15 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
 		static constexpr TypedResourceKey<CompositionVisualSurface> VisualSurfaceResourceKey{ L"VisualSurface" };
 
-		AttachedCardShadow() = default;
+		AttachedCardShadow();
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> CornerRadiusProperty =
-			winrt::DependencyProperty::Register(
-				L"CornerRadius",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(4.0), &AttachedShadowBase::OnDependencyPropertyChanged));
+		~AttachedCardShadow();
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> InnerContentClipModeProperty =
-			winrt::DependencyProperty::Register(
-				L"InnerContentClipMode",
-				winrt::xaml_typename<enum InnerContentClipMode>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata(winrt::box_value(InnerContentClipMode::CompositionGeometricClip), &AttachedShadowBase::OnDependencyPropertyChanged));
+		static void EnsureProperties();
+
+		static inline GlobalDependencyProperty CornerRadiusProperty;
+
+		static inline GlobalDependencyProperty InnerContentClipModeProperty;
 
 		double CornerRadius() const { return winrt::unbox_value<double>(GetValue(CornerRadiusProperty())); }
 		void CornerRadius(double value) const { SetValue(CornerRadiusProperty(), winrt::box_value(value)); }
@@ -113,5 +110,9 @@ namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct AttachedCardShadow : AttachedCardShadowT<AttachedCardShadow, implementation::AttachedCardShadow>
 	{
+		AttachedCardShadow()
+		{
+			::winrt::XamlToolkit::WinUI::Media::implementation::EnsureProperties();
+		}
 	};
 }

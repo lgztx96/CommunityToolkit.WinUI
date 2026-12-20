@@ -1,6 +1,8 @@
 #pragma once
 
 #include "RibbonCollapsibleGroup.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "RibbonGroup.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -30,12 +32,14 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct RibbonCollapsibleGroup : RibbonCollapsibleGroupT<RibbonCollapsibleGroup, implementation::RibbonGroup>
 	{
+		static void EnsureProperties();
+
 		static constexpr std::wstring_view VisibleContentContainerTemplatePart = L"VisibleContentContainer";
 		static constexpr std::wstring_view CollapsedButtonTemplatePart = L"CollapsedButton";
 		static constexpr std::wstring_view CollapsedFlyoutTemplatePart = L"CollapsedFlyout";
 		static constexpr std::wstring_view CollapsedContentPresenterTemplatePart = L"CollapsedContentPresenter";
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IconSourceProperty;
+		static GlobalDependencyProperty IconSourceProperty;
 
 		winrt::IconSource IconSource() const
 		{
@@ -47,7 +51,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			SetValue(IconSourceProperty(), value);
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> StateProperty;
+		static GlobalDependencyProperty StateProperty;
 
 		winrt::Visibility State() const
 		{
@@ -59,7 +63,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			SetValue(StateProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> AutoCloseFlyoutProperty;
+		static GlobalDependencyProperty AutoCloseFlyoutProperty;
 
 		bool AutoCloseFlyout() const
 		{
@@ -71,7 +75,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			SetValue(AutoCloseFlyoutProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> PriorityProperty;
+		static GlobalDependencyProperty PriorityProperty;
 
 		int Priority() const
 		{
@@ -83,7 +87,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			SetValue(PriorityProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CollapsedAccessKeyProperty;
+		static GlobalDependencyProperty CollapsedAccessKeyProperty;
 
 		winrt::hstring CollapsedAccessKey() const
 		{
@@ -95,7 +99,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			SetValue(CollapsedAccessKeyProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> RequestedWidthsProperty;
+		static GlobalDependencyProperty RequestedWidthsProperty;
 
 		winrt::XamlToolkit::Labs::WinUI::DoubleVector RequestedWidths() const
 		{
@@ -149,5 +153,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct RibbonCollapsibleGroup : RibbonCollapsibleGroupT<RibbonCollapsibleGroup, implementation::RibbonCollapsibleGroup>
 	{
+		RibbonCollapsibleGroup()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

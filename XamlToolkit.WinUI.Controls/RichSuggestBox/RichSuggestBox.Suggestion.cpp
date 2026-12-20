@@ -24,7 +24,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			prefix == (currentQuery ? currentQuery->Prefix : L"") &&
 			query == (currentQuery ? currentQuery->QueryText : L"") &&
 			range.EndPosition() == (currentQuery ? currentQuery->Range.EndPosition() : -1) &&
-			_suggestionPopup.IsOpen())
+			_suggestionPopup.get().IsOpen())
 		{
 			co_return;
 		}
@@ -71,7 +71,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				bool hasItems = false;
 				if (_suggestionsList)
 				{
-					const auto items = _suggestionsList.Items();
+					const auto items = _suggestionsList.get().Items();
 					hasItems = items && items.Size() > 0;
 				}
 				ShowSuggestionsPopup(hasItems);
@@ -157,14 +157,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void RichSuggestBox::UpdateSuggestionsListSelectedItem(int choice)
 	{
-		auto itemsList = _suggestionsList.Items();
+		auto itemsList = _suggestionsList.get().Items();
 		if (itemsList == nullptr)
 		{
 			return;
 		}
 
-		_suggestionsList.SelectedItem(choice == 0 ? nullptr : itemsList.GetAt(choice - 1));
-		_suggestionsList.ScrollIntoView(_suggestionsList.SelectedItem());
+		_suggestionsList.get().SelectedItem(choice == 0 ? nullptr : itemsList.GetAt(choice - 1));
+		_suggestionsList.get().ScrollIntoView(_suggestionsList.get().SelectedItem());
 	}
 
 	void RichSuggestBox::ShowSuggestionsPopup(bool show)
@@ -174,18 +174,18 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			return;
 		}
 
-		_suggestionPopup.IsOpen(show);
+		_suggestionPopup.get().IsOpen(show);
 		if (!show)
 		{
 			_suggestionChoice = 0;
-			_suggestionPopup.VerticalOffset(0);
-			_suggestionPopup.HorizontalOffset(0);
-			_suggestionsList.SelectedItem(nullptr);
-			if (auto items = _suggestionsList.Items())
+			_suggestionPopup.get().VerticalOffset(0);
+			_suggestionPopup.get().HorizontalOffset(0);
+			_suggestionsList.get().SelectedItem(nullptr);
+			if (auto items = _suggestionsList.get().Items())
 			{
 				if (items.Size() > 0)
 				{
-					_suggestionsList.ScrollIntoView(items.GetAt(0));
+					_suggestionsList.get().ScrollIntoView(items.GetAt(0));
 				}
 			}
 			UpdateCornerRadii();
@@ -201,13 +201,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (PopupPlacement() == SuggestionPopupPlacementMode::Attached)
 		{
-			_suggestionsContainer.MaxWidth(std::numeric_limits<double>::infinity());
-			_suggestionsContainer.Width(_richEditBox.ActualWidth());
+			_suggestionsContainer.get().MaxWidth(std::numeric_limits<double>::infinity());
+			_suggestionsContainer.get().Width(_richEditBox.get().ActualWidth());
 		}
 		else
 		{
-			_suggestionsContainer.MaxWidth(_richEditBox.ActualWidth());
-			_suggestionsContainer.Width(std::numeric_limits<double>::quiet_NaN());
+			_suggestionsContainer.get().MaxWidth(_richEditBox.get().ActualWidth());
+			_suggestionsContainer.get().Width(std::numeric_limits<double>::quiet_NaN());
 		}
 	}
 
@@ -220,30 +220,30 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		winrt::Rect selectionRect;
 		int32_t hit;
-		_richEditBox.TextDocument().Selection().GetRect(winrt::PointOptions::None, selectionRect, hit);
-		winrt::Thickness padding = _richEditBox.Padding();
+		_richEditBox.get().TextDocument().Selection().GetRect(winrt::PointOptions::None, selectionRect, hit);
+		winrt::Thickness padding = _richEditBox.get().Padding();
 		selectionRect.X -= static_cast<float>(HorizontalOffset());
 		selectionRect.Y -= static_cast<float>(VerticalOffset());
 
 		// Update horizontal offset
 		if (PopupPlacement() == SuggestionPopupPlacementMode::Attached)
 		{
-			_suggestionPopup.HorizontalOffset(0);
+			_suggestionPopup.get().HorizontalOffset(0);
 		}
 		else
 		{
-			double editBoxActualWidth = _richEditBox.ActualWidth();
+			double editBoxActualWidth = _richEditBox.get().ActualWidth();
 			double editBoxWidth = editBoxActualWidth - padding.Left - padding.Right;
-			if (_suggestionPopup.HorizontalOffset() == 0 && editBoxWidth > 0)
+			if (_suggestionPopup.get().HorizontalOffset() == 0 && editBoxWidth > 0)
 			{
 				auto normalizedX = selectionRect.X / editBoxWidth;
-				_suggestionPopup.HorizontalOffset((editBoxActualWidth - _suggestionsContainer.ActualWidth()) * normalizedX);
+				_suggestionPopup.get().HorizontalOffset((editBoxActualWidth - _suggestionsContainer.get().ActualWidth()) * normalizedX);
 			}
 		}
 
 		// Update vertical offset
-		double downOffset = _richEditBox.ActualHeight();
-		double upOffset = -_suggestionsContainer.ActualHeight();
+		double downOffset = _richEditBox.get().ActualHeight();
+		double upOffset = -_suggestionsContainer.get().ActualHeight();
 		if (PopupPlacement() == SuggestionPopupPlacementMode::Floating)
 		{
 			auto rectBottom = winrt::RectHelper::GetBottom(selectionRect);
@@ -252,19 +252,19 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			upOffset += rectTop;
 		}
 
-		if (_suggestionPopup.VerticalOffset() == 0)
+		if (_suggestionPopup.get().VerticalOffset() == 0)
 		{
 			if (IsElementOnScreen(_suggestionsContainer, 0.0, downOffset) &&
 				(IsElementInsideWindow(_suggestionsContainer, 0.0, downOffset) ||
 				 !IsElementInsideWindow(_suggestionsContainer, 0.0, upOffset) ||
 				 !IsElementOnScreen(_suggestionsContainer, 0.0, upOffset)))
 			{
-				_suggestionPopup.VerticalOffset(downOffset);
+				_suggestionPopup.get().VerticalOffset(downOffset);
 				_popupOpenDown = true;
 			}
 			else
 			{
-				_suggestionPopup.VerticalOffset(upOffset);
+				_suggestionPopup.get().VerticalOffset(upOffset);
 				_popupOpenDown = false;
 			}
 
@@ -272,7 +272,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		}
 		else
 		{
-			_suggestionPopup.VerticalOffset(_popupOpenDown ? downOffset : upOffset);
+			_suggestionPopup.get().VerticalOffset(_popupOpenDown ? downOffset : upOffset);
 		}
 	}
 
@@ -291,20 +291,20 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		const auto cornerRadius = CornerRadius();
 		const auto popupCornerRadius = PopupCornerRadius();
-		_richEditBox.CornerRadius(cornerRadius);
-		_suggestionsContainer.CornerRadius(popupCornerRadius);
+		_richEditBox.get().CornerRadius(cornerRadius);
+		_suggestionsContainer.get().CornerRadius(popupCornerRadius);
 
-		if (_suggestionPopup.IsOpen() && PopupPlacement() == SuggestionPopupPlacementMode::Attached)
+		if (_suggestionPopup.get().IsOpen() && PopupPlacement() == SuggestionPopupPlacementMode::Attached)
 		{
 			if (_popupOpenDown)
 			{
-				_richEditBox.CornerRadius({ cornerRadius.TopLeft, cornerRadius.TopRight, 0, 0 });
-				_suggestionsContainer.CornerRadius({ 0, 0, popupCornerRadius.BottomRight, popupCornerRadius.BottomLeft });
+				_richEditBox.get().CornerRadius({ cornerRadius.TopLeft, cornerRadius.TopRight, 0, 0 });
+				_suggestionsContainer.get().CornerRadius({ 0, 0, popupCornerRadius.BottomRight, popupCornerRadius.BottomLeft });
 			}
 			else
 			{
-				_richEditBox.CornerRadius({ 0, 0, cornerRadius.BottomRight, cornerRadius.BottomLeft });
-				_suggestionsContainer.CornerRadius({ popupCornerRadius.TopLeft, popupCornerRadius.TopRight, 0, 0 });
+				_richEditBox.get().CornerRadius({ 0, 0, cornerRadius.BottomRight, cornerRadius.BottomLeft });
+				_suggestionsContainer.get().CornerRadius({ popupCornerRadius.TopLeft, popupCornerRadius.TopRight, 0, 0 });
 			}
 		}
 	}

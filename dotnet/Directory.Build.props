@@ -1,0 +1,7 @@
+<Project>
+  <!-- CMake passes the actual build directory with -p:ToolkitWinmdRoot=...
+       This fallback keeps standalone `dotnet build` working for x64 Debug. -->
+  <PropertyGroup>
+    <ToolkitWinmdRoot Condition="'$(ToolkitWinmdRoot)' == ''">$(MSBuildThisFileDirectory)..\build\x64-debug</ToolkitWinmdRoot>
+  </PropertyGroup>
+</Project>

@@ -1,15 +1,10 @@
 #pragma once
 
 #include "SettingsExpander.g.h"
-#include <microsoft.ui.xaml.hosting.referencetracker.h>
-
-#if defined(__MINGW32__)
-#ifndef XTK_REFERENCE_TRACKER_EXTENSION_UUID
-#define XTK_REFERENCE_TRACKER_EXTENSION_UUID
-__CRT_UUID_DECL(IReferenceTrackerExtension,
-	0x4e897caa, 0x59d5, 0x4613, 0x8f, 0x8c, 0xf7, 0xeb, 0xd1, 0xf3, 0x99, 0xb0)
-#endif
-#endif
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
+#include <xtk/event.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.Collections.h>
@@ -33,17 +28,19 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct SettingsExpander : SettingsExpanderT<SettingsExpander, ::IReferenceTrackerExtension>
+	struct SettingsExpander : ReferenceTracker<SettingsExpander, SettingsExpanderT>
 	{
 		static constexpr auto PART_ItemsRepeater = L"PART_ItemsRepeater";
 
-		wil::untyped_event<winrt::Windows::Foundation::IInspectable> Expanded;
+		xtk::untyped_event<winrt::Windows::Foundation::IInspectable> Expanded{ this };
 
-		wil::untyped_event<winrt::Windows::Foundation::IInspectable> Collapsed;
+		xtk::untyped_event<winrt::Windows::Foundation::IInspectable> Collapsed{ this };
 
 		SettingsExpander();
 
 		~SettingsExpander();
+
+		static void EnsureProperties();
 
 		void OnApplyTemplate();
 
@@ -55,27 +52,27 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnIsExpandedPropertyChanged(bool oldValue, bool newValue);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> HeaderProperty;
+		static GlobalDependencyProperty HeaderProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> DescriptionProperty;
+		static GlobalDependencyProperty DescriptionProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> HeaderIconProperty;
+		static GlobalDependencyProperty HeaderIconProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ContentProperty;
+		static GlobalDependencyProperty ContentProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemsHeaderProperty;
+		static GlobalDependencyProperty ItemsHeaderProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemsFooterProperty;
+		static GlobalDependencyProperty ItemsFooterProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsExpandedProperty;
+		static GlobalDependencyProperty IsExpandedProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemsProperty;
+		static GlobalDependencyProperty ItemsProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemsSourceProperty;
+		static GlobalDependencyProperty ItemsSourceProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemTemplateProperty;
+		static GlobalDependencyProperty ItemTemplateProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemContainerStyleSelectorProperty;
+		static GlobalDependencyProperty ItemContainerStyleSelectorProperty;
 
 		winrt::IInspectable Header() { return GetValue(HeaderProperty()); }
 		void Header(winrt::IInspectable const& value) { SetValue(HeaderProperty(), value); }
@@ -116,7 +113,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	private:
 		winrt::event_token _elementPreparedToken;
-		winrt::ItemsRepeater _itemsRepeater{ nullptr };
+		tracker_ref<winrt::ItemsRepeater> _itemsRepeater{ this };
 	};
 }
 
@@ -124,5 +121,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct SettingsExpander : SettingsExpanderT<SettingsExpander, implementation::SettingsExpander>
 	{
+		SettingsExpander()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

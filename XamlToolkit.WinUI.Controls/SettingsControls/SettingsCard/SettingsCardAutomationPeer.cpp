@@ -4,12 +4,19 @@
 #if __has_include("SettingsCardAutomationPeer.g.cpp")
 #include "SettingsCardAutomationPeer.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	SettingsCardAutomationPeer::SettingsCardAutomationPeer(owner_type const& owner)
-		: SettingsCardAutomationPeerT<SettingsCardAutomationPeer>(owner)
+		: ReferenceTracker(owner)
 	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	SettingsCardAutomationPeer::~SettingsCardAutomationPeer()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	winrt::AutomationControlType SettingsCardAutomationPeer::GetAutomationControlTypeCore()
@@ -55,16 +62,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::IInspectable SettingsCardAutomationPeer::GetPatternCore(winrt::PatternInterface const& patternInterface)
 	{
+		// The Invoke pattern is provided by ButtonAutomationPeer, which clicks the card the same way a pointer or the keyboard does
+		// (raising Click and running Command). It is only exposed if the card is clickable.
 		if (patternInterface == winrt::PatternInterface::Invoke)
 		{
-			if (auto owner = Owner().try_as<owner_type>(); owner && owner.IsClickEnabled())
+			auto owner = Owner().try_as<owner_type>();
+			if (!owner || !owner.IsClickEnabled())
 			{
-				// Only provide Invoke pattern if the card is clickable
-				return *this;
-			}
-			else
-			{
-				// Not clickable, do not provide Invoke pattern
 				return nullptr;
 			}
 		}

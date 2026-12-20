@@ -10,10 +10,12 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 	winrt::Color ColorExtensions::ToColor(winrt::float3 color)
 	{
 		color *= 255;
-		return winrt::Microsoft::UI::ColorHelper::FromArgb(255,
-														   static_cast<uint8_t>(color.x),
-														   static_cast<uint8_t>(color.y),
-														   static_cast<uint8_t>(color.z));
+		return winrt::Color{
+			.A = 255,
+			.R = static_cast<uint8_t>(color.x),
+			.G = static_cast<uint8_t>(color.y),
+			.B = static_cast<uint8_t>(color.z),
+		};
 	}
 
 	winrt::float3 ColorExtensions::ToVector3(winrt::Color color)

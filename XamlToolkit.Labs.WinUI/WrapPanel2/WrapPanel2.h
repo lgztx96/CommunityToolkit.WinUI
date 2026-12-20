@@ -1,6 +1,9 @@
 #pragma once
 
 #include "WrapPanel2.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <wil/wistd_type_traits.h>
@@ -20,27 +23,29 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct WrapPanel2 : WrapPanel2T<WrapPanel2>
+	struct WrapPanel2 : ReferenceTracker<WrapPanel2, WrapPanel2T>
 	{
 		WrapPanel2();
 
 		~WrapPanel2();
 
+		static void EnsureProperties();
+
 		winrt::Size MeasureOverride(winrt::Size availableSize);
 
 		winrt::Size ArrangeOverride(winrt::Size finalSize);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> LayoutLengthProperty;
+		static GlobalDependencyProperty LayoutLengthProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OrientationProperty;
+		static GlobalDependencyProperty OrientationProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemSpacingProperty;
+		static GlobalDependencyProperty ItemSpacingProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> LineSpacingProperty;
+		static GlobalDependencyProperty LineSpacingProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemsJustificationProperty;
+		static GlobalDependencyProperty ItemsJustificationProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ItemsStretchProperty;
+		static GlobalDependencyProperty ItemsStretchProperty;
 
 		winrt::Orientation Orientation() const
 		{
@@ -294,5 +299,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct WrapPanel2 : WrapPanel2T<WrapPanel2, implementation::WrapPanel2>
 	{
+		WrapPanel2()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

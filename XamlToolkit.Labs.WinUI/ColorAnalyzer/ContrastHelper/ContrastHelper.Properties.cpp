@@ -1,57 +1,23 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ContrastHelper.h"
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> ContrastHelper::OpponentProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Opponent",
-			winrt::xaml_typename<winrt::Color>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::ContrastHelper>(),
-			winrt::PropertyMetadata{ winrt::box_value(winrt::Microsoft::UI::Colors::Transparent()), &ContrastHelper::OnOpponentChanged });
+	GlobalDependencyProperty ContrastHelper::OpponentProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ContrastHelper::MinRatioProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"MinRatio",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::ContrastHelper>(),
-			winrt::PropertyMetadata{ winrt::box_value(21.0), &ContrastHelper::OnMinRatioChanged });
+	GlobalDependencyProperty ContrastHelper::MinRatioProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ContrastHelper::ContrastRatioProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"ContrastRatio",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::ContrastHelper>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.0) });
+	GlobalDependencyProperty ContrastHelper::ContrastRatioProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ContrastHelper::OriginalColorProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"OriginalColor",
-			winrt::xaml_typename<Windows::UI::Color>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::ContrastHelper>(),
-			winrt::PropertyMetadata{ winrt::box_value(Windows::UI::Colors::Transparent()) });
+	GlobalDependencyProperty ContrastHelper::OriginalColorProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ContrastHelper::OriginalContrastRatioProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"OriginalContrastRatio",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::ContrastHelper>(),
-			winrt::PropertyMetadata{ winrt::box_value(0.0) });
+	GlobalDependencyProperty ContrastHelper::OriginalContrastRatioProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ContrastHelper::CallbackObjectProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"CallbackObject",
-			winrt::xaml_typename<winrt::DependencyObject>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::ContrastHelper>(),
-			winrt::PropertyMetadata{ nullptr });
+	GlobalDependencyProperty ContrastHelper::CallbackObjectProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ContrastHelper::CallbackProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Callback",
-			winrt::xaml_typename<int64_t>(),
-			winrt::xaml_typename<winrt::XamlToolkit::Labs::WinUI::ContrastHelper>(),
-			winrt::PropertyMetadata{ winrt::box_value<int64_t>(0) });
+	GlobalDependencyProperty ContrastHelper::CallbackProperty{ nullptr };
 
 	winrt::Color ContrastHelper::GetOpponent(winrt::DependencyObject const& obj)
 	{

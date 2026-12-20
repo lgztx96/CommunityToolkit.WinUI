@@ -22,7 +22,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <remarks>This effect maps to the Win2D HueRotationEffect effect</remarks>
 	struct HueRotationEffect : HueRotationEffectT<HueRotationEffect, implementation::PipelineEffect>
 	{
-		HueRotationEffect() = default;
+		HueRotationEffect();
+
+		~HueRotationEffect();
 
 		/// <summary>
 		/// Gets or sets the angle to rotate the hue, in radians

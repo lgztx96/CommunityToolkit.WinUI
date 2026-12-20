@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ColorPaletteSampler.h"
 
@@ -19,12 +20,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		SetValue(SourceProperty(), value);
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPaletteSampler::SourceProperty =
-		winrt::DependencyProperty::Register(
-			L"Source",
-			winrt::xaml_typename<ColorSource>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{ nullptr, &ColorPaletteSampler::OnSourceChanged });
+	GlobalDependencyProperty ColorPaletteSampler::SourceProperty{ nullptr };
 
 	void ColorPaletteSampler::OnSourceChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e)
 	{

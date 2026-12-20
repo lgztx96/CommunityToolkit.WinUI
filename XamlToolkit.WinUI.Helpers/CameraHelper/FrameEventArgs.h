@@ -13,6 +13,10 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 {
 	struct FrameEventArgs : FrameEventArgsT<FrameEventArgs>
 	{
+		FrameEventArgs();
+
+		~FrameEventArgs();
+
 	private:
 		std::binary_semaphore _semaphore{ 1 };
 		winrt::Windows::Media::VideoFrame _videoFrame{ nullptr };

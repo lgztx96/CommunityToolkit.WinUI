@@ -5,6 +5,8 @@
 #pragma once
 
 #include "AcrylicBrush.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "Base/XamlCompositionEffectBrushBase.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <wil/wistd_type_traits.h>
@@ -28,27 +30,31 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct AcrylicBrush : AcrylicBrushT<AcrylicBrush, XamlCompositionEffectBrushBase>
 	{
-		AcrylicBrush() = default;
+		AcrylicBrush();
+
+		~AcrylicBrush();
+
+		static void EnsureProperties();
 
 		double BlurAmount() const;
 		void BlurAmount(double value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> BlurAmountProperty;
+		static GlobalDependencyProperty BlurAmountProperty;
 
 		winrt::Color TintColor() const;
 		void TintColor(winrt::Color value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TintColorProperty;
+		static GlobalDependencyProperty TintColorProperty;
 
 		double TintOpacity() const;
 		void TintOpacity(double value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TintOpacityProperty;
+		static GlobalDependencyProperty TintOpacityProperty;
 
 		winrt::Uri TextureUri() const;
 		void TextureUri(winrt::Uri const& value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TextureUriProperty;
+		static GlobalDependencyProperty TextureUriProperty;
 
 		Pipelines::PipelineBuilder OnPipelineRequested() override;
 
@@ -79,5 +85,9 @@ namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct AcrylicBrush : AcrylicBrushT<AcrylicBrush, implementation::AcrylicBrush>
 	{
+		AcrylicBrush()
+		{
+			::winrt::XamlToolkit::WinUI::Media::implementation::EnsureProperties();
+		}
 	};
 }

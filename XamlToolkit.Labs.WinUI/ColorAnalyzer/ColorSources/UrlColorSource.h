@@ -1,6 +1,8 @@
 ﻿#pragma once
 
 #include "UrlColorSource.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "ColorSource.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -27,9 +29,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct UrlColorSource : UrlColorSourceT<UrlColorSource, implementation::ColorSource>
 	{
-		UrlColorSource() = default;
+		UrlColorSource();
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> SourceProperty;
+		~UrlColorSource();
+
+		static void EnsureProperties();
+
+		static GlobalDependencyProperty SourceProperty;
 
 		winrt::hstring Source() const;
 		void Source(winrt::hstring const& value);
@@ -45,5 +51,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct UrlColorSource : UrlColorSourceT<UrlColorSource, implementation::UrlColorSource>
 	{
+		UrlColorSource()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

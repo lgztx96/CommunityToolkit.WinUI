@@ -1,6 +1,9 @@
 #pragma once
 
 #include "KeyDownTriggerBehavior.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -30,8 +33,10 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// FrameworkElement and executes its actions when the specified key and
 	/// optional modifier keys are pressed. Supports capturing handled events.
 	/// </summary>
-	struct KeyDownTriggerBehavior : KeyDownTriggerBehaviorT<KeyDownTriggerBehavior>
+	struct KeyDownTriggerBehavior : ReferenceTracker<KeyDownTriggerBehavior, KeyDownTriggerBehaviorT>
 	{
+		static void EnsureProperties();
+
 		KeyDownTriggerBehavior();
 
 		~KeyDownTriggerBehavior();
@@ -49,7 +54,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 			SetValue(KeyProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> KeyProperty;
+		static GlobalDependencyProperty KeyProperty;
 
 		/// <summary>
 		/// Gets or sets the modifier keys that must be pressed together with Key.
@@ -64,7 +69,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 			SetValue(ModifiersProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ModifiersProperty;
+		static GlobalDependencyProperty ModifiersProperty;
 
 		/// <summary>
 		/// Gets or sets a value indicating whether the behavior should evaluate
@@ -80,7 +85,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 			SetValue(ModifiersEnabledProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ModifiersEnabledProperty;
+		static GlobalDependencyProperty ModifiersEnabledProperty;
 
 		/// <summary>
 		/// Gets or sets a value indicating whether the behavior should receive
@@ -96,7 +101,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 			SetValue(HandledEventsTooProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> HandledEventsTooProperty;
+		static GlobalDependencyProperty HandledEventsTooProperty;
 
 		/// <summary>
 		/// Called after the behavior is attached to the AssociatedObject.
@@ -133,7 +138,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 		/// <returns>true if the requirement matches the key state; otherwise, false.</returns>
 		bool Match(winrt::VirtualKeyModifiers mod, bool isDown) const;
 
-		winrt::IInspectable _previewKeyDownHandler{ nullptr };
+		tracker_ref<winrt::IInspectable> _previewKeyDownHandler{ this };
 	};
 }
 
@@ -141,5 +146,9 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::factory_implementation
 {
 	struct KeyDownTriggerBehavior : KeyDownTriggerBehaviorT<KeyDownTriggerBehavior, implementation::KeyDownTriggerBehavior>
 	{
+		KeyDownTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Behaviors::implementation::EnsureProperties();
+		}
 	};
 }

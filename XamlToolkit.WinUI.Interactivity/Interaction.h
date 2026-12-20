@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Interaction.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -33,10 +35,12 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 	/// </summary>
 	struct Interaction
 	{
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Gets or sets the <see cref="BehaviorCollection"/> associated with a specified object.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> BehaviorsProperty;
+		static GlobalDependencyProperty BehaviorsProperty;
 
 		/// <summary>
 		/// Gets the <see cref="BehaviorCollection"/> associated with a specified object.
@@ -89,7 +93,7 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 		/// <summary>
 		/// Identifies the internal <see cref="BehaviorTracker"/> property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> BehaviorTrackerProperty;
+		static GlobalDependencyProperty BehaviorTrackerProperty;
 	};
 }
 
@@ -97,5 +101,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct Interaction : InteractionT<Interaction, implementation::Interaction>
 	{
+		Interaction()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

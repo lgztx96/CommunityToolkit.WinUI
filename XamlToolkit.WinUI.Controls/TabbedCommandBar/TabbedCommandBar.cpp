@@ -29,7 +29,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_tabbedCommandBarContent)
 		{
-			_tabbedCommandBarContent.Content(nullptr);
+			_tabbedCommandBarContent.get().Content(nullptr);
 		}
 
 		// Get TabbedCommandBarContent first, since setting SelectedItem requires it
@@ -67,16 +67,16 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		// previously selected item
 		if (_previousSelectedItem)
 		{
-			_previousSelectedItem.UnregisterPropertyChangedCallback(winrt::UIElement::VisibilityProperty(), _visibilityChangedToken);
+			_previousSelectedItem.get().UnregisterPropertyChangedCallback(winrt::UIElement::VisibilityProperty(), _visibilityChangedToken);
 		}
 
 		// Register a new visibility PropertyChangedcallback for the
 		// currently selected item
 		_previousSelectedItem = item;
-		_visibilityChangedToken = _previousSelectedItem.RegisterPropertyChangedCallback(winrt::UIElement::VisibilityProperty(), { this, &TabbedCommandBar::SelectedItemVisibilityChanged });
+		_visibilityChangedToken = _previousSelectedItem.get().RegisterPropertyChangedCallback(winrt::UIElement::VisibilityProperty(), { this, &TabbedCommandBar::SelectedItemVisibilityChanged });
 
 		// Set the TabbedCommandBar background and start the transition animation
-		if (_tabChangedStoryboard) _tabChangedStoryboard.Begin();
+		if (_tabChangedStoryboard) _tabChangedStoryboard.get().Begin();
 	}
 
 	void TabbedCommandBar::SelectedItemVisibilityChanged(winrt::DependencyObject const& sender, winrt::DependencyProperty const& dp)

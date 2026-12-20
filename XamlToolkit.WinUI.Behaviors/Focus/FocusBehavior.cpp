@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <chrono>
@@ -14,19 +15,9 @@
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> FocusBehavior::TargetsProperty =
-		winrt::DependencyProperty::Register(
-			L"Targets",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Behaviors::FocusTargetList>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &FocusBehavior::OnTargetsPropertyChanged));
+	GlobalDependencyProperty FocusBehavior::TargetsProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> FocusBehavior::FocusEngagementTimeoutProperty =
-		winrt::DependencyProperty::Register(
-			L"FocusEngagementTimeout",
-			winrt::xaml_typename<winrt::TimeSpan>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::TimeSpan{ std::chrono::milliseconds(100) })));
+	GlobalDependencyProperty FocusBehavior::FocusEngagementTimeoutProperty{ nullptr };
 
 	FocusBehavior::FocusBehavior()
 	{

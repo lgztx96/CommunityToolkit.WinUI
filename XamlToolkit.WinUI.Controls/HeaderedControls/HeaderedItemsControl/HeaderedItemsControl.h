@@ -1,6 +1,9 @@
 #pragma once
 
 #include "HeaderedItemsControl.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -17,22 +20,19 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct HeaderedItemsControl : HeaderedItemsControlT<HeaderedItemsControl>
+	struct HeaderedItemsControl : ReferenceTracker<HeaderedItemsControl, HeaderedItemsControlT>
 	{
 		HeaderedItemsControl();
 
 		~HeaderedItemsControl();
 
+		static void EnsureProperties();
+
 		static void OnFooterChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
 		static void OnHeaderChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> HeaderProperty =
-			winrt::DependencyProperty::Register(
-				L"Header",
-				winrt::xaml_typename<winrt::IInspectable>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr, &HeaderedItemsControl::OnHeaderChanged });
+		static inline GlobalDependencyProperty HeaderProperty;
 
 		winrt::IInspectable Header() const
 		{
@@ -44,12 +44,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(HeaderProperty(), value);
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> HeaderTemplateProperty =
-			winrt::DependencyProperty::Register(
-				L"HeaderTemplate",
-				winrt::xaml_typename<winrt::DataTemplate>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr });
+		static inline GlobalDependencyProperty HeaderTemplateProperty;
 
 		winrt::DataTemplate HeaderTemplate() const
 		{
@@ -61,12 +56,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(HeaderTemplateProperty(), value);
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> FooterProperty =
-			winrt::DependencyProperty::Register(
-				L"Footer",
-				winrt::xaml_typename<winrt::IInspectable>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr, &HeaderedItemsControl::OnFooterChanged });
+		static inline GlobalDependencyProperty FooterProperty;
 
 		winrt::IInspectable Footer() const
 		{
@@ -78,12 +68,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(FooterProperty(), value);
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> FooterTemplateProperty =
-			winrt::DependencyProperty::Register(
-				L"FooterTemplate",
-				winrt::xaml_typename<winrt::DataTemplate>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr });
+		static inline GlobalDependencyProperty FooterTemplateProperty;
 
 		winrt::DataTemplate FooterTemplate() const
 		{
@@ -105,5 +90,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct HeaderedItemsControl : HeaderedItemsControlT<HeaderedItemsControl, implementation::HeaderedItemsControl>
 	{
+		HeaderedItemsControl()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

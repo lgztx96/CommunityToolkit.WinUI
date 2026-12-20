@@ -23,7 +23,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <remarks>This effect maps to the Win2D TintEffect effect</remarks>
 	struct TintEffect : TintEffectT<TintEffect, implementation::PipelineEffect>
 	{
-		TintEffect() = default;
+		TintEffect();
+
+		~TintEffect();
 
 		/// <summary>
 		/// Gets or sets the int color to use

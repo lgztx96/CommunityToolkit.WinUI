@@ -29,9 +29,11 @@ namespace winrt::XamlToolkit::WinUI::Media::Pipelines::implementation
 	/// </summary>
 	struct PipelineBuilder : PipelineBuilderT<PipelineBuilder>
 	{
-		PipelineBuilder() = default;
+		PipelineBuilder();
 
-		PipelineBuilder(PipelineBuilderImpl const& impl) : _impl(impl) {}
+		PipelineBuilder(PipelineBuilderImpl const& impl);
+
+		~PipelineBuilder();
 
 		static winrt::XamlToolkit::WinUI::Media::Pipelines::PipelineBuilder FromBackdrop()
 		{

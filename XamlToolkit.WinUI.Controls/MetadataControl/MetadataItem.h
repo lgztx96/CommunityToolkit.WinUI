@@ -16,7 +16,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct MetadataItem : MetadataItemT<MetadataItem>
 	{
-		MetadataItem() = default;
+		MetadataItem();
+
+		~MetadataItem();
+
 		wil::single_threaded_rw_property<winrt::hstring> Label;
 		wil::single_threaded_rw_property<winrt::hstring> AccessibleLabel;
 		wil::single_threaded_rw_property<winrt::ICommand> Command;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "FadeHeaderBehavior.g.h"
+#include <xtk/ReferenceTracker.h>
 #include "HeaderBehaviorBase.h"
 
 namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
@@ -8,7 +9,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// <summary>
 	/// Performs an fade animation on a ListView or GridView Header using composition.
 	/// </summary>
-	struct FadeHeaderBehavior : FadeHeaderBehaviorT<FadeHeaderBehavior>, HeaderBehaviorBase<FadeHeaderBehavior>
+	struct FadeHeaderBehavior : ReferenceTracker<FadeHeaderBehavior, FadeHeaderBehaviorT>, HeaderBehaviorBase<FadeHeaderBehavior>
 	{
 		FadeHeaderBehavior();
 

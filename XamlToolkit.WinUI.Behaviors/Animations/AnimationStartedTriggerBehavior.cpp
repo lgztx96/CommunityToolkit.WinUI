@@ -39,14 +39,14 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 
 		if (_animationSet)
 		{
-			_animationSet.Started(_startedToken);
+			_animationSet.get().Started(_startedToken);
 		}
 
 		_animationSet = animationSet;
 
 		if (_animationSet)
 		{
-			_startedToken = _animationSet.Started({ this, &AnimationStartedTriggerBehavior::OnAnimationStarted });
+			_startedToken = _animationSet.get().Started({ this, &AnimationStartedTriggerBehavior::OnAnimationStarted });
 		}
 	}
 

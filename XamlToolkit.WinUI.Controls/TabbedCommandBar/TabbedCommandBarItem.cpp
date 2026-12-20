@@ -33,14 +33,14 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		_primaryItemsControl = GetTemplateChild(PrimaryItemsControlPartName).try_as<winrt::ItemsControl>();
 		if (_primaryItemsControl)
 		{
-			_primaryItemsControl.HorizontalAlignment(CommandAlignment());
+			_primaryItemsControl.get().HorizontalAlignment(CommandAlignment());
 
 			_commandAlignmentChangedToken = RegisterPropertyChangedCallback(CommandAlignmentProperty(), [](const auto& sender, const auto& dp)
 			{
 				if (auto item = sender.template try_as<class_type>())
 				{
 					auto self = winrt::get_self<TabbedCommandBarItem>(item);
-					self->_primaryItemsControl.HorizontalAlignment(winrt::unbox_value<winrt::HorizontalAlignment>(sender.GetValue(dp)));
+					self->_primaryItemsControl.get().HorizontalAlignment(winrt::unbox_value<winrt::HorizontalAlignment>(sender.GetValue(dp)));
 				}
 			});
 		}
@@ -54,13 +54,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		_moreButton = GetTemplateChild(MoreButtonPartName).try_as<winrt::Button>();
 		if (_moreButton)
 		{
-			_moreButton.HorizontalAlignment(OverflowButtonAlignment());
+			_moreButton.get().HorizontalAlignment(OverflowButtonAlignment());
 			_overflowAlignmentChangedToken = RegisterPropertyChangedCallback(OverflowButtonAlignmentProperty(), [](const auto& sender, const auto& dp)
 			{
 				if (auto item = sender.template try_as<class_type>())
 				{
 					auto self = winrt::get_self<TabbedCommandBarItem>(item);
-					self->_moreButton.HorizontalAlignment(winrt::unbox_value<winrt::HorizontalAlignment>(sender.GetValue(dp)));
+					self->_moreButton.get().HorizontalAlignment(winrt::unbox_value<winrt::HorizontalAlignment>(sender.GetValue(dp)));
 				}
 			});
 		}

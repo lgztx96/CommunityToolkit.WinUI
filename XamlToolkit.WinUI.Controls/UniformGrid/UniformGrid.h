@@ -1,6 +1,9 @@
 #pragma once
 
 #include "UniformGrid.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "TakenSpotsReferenceHolder.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -27,11 +30,13 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct UniformGrid : UniformGridT<UniformGrid>
+	struct UniformGrid : ReferenceTracker<UniformGrid, UniformGridT>
 	{
 		UniformGrid();
 
 		~UniformGrid();
+
+		static void EnsureProperties();
 
 		winrt::Size MeasureOverride(winrt::Size availableSize);
 
@@ -39,7 +44,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		static void OnPropertyChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::IInspectable const& newValue);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> AutoLayoutProperty;
+		static GlobalDependencyProperty AutoLayoutProperty;
 
 		static void SetAutoLayout(winrt::FrameworkElement const& element, winrt::IReference<bool> const& value)
 		{
@@ -71,7 +76,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			return element.GetValue(AutoLayoutProperty()).try_as<winrt::IReference<bool>>();
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ColumnsProperty;
+		static GlobalDependencyProperty ColumnsProperty;
 
 		int32_t Columns() const
 		{
@@ -83,7 +88,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(ColumnsProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> FirstColumnProperty;
+		static GlobalDependencyProperty FirstColumnProperty;
 
 		int32_t FirstColumn() const
 		{
@@ -95,7 +100,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(FirstColumnProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> OrientationProperty;
+		static GlobalDependencyProperty OrientationProperty;
 
 		winrt::Orientation Orientation() const
 		{
@@ -107,7 +112,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(OrientationProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> RowsProperty;
+		static GlobalDependencyProperty RowsProperty;
 
 		int32_t Rows() const
 		{
@@ -145,5 +150,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct UniformGrid : UniformGridT<UniformGrid, implementation::UniformGrid>
 	{
+		UniformGrid()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

@@ -1,6 +1,9 @@
 #pragma once
 
 #include "KeyFrame.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -22,10 +25,13 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	/// <summary>
 	/// A base model representing a keyframe that can be used in XAML.
 	/// </summary>
-	struct KeyFrame : KeyFrameT<KeyFrame>
+	struct KeyFrame : ReferenceTracker<KeyFrame, KeyFrameT>
 	{
-	public:
-		KeyFrame() = default;
+		KeyFrame();
+
+		~KeyFrame();
+
+		static void EnsureProperties();
 
 		/// <summary>
 		/// Gets or sets the key time for the current keyframe. This is a normalized
@@ -79,22 +85,22 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		/// <summary>
 		/// Dependency property for Key.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> KeyProperty;
+		static GlobalDependencyProperty KeyProperty;
 
 		/// <summary>
 		/// Dependency property for Expression.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> ExpressionProperty;
+		static GlobalDependencyProperty ExpressionProperty;
 
 		/// <summary>
 		/// Dependency property for EasingType.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> EasingTypeProperty;
+		static GlobalDependencyProperty EasingTypeProperty;
 
 		/// <summary>
 		/// Dependency property for EasingMode.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> EasingModeProperty;
+		static GlobalDependencyProperty EasingModeProperty;
 	};
 }
 
@@ -102,5 +108,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct KeyFrame : KeyFrameT<KeyFrame, implementation::KeyFrame>
 	{
+		KeyFrame()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

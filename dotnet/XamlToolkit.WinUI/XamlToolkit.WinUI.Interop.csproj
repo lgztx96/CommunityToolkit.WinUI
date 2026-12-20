@@ -19,6 +19,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\XamlToolkit.WinUI\XamlToolkit.WinUI.vcxproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="XamlToolkit.WinUI">
+			<HintPath>$(ToolkitWinmdRoot)\XamlToolkit.WinUI\XamlToolkit.WinUI.winmd</HintPath>
+			<IsWinMDFile>true</IsWinMDFile>
+		</Reference>
 	</ItemGroup>
 </Project>

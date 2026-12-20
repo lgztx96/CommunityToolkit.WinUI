@@ -1,12 +1,34 @@
 ﻿#include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "AttachedShadowBase.h"
 #if __has_include("AttachedShadowBase.g.cpp")
 #include "AttachedShadowBase.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
+	AttachedShadowBase::AttachedShadowBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	AttachedShadowBase::~AttachedShadowBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
+	GlobalDependencyProperty AttachedShadowBase::ShadowElementContextProperty{ nullptr };
+
+	GlobalDependencyProperty AttachedShadowBase::BlurRadiusProperty{ nullptr };
+
+	GlobalDependencyProperty AttachedShadowBase::ColorProperty{ nullptr };
+
+	GlobalDependencyProperty AttachedShadowBase::OffsetProperty{ nullptr };
+
+	GlobalDependencyProperty AttachedShadowBase::OpacityProperty{ nullptr };
+
 	void AttachedShadowBase::OnDependencyPropertyChanged(winrt::IInspectable const& sender, winrt::DependencyPropertyChangedEventArgs const& args)
 	{
 		if (auto shadow = sender.try_as<class_type>())
@@ -16,66 +38,105 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		}
 	}
 
-	void AttachedShadowBase::ConnectElement(winrt::FrameworkElement const& element)
+	void AttachedShadowBase::PurgeExpiredContexts()
 	{
-		std::erase_if(ShadowElementContextTable, [](auto&& value)
+		std::erase_if(_elementContexts, [this](auto&& weak)
 		{
-			if (!value.first.get())
+			const auto context = weak.get();
+			if (!context)
 			{
-				value.second.DisconnectFromElement();
+				return true;
+			}
+
+			const auto contextImpl = winrt::get_self<AttachedShadowElementContext>(context);
+			if (contextImpl->_parentImpl != this)
+			{
+				return true;
+			}
+
+			if (!context.Element())
+			{
+				context.DisconnectFromElement();
 				return true;
 			}
 
 			return false;
 		});
+	}
 
-		if (ShadowElementContextTable.contains(element))
+	winrt::XamlToolkit::WinUI::AttachedShadowElementContext AttachedShadowBase::GetShadowContext(winrt::FrameworkElement const& element) const
+	{
+		if (!element)
+		{
+			return nullptr;
+		}
+
+		const auto context = element.GetValue(ShadowElementContextProperty()).try_as<winrt::XamlToolkit::WinUI::AttachedShadowElementContext>();
+		if (context && winrt::get_self<AttachedShadowElementContext>(context)->_parentImpl == this)
+		{
+			return context;
+		}
+
+		return nullptr;
+	}
+
+	void AttachedShadowBase::ConnectElement(winrt::FrameworkElement const& element)
+	{
+		if (!element)
 		{
 			return;
 		}
 
-		auto context = winrt::make<winrt::XamlToolkit::WinUI::implementation::AttachedShadowElementContext>(*this, element);
-		ShadowElementContextTable.emplace(element, context);
+		PurgeExpiredContexts();
+
+		if (GetShadowContext(element))
+		{
+			return;
+		}
+
+		if (const auto existing = element.GetValue(ShadowElementContextProperty()).try_as<winrt::XamlToolkit::WinUI::AttachedShadowElementContext>())
+		{
+			if (const auto parent = existing.Parent(); parent)
+			{
+				parent.DisconnectElement(element);
+			}
+		}
+
+		auto context = winrt::make_self<winrt::XamlToolkit::WinUI::implementation::AttachedShadowElementContext>(this, element);
+		element.SetValue(ShadowElementContextProperty(), *context);
+		_elementContexts.emplace_back(*context);
 	}
 
 	void AttachedShadowBase::DisconnectElement(winrt::FrameworkElement const& element)
 	{
-		std::erase_if(ShadowElementContextTable, [](auto&& value)
+		PurgeExpiredContexts();
+
+		if (!element)
 		{
-			if (!value.first.get())
+			return;
+		}
+
+		if (const auto context = GetShadowContext(element))
+		{
+			context.DisconnectFromElement();
+			element.ClearValue(ShadowElementContextProperty());
+
+			const auto contextImpl = winrt::get_self<AttachedShadowElementContext>(context);
+			std::erase_if(_elementContexts, [contextImpl](auto&& weak)
 			{
-				value.second.DisconnectFromElement();
+				if (const auto current = weak.get())
+				{
+					return winrt::get_self<AttachedShadowElementContext>(current) == contextImpl;
+				}
+
 				return true;
-			}
-
-			return false;
-		});
-
-		if (auto iter = ShadowElementContextTable.find(element); iter != ShadowElementContextTable.end())
-		{
-			ShadowElementContextTable.erase(iter);
+			});
 		}
 	}
 
 	winrt::XamlToolkit::WinUI::AttachedShadowElementContext AttachedShadowBase::GetElementContext(winrt::FrameworkElement const& element)
 	{
-		std::erase_if(ShadowElementContextTable, [](auto&& value)
-		{
-			if (!value.first.get())
-			{
-				value.second.DisconnectFromElement();
-				return true;
-			}
-
-			return false;
-		});
-
-		if (auto iter = ShadowElementContextTable.find(element); iter != ShadowElementContextTable.end())
-		{
-			return iter->second;
-		}
-
-		return nullptr;
+		return GetShadowContext(element);
 	}
 
 	bool AttachedShadowBase::SupportsOnSizeChangedEvent() const noexcept
@@ -108,19 +169,25 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	void AttachedShadowBase::OnElementContextUninitialized(winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context)
 	{
-		winrt::ElementCompositionPreview::SetElementChildVisual(context.Element(), nullptr);
+		if (const auto element = context.Element())
+		{
+			winrt::ElementCompositionPreview::SetElementChildVisual(element, nullptr);
+		}
 		context.ClearAndDisposeResources();
 	}
 
 	winrt::IVector<winrt::XamlToolkit::WinUI::AttachedShadowElementContext> AttachedShadowBase::EnumerateElementContexts()
 	{
-		std::vector<winrt::XamlToolkit::WinUI::AttachedShadowElementContext> vec;
+		PurgeExpiredContexts();
 
-		for (const auto& [elementRef, ctx] : ShadowElementContextTable)
+		std::vector<winrt::XamlToolkit::WinUI::AttachedShadowElementContext> vec;
+		vec.reserve(_elementContexts.size());
+
+		for (const auto& weak : _elementContexts)
 		{
-			if (auto element = elementRef.get())
+			if (const auto context = weak.get())
 			{
-				vec.emplace_back(ctx);
+				vec.emplace_back(context);
 			}
 		}
 
@@ -134,11 +201,13 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	void AttachedShadowBase::CallPropertyChangedForEachElement(winrt::DependencyProperty const& property, winrt::IInspectable const& oldValue, winrt::IInspectable const& newValue)
 	{
-		for (const auto& [elementRef, ctx] : ShadowElementContextTable)
+		PurgeExpiredContexts();
+
+		for (const auto& weak : _elementContexts)
 		{
-			if (ctx.IsInitialized())
+			if (const auto context = weak.get(); context && context.IsInitialized())
 			{
-				overridable().OnPropertyChanged(ctx, property, oldValue, newValue);
+				overridable().OnPropertyChanged(context, property, oldValue, newValue);
 			}
 		}
 	}

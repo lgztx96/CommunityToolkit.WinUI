@@ -24,6 +24,10 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct RotationInDegreesAnimation : RotationInDegreesAnimationT<RotationInDegreesAnimation, ImplicitAnimationBase<RotationInDegreesAnimationTraits>>
 	{
+		RotationInDegreesAnimation();
+
+		~RotationInDegreesAnimation();
+
 		winrt::hstring ExplicitTarget() const noexcept override
 		{
 			return L"RotationAngleInDegrees";

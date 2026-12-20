@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "Connected.h"
 #if __has_include("Connected.g.cpp")
@@ -8,54 +9,19 @@
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> Connected::KeyProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"Key",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::Connected>(),
-			winrt::PropertyMetadata(nullptr, &Connected::OnKeyChanged));
+	GlobalDependencyProperty Connected::KeyProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Connected::AnchorElementProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"AnchorElement",
-			winrt::xaml_typename<winrt::UIElement>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::Connected>(),
-			winrt::PropertyMetadata(nullptr, &Connected::OnAnchorElementChanged));
+	GlobalDependencyProperty Connected::AnchorElementProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Connected::ListItemKeyProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"ListItemKey",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::Connected>(),
-			winrt::PropertyMetadata(nullptr, &Connected::OnListItemKeyChanged));
+	GlobalDependencyProperty Connected::ListItemKeyProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Connected::ListItemElementNameProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"ListItemElementName",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::Connected>(),
-			winrt::PropertyMetadata(nullptr, &Connected::OnListItemElementNameChanged));
+	GlobalDependencyProperty Connected::ListItemElementNameProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Connected::ConnectedAnimationHelperProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"ConnectedAnimationHelper",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::Connected>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty Connected::ConnectedAnimationHelperProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Connected::PageConnectedAnimationPropertiesProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"PageConnectedAnimationProperties",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::Connected>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty Connected::PageConnectedAnimationPropertiesProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> Connected::PageCoordinatedAnimationElementsProperty =
-		winrt::DependencyProperty::RegisterAttached(
-			L"PageCoordinatedAnimationElements",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::Animations::Connected>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty Connected::PageCoordinatedAnimationElementsProperty{ nullptr };
 
 	winrt::hstring Connected::GetKey(winrt::DependencyObject const& obj)
 	{

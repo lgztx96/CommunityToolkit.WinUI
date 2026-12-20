@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Adorner.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -20,7 +22,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct AdornerLayer;
 
-	struct Adorner : AdornerT<Adorner>
+	struct Adorner : ReferenceTracker<Adorner, AdornerT>
 	{
 		friend struct AdornerLayer;
 
@@ -55,8 +57,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		void OnAdornedElementUnloaded(winrt::IInspectable const& source, winrt::RoutedEventArgs const& eventArgs);
 
-		winrt::UIElement _adornedElement{ nullptr };
-
+		tracker_ref<winrt::UIElement> _adornedElement{ this };
 		winrt::event_token _adornedElementSizeChangedToken;
 		winrt::event_token _adornedElementLoadedToken;
 		winrt::event_token _adornedElementUnloadedToken;
@@ -67,5 +68,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct Adorner : AdornerT<Adorner, implementation::Adorner>
 	{
+		Adorner()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

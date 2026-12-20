@@ -8,8 +8,17 @@
 #if __has_include("PipelineVisualFactoryBase.g.cpp")
 #include "PipelineVisualFactoryBase.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	PipelineVisualFactoryBase::PipelineVisualFactoryBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
+	PipelineVisualFactoryBase::~PipelineVisualFactoryBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 }

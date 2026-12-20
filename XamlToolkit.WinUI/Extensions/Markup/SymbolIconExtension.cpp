@@ -4,9 +4,20 @@
 #if __has_include("SymbolIconExtension.g.cpp")
 #include "SymbolIconExtension.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
+	SymbolIconExtension::SymbolIconExtension()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	SymbolIconExtension::~SymbolIconExtension()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	winrt::IInspectable SymbolIconExtension::ProvideValue() const
 	{
 		const auto fontSize = FontSize();

@@ -119,13 +119,13 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::Rect RichSuggestBox::GetRectFromRange(winrt::ITextRange const& range)
 	{
-		auto padding = _richEditBox.Padding();
+		auto padding = _richEditBox.get().Padding();
 		winrt::Rect rect;
 		int32_t hit;
 		range.GetRect(winrt::PointOptions::None, rect, hit);
 		rect.X += static_cast<float>(padding.Left - HorizontalOffset());
 		rect.Y += static_cast<float>(padding.Top - VerticalOffset());
-		auto transform = _richEditBox.TransformToVisual(*this);
+		auto transform = _richEditBox.get().TransformToVisual(*this);
 		return transform.TransformBounds(rect);
 	}
 
@@ -135,26 +135,26 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_richEditBox)
 		{
-			_richEditBox.SizeChanged(_editBoxSizeChangedToken);
-			_richEditBox.TextChanging(_editBoxTextChangingToken);
-			_richEditBox.TextChanged(_editBoxTextChangedToken);
-			_richEditBox.TextCompositionStarted(_editBoxTextCompositionStartedToken);
-			_richEditBox.TextCompositionChanged(_editBoxTextCompositionChangedToken);
-			_richEditBox.TextCompositionEnded(_editBoxTextCompositionEndedToken);
-			_richEditBox.SelectionChanging(_editBoxSelectionChangingToken);
-			_richEditBox.SelectionChanged(_editBoxSelectionChangedToken);
-			_richEditBox.Paste(_editBoxPasteToken);
-			_richEditBox.PreviewKeyDown(_editBoxPreviewKeyDownToken);
-			_richEditBox.RemoveHandler(winrt::UIElement::PointerMovedEvent(), _pointerMovedHandler);
-			_richEditBox.RemoveHandler(winrt::UIElement::PointerPressedEvent(), _pointerPressedHandler);
-			_richEditBox.ProcessKeyboardAccelerators(_editBoxProcessKeyboardAcceleratorsToken);
+			_richEditBox.get().SizeChanged(_editBoxSizeChangedToken);
+			_richEditBox.get().TextChanging(_editBoxTextChangingToken);
+			_richEditBox.get().TextChanged(_editBoxTextChangedToken);
+			_richEditBox.get().TextCompositionStarted(_editBoxTextCompositionStartedToken);
+			_richEditBox.get().TextCompositionChanged(_editBoxTextCompositionChangedToken);
+			_richEditBox.get().TextCompositionEnded(_editBoxTextCompositionEndedToken);
+			_richEditBox.get().SelectionChanging(_editBoxSelectionChangingToken);
+			_richEditBox.get().SelectionChanged(_editBoxSelectionChangedToken);
+			_richEditBox.get().Paste(_editBoxPasteToken);
+			_richEditBox.get().PreviewKeyDown(_editBoxPreviewKeyDownToken);
+			_richEditBox.get().RemoveHandler(winrt::UIElement::PointerMovedEvent(), _pointerMovedHandler);
+			_richEditBox.get().RemoveHandler(winrt::UIElement::PointerPressedEvent(), _pointerPressedHandler);
+			_richEditBox.get().ProcessKeyboardAccelerators(_editBoxProcessKeyboardAcceleratorsToken);
 		}
 
 		if (_suggestionsList)
 		{
-			_suggestionsList.ItemClick(_listItemClickToken);
-			_suggestionsList.SizeChanged(_listSizeChangedToken);
-			_suggestionsList.GotFocus(_listGotFocusToken);
+			_suggestionsList.get().ItemClick(_listItemClickToken);
+			_suggestionsList.get().SizeChanged(_listSizeChangedToken);
+			_suggestionsList.get().GotFocus(_listGotFocusToken);
 		}
 
 		_suggestionPopup = GetTemplateChild(PartSuggestionsPopup).try_as<winrt::Popup>();
@@ -166,26 +166,26 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		if (_richEditBox)
 		{
-			_editBoxSizeChangedToken = _richEditBox.SizeChanged({ this, &RichSuggestBox::RichEditBox_SizeChanged });
-			_editBoxTextChangingToken = _richEditBox.TextChanging({ this, &RichSuggestBox::RichEditBox_TextChanging });
-			_editBoxTextChangedToken = _richEditBox.TextChanged({ this, &RichSuggestBox::RichEditBox_TextChanged });
-			_editBoxTextCompositionStartedToken = _richEditBox.TextCompositionStarted({ this, &RichSuggestBox::RichEditBox_TextCompositionStarted });
-			_editBoxTextCompositionChangedToken = _richEditBox.TextCompositionChanged({ this, &RichSuggestBox::RichEditBox_TextCompositionChanged });
-			_editBoxTextCompositionEndedToken = _richEditBox.TextCompositionEnded({ this, &RichSuggestBox::RichEditBox_TextCompositionEnded });
-			_editBoxSelectionChangingToken = _richEditBox.SelectionChanging({ this, &RichSuggestBox::RichEditBox_SelectionChanging });
-			_editBoxSelectionChangedToken = _richEditBox.SelectionChanged({ this, &RichSuggestBox::RichEditBox_SelectionChanged });
-			_editBoxPasteToken = _richEditBox.Paste({ this, &RichSuggestBox::RichEditBox_Paste });
-			_editBoxPreviewKeyDownToken = _richEditBox.PreviewKeyDown({ this, &RichSuggestBox::RichEditBox_PreviewKeyDown });
-			_richEditBox.AddHandler(winrt::UIElement::PointerMovedEvent(), _pointerMovedHandler, true);
-			_richEditBox.AddHandler(winrt::UIElement::PointerPressedEvent(), _pointerPressedHandler, true);
-			_editBoxProcessKeyboardAcceleratorsToken = _richEditBox.ProcessKeyboardAccelerators({ this, &RichSuggestBox::RichEditBox_ProcessKeyboardAccelerators });
+			_editBoxSizeChangedToken = _richEditBox.get().SizeChanged({ this, &RichSuggestBox::RichEditBox_SizeChanged });
+			_editBoxTextChangingToken = _richEditBox.get().TextChanging({ this, &RichSuggestBox::RichEditBox_TextChanging });
+			_editBoxTextChangedToken = _richEditBox.get().TextChanged({ this, &RichSuggestBox::RichEditBox_TextChanged });
+			_editBoxTextCompositionStartedToken = _richEditBox.get().TextCompositionStarted({ this, &RichSuggestBox::RichEditBox_TextCompositionStarted });
+			_editBoxTextCompositionChangedToken = _richEditBox.get().TextCompositionChanged({ this, &RichSuggestBox::RichEditBox_TextCompositionChanged });
+			_editBoxTextCompositionEndedToken = _richEditBox.get().TextCompositionEnded({ this, &RichSuggestBox::RichEditBox_TextCompositionEnded });
+			_editBoxSelectionChangingToken = _richEditBox.get().SelectionChanging({ this, &RichSuggestBox::RichEditBox_SelectionChanging });
+			_editBoxSelectionChangedToken = _richEditBox.get().SelectionChanged({ this, &RichSuggestBox::RichEditBox_SelectionChanged });
+			_editBoxPasteToken = _richEditBox.get().Paste({ this, &RichSuggestBox::RichEditBox_Paste });
+			_editBoxPreviewKeyDownToken = _richEditBox.get().PreviewKeyDown({ this, &RichSuggestBox::RichEditBox_PreviewKeyDown });
+			_richEditBox.get().AddHandler(winrt::UIElement::PointerMovedEvent(), _pointerMovedHandler, true);
+			_richEditBox.get().AddHandler(winrt::UIElement::PointerPressedEvent(), _pointerPressedHandler, true);
+			_editBoxProcessKeyboardAcceleratorsToken = _richEditBox.get().ProcessKeyboardAccelerators({ this, &RichSuggestBox::RichEditBox_ProcessKeyboardAccelerators });
 		}
 
 		if (_suggestionsList)
 		{
-			_listItemClickToken = _suggestionsList.ItemClick({ this, &RichSuggestBox::SuggestionsList_ItemClick });
-			_listSizeChangedToken = _suggestionsList.SizeChanged({ this, &RichSuggestBox::SuggestionsList_SizeChanged });
-			_listGotFocusToken = _suggestionsList.GotFocus({ this, &RichSuggestBox::SuggestionList_GotFocus });
+			_listItemClickToken = _suggestionsList.get().ItemClick({ this, &RichSuggestBox::SuggestionsList_ItemClick });
+			_listSizeChangedToken = _suggestionsList.get().SizeChanged({ this, &RichSuggestBox::SuggestionsList_SizeChanged });
+			_listGotFocusToken = _suggestionsList.get().GotFocus({ this, &RichSuggestBox::SuggestionList_GotFocus });
 		}
 	}
 
@@ -256,7 +256,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void RichSuggestBox::SuggestionsList_SizeChanged([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::SizeChangedEventArgs const& e)
 	{
-		if (_suggestionPopup.IsOpen())
+		if (_suggestionPopup.get().IsOpen())
 		{
 			UpdatePopupOffset();
 		}
@@ -264,7 +264,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	void RichSuggestBox::SuggestionList_GotFocus([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
-		if (_richEditBox) _richEditBox.Focus(winrt::FocusState::Programmatic);
+		if (_richEditBox) _richEditBox.get().Focus(winrt::FocusState::Programmatic);
 	}
 
 	void RichSuggestBox::RichEditBox_OnPointerMoved([[maybe_unused]] winrt::IInspectable const& sender, winrt::PointerRoutedEventArgs const& e)
@@ -323,8 +323,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::fire_and_forget RichSuggestBox::RichEditBox_ProcessKeyboardAccelerators([[maybe_unused]] winrt::UIElement const& sender, winrt::ProcessKeyboardAcceleratorEventArgs const& args)
 	{
-		auto itemsList = _suggestionsList.Items();
-		if (!_suggestionPopup.IsOpen() || itemsList == nullptr || itemsList.Size() == 0)
+		auto itemsList = _suggestionsList.get().Items();
+		if (!_suggestionPopup.get().IsOpen() || itemsList == nullptr || itemsList.Size() == 0)
 		{
 			co_return;
 		}
@@ -358,7 +358,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			break;
 
 		case winrt::VirtualKey::Enter:
-			if (auto item = _suggestionsList.SelectedItem())
+			if (auto item = _suggestionsList.get().SelectedItem())
 			{
 				args.Handled(true);
 				co_await CommitSuggestionAsync(item);
@@ -377,9 +377,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 	winrt::fire_and_forget RichSuggestBox::RichEditBox_PreviewKeyDown([[maybe_unused]] winrt::IInspectable const& sender, winrt::KeyRoutedEventArgs const& e)
 	{
-		if (e.Key() == winrt::VirtualKey::Tab && _suggestionPopup.IsOpen())
+		if (e.Key() == winrt::VirtualKey::Tab && _suggestionPopup.get().IsOpen())
 		{
-			if (const auto item = _suggestionsList.SelectedItem())
+			if (const auto item = _suggestionsList.get().SelectedItem())
 			{
 				e.Handled(true);
 				co_await CommitSuggestionAsync(item);

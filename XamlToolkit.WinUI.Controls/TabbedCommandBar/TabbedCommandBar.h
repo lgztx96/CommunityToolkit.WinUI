@@ -1,6 +1,7 @@
 #pragma once
 
 #include "TabbedCommandBar.g.h"
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -21,7 +22,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct TabbedCommandBar : TabbedCommandBarT<TabbedCommandBar>
+	struct TabbedCommandBar : ReferenceTracker<TabbedCommandBar, TabbedCommandBarT>
 	{
 		static constexpr auto ContentPartName = L"PART_TabbedCommandBarContent";
 		static constexpr auto ContentBorderPartName = L"PART_TabbedCommandBarContentBorder";
@@ -41,11 +42,10 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		void SelectedItemVisibilityChanged(winrt::DependencyObject const& sender, winrt::DependencyProperty const& dp);
 
 	private:
-		winrt::ContentControl _tabbedCommandBarContent{ nullptr };
-		winrt::Border _tabbedCommandBarContentBorder{ nullptr };
-		winrt::Storyboard _tabChangedStoryboard{ nullptr };
-
-		winrt::XamlToolkit::WinUI::Controls::TabbedCommandBarItem _previousSelectedItem{ nullptr };
+		tracker_ref<winrt::ContentControl> _tabbedCommandBarContent{ this };
+		tracker_ref<winrt::Border> _tabbedCommandBarContentBorder{ this };
+		tracker_ref<winrt::Storyboard> _tabChangedStoryboard{ this };
+		tracker_ref<winrt::XamlToolkit::WinUI::Controls::TabbedCommandBarItem> _previousSelectedItem{ this };
 		int64_t _visibilityChangedToken{ 0 };
 	};
 }

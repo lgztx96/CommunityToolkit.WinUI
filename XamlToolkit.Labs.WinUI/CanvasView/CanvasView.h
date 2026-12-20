@@ -1,6 +1,8 @@
 ﻿#pragma once
 
 #include "CanvasView.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -21,19 +23,12 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct CanvasView : CanvasViewT<CanvasView>
+	struct CanvasView : ReferenceTracker<CanvasView, CanvasViewT>
 	{
 		/// <summary>
 		/// Gets the set of properties that will be automatically bound to the root element within the <see cref="ContentPresenter"/> template to the containing <see cref="ContentPresenter"/> itself within the <see cref="CanvasView"/>. This allows for data binding these properties to a templated object for tracking position based properties.
 		/// </summary>
-		static inline std::array<std::pair<winrt::DependencyProperty, winrt::hstring>, 4> const lifted_properties{
-			{
-				{ winrt::Canvas::LeftProperty(), L"(Canvas.Left)" },
-				{ winrt::Canvas::TopProperty(), L"(Canvas.Top)" },
-				{ winrt::Canvas::ZIndexProperty(), L"(Canvas.ZIndex)" },
-				{ winrt::UIElement::ManipulationModeProperty(), L"ManipulationMode" },
-			}
-		};
+		static const std::array<std::pair<winrt::DependencyProperty, winrt::hstring>, 4>& LiftedProperties();
 
 		/// <summary>
 		/// Initializes a new instance of the <see cref="CanvasView"/> class.
@@ -51,6 +46,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		void ClearContainerForItemOverride(winrt::DependencyObject const& element, winrt::IInspectable const& item);
 
 	private:
+		struct LiftedPropertiesCache;
+		static void ClearLiftedPropertiesCache(void* context) noexcept;
+
 		void ContentPresenter_ManipulationDelta(winrt::IInspectable const& sender, winrt::ManipulationDeltaRoutedEventArgs const& e);
 
 		static void SetupChildBinding(winrt::ContentPresenter const& cp);
@@ -68,5 +66,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct CanvasView : CanvasViewT<CanvasView, implementation::CanvasView>
 	{
+		CanvasView()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

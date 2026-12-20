@@ -1,9 +1,11 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "RegexStateTrigger.h"
 #if __has_include("RegexStateTrigger.g.cpp")
 #include "RegexStateTrigger.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <regex>
@@ -14,28 +16,20 @@ namespace winrt::XamlToolkit::WinUI::implementation
 	RegexStateTrigger::RegexStateTrigger()
 	{
 		UpdateTrigger();
+
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> RegexStateTrigger::ValueProperty =
-		winrt::DependencyProperty::Register(
-			L"Value",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &RegexStateTrigger::OnValuePropertyChanged));
+	RegexStateTrigger::~RegexStateTrigger()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> RegexStateTrigger::ExpressionProperty =
-		winrt::DependencyProperty::Register(
-			L"Expression",
-			winrt::xaml_typename<winrt::hstring>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &RegexStateTrigger::OnValuePropertyChanged));
+	GlobalDependencyProperty RegexStateTrigger::ValueProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> RegexStateTrigger::OptionsProperty =
-		winrt::DependencyProperty::Register(
-			L"Options",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::RegexOptions>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::XamlToolkit::WinUI::RegexOptions::None), &RegexStateTrigger::OnValuePropertyChanged));
+	GlobalDependencyProperty RegexStateTrigger::ExpressionProperty{ nullptr };
+
+	GlobalDependencyProperty RegexStateTrigger::OptionsProperty{ nullptr };
 
 	void RegexStateTrigger::OnValuePropertyChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 	{

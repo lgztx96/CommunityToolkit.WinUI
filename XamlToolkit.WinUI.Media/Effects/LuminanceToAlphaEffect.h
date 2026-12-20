@@ -21,7 +21,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <remarks>This effect maps to the Win2D LuminanceToAlphaEffect effect</remarks>
 	struct LuminanceToAlphaEffect : LuminanceToAlphaEffectT<LuminanceToAlphaEffect, implementation::PipelineEffect>
 	{
-		LuminanceToAlphaEffect() = default;
+		LuminanceToAlphaEffect();
+
+		~LuminanceToAlphaEffect();
 
 		Pipelines::PipelineBuilder AppendToBuilder(Pipelines::PipelineBuilder const& builder) override
 		{

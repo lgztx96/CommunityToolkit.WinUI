@@ -26,7 +26,7 @@
     /// A SettingsCard can also be hosted within a SettingsExpander.
     /// </summary>
     [webhosthidden]
-    runtimeclass SettingsCard : Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
+    runtimeclass SettingsCard : Microsoft.UI.Xaml.Controls.Button
     {
         /// <summary>
         /// Creates a new instance of the <see cref="SettingsCard"/> class.

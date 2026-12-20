@@ -1,6 +1,9 @@
 #pragma once
 
 #include "Case.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <wil/wistd_type_traits.h>
@@ -9,9 +12,13 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct Case : CaseT<Case>
+	struct Case : ReferenceTracker<Case, CaseT>
 	{
-		Case() = default;
+		Case();
+
+		~Case();
+
+		static void EnsureProperties();
 
 		winrt::Windows::Foundation::IInspectable Content() const
 		{
@@ -23,12 +30,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(ContentProperty(), value);
 		}
 
-		static inline const wil::single_threaded_property<winrt::Microsoft::UI::Xaml::DependencyProperty> ContentProperty =
-			winrt::Microsoft::UI::Xaml::DependencyProperty::Register(
-				L"Content",
-				winrt::xaml_typename<winrt::Windows::Foundation::IInspectable>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::Microsoft::UI::Xaml::PropertyMetadata{ nullptr });
+		static inline GlobalDependencyProperty ContentProperty;
 
 		bool IsDefault() const
 		{
@@ -40,12 +42,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(IsDefaultProperty(), winrt::box_value(value));
 		}
 
-		static inline const wil::single_threaded_property<winrt::Microsoft::UI::Xaml::DependencyProperty> IsDefaultProperty =
-			winrt::Microsoft::UI::Xaml::DependencyProperty::Register(
-				L"IsDefault",
-				winrt::xaml_typename<bool>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::Microsoft::UI::Xaml::PropertyMetadata{ winrt::box_value(false) });
+		static inline GlobalDependencyProperty IsDefaultProperty;
 
 		winrt::Windows::Foundation::IInspectable Value() const
 		{
@@ -57,12 +54,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(ValueProperty(), value);
 		}
 
-		static inline const wil::single_threaded_property<winrt::Microsoft::UI::Xaml::DependencyProperty> ValueProperty =
-			winrt::Microsoft::UI::Xaml::DependencyProperty::Register(
-				L"Value",
-				winrt::xaml_typename<winrt::Windows::Foundation::IInspectable>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::Microsoft::UI::Xaml::PropertyMetadata{ nullptr });
+		static inline GlobalDependencyProperty ValueProperty;
 	};
 }
 
@@ -70,5 +62,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct Case : CaseT<Case, implementation::Case>
 	{
+		Case()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

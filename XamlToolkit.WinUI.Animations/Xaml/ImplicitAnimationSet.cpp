@@ -4,6 +4,7 @@
 #if __has_include("ImplicitAnimationSet.g.cpp")
 #include "ImplicitAnimationSet.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "Abstract/Animation.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -38,6 +39,12 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	ImplicitAnimationSet::ImplicitAnimationSet()
 	{
 		VectorChanged({ this, &ImplicitAnimationSet::OnVectorChanged });
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	ImplicitAnimationSet::~ImplicitAnimationSet()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 	}
 
 	winrt::weak_ref<winrt::UIElement> ImplicitAnimationSet::ParentReference() const noexcept

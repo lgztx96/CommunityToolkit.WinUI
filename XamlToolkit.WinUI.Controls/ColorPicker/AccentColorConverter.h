@@ -18,7 +18,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
 	struct AccentColorConverter : AccentColorConverterT<AccentColorConverter>
 	{
-		AccentColorConverter() = default;
+		AccentColorConverter();
+
+		~AccentColorConverter();
 
 		static constexpr double ValueDelta = 0.1;
 

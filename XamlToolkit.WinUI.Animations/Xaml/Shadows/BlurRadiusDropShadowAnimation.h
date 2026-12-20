@@ -25,6 +25,10 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct BlurRadiusDropShadowAnimation : BlurRadiusDropShadowAnimationT<BlurRadiusDropShadowAnimation, ShadowAnimationBase<BlurRadiusDropShadowAnimationTraits>, IAttachedTimeline>
 	{
+		BlurRadiusDropShadowAnimation();
+
+		~BlurRadiusDropShadowAnimation();
+
 		using ShadowAnimationBase<BlurRadiusDropShadowAnimationTraits>::AppendToBuilder;
 		winrt::hstring ExplicitTarget() const noexcept;
 

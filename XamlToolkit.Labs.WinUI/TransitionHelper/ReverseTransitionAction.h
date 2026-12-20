@@ -1,6 +1,9 @@
 #pragma once
 
 #include "ReverseTransitionAction.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "TransitionHelper.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -17,11 +20,15 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct ReverseTransitionAction : ReverseTransitionActionT<ReverseTransitionAction>
+	struct ReverseTransitionAction : ReferenceTracker<ReverseTransitionAction, ReverseTransitionActionT>
 	{
-		ReverseTransitionAction() = default;
+		ReverseTransitionAction();
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> TransitionProperty;
+		~ReverseTransitionAction();
+
+		static void EnsureProperties();
+
+		static GlobalDependencyProperty TransitionProperty;
 
 		winrt::XamlToolkit::Labs::WinUI::TransitionHelper Transition() const
 		{
@@ -41,5 +48,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct ReverseTransitionAction : ReverseTransitionActionT<ReverseTransitionAction, implementation::ReverseTransitionAction>
 	{
+		ReverseTransitionAction()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

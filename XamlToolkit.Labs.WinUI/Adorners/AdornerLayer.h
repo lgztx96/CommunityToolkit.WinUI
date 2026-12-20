@@ -1,6 +1,9 @@
 ﻿#pragma once
 
 #include "AdornerLayer.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -17,11 +20,13 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct AdornerLayer : AdornerLayerT<AdornerLayer>
+	struct AdornerLayer : ReferenceTracker<AdornerLayer, AdornerLayerT>
 	{
 		AdornerLayer();
 
 		~AdornerLayer();
+
+		static void EnsureProperties();
 
 		static void RemoveAdorner(winrt::XamlToolkit::Labs::WinUI::AdornerLayer const& layer, winrt::UIElement const& adornerXaml);
 
@@ -29,7 +34,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		static winrt::IAsyncOperation<winrt::XamlToolkit::Labs::WinUI::AdornerLayer> GetAdornerLayerAsync(winrt::FrameworkElement const& adornedElement);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> XamlProperty;
+		static GlobalDependencyProperty XamlProperty;
 
 		static winrt::UIElement GetXaml(winrt::FrameworkElement const& obj)
 		{
@@ -56,5 +61,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct AdornerLayer : AdornerLayerT<AdornerLayer, implementation::AdornerLayer>
 	{
+		AdornerLayer()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

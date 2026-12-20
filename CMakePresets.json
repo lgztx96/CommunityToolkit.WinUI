@@ -1,0 +1,177 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 31,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD": "451f2fe2-a8a2-47c3-bc32-94786d8fc91b",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "msvc-x64",
+      "hidden": true,
+      "inherits": "windows-base",
+      "architecture": { "value": "x64", "strategy": "external" },
+      "environment": {
+        "PATH": "$penv{VCToolsInstallDir}bin\\Hostx64\\x64;$penv{WindowsSdkBinPath}$penv{WindowsSDKVersion}x64;$penv{PATH}",
+        "LIB": "$penv{VCToolsInstallDir}lib\\x64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\ucrt\\x64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\um\\x64",
+        "LIBPATH": "$penv{VCToolsInstallDir}lib\\x64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\ucrt\\x64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\um\\x64"
+      }
+    },
+    {
+      "name": "msvc-win32",
+      "hidden": true,
+      "inherits": "windows-base",
+      "architecture": { "value": "Win32", "strategy": "external" },
+      "environment": {
+        "PATH": "$penv{VCToolsInstallDir}bin\\Hostx64\\x86;$penv{WindowsSdkBinPath}$penv{WindowsSDKVersion}x64;$penv{PATH}",
+        "LIB": "$penv{VCToolsInstallDir}lib\\x86;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\ucrt\\x86;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\um\\x86",
+        "LIBPATH": "$penv{VCToolsInstallDir}lib\\x86;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\ucrt\\x86;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\um\\x86"
+      }
+    },
+    {
+      "name": "msvc-arm64",
+      "hidden": true,
+      "inherits": "windows-base",
+      "architecture": { "value": "ARM64", "strategy": "external" },
+      "environment": {
+        "PATH": "$penv{VCToolsInstallDir}bin\\Hostx64\\arm64;$penv{WindowsSdkBinPath}$penv{WindowsSDKVersion}x64;$penv{PATH}",
+        "LIB": "$penv{VCToolsInstallDir}lib\\arm64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\ucrt\\arm64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\um\\arm64",
+        "LIBPATH": "$penv{VCToolsInstallDir}lib\\arm64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\ucrt\\arm64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\um\\arm64"
+      }
+    },
+    {
+      "name": "x64-debug",
+      "displayName": "x64 Debug",
+      "inherits": "msvc-x64",
+      "binaryDir": "${sourceDir}/build/x64-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "x64-release",
+      "displayName": "x64 Release",
+      "inherits": "msvc-x64",
+      "binaryDir": "${sourceDir}/build/x64-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "win32-debug",
+      "displayName": "Win32 Debug",
+      "inherits": "msvc-win32",
+      "binaryDir": "${sourceDir}/build/win32-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "win32-release",
+      "displayName": "Win32 Release",
+      "inherits": "msvc-win32",
+      "binaryDir": "${sourceDir}/build/win32-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "arm64-debug",
+      "displayName": "ARM64 Debug",
+      "inherits": "msvc-arm64",
+      "binaryDir": "${sourceDir}/build/arm64-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "arm64-release",
+      "displayName": "ARM64 Release",
+      "inherits": "msvc-arm64",
+      "binaryDir": "${sourceDir}/build/arm64-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "x64-release-static",
+      "displayName": "x64 Release Static (Headers)",
+      "inherits": "x64-release",
+      "binaryDir": "${sourceDir}/build/x64-release-static",
+      "cacheVariables": {
+        "BUILD_SHARED_LIBS": "OFF",
+        "TOOLKIT_PROJECTION_MODE": "HEADERS",
+        "TOOLKIT_BUILD_CSHARP": "OFF"
+      }
+    },
+    {
+      "name": "win32-release-static",
+      "displayName": "Win32 Release Static (Headers)",
+      "inherits": "win32-release",
+      "binaryDir": "${sourceDir}/build/win32-release-static",
+      "cacheVariables": {
+        "BUILD_SHARED_LIBS": "OFF",
+        "TOOLKIT_PROJECTION_MODE": "HEADERS",
+        "TOOLKIT_BUILD_CSHARP": "OFF"
+      }
+    },
+    {
+      "name": "arm64-release-static",
+      "displayName": "ARM64 Release Static (Headers)",
+      "inherits": "arm64-release",
+      "binaryDir": "${sourceDir}/build/arm64-release-static",
+      "cacheVariables": {
+        "BUILD_SHARED_LIBS": "OFF",
+        "TOOLKIT_PROJECTION_MODE": "HEADERS",
+        "TOOLKIT_BUILD_CSHARP": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "x64-debug",
+      "configurePreset": "x64-debug"
+    },
+    {
+      "name": "x64-release",
+      "configurePreset": "x64-release"
+    },
+    {
+      "name": "win32-debug",
+      "configurePreset": "win32-debug"
+    },
+    {
+      "name": "win32-release",
+      "configurePreset": "win32-release"
+    },
+    {
+      "name": "arm64-debug",
+      "configurePreset": "arm64-debug"
+    },
+    {
+      "name": "arm64-release",
+      "configurePreset": "arm64-release"
+    },
+    {
+      "name": "x64-release-static",
+      "configurePreset": "x64-release-static"
+    },
+    {
+      "name": "win32-release-static",
+      "configurePreset": "win32-release-static"
+    },
+    {
+      "name": "arm64-release-static",
+      "configurePreset": "arm64-release-static"
+    }
+  ]
+}

@@ -1,9 +1,11 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "NetworkConnectionStateTrigger.h"
 #if __has_include("NetworkConnectionStateTrigger.g.cpp")
 #include "NetworkConnectionStateTrigger.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
@@ -17,19 +19,17 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		} });
 
 		UpdateState();
+
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
 	}
 
 	NetworkConnectionStateTrigger::~NetworkConnectionStateTrigger()
 	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
 		winrt::NetworkInformation::NetworkStatusChanged(_networkStatusChangedToken);
 	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> NetworkConnectionStateTrigger::ConnectionStateProperty =
-		winrt::DependencyProperty::Register(
-			L"ConnectionState",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::ConnectionState>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::XamlToolkit::WinUI::ConnectionState::Connected), &NetworkConnectionStateTrigger::OnConnectionStatePropertyChanged));
+	GlobalDependencyProperty NetworkConnectionStateTrigger::ConnectionStateProperty{ nullptr };
 
 	void NetworkConnectionStateTrigger::OnConnectionStatePropertyChanged(winrt::DependencyObject const& d, [[maybe_unused]] winrt::DependencyPropertyChangedEventArgs const& e)
 	{

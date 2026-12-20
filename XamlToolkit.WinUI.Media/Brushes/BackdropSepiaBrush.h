@@ -5,6 +5,8 @@
 #pragma once
 
 #include "BackdropSepiaBrush.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "Base/XamlCompositionEffectBrushBase.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Microsoft.UI.Xaml.h>
@@ -24,12 +26,16 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct BackdropSepiaBrush : BackdropSepiaBrushT<BackdropSepiaBrush, XamlCompositionEffectBrushBase>
 	{
-		BackdropSepiaBrush() = default;
+		BackdropSepiaBrush();
+
+		~BackdropSepiaBrush();
+
+		static void EnsureProperties();
 
 		double Intensity() const;
 		void Intensity(double value);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IntensityProperty;
+		static GlobalDependencyProperty IntensityProperty;
 
 		Pipelines::PipelineBuilder OnPipelineRequested() override;
 
@@ -46,5 +52,9 @@ namespace winrt::XamlToolkit::WinUI::Media::factory_implementation
 {
 	struct BackdropSepiaBrush : BackdropSepiaBrushT<BackdropSepiaBrush, implementation::BackdropSepiaBrush>
 	{
+		BackdropSepiaBrush()
+		{
+			::winrt::XamlToolkit::WinUI::Media::implementation::EnsureProperties();
+		}
 	};
 }

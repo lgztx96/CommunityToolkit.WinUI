@@ -1,42 +1,34 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "AnimationScope.h"
 #if __has_include("AnimationScope.g.cpp")
 #include "AnimationScope.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 #include "Interfaces/ITimeline.h"
 #include "Interfaces/IAttachedTimeline.h"
 #include "Abstract/Animation.h"
 
 namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> AnimationScope::DelayProperty =
-		winrt::DependencyProperty::Register(
-			L"Delay",
-			winrt::xaml_typename<winrt::IReference<winrt::TimeSpan>>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	AnimationScope::AnimationScope()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AnimationScope::DurationProperty =
-		winrt::DependencyProperty::Register(
-			L"Duration",
-			winrt::xaml_typename<winrt::IReference<winrt::TimeSpan>>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	AnimationScope::~AnimationScope()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AnimationScope::EasingTypeProperty =
-		winrt::DependencyProperty::Register(
-			L"EasingType",
-			winrt::xaml_typename<winrt::IReference<enum EasingType>>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty AnimationScope::DelayProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> AnimationScope::EasingModeProperty =
-		winrt::DependencyProperty::Register(
-			L"EasingMode",
-			winrt::xaml_typename<winrt::IReference<winrt::EasingMode>>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty AnimationScope::DurationProperty{ nullptr };
+
+	GlobalDependencyProperty AnimationScope::EasingTypeProperty{ nullptr };
+
+	GlobalDependencyProperty AnimationScope::EasingModeProperty{ nullptr };
 
 	Animations::AnimationBuilder& AnimationScope::AppendToBuilder(
 		Animations::AnimationBuilder& builder,

@@ -30,6 +30,10 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct OffsetAnimation : OffsetAnimationT<OffsetAnimation, ImplicitAnimationBase<OffsetAnimationTraits>>
 	{
+		OffsetAnimation();
+
+		~OffsetAnimation();
+
 		winrt::hstring ExplicitTarget() const noexcept override
 		{
 			return L"Offset";

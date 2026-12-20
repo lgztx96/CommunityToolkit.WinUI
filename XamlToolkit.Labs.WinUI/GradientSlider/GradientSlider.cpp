@@ -16,7 +16,7 @@
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	GradientSlider::GradientSlider()
-		: _containerCanvas(nullptr), _placeholderThumb(nullptr), _backgroundRectangle(nullptr), _dragPosition(0, 0), _draggingThumb(nullptr)
+		: _backgroundRectangle(nullptr), _dragPosition(0, 0)
 	{
 		DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
 
@@ -53,15 +53,15 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		if (_containerCanvas)
 		{
-			_containerCanvas.SizeChanged(_containerCanvasSizeChangedToken);
+			_containerCanvas.get().SizeChanged(_containerCanvasSizeChangedToken);
 
 			if (_placeholderThumb)
 			{
-				_containerCanvas.PointerEntered(_containerCanvasPointerEnteredToken);
-				_containerCanvas.PointerMoved(_containerCanvasPointerMovedToken);
-				_containerCanvas.PointerExited(_containerCanvasPointerExitedToken);
-				_containerCanvas.PointerPressed(_containerCanvasPointerPressedToken);
-				_containerCanvas.PointerReleased(_containerCanvasPointerReleasedToken);
+				_containerCanvas.get().PointerEntered(_containerCanvasPointerEnteredToken);
+				_containerCanvas.get().PointerMoved(_containerCanvasPointerMovedToken);
+				_containerCanvas.get().PointerExited(_containerCanvasPointerExitedToken);
+				_containerCanvas.get().PointerPressed(_containerCanvasPointerPressedToken);
+				_containerCanvas.get().PointerReleased(_containerCanvasPointerReleasedToken);
 			}
 		}
 
@@ -71,18 +71,18 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		if (_containerCanvas)
 		{
-			_containerCanvasSizeChangedToken = _containerCanvas.SizeChanged({ this, &GradientSlider::ContainerCanvas_SizeChanged });
+			_containerCanvasSizeChangedToken = _containerCanvas.get().SizeChanged({ this, &GradientSlider::ContainerCanvas_SizeChanged });
 		}
 
 		if (_placeholderThumb)
 		{
-			_containerCanvasPointerEnteredToken = _containerCanvas.PointerEntered({ this, &GradientSlider::ContainerCanvas_PointerEntered });
-			_containerCanvasPointerMovedToken = _containerCanvas.PointerMoved({ this, &GradientSlider::ContainerCanvas_PointerMoved });
-			_containerCanvasPointerExitedToken = _containerCanvas.PointerExited({ this, &GradientSlider::ContainerCanvas_PointerExited });
-			_containerCanvasPointerPressedToken = _containerCanvas.PointerPressed({ this, &GradientSlider::ContainerCanvas_PointerPressed });
-			_containerCanvasPointerReleasedToken = _containerCanvas.PointerReleased({ this, &GradientSlider::ContainerCanvas_PointerReleased });
+			_containerCanvasPointerEnteredToken = _containerCanvas.get().PointerEntered({ this, &GradientSlider::ContainerCanvas_PointerEntered });
+			_containerCanvasPointerMovedToken = _containerCanvas.get().PointerMoved({ this, &GradientSlider::ContainerCanvas_PointerMoved });
+			_containerCanvasPointerExitedToken = _containerCanvas.get().PointerExited({ this, &GradientSlider::ContainerCanvas_PointerExited });
+			_containerCanvasPointerPressedToken = _containerCanvas.get().PointerPressed({ this, &GradientSlider::ContainerCanvas_PointerPressed });
+			_containerCanvasPointerReleasedToken = _containerCanvas.get().PointerReleased({ this, &GradientSlider::ContainerCanvas_PointerReleased });
 
-			_placeholderThumb.Visibility(winrt::Visibility::Collapsed);
+			_placeholderThumb.get().Visibility(winrt::Visibility::Collapsed);
 		}
 
 		RefreshThumbs();
@@ -120,7 +120,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		// Track the thumb and add to the canvas
 		_stopThumbs.insert_or_assign(stop, thumb);
-		_containerCanvas.Children().Append(thumb);
+		_containerCanvas.get().Children().Append(thumb);
 
 		return thumb;
 	}
@@ -144,7 +144,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		}
 
 		uint32_t index;
-		auto children = _containerCanvas.Children();
+		auto children = _containerCanvas.get().Children();
 		if (children.IndexOf(thumb, index))
 		{
 			children.RemoveAt(index);
@@ -228,7 +228,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (!_containerCanvas)
 			return;
 
-		auto dragWidth = _containerCanvas.ActualWidth() - thumb.ActualWidth();
+		auto dragWidth = _containerCanvas.get().ActualWidth() - thumb.ActualWidth();
 		winrt::Canvas::SetLeft(thumb, thumb.GradientStop().Offset() * dragWidth);
 	}
 }

@@ -31,7 +31,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		// Remove our references on unloaded
 		if (_parentTable)
 		{
-			winrt::get_self<implementation::DataTable>(_parentTable)->Rows().erase(*this); // Notify table that we may have changed size
+			winrt::get_self<implementation::DataTable>(_parentTable.get())->Rows().erase(*this); // Notify table that we may have changed size
 			_parentTable = nullptr;
 		}
 
@@ -81,7 +81,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		if (auto table = panel.try_as<winrt::XamlToolkit::Labs::WinUI::DataTable>())
 		{
 			_parentTable = table;
-			winrt::get_self<implementation::DataTable>(_parentTable)->Rows().insert(*this); // Add us to the row list.
+			winrt::get_self<implementation::DataTable>(_parentTable.get())->Rows().insert(*this); // Add us to the row list.
 		}
 
 		return panel;
@@ -106,11 +106,11 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				return winrt::Size(availableSize.Width, first.DesiredSize().Height);
 			}
 			// Handle DataTable Parent
-			else if (_parentTable && _parentTable.Children().Size() == childCount)
+			else if (_parentTable && _parentTable.get().Children().Size() == childCount)
 			{
 				// TODO: Need to check visibility
 				// Measure all children since we need to determine the row's height at minimum
-				const auto parentTableChildren = wil::to_vector(_parentTable.Children());
+				const auto parentTableChildren = wil::to_vector(_parentTable.get().Children());
 				for (uint32_t i = 0; i < childCount; i++)
 				{
 					const auto& childElement = children[i];
@@ -152,7 +152,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 						if (colImpl->MaxChildDesiredWidth != prev)
 						{
 							// If our measure has changed, then we have to invalidate the arrange of the DataTable
-							winrt::get_self<implementation::DataTable>(_parentTable)->ColumnResized();
+							winrt::get_self<implementation::DataTable>(_parentTable.get())->ColumnResized();
 						}
 					}
 					else if (colImpl->CurrentWidth().GridUnitType == winrt::GridUnitType::Pixel)
@@ -168,8 +168,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 				}
 			}
 			// Fallback for Grid Hybrid scenario...
-			else if (auto grid = _parentPanel.try_as<winrt::Grid>();
-					 grid && _parentPanel.Children().Size() == childCount && grid.ColumnDefinitions().Size() == childCount)
+			else if (auto grid = _parentPanel.get().try_as<winrt::Grid>();
+					 grid && _parentPanel.get().Children().Size() == childCount && grid.ColumnDefinitions().Size() == childCount)
 			{
 				// TODO: Need to check visibility
 				// Measure all children since we need to determine the row's height at minimum
@@ -198,7 +198,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		if (_parentPanel)
 		{
-			desiredWidth = std::max(_parentPanel.DesiredSize().Width, desiredWidth);
+			desiredWidth = std::max(_parentPanel.get().DesiredSize().Width, desiredWidth);
 		}
 
 		return winrt::Size(desiredWidth, static_cast<float>(maxHeight));
@@ -214,9 +214,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 		if (_parentTable)
 		{
-			spacing = _parentTable.ColumnSpacing();
+			spacing = _parentTable.get().ColumnSpacing();
 		}
-		else if (auto grid = _parentPanel.try_as<winrt::Microsoft::UI::Xaml::Controls::Grid>())
+		else if (auto grid = _parentPanel.get().try_as<winrt::Microsoft::UI::Xaml::Controls::Grid>())
 		{
 			spacing = grid.ColumnSpacing();
 		}
@@ -231,13 +231,13 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 			{ return e.Visibility() == winrt::Visibility::Visible; });
 
 			std::vector<winrt::ColumnDefinition> columnDefinitions;
-			if (auto grid = _parentPanel.try_as<winrt::Grid>())
+			if (auto grid = _parentPanel.get().try_as<winrt::Grid>())
 			{
 				columnDefinitions = wil::to_vector(grid.ColumnDefinitions());
 			}
 
 			std::vector<winrt::UIElement> tableChildren;
-			if (auto table = _parentPanel.try_as<winrt::XamlToolkit::Labs::WinUI::DataTable>())
+			if (auto table = _parentPanel.get().try_as<winrt::XamlToolkit::Labs::WinUI::DataTable>())
 			{
 				tableChildren = wil::to_vector(table.Children());
 			}

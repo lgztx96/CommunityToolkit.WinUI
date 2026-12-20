@@ -1,6 +1,8 @@
 #pragma once
 
 #include "TextBoxExtensions.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -50,12 +52,14 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 	struct TextBoxExtensions
 	{
+		static void EnsureProperties();
+
 #pragma region Mask
-		static const wil::single_threaded_property<winrt::DependencyProperty> MaskProperty;
+		static GlobalDependencyProperty MaskProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> MaskPlaceholderProperty;
+		static GlobalDependencyProperty MaskPlaceholderProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> CustomMaskProperty;
+		static GlobalDependencyProperty CustomMaskProperty;
 
 		static winrt::hstring GetMask(winrt::TextBox const& obj);
 
@@ -78,7 +82,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		static void InitTextBoxMask(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> MaskStateProperty;
+		static GlobalDependencyProperty MaskStateProperty;
 
 		static winrt::com_ptr<MaskState> GetMaskState(winrt::TextBox const& textbox);
 
@@ -111,13 +115,13 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 #pragma region Regex
 	public:
-		static const wil::single_threaded_property<winrt::DependencyProperty> RegexProperty;
+		static GlobalDependencyProperty RegexProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsValidProperty;
+		static GlobalDependencyProperty IsValidProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ValidationModeProperty;
+		static GlobalDependencyProperty ValidationModeProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ValidationTypeProperty;
+		static GlobalDependencyProperty ValidationTypeProperty;
 
 		static winrt::hstring GetRegex(winrt::TextBox const& obj);
 
@@ -138,7 +142,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 	private:
 		static void TextBoxRegexPropertyOnChange(winrt::DependencyObject const& sender, winrt::DependencyPropertyChangedEventArgs const& e);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> RegexStateProperty;
+		static GlobalDependencyProperty RegexStateProperty;
 
 		static winrt::com_ptr<RegexState> GetRegexState(winrt::TextBox const& textbox);
 
@@ -163,7 +167,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 #pragma region SurfaceDial
 	public:
-		static const wil::single_threaded_property<winrt::DependencyProperty> SurfaceDialOptionsProperty;
+		static GlobalDependencyProperty SurfaceDialOptionsProperty;
 
 		static winrt::XamlToolkit::WinUI::SurfaceDialOptions GetSurfaceDialOptions(winrt::TextBox const& obj);
 
@@ -176,13 +180,20 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		static void Controller(winrt::RadialController const& value);
 
 	private:
-		static inline winrt::RadialController _controller{ nullptr };
-		static inline winrt::RadialControllerMenuItem _stepTextMenuItem{ nullptr };
-		static inline winrt::weak_ref<winrt::TextBox> _textBox{ nullptr };
-		static inline winrt::event_token _gotFocusToken;
-		static inline winrt::event_token _lostFocusToken;
-		static inline winrt::event_token _rotationToken;
-		static inline winrt::event_token _buttonToken;
+		struct SurfaceDialState
+		{
+			winrt::RadialController Controller{ nullptr };
+			winrt::RadialControllerMenuItem StepTextMenuItem{ nullptr };
+			winrt::weak_ref<winrt::TextBox> TextBox{ nullptr };
+			winrt::event_token GotFocusToken{};
+			winrt::event_token LostFocusToken{};
+			winrt::event_token RotationToken{};
+			winrt::event_token ButtonToken{};
+		};
+		
+		static SurfaceDialState& DialState();
+		
+		static void CleanupSurfaceDialState(void* context) noexcept;
 
 		static void OnSurfaceDialOptionsPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 
@@ -201,5 +212,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct TextBoxExtensions : TextBoxExtensionsT<TextBoxExtensions, implementation::TextBoxExtensions>
 	{
+		TextBoxExtensions()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

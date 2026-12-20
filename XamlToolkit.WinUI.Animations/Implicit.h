@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Implicit.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "Xaml/ImplicitAnimationSet.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -24,6 +26,8 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 	/// </summary>
 	struct Implicit
 	{
+		static void EnsureProperties();
+
 		/// <summary>
 		/// Gets the value of the ShowAnimationsProperty property.
 		/// </summary>
@@ -57,17 +61,17 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		/// <summary>
 		/// Identifies the ShowAnimationsProperty dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> ShowAnimationsProperty;
+		static GlobalDependencyProperty ShowAnimationsProperty;
 
 		/// <summary>
 		/// Identifies the HideAnimationsProperty dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> HideAnimationsProperty;
+		static GlobalDependencyProperty HideAnimationsProperty;
 
 		/// <summary>
 		/// Identifies the AnimationsProperty dependency property.
 		/// </summary>
-		static const wil::single_threaded_property<winrt::DependencyProperty> AnimationsProperty;
+		static GlobalDependencyProperty AnimationsProperty;
 
 	private:
 		static void OnShowAnimationsPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
@@ -80,5 +84,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct Implicit : ImplicitT<Implicit, implementation::Implicit>
 	{
+		Implicit()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

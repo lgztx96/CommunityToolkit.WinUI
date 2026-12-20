@@ -1,6 +1,9 @@
 #pragma once
 
 #include "ColorPickerButton.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.UI.h>
@@ -21,11 +24,13 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct ColorPickerButton : ColorPickerButtonT<ColorPickerButton>
+	struct ColorPickerButton : ReferenceTracker<ColorPickerButton, ColorPickerButtonT>
 	{
 		ColorPickerButton();
 
 		~ColorPickerButton();
+
+		static void EnsureProperties();
 
 		void OnApplyTemplate();
 
@@ -41,7 +46,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(ColorPickerStyleProperty(), value);
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ColorPickerStyleProperty;
+		static GlobalDependencyProperty ColorPickerStyleProperty;
 
 		winrt::Style FlyoutPresenterStyle() const
 		{
@@ -53,7 +58,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(FlyoutPresenterStyleProperty(), value);
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> FlyoutPresenterStyleProperty;
+		static GlobalDependencyProperty FlyoutPresenterStyleProperty;
 
 		winrt::Color SelectedColor() const
 		{
@@ -65,7 +70,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 			SetValue(SelectedColorProperty(), winrt::box_value(value));
 		}
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> SelectedColorProperty;
+		static GlobalDependencyProperty SelectedColorProperty;
 
 	private:
 		static void SelectedColorChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
@@ -77,7 +82,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		winrt::Microsoft::UI::Xaml::Controls::ColorPicker::ColorChanged_revoker _colorChangedRevoker;
 		winrt::FrameworkElement::Loaded_revoker _checkeredLoadedRevoker;
 
-		winrt::Border CheckeredBackgroundBorder;
+		tracker_ref<winrt::Border> CheckeredBackgroundBorder{ this, winrt::Border{} };
 	};
 }
 
@@ -85,5 +90,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct ColorPickerButton : ColorPickerButtonT<ColorPickerButton, implementation::ColorPickerButton>
 	{
+		ColorPickerButton()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

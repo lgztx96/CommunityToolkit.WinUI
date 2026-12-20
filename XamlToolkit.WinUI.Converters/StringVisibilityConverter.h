@@ -19,11 +19,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// </summary>
 	struct StringVisibilityConverter : StringVisibilityConverterT<StringVisibilityConverter, EmptyStringToObjectConverter>
 	{
-		StringVisibilityConverter()
-		{
-			NotEmptyValue(winrt::box_value(winrt::Visibility::Visible));
-			EmptyValue(winrt::box_value(winrt::Visibility::Collapsed));
-		}
+		StringVisibilityConverter();
+
+		~StringVisibilityConverter();
 	};
 }
 

@@ -1,5 +1,5 @@
 ﻿#pragma once
-
+#include <xtk/ComponentProperties.h>
 #include "BaseColorPaletteSelector.g.h"
 #include "ColorPaletteSelector.h"
 #include "../ColorExtensions.h"
@@ -16,7 +16,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct BaseColorPaletteSelector : BaseColorPaletteSelectorT<BaseColorPaletteSelector, implementation::ColorPaletteSelector>
 	{
-		BaseColorPaletteSelector() = default;
+		BaseColorPaletteSelector();
+
+		~BaseColorPaletteSelector();
 
 		void SelectColors(winrt::Windows::Foundation::Collections::IIterable<PaletteColor> const& palette) override
 		{
@@ -45,5 +47,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::factory_implementation
 {
 	struct BaseColorPaletteSelector : BaseColorPaletteSelectorT<BaseColorPaletteSelector, implementation::BaseColorPaletteSelector>
 	{
+		BaseColorPaletteSelector()
+		{
+			::winrt::XamlToolkit::Labs::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

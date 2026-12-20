@@ -1,6 +1,7 @@
 #pragma once
 
 #include "AutoSelectBehavior.g.h"
+#include <xtk/ReferenceTracker.h>
 #include "../BehaviorBase.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -20,7 +21,7 @@ namespace winrt::XamlToolkit::WinUI::Behaviors::implementation
 	/// <summary>
 	/// This behavior automatically selects the entire content of the associated TextBox when it is loaded.
 	/// </summary>
-	struct AutoSelectBehavior : AutoSelectBehaviorT<AutoSelectBehavior>, BehaviorBase<AutoSelectBehavior, winrt::TextBox>
+	struct AutoSelectBehavior : ReferenceTracker<AutoSelectBehavior, AutoSelectBehaviorT>, BehaviorBase<AutoSelectBehavior, winrt::TextBox>
 	{
 		AutoSelectBehavior();
 

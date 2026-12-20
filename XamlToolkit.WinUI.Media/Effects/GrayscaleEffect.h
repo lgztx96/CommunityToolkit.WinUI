@@ -21,7 +21,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// <remarks>This effect maps to the Win2D GrayscaleEffect effect</remarks>
 	struct GrayscaleEffect : GrayscaleEffectT<GrayscaleEffect, implementation::PipelineEffect>
 	{
-		GrayscaleEffect() = default;
+		GrayscaleEffect();
+
+		~GrayscaleEffect();
 
 		Pipelines::PipelineBuilder AppendToBuilder(Pipelines::PipelineBuilder const& builder) override
 		{

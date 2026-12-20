@@ -1,6 +1,7 @@
 #pragma once
 
 #include "TokenizingTextBoxAutomationPeer.g.h"
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <winrt/Windows.Foundation.h>
@@ -21,12 +22,11 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct TokenizingTextBoxAutomationPeer : TokenizingTextBoxAutomationPeerT<TokenizingTextBoxAutomationPeer>
+	struct TokenizingTextBoxAutomationPeer : ReferenceTracker<TokenizingTextBoxAutomationPeer, TokenizingTextBoxAutomationPeerT>
 	{
-		TokenizingTextBoxAutomationPeer(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox const& owner)
-			: TokenizingTextBoxAutomationPeerT<TokenizingTextBoxAutomationPeer>(owner)
-		{
-		}
+		TokenizingTextBoxAutomationPeer(winrt::XamlToolkit::WinUI::Controls::TokenizingTextBox const& owner);
+
+		~TokenizingTextBoxAutomationPeer();
 
 	public:
 		bool IsReadOnly() const { return !OwningTokenizingTextBox().IsEnabled(); }

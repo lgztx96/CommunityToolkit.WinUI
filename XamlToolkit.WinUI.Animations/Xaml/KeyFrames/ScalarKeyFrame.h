@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ScalarKeyFrame.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "../Abstract/KeyFrame{TValue,TKeyFrame}.h"
 
 namespace winrt
@@ -13,8 +15,11 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
 	struct ScalarKeyFrame : ScalarKeyFrameT<ScalarKeyFrame, KeyFrameBase<winrt::IReference<double>, double>>
 	{
-	public:
-		ScalarKeyFrame() = default;
+		ScalarKeyFrame();
+
+		~ScalarKeyFrame();
+
+		static void EnsureProperties();
 
 		winrt::IReference<double> Value() const
 		{
@@ -32,7 +37,7 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 		}
 
 	public:
-		static const wil::single_threaded_property<winrt::DependencyProperty> ValueProperty;
+		static GlobalDependencyProperty ValueProperty;
 	};
 }
 
@@ -40,5 +45,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct ScalarKeyFrame : ScalarKeyFrameT<ScalarKeyFrame, implementation::ScalarKeyFrame>
 	{
+		ScalarKeyFrame()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

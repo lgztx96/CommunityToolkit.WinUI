@@ -31,6 +31,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 	struct Vector2Animation : Vector2AnimationT<Vector2Animation, CustomAnimationBase<Vector2AnimationTraits>>
 	{
+		Vector2Animation();
+
+		~Vector2Animation();
 	};
 }
 

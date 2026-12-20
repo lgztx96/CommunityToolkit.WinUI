@@ -1,4 +1,5 @@
 ﻿#include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ChangeDependencyPropertyAction.h"
 #if __has_include("ChangeDependencyPropertyAction.g.cpp")
@@ -8,19 +9,9 @@
 
 namespace winrt::XamlToolkit::WinUI::Interactivity::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> ChangeDependencyPropertyAction::TargetObjectProperty =
-		winrt::DependencyProperty::Register(
-			L"TargetObject",
-			winrt::xaml_typename<winrt::DependencyObject>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty ChangeDependencyPropertyAction::TargetObjectProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ChangeDependencyPropertyAction::ValueProperty =
-		winrt::DependencyProperty::Register(
-			L"Value",
-			winrt::xaml_typename<winrt::IInspectable>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr));
+	GlobalDependencyProperty ChangeDependencyPropertyAction::ValueProperty{ nullptr };
 
 	ChangeDependencyPropertyAction::ChangeDependencyPropertyAction()
 	{

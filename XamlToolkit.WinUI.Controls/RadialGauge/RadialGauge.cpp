@@ -152,7 +152,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 				// Needle
 				if (radialGauge->_needle)
 				{
-					radialGauge->_needle.RotationAngleInDegrees(static_cast<float>(valueAngle));
+					radialGauge->_needle.get().RotationAngleInDegrees(static_cast<float>(valueAngle));
 				}
 
 				// Trail
@@ -308,7 +308,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		radialGauge->_root = root;
 		//
 
-		const auto rootChildren = radialGauge->_root.Children();
+		const auto rootChildren = radialGauge->_root.get().Children();
 		rootChildren.RemoveAll();
 		radialGauge->_compositor = compositor;
 
@@ -390,11 +390,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		roundedNeedleRectangle.Size(winrt::float2(needleWidth, needleLength));
 		roundedNeedleRectangle.CornerRadius(winrt::float2(needleWidth / 2, needleWidth / 2));
 		radialGauge->_needle = radialGauge->_compositor.CreateSpriteShape(roundedNeedleRectangle);
-		radialGauge->_needle.FillBrush(radialGauge->_compositor.CreateColorBrush(needleBrush.Color()));
-		radialGauge->_needle.CenterPoint(winrt::float2(needleWidth / 2, needleLength));
-		radialGauge->_needle.Offset(winrt::float2(100 - (needleWidth / 2), 100 - needleLength));
-		radialGauge->_needle.StrokeThickness(static_cast<float>(radialGauge->NeedleBorderThickness()));
-		radialGauge->_needle.StrokeBrush(radialGauge->_compositor.CreateColorBrush(radialGauge->NeedleBorderBrush().Color()));
+		radialGauge->_needle.get().FillBrush(radialGauge->_compositor.CreateColorBrush(needleBrush.Color()));
+		radialGauge->_needle.get().CenterPoint(winrt::float2(needleWidth / 2, needleLength));
+		radialGauge->_needle.get().Offset(winrt::float2(100 - (needleWidth / 2), 100 - needleLength));
+		radialGauge->_needle.get().StrokeThickness(static_cast<float>(radialGauge->NeedleBorderThickness()));
+		radialGauge->_needle.get().StrokeBrush(radialGauge->_compositor.CreateColorBrush(radialGauge->NeedleBorderBrush().Color()));
 		shapeVisual.Shapes().Append(radialGauge->_needle);
 
 		rootChildren.InsertAtTop(shapeVisual);

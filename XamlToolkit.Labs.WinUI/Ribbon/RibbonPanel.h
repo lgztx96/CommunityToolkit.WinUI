@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RibbonPanel.g.h"
+#include <xtk/ReferenceTracker.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <limits>
@@ -14,7 +15,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	struct RibbonPanel : RibbonPanelT<RibbonPanel>
+	struct RibbonPanel : ReferenceTracker<RibbonPanel, RibbonPanelT>
 	{
 		static constexpr winrt::Size GroupAvailableSize{ std::numeric_limits<float>::infinity(), std::numeric_limits<float>::infinity() };
 

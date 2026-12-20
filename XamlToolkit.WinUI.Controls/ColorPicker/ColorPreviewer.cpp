@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
 #include <string>
@@ -13,29 +14,9 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPreviewer::HsvColorProperty =
-		winrt::DependencyProperty::Register(
-			L"HsvColor",
-			winrt::xaml_typename<winrt::XamlToolkit::WinUI::HsvColor>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(winrt::XamlToolkit::WinUI::Helpers::ColorHelper::ToHsv(winrt::Microsoft::UI::Colors::Transparent())),
-									[](auto& s, auto& e)
-	{
-		auto self = winrt::get_self<ColorPreviewer>(s.template as<class_type>());
-		self->OnDependencyPropertyChanged(s, e);
-	}));
+	GlobalDependencyProperty ColorPreviewer::HsvColorProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ColorPreviewer::ShowAccentColorsProperty =
-		winrt::DependencyProperty::Register(
-			L"ShowAccentColors",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(true),
-									[](auto& s, auto& e)
-	{
-		auto self = winrt::get_self<ColorPreviewer>(s.template as<class_type>());
-		self->OnDependencyPropertyChanged(s, e);
-	}));
+	GlobalDependencyProperty ColorPreviewer::ShowAccentColorsProperty{ nullptr };
 
 	ColorPreviewer::ColorPreviewer()
 	{
@@ -70,29 +51,29 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 		if (connected && !eventsConnected)
 		{
 			// Add all events
-			if (CheckeredBackgroundBorder)
+			if (auto border = CheckeredBackgroundBorder.safe_get())
 			{
-				checkeredLoadedToken = CheckeredBackgroundBorder.Loaded({ this, &ColorPreviewer::CheckeredBackgroundBorder_Loaded });
+				checkeredLoadedToken = border.Loaded({ this, &ColorPreviewer::CheckeredBackgroundBorder_Loaded });
 			}
 
-			if (N1PreviewBorder)
+			if (auto border = N1PreviewBorder.safe_get())
 			{
-				n1PointerPressedToken = N1PreviewBorder.PointerPressed({ this, &ColorPreviewer::PreviewBorder_PointerPressed });
+				n1PointerPressedToken = border.PointerPressed({ this, &ColorPreviewer::PreviewBorder_PointerPressed });
 			}
 
-			if (N2PreviewBorder)
+			if (auto border = N2PreviewBorder.safe_get())
 			{
-				n2PointerPressedToken = N2PreviewBorder.PointerPressed({ this, &ColorPreviewer::PreviewBorder_PointerPressed });
+				n2PointerPressedToken = border.PointerPressed({ this, &ColorPreviewer::PreviewBorder_PointerPressed });
 			}
 
-			if (P1PreviewBorder)
+			if (auto border = P1PreviewBorder.safe_get())
 			{
-				p1PointerPressedToken = P1PreviewBorder.PointerPressed({ this, &ColorPreviewer::PreviewBorder_PointerPressed });
+				p1PointerPressedToken = border.PointerPressed({ this, &ColorPreviewer::PreviewBorder_PointerPressed });
 			}
 
-			if (P2PreviewBorder)
+			if (auto border = P2PreviewBorder.safe_get())
 			{
-				p2PointerPressedToken = P2PreviewBorder.PointerPressed({ this, &ColorPreviewer::PreviewBorder_PointerPressed });
+				p2PointerPressedToken = border.PointerPressed({ this, &ColorPreviewer::PreviewBorder_PointerPressed });
 			}
 
 			eventsConnected = true;
@@ -100,26 +81,25 @@ namespace winrt::XamlToolkit::WinUI::Controls::Primitives::implementation
 		else if (!connected && eventsConnected)
 		{
 			// Remove all events
-			if (CheckeredBackgroundBorder)
+			if (auto border = CheckeredBackgroundBorder.safe_get())
 			{
-				CheckeredBackgroundBorder.Loaded(checkeredLoadedToken);
+				border.Loaded(checkeredLoadedToken);
 			}
-
-			if (N1PreviewBorder)
+			if (auto border = N1PreviewBorder.safe_get())
 			{
-				N1PreviewBorder.PointerPressed(n1PointerPressedToken);
+				border.PointerPressed(n1PointerPressedToken);
 			}
-			if (N2PreviewBorder)
+			if (auto border = N2PreviewBorder.safe_get())
 			{
-				N2PreviewBorder.PointerPressed(n2PointerPressedToken);
+				border.PointerPressed(n2PointerPressedToken);
 			}
-			if (P1PreviewBorder)
+			if (auto border = P1PreviewBorder.safe_get())
 			{
-				P1PreviewBorder.PointerPressed(p1PointerPressedToken);
+				border.PointerPressed(p1PointerPressedToken);
 			}
-			if (P2PreviewBorder)
+			if (auto border = P2PreviewBorder.safe_get())
 			{
-				P2PreviewBorder.PointerPressed(p2PointerPressedToken);
+				border.PointerPressed(p2PointerPressedToken);
 			}
 
 			eventsConnected = false;

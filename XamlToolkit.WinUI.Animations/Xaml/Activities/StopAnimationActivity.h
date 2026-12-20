@@ -1,6 +1,8 @@
 #pragma once
 
 #include "StopAnimationActivity.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "Activity.h"
 
 #if defined(__INTELLISENSE__) || !defined(USE_WINRT_MODULES)
@@ -18,8 +20,12 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 {
 	struct StopAnimationActivity : StopAnimationActivityT<StopAnimationActivity, Activity>
 	{
-	public:
-		StopAnimationActivity() = default;
+		StopAnimationActivity();
+
+		~StopAnimationActivity();
+
+		static void EnsureProperties();
+
 
 		winrt::XamlToolkit::WinUI::Animations::AnimationSet Animation() const
 		{
@@ -41,8 +47,8 @@ namespace winrt::XamlToolkit::WinUI::Animations::implementation
 
 		winrt::IAsyncAction InvokeAsync(winrt::UIElement element) override;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> AnimationProperty;
-		static const wil::single_threaded_property<winrt::DependencyProperty> TargetObjectProperty;
+		static GlobalDependencyProperty AnimationProperty;
+		static GlobalDependencyProperty TargetObjectProperty;
 	};
 }
 
@@ -50,5 +56,9 @@ namespace winrt::XamlToolkit::WinUI::Animations::factory_implementation
 {
 	struct StopAnimationActivity : StopAnimationActivityT<StopAnimationActivity, implementation::StopAnimationActivity>
 	{
+		StopAnimationActivity()
+		{
+			::winrt::XamlToolkit::WinUI::Animations::implementation::EnsureProperties();
+		}
 	};
 }

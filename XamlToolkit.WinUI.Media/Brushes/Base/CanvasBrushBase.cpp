@@ -8,6 +8,7 @@
 #if __has_include("CanvasBrushBase.g.cpp")
 #include "CanvasBrushBase.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt
 {
@@ -18,6 +19,16 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Media::implementation
 {
+	CanvasBrushBase::CanvasBrushBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
+
+	CanvasBrushBase::~CanvasBrushBase()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
+
 	void CanvasBrushBase::OnConnected()
 	{
 		// Unregister previous device events if any
@@ -65,7 +76,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 			}
 
 			_surfaceBrush = compositor.CreateSurfaceBrush(surface);
-			_surfaceBrush.Stretch(winrt::CompositionStretch::Fill);
+			_surfaceBrush.get().Stretch(winrt::CompositionStretch::Fill);
 
 			CompositionBrush(_surfaceBrush);
 		}
@@ -95,7 +106,7 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 
 		if (_surfaceBrush)
 		{
-			_surfaceBrush.Close();
+			_surfaceBrush.get().Close();
 			_surfaceBrush = nullptr;
 		}
 	}

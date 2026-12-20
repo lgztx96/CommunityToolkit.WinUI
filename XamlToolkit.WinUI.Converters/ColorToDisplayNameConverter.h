@@ -25,7 +25,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 {
 	struct ColorToDisplayNameConverter : ColorToDisplayNameConverterT<ColorToDisplayNameConverter>
 	{
-		ColorToDisplayNameConverter() = default;
+		ColorToDisplayNameConverter();
+
+		~ColorToDisplayNameConverter();
 
 		winrt::IInspectable Convert(winrt::IInspectable const& value, winrt::TypeName targetType, winrt::IInspectable const& parameter, winrt::hstring const& language);
 

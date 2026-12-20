@@ -1,53 +1,35 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "ControlSizeTrigger.h"
 #if __has_include("ControlSizeTrigger.g.cpp")
 #include "ControlSizeTrigger.g.cpp"
 #endif
+#include <xtk/ToolkitProfilerTracing.h>
 
 namespace winrt::XamlToolkit::WinUI::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> ControlSizeTrigger::CanTriggerProperty =
-		winrt::DependencyProperty::Register(
-			L"CanTrigger",
-			winrt::xaml_typename<bool>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(true), &ControlSizeTrigger::OnValuePropertyChanged));
+	ControlSizeTrigger::ControlSizeTrigger()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
+	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ControlSizeTrigger::MaxWidthProperty =
-		winrt::DependencyProperty::Register(
-			L"MaxWidth",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(std::numeric_limits<double>::infinity()), &ControlSizeTrigger::OnValuePropertyChanged));
+	ControlSizeTrigger::~ControlSizeTrigger()
+	{
+		XAMLTOOLKIT_TRACE_OBJECT_DESTROYED(winrt::name_of<class_type>());
+	}
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ControlSizeTrigger::MinWidthProperty =
-		winrt::DependencyProperty::Register(
-			L"MinWidth",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(0.0), &ControlSizeTrigger::OnValuePropertyChanged));
+	GlobalDependencyProperty ControlSizeTrigger::CanTriggerProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ControlSizeTrigger::MaxHeightProperty =
-		winrt::DependencyProperty::Register(
-			L"MaxHeight",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(std::numeric_limits<double>::infinity()), &ControlSizeTrigger::OnValuePropertyChanged));
+	GlobalDependencyProperty ControlSizeTrigger::MaxWidthProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ControlSizeTrigger::MinHeightProperty =
-		winrt::DependencyProperty::Register(
-			L"MinHeight",
-			winrt::xaml_typename<double>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(winrt::box_value(0.0), &ControlSizeTrigger::OnValuePropertyChanged));
+	GlobalDependencyProperty ControlSizeTrigger::MinWidthProperty{ nullptr };
 
-	const wil::single_threaded_property<winrt::DependencyProperty> ControlSizeTrigger::TargetElementProperty =
-		winrt::DependencyProperty::Register(
-			L"TargetElement",
-			winrt::xaml_typename<winrt::FrameworkElement>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata(nullptr, &ControlSizeTrigger::OnTargetElementPropertyChanged));
+	GlobalDependencyProperty ControlSizeTrigger::MaxHeightProperty{ nullptr };
+
+	GlobalDependencyProperty ControlSizeTrigger::MinHeightProperty{ nullptr };
+
+	GlobalDependencyProperty ControlSizeTrigger::TargetElementProperty{ nullptr };
 
 	winrt::fire_and_forget ControlSizeTrigger::final_release(std::unique_ptr<ControlSizeTrigger> self)
 	{

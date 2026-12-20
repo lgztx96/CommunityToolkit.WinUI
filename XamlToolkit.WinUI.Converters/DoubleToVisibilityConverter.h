@@ -19,12 +19,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::implementation
 	/// </summary>
 	struct DoubleToVisibilityConverter : DoubleToVisibilityConverterT<DoubleToVisibilityConverter, DoubleToObjectConverter>
 	{
-		DoubleToVisibilityConverter()
-		{
-			TrueValue(winrt::box_value(winrt::Visibility::Visible));
-			FalseValue(winrt::box_value(winrt::Visibility::Collapsed));
-			NullValue(winrt::box_value(winrt::Visibility::Collapsed));
-		}
+		DoubleToVisibilityConverter();
+
+		~DoubleToVisibilityConverter();
 	};
 }
 

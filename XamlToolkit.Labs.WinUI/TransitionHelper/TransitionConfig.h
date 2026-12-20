@@ -18,7 +18,9 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
 	struct TransitionConfig : TransitionConfigT<TransitionConfig>
 	{
-		TransitionConfig() = default;
+		TransitionConfig();
+
+		~TransitionConfig();
 
 		wil::single_threaded_rw_property<winrt::hstring> Id;
 		wil::single_threaded_rw_property<enum ScaleMode> ScaleMode{ ScaleMode::None };

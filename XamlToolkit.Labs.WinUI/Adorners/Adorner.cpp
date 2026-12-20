@@ -9,7 +9,7 @@
 
 namespace winrt::XamlToolkit::Labs::WinUI::implementation
 {
-	Adorner::Adorner() : AdornerLayer(nullptr), _adornedElement(nullptr)
+	Adorner::Adorner() : AdornerLayer(nullptr)
 	{
 		DefaultStyleKey(winrt::box_value(winrt::xaml_typename<class_type>()));
 		XAMLTOOLKIT_TRACE_OBJECT_CREATED(winrt::name_of<class_type>());
@@ -25,11 +25,14 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		try
 		{
 			co_await wil::resume_foreground(self->DispatcherQueue());
-			if (const auto element = self->_adornedElement.try_as<winrt::FrameworkElement>())
+			if (const auto adorned = self->_adornedElement.safe_get())
 			{
-				element.Loaded(self->_adornedElementLoadedToken);
-				element.Unloaded(self->_adornedElementUnloadedToken);
-				element.SizeChanged(self->_adornedElementSizeChangedToken);
+				if (const auto element = adorned.try_as<winrt::FrameworkElement>())
+				{
+					element.Loaded(self->_adornedElementLoadedToken);
+					element.Unloaded(self->_adornedElementUnloadedToken);
+					element.SizeChanged(self->_adornedElementSizeChangedToken);
+				}
 			}
 		}
 		catch (winrt::hresult_error const& e)
@@ -48,7 +51,8 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 
 	void Adorner::AdornedElement(winrt::UIElement const& value)
 	{
-		auto oldvalue = std::exchange(_adornedElement, value);
+		auto oldvalue = _adornedElement.get();
+		_adornedElement = value;
 		OnAdornedElementChanged(oldvalue, value);
 	}
 
@@ -131,7 +135,7 @@ namespace winrt::XamlToolkit::Labs::WinUI::implementation
 		// We could use private WeakReference to AdornedElement to re-listen for Loaded event and still remove/re-add via those
 		// We just like to have the harder reference while we're active to make binding/interaction for Adorner implementer easier in XAML...
 		//// AdornerLayer.RemoveAdorner(AdornerLayer, this);
-		if (auto element = _adornedElement.try_as<winrt::FrameworkElement>())
+		if (auto element = _adornedElement.get().try_as<winrt::FrameworkElement>())
 		{
 			implementation::AdornerLayer::RemoveAdorner(AdornerLayer(), *this);
 			implementation::AdornerLayer::AttachAdornerOnLoad(element);

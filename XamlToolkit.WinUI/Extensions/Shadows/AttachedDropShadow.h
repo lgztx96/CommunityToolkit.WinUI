@@ -1,6 +1,8 @@
 ﻿#pragma once
 
 #include "AttachedDropShadow.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
 #include "../Shadows/TypedResourceKey.h"
 #include "AttachedShadowBase.h"
 
@@ -25,6 +27,12 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct AttachedDropShadow : AttachedDropShadowT<AttachedDropShadow, implementation::AttachedShadowBase>
 	{
+		AttachedDropShadow();
+
+		~AttachedDropShadow();
+
+		static void EnsureProperties();
+
 	private:
 		static constexpr float MaxBlurRadius = 72;
 
@@ -53,12 +61,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 
 		void OnPropertyChanged(winrt::XamlToolkit::WinUI::AttachedShadowElementContext const& context, winrt::DependencyProperty const& property, winrt::IInspectable const& oldValue, winrt::IInspectable const& newValue);
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> IsMaskedProperty =
-			winrt::DependencyProperty::Register(
-				L"IsMasked",
-				winrt::xaml_typename<bool>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(true), &AttachedDropShadow::OnDependencyPropertyChanged });
+		static inline GlobalDependencyProperty IsMaskedProperty;
 
 		bool IsMasked() const
 		{
@@ -70,12 +73,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			SetValue(IsMaskedProperty(), winrt::box_value(value));
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> CornerRadiusProperty =
-			winrt::DependencyProperty::Register(
-				L"CornerRadius",
-				winrt::xaml_typename<double>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ winrt::box_value(4.0), &AttachedDropShadow::OnDependencyPropertyChanged });
+		static inline GlobalDependencyProperty CornerRadiusProperty;
 
 		double CornerRadius() const
 		{
@@ -87,12 +85,7 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			SetValue(CornerRadiusProperty(), winrt::box_value(value));
 		}
 
-		static inline const wil::single_threaded_property<winrt::DependencyProperty> CastToProperty =
-			winrt::DependencyProperty::Register(
-				L"CastTo",
-				winrt::xaml_typename<winrt::FrameworkElement>(),
-				winrt::xaml_typename<class_type>(),
-				winrt::PropertyMetadata{ nullptr, &AttachedDropShadow::OnCastToPropertyChanged });
+		static inline GlobalDependencyProperty CastToProperty;
 
 		winrt::FrameworkElement CastTo() const
 		{
@@ -121,5 +114,9 @@ namespace winrt::XamlToolkit::WinUI::factory_implementation
 {
 	struct AttachedDropShadow : AttachedDropShadowT<AttachedDropShadow, implementation::AttachedDropShadow>
 	{
+		AttachedDropShadow()
+		{
+			::winrt::XamlToolkit::WinUI::implementation::EnsureProperties();
+		}
 	};
 }

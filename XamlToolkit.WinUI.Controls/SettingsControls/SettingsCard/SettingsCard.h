@@ -1,6 +1,9 @@
 #pragma once
 
 #include "SettingsCard.g.h"
+#include <xtk/ComponentProperties.h>
+#include <xtk/GlobalDependencyProperty.h>
+#include <xtk/ReferenceTracker.h>
 #include "../Helpers/ControlHelper.h"
 #include "SettingsCardAutomationPeer.h"
 
@@ -27,7 +30,7 @@ namespace winrt
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	struct SettingsCard : SettingsCardT<SettingsCard>
+	struct SettingsCard : ReferenceTracker<SettingsCard, SettingsCardT>
 	{
 		static constexpr auto CommonStates = L"CommonStates";
 		static constexpr auto NormalState = L"Normal";
@@ -61,6 +64,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnApplyTemplate();
 
+		static void EnsureProperties();
+
 		void CheckInitialVisualState();
 
 		// We automatically set the AutomationProperties.Name of the Content if not configured.
@@ -81,6 +86,12 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		void Control_PointerCaptureLost(winrt::IInspectable const& sender, winrt::PointerRoutedEventArgs const& e);
 
 		void Control_PointerCanceled(winrt::IInspectable const& sender, winrt::PointerRoutedEventArgs const& e);
+
+		void OnPointerEntered(winrt::PointerRoutedEventArgs const& e);
+
+		void OnKeyDown(winrt::KeyRoutedEventArgs const& e);
+
+		void OnKeyUp(winrt::KeyRoutedEventArgs const& e);
 
 		void OnPointerPressed(winrt::PointerRoutedEventArgs const& e);
 
@@ -110,6 +121,8 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		static bool IsNullOrEmptyString(winrt::IInspectable const& obj);
 
+		static bool IsPressKey(winrt::VirtualKey key);
+
 		void OnIsClickEnabledPropertyChanged(bool oldValue, bool newValue);
 
 		void OnHeaderIconPropertyChanged(winrt::IconElement const& oldValue, winrt::IconElement const& newValue);
@@ -120,21 +133,21 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 
 		void OnIsActionIconVisiblePropertyChanged(bool oldValue, bool newValue);
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> HeaderProperty;
+		static GlobalDependencyProperty HeaderProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> DescriptionProperty;
+		static GlobalDependencyProperty DescriptionProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> HeaderIconProperty;
+		static GlobalDependencyProperty HeaderIconProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ActionIconProperty;
+		static GlobalDependencyProperty ActionIconProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ActionIconToolTipProperty;
+		static GlobalDependencyProperty ActionIconToolTipProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsClickEnabledProperty;
+		static GlobalDependencyProperty IsClickEnabledProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> ContentAlignmentProperty;
+		static GlobalDependencyProperty ContentAlignmentProperty;
 
-		static const wil::single_threaded_property<winrt::DependencyProperty> IsActionIconVisibleProperty;
+		static GlobalDependencyProperty IsActionIconVisibleProperty;
 
 		winrt::IInspectable Header() const { return GetValue(HeaderProperty()); }
 
@@ -176,8 +189,7 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 		void IsActionIconVisible(bool value) const { SetValue(IsActionIconVisibleProperty(), winrt::box_value(value)); }
 
 	private:
-		winrt::VisualStateGroup _contentAlignmentStatesGroup;
-
+		tracker_ref<winrt::VisualStateGroup> _contentAlignmentStatesGroup{ this, winrt::VisualStateGroup{} };
 		winrt::event_token _pointerEnteredToken;
 		winrt::event_token _pointerExitedToken;
 		winrt::event_token _pointerCaptureLostToken;
@@ -194,5 +206,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct SettingsCard : SettingsCardT<SettingsCard, implementation::SettingsCard>
 	{
+		SettingsCard()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }

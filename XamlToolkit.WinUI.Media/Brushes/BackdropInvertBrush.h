@@ -14,7 +14,9 @@ namespace winrt::XamlToolkit::WinUI::Media::implementation
 	/// </summary>
 	struct BackdropInvertBrush : BackdropInvertBrushT<BackdropInvertBrush, XamlCompositionEffectBrushBase>
 	{
-		BackdropInvertBrush() = default;
+		BackdropInvertBrush();
+
+		~BackdropInvertBrush();
 
 		Pipelines::PipelineBuilder OnPipelineRequested() override;
 	};

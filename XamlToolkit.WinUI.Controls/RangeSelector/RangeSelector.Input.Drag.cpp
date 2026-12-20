@@ -88,11 +88,11 @@ namespace winrt::XamlToolkit::WinUI::Controls::implementation
 	{
 		if (_isHorizontal)
 		{
-			return std::max(0.0, _containerCanvas.ActualWidth() - _minThumb.ActualWidth());
+			return std::max(0.0, _containerCanvas.get().ActualWidth() - _minThumb.get().ActualWidth());
 		}
 		else
 		{
-			return std::max(0.0, _containerCanvas.ActualHeight() - _minThumb.ActualHeight());
+			return std::max(0.0, _containerCanvas.get().ActualHeight() - _minThumb.get().ActualHeight());
 		}
 	}
 

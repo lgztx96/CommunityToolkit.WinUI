@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <xtk/GlobalDependencyProperty.h>
 #include "winrt_module_imports.h"
 #include "Segmented.h"
 #include "../SettingsControls/Helpers/ControlHelper.h"
@@ -9,14 +10,7 @@
 
 namespace winrt::XamlToolkit::WinUI::Controls::implementation
 {
-	const wil::single_threaded_property<winrt::DependencyProperty> Segmented::OrientationProperty =
-		winrt::DependencyProperty::Register(
-			L"Orientation",
-			winrt::xaml_typename<winrt::Microsoft::UI::Xaml::Controls::Orientation>(),
-			winrt::xaml_typename<class_type>(),
-			winrt::PropertyMetadata{
-				winrt::box_value(winrt::Microsoft::UI::Xaml::Controls::Orientation::Horizontal),
-				&Segmented::OnOrientationChanged });
+	GlobalDependencyProperty Segmented::OrientationProperty{ nullptr };
 
 	winrt::Microsoft::UI::Xaml::Controls::Orientation Segmented::Orientation() const
 	{
