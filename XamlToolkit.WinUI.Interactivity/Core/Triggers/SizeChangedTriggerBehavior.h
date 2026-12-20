@@ -37,5 +37,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct SizeChangedTriggerBehavior : SizeChangedTriggerBehaviorT<SizeChangedTriggerBehavior, implementation::SizeChangedTriggerBehavior>
 	{
+		SizeChangedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

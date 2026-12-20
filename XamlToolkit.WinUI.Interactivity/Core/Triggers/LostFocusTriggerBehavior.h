@@ -37,5 +37,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct LostFocusTriggerBehavior : LostFocusTriggerBehaviorT<LostFocusTriggerBehavior, implementation::LostFocusTriggerBehavior>
 	{
+		LostFocusTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

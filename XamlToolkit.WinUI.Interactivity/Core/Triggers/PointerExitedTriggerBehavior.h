@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct PointerExitedTriggerBehavior : PointerExitedTriggerBehaviorT<PointerExitedTriggerBehavior, implementation::PointerExitedTriggerBehavior>
 	{
+		PointerExitedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

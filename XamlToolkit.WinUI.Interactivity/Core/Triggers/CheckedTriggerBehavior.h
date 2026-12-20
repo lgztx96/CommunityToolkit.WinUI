@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct CheckedTriggerBehavior : CheckedTriggerBehaviorT<CheckedTriggerBehavior, implementation::CheckedTriggerBehavior>
 	{
+		CheckedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

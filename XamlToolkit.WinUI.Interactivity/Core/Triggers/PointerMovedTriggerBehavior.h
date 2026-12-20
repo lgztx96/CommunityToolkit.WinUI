@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct PointerMovedTriggerBehavior : PointerMovedTriggerBehaviorT<PointerMovedTriggerBehavior, implementation::PointerMovedTriggerBehavior>
 	{
+		PointerMovedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

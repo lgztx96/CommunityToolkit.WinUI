@@ -57,5 +57,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct UnloadedTriggerBehavior : UnloadedTriggerBehaviorT<UnloadedTriggerBehavior, implementation::UnloadedTriggerBehavior>
 	{
+		UnloadedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

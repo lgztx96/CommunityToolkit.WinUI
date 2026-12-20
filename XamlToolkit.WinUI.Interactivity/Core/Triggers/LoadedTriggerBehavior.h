@@ -45,5 +45,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct LoadedTriggerBehavior : LoadedTriggerBehaviorT<LoadedTriggerBehavior, implementation::LoadedTriggerBehavior>
 	{
+		LoadedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

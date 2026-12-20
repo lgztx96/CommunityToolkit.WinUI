@@ -37,5 +37,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct GotFocusTriggerBehavior : GotFocusTriggerBehaviorT<GotFocusTriggerBehavior, implementation::GotFocusTriggerBehavior>
 	{
+		GotFocusTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

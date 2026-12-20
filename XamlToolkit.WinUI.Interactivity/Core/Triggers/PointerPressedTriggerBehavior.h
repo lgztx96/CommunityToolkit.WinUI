@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct PointerPressedTriggerBehavior : PointerPressedTriggerBehaviorT<PointerPressedTriggerBehavior, implementation::PointerPressedTriggerBehavior>
 	{
+		PointerPressedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

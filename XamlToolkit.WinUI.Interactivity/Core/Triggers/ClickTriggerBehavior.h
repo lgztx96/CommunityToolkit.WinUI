@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct ClickTriggerBehavior : ClickTriggerBehaviorT<ClickTriggerBehavior, implementation::ClickTriggerBehavior>
 	{
+		ClickTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

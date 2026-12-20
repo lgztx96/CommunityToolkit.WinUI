@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct ImageFailedTriggerBehavior : ImageFailedTriggerBehaviorT<ImageFailedTriggerBehavior, implementation::ImageFailedTriggerBehavior>
 	{
+		ImageFailedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

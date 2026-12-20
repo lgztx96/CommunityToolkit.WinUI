@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct ImageOpenedTriggerBehavior : ImageOpenedTriggerBehaviorT<ImageOpenedTriggerBehavior, implementation::ImageOpenedTriggerBehavior>
 	{
+		ImageOpenedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

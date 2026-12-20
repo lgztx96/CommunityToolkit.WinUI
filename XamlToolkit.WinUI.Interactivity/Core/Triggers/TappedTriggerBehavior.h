@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct TappedTriggerBehavior : TappedTriggerBehaviorT<TappedTriggerBehavior, implementation::TappedTriggerBehavior>
 	{
+		TappedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

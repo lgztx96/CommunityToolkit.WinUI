@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct PointerCaptureLostTriggerBehavior : PointerCaptureLostTriggerBehaviorT<PointerCaptureLostTriggerBehavior, implementation::PointerCaptureLostTriggerBehavior>
 	{
+		PointerCaptureLostTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

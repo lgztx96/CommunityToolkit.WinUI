@@ -44,5 +44,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct QuerySubmittedTriggerBehavior : QuerySubmittedTriggerBehaviorT<QuerySubmittedTriggerBehavior, implementation::QuerySubmittedTriggerBehavior>
 	{
+		QuerySubmittedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

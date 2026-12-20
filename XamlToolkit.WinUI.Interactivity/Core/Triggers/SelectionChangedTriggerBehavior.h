@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct SelectionChangedTriggerBehavior : SelectionChangedTriggerBehaviorT<SelectionChangedTriggerBehavior, implementation::SelectionChangedTriggerBehavior>
 	{
+		SelectionChangedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

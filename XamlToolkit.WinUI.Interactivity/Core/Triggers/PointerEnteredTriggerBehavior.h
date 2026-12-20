@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct PointerEnteredTriggerBehavior : PointerEnteredTriggerBehaviorT<PointerEnteredTriggerBehavior, implementation::PointerEnteredTriggerBehavior>
 	{
+		PointerEnteredTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

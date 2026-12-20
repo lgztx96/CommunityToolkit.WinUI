@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct PointerCanceledTriggerBehavior : PointerCanceledTriggerBehaviorT<PointerCanceledTriggerBehavior, implementation::PointerCanceledTriggerBehavior>
 	{
+		PointerCanceledTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

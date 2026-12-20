@@ -41,5 +41,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct ManipulationStartedTriggerBehavior : ManipulationStartedTriggerBehaviorT<ManipulationStartedTriggerBehavior, implementation::ManipulationStartedTriggerBehavior>
 	{
+		ManipulationStartedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }

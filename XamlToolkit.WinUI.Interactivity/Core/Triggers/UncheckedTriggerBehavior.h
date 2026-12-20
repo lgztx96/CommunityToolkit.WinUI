@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Interactivity::factory_implementation
 {
 	struct UncheckedTriggerBehavior : UncheckedTriggerBehaviorT<UncheckedTriggerBehavior, implementation::UncheckedTriggerBehavior>
 	{
+		UncheckedTriggerBehavior()
+		{
+			::winrt::XamlToolkit::WinUI::Interactivity::implementation::EnsureProperties();
+		}
 	};
 }
