@@ -46,10 +46,8 @@
 
 #include <windows.h>
 
-#if defined(__MINGW32__)
-// The Windows SDK TraceLogging headers rely on MSVC-only storage attributes
-// (__declspec(allocate), __pragma) and linker annotations.  MinGW cannot
-// compile them, so keep tracing as a no-op on that toolchain.
+#if defined(__MINGW32__) || defined(NDEBUG)
+// Tracing is disabled in Release and unsupported on MinGW.
 #define XAMLTOOLKIT_TRACE(...) ((void)0)
 #define XAMLTOOLKIT_TRACE_AT(...) ((void)0)
 #define XAMLTOOLKIT_TRACE_OBJECT_CREATED(name) ((void)0)
