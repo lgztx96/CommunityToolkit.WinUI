@@ -21,7 +21,7 @@
       "inherits": "windows-base",
       "architecture": { "value": "x64", "strategy": "external" },
       "environment": {
-        "PATH": "$penv{VCToolsInstallDir}bin\\Hostx64\\x64;$penv{PATH}",
+        "PATH": "$penv{VCToolsInstallDir}bin\\Hostx64\\x64;$penv{WindowsSdkBinPath}$penv{WindowsSDKVersion}x64;$penv{PATH}",
         "LIB": "$penv{VCToolsInstallDir}lib\\x64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\ucrt\\x64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\um\\x64",
         "LIBPATH": "$penv{VCToolsInstallDir}lib\\x64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\ucrt\\x64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\um\\x64"
       }
@@ -32,7 +32,7 @@
       "inherits": "windows-base",
       "architecture": { "value": "Win32", "strategy": "external" },
       "environment": {
-        "PATH": "$penv{VCToolsInstallDir}bin\\Hostx64\\x86;$penv{PATH}",
+        "PATH": "$penv{VCToolsInstallDir}bin\\Hostx64\\x86;$penv{WindowsSdkBinPath}$penv{WindowsSDKVersion}x64;$penv{PATH}",
         "LIB": "$penv{VCToolsInstallDir}lib\\x86;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\ucrt\\x86;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\um\\x86",
         "LIBPATH": "$penv{VCToolsInstallDir}lib\\x86;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\ucrt\\x86;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\um\\x86"
       }
@@ -43,7 +43,7 @@
       "inherits": "windows-base",
       "architecture": { "value": "ARM64", "strategy": "external" },
       "environment": {
-        "PATH": "$penv{VCToolsInstallDir}bin\\Hostx64\\arm64;$penv{PATH}",
+        "PATH": "$penv{VCToolsInstallDir}bin\\Hostx64\\arm64;$penv{WindowsSdkBinPath}$penv{WindowsSDKVersion}x64;$penv{PATH}",
         "LIB": "$penv{VCToolsInstallDir}lib\\arm64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\ucrt\\arm64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\um\\arm64",
         "LIBPATH": "$penv{VCToolsInstallDir}lib\\arm64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\ucrt\\arm64;$penv{WindowsSdkDir}Lib\\$penv{WindowsSDKVersion}\\um\\arm64"
       }
