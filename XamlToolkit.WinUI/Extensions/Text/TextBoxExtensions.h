@@ -180,13 +180,20 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		static void Controller(winrt::RadialController const& value);
 
 	private:
-		static inline winrt::RadialController _controller{ nullptr };
-		static inline winrt::RadialControllerMenuItem _stepTextMenuItem{ nullptr };
-		static inline winrt::weak_ref<winrt::TextBox> _textBox{ nullptr };
-		static inline winrt::event_token _gotFocusToken;
-		static inline winrt::event_token _lostFocusToken;
-		static inline winrt::event_token _rotationToken;
-		static inline winrt::event_token _buttonToken;
+		struct SurfaceDialState
+		{
+			winrt::RadialController Controller{ nullptr };
+			winrt::RadialControllerMenuItem StepTextMenuItem{ nullptr };
+			winrt::weak_ref<winrt::TextBox> TextBox{ nullptr };
+			winrt::event_token GotFocusToken{};
+			winrt::event_token LostFocusToken{};
+			winrt::event_token RotationToken{};
+			winrt::event_token ButtonToken{};
+		};
+		
+		static SurfaceDialState& DialState();
+		
+		static void CleanupSurfaceDialState(void* context) noexcept;
 
 		static void OnSurfaceDialOptionsPropertyChanged(winrt::DependencyObject const& d, winrt::DependencyPropertyChangedEventArgs const& e);
 

@@ -23,28 +23,30 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		}
 
 		// Initialize our RadialController once
-		if (!_controller)
+		auto& dialState = DialState();
+		if (!dialState.Controller)
 		{
-			_controller = winrt::RadialController::CreateForCurrentView();
+			dialState.Controller = winrt::RadialController::CreateForCurrentView();
 		}
 
 		// Detach old event handlers using stored tokens
-		textBox.GotFocus(_gotFocusToken);
-		textBox.LostFocus(_lostFocusToken);
+		textBox.GotFocus(dialState.GotFocusToken);
+		textBox.LostFocus(dialState.LostFocusToken);
 
 		if (e.NewValue())
 		{
-			_gotFocusToken = textBox.GotFocus(&TextBoxExtensions::TextBox_GotFocus_SurfaceDial);
-			_lostFocusToken = textBox.LostFocus(&TextBoxExtensions::TextBox_LostFocus_SurfaceDial);
+			dialState.GotFocusToken = textBox.GotFocus(&TextBoxExtensions::TextBox_GotFocus_SurfaceDial);
+			dialState.LostFocusToken = textBox.LostFocus(&TextBoxExtensions::TextBox_LostFocus_SurfaceDial);
 		}
 	}
 
 	void TextBoxExtensions::TextBox_GotFocus_SurfaceDial(winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
-		_textBox = sender.try_as<winrt::TextBox>();
+	    auto& dialState = DialState();
+		dialState.TextBox = sender.try_as<winrt::TextBox>();
 
-		const auto textBox = _textBox.get();
-		if (!textBox || !_controller)
+		const auto textBox = dialState.TextBox.get();
+		if (!textBox || !dialState.Controller)
 		{
 			return;
 		}
@@ -55,8 +57,8 @@ namespace winrt::XamlToolkit::WinUI::implementation
 		}
 
 		// Detach previous controller handlers using stored tokens
-		_controller.RotationChanged(_rotationToken);
-		_controller.ButtonClicked(_buttonToken);
+		dialState.Controller.RotationChanged(dialState.RotationToken);
+		dialState.Controller.ButtonClicked(dialState.ButtonToken);
 
 		auto options = GetSurfaceDialOptions(textBox);
 		if (!options)
@@ -64,29 +66,30 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			options = SurfaceDialOptions::Default();
 		}
 
-		if (!_stepTextMenuItem)
+		if (!dialState.StepTextMenuItem)
 		{
-			_stepTextMenuItem = winrt::RadialControllerMenuItem::CreateFromKnownIcon(L"Step Text Box", options.Icon());
+			dialState.StepTextMenuItem = winrt::RadialControllerMenuItem::CreateFromKnownIcon(L"Step Text Box", options.Icon());
 		}
 
-		const auto menu = _controller.Menu();
-		menu.Items().Append(_stepTextMenuItem);
-		menu.SelectMenuItem(_stepTextMenuItem);
+		const auto menu = dialState.Controller.Menu();
+		menu.Items().Append(dialState.StepTextMenuItem);
+		menu.SelectMenuItem(dialState.StepTextMenuItem);
 
-		_controller.UseAutomaticHapticFeedback(options.EnableHapticFeedback());
-		_controller.RotationResolutionInDegrees(options.RotationResolutionInDegrees());
-		_rotationToken = _controller.RotationChanged(&TextBoxExtensions::Controller_RotationChanged);
+		dialState.Controller.UseAutomaticHapticFeedback(options.EnableHapticFeedback());
+		dialState.Controller.RotationResolutionInDegrees(options.RotationResolutionInDegrees());
+		dialState.RotationToken = dialState.Controller.RotationChanged(&TextBoxExtensions::Controller_RotationChanged);
 
 		if (options.EnableTapToNextControl())
 		{
-			_buttonToken = _controller.ButtonClicked(&TextBoxExtensions::Controller_ButtonClicked);
+			dialState.ButtonToken = dialState.Controller.ButtonClicked(&TextBoxExtensions::Controller_ButtonClicked);
 		}
 	}
 
 	void TextBoxExtensions::TextBox_LostFocus_SurfaceDial([[maybe_unused]] winrt::IInspectable const& sender, [[maybe_unused]] winrt::RoutedEventArgs const& e)
 	{
-		const auto textBox = _textBox.get();
-		if (!textBox || !_controller)
+	    auto& dialState = DialState();
+		const auto textBox = dialState.TextBox.get();
+		if (!textBox || !dialState.Controller)
 		{
 			return;
 		}
@@ -97,28 +100,29 @@ namespace winrt::XamlToolkit::WinUI::implementation
 			options = SurfaceDialOptions::Default();
 		}
 
-		if (_stepTextMenuItem)
+		if (dialState.StepTextMenuItem)
 		{
 			uint32_t index;
-			if (const auto items = _controller.Menu().Items(); items.IndexOf(_stepTextMenuItem, index))
+			if (const auto items = dialState.Controller.Menu().Items(); items.IndexOf(dialState.StepTextMenuItem, index))
 			{
 				items.RemoveAt(index);
 			}
 		}
 
-		_controller.RotationChanged(_rotationToken);
+		dialState.Controller.RotationChanged(dialState.RotationToken);
 
 		if (options.EnableTapToNextControl())
 		{
-			_controller.ButtonClicked(_buttonToken);
+			dialState.Controller.ButtonClicked(dialState.ButtonToken);
 		}
 
-		_textBox = nullptr;
+		dialState.TextBox = nullptr;
 	}
 
 	void TextBoxExtensions::Controller_RotationChanged([[maybe_unused]] winrt::RadialController const& sender, winrt::RadialControllerRotationChangedEventArgs const& args)
 	{
-		const auto textBox = _textBox.get();
+	    const auto& dialState = DialState();
+		const auto textBox = dialState.TextBox.get();
 		if (!textBox)
 		{
 			return;

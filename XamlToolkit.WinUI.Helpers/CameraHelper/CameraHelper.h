@@ -52,8 +52,6 @@ namespace winrt::XamlToolkit::WinUI::Helpers::implementation
 	private:
 		winrt::async_mutex _mutex;
 
-		static inline winrt::IVectorView<winrt::MediaFrameSourceGroup> _frameSourceGroups{ nullptr };
-
 		winrt::MediaCapture _mediaCapture{ nullptr };
 		winrt::MediaFrameReader _frameReader{ nullptr };
 		winrt::MediaFrameSourceGroup _group{ nullptr };

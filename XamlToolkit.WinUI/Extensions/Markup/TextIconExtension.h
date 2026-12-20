@@ -24,10 +24,6 @@ namespace winrt::XamlToolkit::WinUI::implementation
 {
 	struct TextIconExtension : TextIconExtensionT<TextIconExtension>
 	{
-	private:
-		static thread_local winrt::FontFamily symbolThemeFontFamily;
-
-	public:
 		TextIconExtension();
 
 		~TextIconExtension();
