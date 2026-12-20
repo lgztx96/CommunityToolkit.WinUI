@@ -55,9 +55,11 @@ toolkit_compile_idl(
         "${LABS_CONTROLS_WINMD}"
     MERGED_WINMD_VAR LABS_MERGED_WINMD)
 
-add_library(XamlToolkit.Labs.WinUI SHARED
-    ${LABS_SOURCES}
-    "${LABS_SRC}/XamlToolkit.Labs.WinUI.def")
+add_library(XamlToolkit.Labs.WinUI ${LABS_SOURCES})
+if(BUILD_SHARED_LIBS)
+    target_sources(XamlToolkit.Labs.WinUI PRIVATE
+        "${LABS_SRC}/XamlToolkit.Labs.WinUI.def")
+endif()
 
 toolkit_cppwinrt_component(XamlToolkit.Labs.WinUI
     OUTPUT_DIR "${LABS_XAML_DIR}"
@@ -107,16 +109,28 @@ target_sources(XamlToolkit.Labs.WinUI PRIVATE "${LABS_MODULE_G_CPP}")
 
 toolkit_apply_common_settings(XamlToolkit.Labs.WinUI "${LABS_SRC}/pch.h")
 toolkit_link_windowsappsdk(XamlToolkit.Labs.WinUI)
-target_link_libraries(XamlToolkit.Labs.WinUI PRIVATE
-    XamlToolkit.WinUI.ModuleBuilder
-    XamlToolkit.WinUI.ReferenceModules.Labs
-    "$<TARGET_LINKER_FILE:XamlToolkit.WinUI>"
-    "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Animations>"
-    "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Interactivity>"
-    "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Converters>"
-    "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Helpers>"
-    "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Controls>"
-    "${TOOLKIT_WEBVIEW2_LIB_DIR}/WebView2LoaderStatic.lib")
+if(BUILD_SHARED_LIBS)
+    target_link_libraries(XamlToolkit.Labs.WinUI PRIVATE
+        XamlToolkit.WinUI.ModuleBuilder
+        XamlToolkit.WinUI.ReferenceModules.Labs
+        "$<TARGET_LINKER_FILE:XamlToolkit.WinUI>"
+        "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Animations>"
+        "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Interactivity>"
+        "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Converters>"
+        "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Helpers>"
+        "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Controls>"
+        "${TOOLKIT_WEBVIEW2_LIB_DIR}/WebView2LoaderStatic.lib")
+else()
+    target_link_libraries(XamlToolkit.Labs.WinUI PRIVATE
+        XamlToolkit.WinUI.ModuleBuilder
+        XamlToolkit.WinUI
+        XamlToolkit.WinUI.Animations
+        XamlToolkit.WinUI.Interactivity
+        XamlToolkit.WinUI.Converters
+        XamlToolkit.WinUI.Helpers
+        XamlToolkit.WinUI.Controls
+        "${TOOLKIT_WEBVIEW2_LIB_DIR}/WebView2LoaderStatic.lib")
+endif()
 add_dependencies(XamlToolkit.Labs.WinUI
     XamlToolkit.WinUI
     XamlToolkit.WinUI.Animations

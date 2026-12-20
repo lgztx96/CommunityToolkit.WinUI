@@ -20,9 +20,11 @@ toolkit_compile_idl(
     REF_WINMDS ${TOOLKIT_WINMDS} "${ANIMATIONS_CORE_WINMD}"
     MERGED_WINMD_VAR ANIMATIONS_MERGED_WINMD)
 
-add_library(XamlToolkit.WinUI.Animations SHARED
-    ${ANIMATIONS_SOURCES}
-    "${ANIMATIONS_SRC}/XamlToolkit.WinUI.Animations.def")
+add_library(XamlToolkit.WinUI.Animations ${ANIMATIONS_SOURCES})
+if(BUILD_SHARED_LIBS)
+    target_sources(XamlToolkit.WinUI.Animations PRIVATE
+        "${ANIMATIONS_SRC}/XamlToolkit.WinUI.Animations.def")
+endif()
 
 toolkit_cppwinrt_component(XamlToolkit.WinUI.Animations
     OUTPUT_DIR "${ANIMATIONS_CODEGEN_DIR}/Generated Files"
@@ -40,10 +42,16 @@ target_sources(XamlToolkit.WinUI.Animations PRIVATE "${ANIMATIONS_MODULE_G_CPP}"
 
 toolkit_apply_common_settings(XamlToolkit.WinUI.Animations "${ANIMATIONS_SRC}/pch.h")
 toolkit_link_windowsappsdk(XamlToolkit.WinUI.Animations)
-target_link_libraries(XamlToolkit.WinUI.Animations PRIVATE
-    XamlToolkit.WinUI.ModuleBuilder
-    XamlToolkit.WinUI.ReferenceModules
-    "$<TARGET_LINKER_FILE:XamlToolkit.WinUI>")
+if(BUILD_SHARED_LIBS)
+    target_link_libraries(XamlToolkit.WinUI.Animations PRIVATE
+        XamlToolkit.WinUI.ModuleBuilder
+        XamlToolkit.WinUI.ReferenceModules
+        "$<TARGET_LINKER_FILE:XamlToolkit.WinUI>")
+else()
+    target_link_libraries(XamlToolkit.WinUI.Animations PRIVATE
+        XamlToolkit.WinUI.ModuleBuilder
+        XamlToolkit.WinUI)
+endif()
 add_dependencies(XamlToolkit.WinUI.Animations XamlToolkit.WinUI)
 target_compile_definitions(XamlToolkit.WinUI.Animations PRIVATE _WINRT_DLL)
 target_include_directories(XamlToolkit.WinUI.Animations PRIVATE

@@ -25,9 +25,11 @@ toolkit_compile_idl(
         "${BEHAVIORS_INTERACTIVITY_WINMD}"
     MERGED_WINMD_VAR BEHAVIORS_MERGED_WINMD)
 
-add_library(XamlToolkit.WinUI.Behaviors SHARED
-    ${BEHAVIORS_SOURCES}
-    "${BEHAVIORS_SRC}/XamlToolkit.WinUI.Behaviors.def")
+add_library(XamlToolkit.WinUI.Behaviors ${BEHAVIORS_SOURCES})
+if(BUILD_SHARED_LIBS)
+    target_sources(XamlToolkit.WinUI.Behaviors PRIVATE
+        "${BEHAVIORS_SRC}/XamlToolkit.WinUI.Behaviors.def")
+endif()
 
 toolkit_cppwinrt_component(XamlToolkit.WinUI.Behaviors
     OUTPUT_DIR "${BEHAVIORS_CODEGEN_DIR}/Generated Files"
@@ -48,12 +50,20 @@ target_sources(XamlToolkit.WinUI.Behaviors PRIVATE "${BEHAVIORS_MODULE_G_CPP}")
 
 toolkit_apply_common_settings(XamlToolkit.WinUI.Behaviors "${BEHAVIORS_SRC}/pch.h")
 toolkit_link_windowsappsdk(XamlToolkit.WinUI.Behaviors)
-target_link_libraries(XamlToolkit.WinUI.Behaviors PRIVATE
-    XamlToolkit.WinUI.ModuleBuilder
-    XamlToolkit.WinUI.ReferenceModules.Animations
-    "$<TARGET_LINKER_FILE:XamlToolkit.WinUI>"
-    "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Animations>"
-    "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Interactivity>")
+if(BUILD_SHARED_LIBS)
+    target_link_libraries(XamlToolkit.WinUI.Behaviors PRIVATE
+        XamlToolkit.WinUI.ModuleBuilder
+        XamlToolkit.WinUI.ReferenceModules.Animations
+        "$<TARGET_LINKER_FILE:XamlToolkit.WinUI>"
+        "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Animations>"
+        "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Interactivity>")
+else()
+    target_link_libraries(XamlToolkit.WinUI.Behaviors PRIVATE
+        XamlToolkit.WinUI.ModuleBuilder
+        XamlToolkit.WinUI
+        XamlToolkit.WinUI.Animations
+        XamlToolkit.WinUI.Interactivity)
+endif()
 add_dependencies(XamlToolkit.WinUI.Behaviors
     XamlToolkit.WinUI
     XamlToolkit.WinUI.Animations

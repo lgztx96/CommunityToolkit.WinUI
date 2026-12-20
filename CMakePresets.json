@@ -101,6 +101,39 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release"
       }
+    },
+    {
+      "name": "x64-release-static",
+      "displayName": "x64 Release Static (Headers)",
+      "inherits": "x64-release",
+      "binaryDir": "${sourceDir}/build/x64-release-static",
+      "cacheVariables": {
+        "BUILD_SHARED_LIBS": "OFF",
+        "TOOLKIT_PROJECTION_MODE": "HEADERS",
+        "TOOLKIT_BUILD_CSHARP": "OFF"
+      }
+    },
+    {
+      "name": "win32-release-static",
+      "displayName": "Win32 Release Static (Headers)",
+      "inherits": "win32-release",
+      "binaryDir": "${sourceDir}/build/win32-release-static",
+      "cacheVariables": {
+        "BUILD_SHARED_LIBS": "OFF",
+        "TOOLKIT_PROJECTION_MODE": "HEADERS",
+        "TOOLKIT_BUILD_CSHARP": "OFF"
+      }
+    },
+    {
+      "name": "arm64-release-static",
+      "displayName": "ARM64 Release Static (Headers)",
+      "inherits": "arm64-release",
+      "binaryDir": "${sourceDir}/build/arm64-release-static",
+      "cacheVariables": {
+        "BUILD_SHARED_LIBS": "OFF",
+        "TOOLKIT_PROJECTION_MODE": "HEADERS",
+        "TOOLKIT_BUILD_CSHARP": "OFF"
+      }
     }
   ],
   "buildPresets": [
@@ -127,6 +160,18 @@
     {
       "name": "arm64-release",
       "configurePreset": "arm64-release"
+    },
+    {
+      "name": "x64-release-static",
+      "configurePreset": "x64-release-static"
+    },
+    {
+      "name": "win32-release-static",
+      "configurePreset": "win32-release-static"
+    },
+    {
+      "name": "arm64-release-static",
+      "configurePreset": "arm64-release-static"
     }
   ]
 }

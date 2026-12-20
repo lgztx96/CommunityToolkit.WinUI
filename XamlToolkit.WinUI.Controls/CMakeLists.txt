@@ -62,9 +62,11 @@ toolkit_compile_idl(
         "${CONTROLS_CONVERTERS_WINMD}"
     MERGED_WINMD_VAR CONTROLS_MERGED_WINMD)
 
-add_library(XamlToolkit.WinUI.Controls SHARED
-    ${CONTROLS_SOURCES}
-    "${CONTROLS_SRC}/XamlToolkit.WinUI.Controls.def")
+add_library(XamlToolkit.WinUI.Controls ${CONTROLS_SOURCES})
+if(BUILD_SHARED_LIBS)
+    target_sources(XamlToolkit.WinUI.Controls PRIVATE
+        "${CONTROLS_SRC}/XamlToolkit.WinUI.Controls.def")
+endif()
 
 toolkit_cppwinrt_component(XamlToolkit.WinUI.Controls
     OUTPUT_DIR "${CONTROLS_XAML_DIR}"
@@ -111,13 +113,22 @@ target_sources(XamlToolkit.WinUI.Controls PRIVATE "${CONTROLS_MODULE_G_CPP}")
 
 toolkit_apply_common_settings(XamlToolkit.WinUI.Controls "${CONTROLS_SRC}/pch.h")
 toolkit_link_windowsappsdk(XamlToolkit.WinUI.Controls)
-target_link_libraries(XamlToolkit.WinUI.Controls PRIVATE
-    XamlToolkit.WinUI.ModuleBuilder
-    XamlToolkit.WinUI.ReferenceModules
-    "$<TARGET_LINKER_FILE:XamlToolkit.WinUI>"
-    "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Helpers>"
-    "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Converters>"
-    "${TOOLKIT_WEBVIEW2_LIB_DIR}/WebView2LoaderStatic.lib")
+if(BUILD_SHARED_LIBS)
+    target_link_libraries(XamlToolkit.WinUI.Controls PRIVATE
+        XamlToolkit.WinUI.ModuleBuilder
+        XamlToolkit.WinUI.ReferenceModules
+        "$<TARGET_LINKER_FILE:XamlToolkit.WinUI>"
+        "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Helpers>"
+        "$<TARGET_LINKER_FILE:XamlToolkit.WinUI.Converters>"
+        "${TOOLKIT_WEBVIEW2_LIB_DIR}/WebView2LoaderStatic.lib")
+else()
+    target_link_libraries(XamlToolkit.WinUI.Controls PRIVATE
+        XamlToolkit.WinUI.ModuleBuilder
+        XamlToolkit.WinUI
+        XamlToolkit.WinUI.Helpers
+        XamlToolkit.WinUI.Converters
+        "${TOOLKIT_WEBVIEW2_LIB_DIR}/WebView2LoaderStatic.lib")
+endif()
 add_dependencies(XamlToolkit.WinUI.Controls
     XamlToolkit.WinUI
     XamlToolkit.WinUI.Helpers

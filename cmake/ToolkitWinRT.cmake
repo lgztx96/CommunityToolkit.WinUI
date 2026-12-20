@@ -83,6 +83,13 @@ function(toolkit_cppwinrt_component target)
 
     set(_cmd
         "${TOOLKIT_CPPWINRT_EXE}" -overwrite -prefix -opt)
+    get_target_property(_target_type ${target} TYPE)
+    set(_component_lib "")
+    if(_target_type STREQUAL "STATIC_LIBRARY")
+        string(MAKE_C_IDENTIFIER "${ARG_COMPONENT_NAME}" _component_lib)
+        string(TOLOWER "${_component_lib}" _component_export)
+        list(APPEND _cmd -library "${_component_lib}")
+    endif()
     if(ARG_FASTABI)
         list(APPEND _cmd -fastabi)
     endif()
@@ -136,6 +143,15 @@ function(toolkit_cppwinrt_component target)
             FILE_SET CXX_MODULES
             BASE_DIRS ${_base_dirs}
             FILES ${_ixx_files})
+    endif()
+
+    target_sources(${target} PRIVATE "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/toolkit_static_activation.cpp")
+    if(_target_type STREQUAL "STATIC_LIBRARY")
+        target_compile_definitions(${target} PRIVATE
+            TOOLKIT_STATIC_ACTIVATION
+            TOOLKIT_STATIC_COMPONENT_LIB=${_component_lib}
+            TOOLKIT_STATIC_EXPORT_NAME=${_component_export}
+            "TOOLKIT_STATIC_COMPONENT_PREFIX=\"${ARG_COMPONENT_NAME}.\"")
     endif()
 
     if(ARG_FASTABI)

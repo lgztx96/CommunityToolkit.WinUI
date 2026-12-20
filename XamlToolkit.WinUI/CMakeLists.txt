@@ -19,9 +19,11 @@ toolkit_compile_idl(
     REF_WINMDS ${TOOLKIT_WINMDS}
     MERGED_WINMD_VAR CORE_MERGED_WINMD)
 
-add_library(XamlToolkit.WinUI SHARED
-    ${CORE_SOURCES}
-    "${CORE_SRC}/XamlToolkit.WinUI.def")
+add_library(XamlToolkit.WinUI ${CORE_SOURCES})
+if(BUILD_SHARED_LIBS)
+    target_sources(XamlToolkit.WinUI PRIVATE
+        "${CORE_SRC}/XamlToolkit.WinUI.def")
+endif()
 
 toolkit_cppwinrt_component(XamlToolkit.WinUI
     OUTPUT_DIR "${CORE_CODEGEN_DIR}/Generated Files"

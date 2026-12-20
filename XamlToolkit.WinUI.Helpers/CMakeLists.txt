@@ -20,9 +20,11 @@ toolkit_compile_idl(
     REF_WINMDS ${TOOLKIT_WINMDS} "${HELPERS_CORE_WINMD}"
     MERGED_WINMD_VAR HELPERS_MERGED_WINMD)
 
-add_library(XamlToolkit.WinUI.Helpers SHARED
-    ${HELPERS_SOURCES}
-    "${HELPERS_SRC}/XamlToolkit.WinUI.Helpers.def")
+add_library(XamlToolkit.WinUI.Helpers ${HELPERS_SOURCES})
+if(BUILD_SHARED_LIBS)
+    target_sources(XamlToolkit.WinUI.Helpers PRIVATE
+        "${HELPERS_SRC}/XamlToolkit.WinUI.Helpers.def")
+endif()
 
 toolkit_cppwinrt_dependency_headers(XamlToolkit.WinUI.Helpers
     OUTPUT_DIR "${HELPERS_CODEGEN_DIR}/DependencyHeaders"

@@ -19,9 +19,11 @@ toolkit_compile_idl(
     REF_WINMDS ${TOOLKIT_WINMDS}
     MERGED_WINMD_VAR CONVERTERS_MERGED_WINMD)
 
-add_library(XamlToolkit.WinUI.Converters SHARED
-    ${CONVERTERS_SOURCES}
-    "${CONVERTERS_SRC}/XamlToolkit.WinUI.Converters.def")
+add_library(XamlToolkit.WinUI.Converters ${CONVERTERS_SOURCES})
+if(BUILD_SHARED_LIBS)
+    target_sources(XamlToolkit.WinUI.Converters PRIVATE
+        "${CONVERTERS_SRC}/XamlToolkit.WinUI.Converters.def")
+endif()
 
 toolkit_cppwinrt_component(XamlToolkit.WinUI.Converters
     OUTPUT_DIR "${CONVERTERS_CODEGEN_DIR}/Generated Files"

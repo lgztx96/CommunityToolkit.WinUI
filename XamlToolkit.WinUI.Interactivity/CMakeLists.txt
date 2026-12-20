@@ -21,9 +21,11 @@ toolkit_compile_idl(
     REF_WINMDS ${TOOLKIT_WINMDS}
     MERGED_WINMD_VAR INTERACTIVITY_MERGED_WINMD)
 
-add_library(XamlToolkit.WinUI.Interactivity SHARED
-    ${INTERACTIVITY_SOURCES}
-    "${INTERACTIVITY_SRC}/XamlToolkit.WinUI.Interactivity.def")
+add_library(XamlToolkit.WinUI.Interactivity ${INTERACTIVITY_SOURCES})
+if(BUILD_SHARED_LIBS)
+    target_sources(XamlToolkit.WinUI.Interactivity PRIVATE
+        "${INTERACTIVITY_SRC}/XamlToolkit.WinUI.Interactivity.def")
+endif()
 
 toolkit_cppwinrt_component(XamlToolkit.WinUI.Interactivity
     OUTPUT_DIR "${INTERACTIVITY_CODEGEN_DIR}/Generated Files"
