@@ -6,40 +6,6 @@ The goal is to allow seamless usage of these controls in WinUI 3 / C++ projects.
 
 ---
 
-## Building
-
-Requires Visual Studio 2026 or later.
-
-The native components are built with CMake; MSBuild project files are not used.
-Restore the NuGet packages listed in `cmake/Packages.cmake` first (they are
-cached under `packages/`). Run the presets from a Visual Studio developer
-prompt:
-
-```powershell
-cmake --preset x64-debug
-cmake --build --preset x64-debug
-```
-
-Presets are available for `x64`, `win32` (x86) and `arm64` in `debug` and
-`release`. Each preset selects the matching compiler architecture and package
-binaries.
-
-The `dotnet` C#/WinRT projection projects are built by the
-`XamlToolkit.Interop` target. They reference the component WinMDs directly and
-require the .NET SDK; pass `-DTOOLKIT_BUILD_CSHARP=OFF` to skip them.
-
-`compile_commands.json` is generated in the build directory.
-
-`TOOLKIT_PROJECTION_MODE` selects `MODULES` (full C++/WinRT modules, MSVC only)
-or `HEADERS` (textual projections, all compilers); `AUTO` maps MSVC to `MODULES`
-and every other compiler to `HEADERS`. Requesting `MODULES` with a non-MSVC
-compiler is a configuration error.
-
-`TOOLKIT_FASTABI` defaults to `OFF`; pass `-DTOOLKIT_FASTABI=ON` to generate
-C++/WinRT fast ABI projections and forwarders. Components link a single
-reference projection provider containing only their dependency closure, keeping
-module names unique on that target's include path.
-
 ## NuGet Packages
 
 You can install the C++ WinUI Community Toolkit packages via NuGet (it also supports .NET):
@@ -249,3 +215,35 @@ xmlns:media="using:XamlToolkit.WinUI.Media"
 ```
 
 ![Sample](docs/images/Sample.png)
+
+---
+
+## Building
+
+Requires Visual Studio 2026 or later.
+
+The native components are built with CMake; MSBuild project files are not used.
+Restore the NuGet packages first (versions are listed in `cmake/Packages.cmake`;
+`restore.csproj` restores them into `packages/`). Run the presets from a Visual
+Studio developer prompt:
+
+```powershell
+dotnet restore restore.csproj
+cmake --preset x64-debug
+cmake --build --preset x64-debug
+```
+
+Presets are available for `x64`, `win32` (x86) and `arm64` in `debug` and
+`release`. Each preset selects the matching compiler architecture and package
+binaries.
+
+The `dotnet` C#/WinRT projection projects are built by the
+`XamlToolkit.Interop` target. They reference the component WinMDs directly and
+require the .NET SDK; pass `-DTOOLKIT_BUILD_CSHARP=OFF` to skip them.
+
+`compile_commands.json` is generated in the build directory.
+
+`TOOLKIT_PROJECTION_MODE` selects `MODULES` (full C++/WinRT modules, MSVC only)
+or `HEADERS` (textual projections, all compilers); `AUTO` maps MSVC to `MODULES`
+and every other compiler to `HEADERS`. Requesting `MODULES` with a non-MSVC
+compiler is a configuration error.
