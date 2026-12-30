@@ -29,5 +29,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::factory_implementation
 {
 	struct StringVisibilityConverter : StringVisibilityConverterT<StringVisibilityConverter, implementation::StringVisibilityConverter>
 	{
+		StringVisibilityConverter()
+		{
+			::winrt::XamlToolkit::WinUI::Converters::implementation::EnsureProperties();
+		}
 	};
 }

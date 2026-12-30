@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::factory_implementation
 {
 	struct EmptyCollectionToObjectConverter : EmptyCollectionToObjectConverterT<EmptyCollectionToObjectConverter, implementation::EmptyCollectionToObjectConverter>
 	{
+		EmptyCollectionToObjectConverter()
+		{
+			::winrt::XamlToolkit::WinUI::Converters::implementation::EnsureProperties();
+		}
 	};
 }

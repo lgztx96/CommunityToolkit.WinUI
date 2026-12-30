@@ -29,5 +29,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::factory_implementation
 {
 	struct CollectionVisibilityConverter : CollectionVisibilityConverterT<CollectionVisibilityConverter, implementation::CollectionVisibilityConverter>
 	{
+		CollectionVisibilityConverter()
+		{
+			::winrt::XamlToolkit::WinUI::Converters::implementation::EnsureProperties();
+		}
 	};
 }

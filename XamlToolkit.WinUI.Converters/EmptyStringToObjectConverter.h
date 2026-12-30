@@ -38,5 +38,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::factory_implementation
 {
 	struct EmptyStringToObjectConverter : EmptyStringToObjectConverterT<EmptyStringToObjectConverter, implementation::EmptyStringToObjectConverter>
 	{
+		EmptyStringToObjectConverter()
+		{
+			::winrt::XamlToolkit::WinUI::Converters::implementation::EnsureProperties();
+		}
 	};
 }
