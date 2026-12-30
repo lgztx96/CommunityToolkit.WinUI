@@ -223,5 +223,9 @@ namespace winrt::XamlToolkit::WinUI::Controls::factory_implementation
 {
 	struct WrapPanel : WrapPanelT<WrapPanel, implementation::WrapPanel>
 	{
+		WrapPanel()
+		{
+			::winrt::XamlToolkit::WinUI::Controls::implementation::EnsureProperties();
+		}
 	};
 }
