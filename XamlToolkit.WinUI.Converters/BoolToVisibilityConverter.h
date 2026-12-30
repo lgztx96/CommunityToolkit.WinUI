@@ -26,5 +26,9 @@ namespace winrt::XamlToolkit::WinUI::Converters::factory_implementation
 {
 	struct BoolToVisibilityConverter : BoolToVisibilityConverterT<BoolToVisibilityConverter, implementation::BoolToVisibilityConverter>
 	{
+		BoolToVisibilityConverter()
+		{
+			::winrt::XamlToolkit::WinUI::Converters::implementation::EnsureProperties();
+		}
 	};
 }
